@@ -27,6 +27,11 @@ Numbers are not repeated here: they are in `README.md`, filled from `evidence/` 
   reruns them all.
 - **Docs**: README, ARCHITECTURE, HAZARDS, REQUIREMENTS, PROTOCOL, CLAIMS, PRIOR_ART, WHERE_QNX
   (generated), DEVPOST text, video script.
+- **Film** (`video/`): 2:55, rebuilt by `video/make_film.sh` (steps in `video/README.md`). The real
+  HMI captured from the host build on a simulated feeder, built 3D scenes (the falling wire, the
+  process stack), two synthetic narrator voices, music and effects made in code, captions burned
+  in. Every on-screen number comes from the claim keys or `video/film/public/figures.json`. Output:
+  `video/out/midair.mp4`, `video/out/midair-720p.mp4`, `video/out/thumb.png`.
 
 Tests: `make test` (ctest and pytest) and `python3 tools/check_claims.py`.
 
@@ -75,12 +80,17 @@ python3 -m host.eval.demo --target <pi> --if <host interface on the Pi's station
 | 16.3 fault campaign on target | Build with `-DMIDAIR_FAULT_HOOKS=ON`, boot with `qnx/image/slm-*-mono.xml` for the monolith arm, run the same faults under SLM. |
 | 16.5 real-time 24 h soak | On the Pi, after 12.x. |
 | 16.7 physical campaign | 100 drops, 100 non-break events, 20 power cuts, slow-motion clips, on the rig. |
-| 18.2 video | Needs the rig footage and Pi captures (`video/SCRIPT.md` has the shot list); upload to YouTube from your account. |
 | S1 public repo | Create the public repository yourself (after the submission period opened, not a fork), licence in the About panel, push. |
-| S7 video public | Upload, under 3:00. |
+| S7 video public | Upload `video/out/midair.mp4` (2:55, captions burned in) as public, with `video/out/thumb.png` and the text in `video/youtube.md`; put the repo link in the description. Optional: record the two lines in `video/owner_lines.md`. Listen to 0:53-0:58 (no voice on purpose: the clock runs again) and the end card. |
 | D2, D4 | Need the rig and the Pi (as 16.7 and 12.5). |
 
 ## Check before you submit
+
+- Known gap (in the README): a feederd or samplerd that is killed and restarted just before a break
+  can miss that break (`evidence/faults/RESULTS.md`). The monolith never caught one the
+  isolated build missed.
+- The film quotes the Lahaina after-action report (County of Maui, released 2 Oct 2024,
+  mauicounty.gov DocumentCenter/View/149693). Open it and check the quote before you upload.
 
 - The story facts in `docs/DEVPOST.md` (Inspiration) come from `PLAN.md` section 1.1: the two Indian
   road incidents. Check the dates and sources yourself before publishing them.

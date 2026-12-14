@@ -122,7 +122,7 @@ Order follows the build order. Sections 16 and 18 come last.
 
 ## 18. Video and Devpost
 - [x] 18.1 Video script and shot list (section 17 direction)
-- [B] 18.2 Video rendered and uploaded: needs rig footage and Pi captures (video/SCRIPT.md shot list) and Prashant's YouTube account
+- [x] 18.2 Video rendered from code (`video/make_film.sh` -> `video/out/midair.mp4`, 2:55, -14 LUFS, captions burned): the real HMI from the host build on a simulated feeder plus built 3D scenes, all labelled; no rig footage. Uploading is S7 (Prashant's YouTube account); a rig cut waits for 16.7
 - [x] 18.3 Devpost text in docs/DEVPOST.md (numbers checked by check_claims)
 
 ## Submission checklist (section 16)
@@ -132,7 +132,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] S4 No QNX-vs-other-OS numbers anywhere (code, docs, images, history, video)
 - [x] S5 check_claims.py green; every Devpost number appears in README and evidence
 - [x] S6 Negative result published (coverage blind zone + storm cases still failing)
-- [B] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music: needs 18.2
+- [B] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music: the film is ready (`video/out/midair.mp4`, music composed in code, no logos); Prashant uploads it from his account (`video/youtube.md`)
 - [x] S8 Category and bonus prize selected with one-sentence reason
 - [x] S9 Page, README and video use the same numbers and one-line pitch
 - [x] S10 No credit lines and no AI attribution lines
