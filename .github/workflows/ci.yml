@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Python dependencies
+        run: pip install -r requirements.txt
+      - name: Build (host)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo && cmake --build build -j
+      - name: Unit tests (C)
+        run: ctest --test-dir build --output-on-failure
+      - name: Build with sanitizers
+        run: cmake -S . -B build-asan -DMIDAIR_SANITIZE=ON && cmake --build build-asan -j && ctest --test-dir build-asan --output-on-failure
+      - name: Unit tests (Python)
+        run: python -m pytest -q tests/py
+      - name: Claims check
+        run: python tools/check_claims.py

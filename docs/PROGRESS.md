@@ -11,10 +11,10 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 1.5 QEMU QNX image builds and boots: needs the SDP (mkqnximage) or the QSTI QEMU image, both behind the myQNX login; scripts are written so it is one command once installed
 
 ## 2. Repo skeleton
-- [ ] 2.1 Directory layout, Apache-2.0 LICENSE, short README, third_party/README.md
-- [ ] 2.2 Host CMake build (C11, -Wall -Wextra -Werror), QNX toolchain files for aarch64 and x86_64
-- [ ] 2.3 Unit test runner (ctest + pytest) and CI workflow (host build, tests, check_claims)
-- [ ] 2.4 QNX API declaration check (compiles the `__QNX__` code paths against declared QNX 8.0 signatures)
+- [x] 2.1 Directory layout, Apache-2.0 LICENSE, short README, third_party/README.md
+- [x] 2.2 Host CMake build (C11, -Wall -Wextra -Werror), QNX toolchain files for aarch64 and x86_64
+- [x] 2.3 Unit test runner (ctest + pytest) and CI workflow (host build, tests, check_claims)
+- [x] 2.4 QNX API declaration check (compiles the `__QNX__` code paths against declared QNX 8.0 signatures)
 
 ## 3. Prior art
 - [ ] 3.1 Read the independent claims of both patents and the public methods; write docs/PRIOR_ART.md

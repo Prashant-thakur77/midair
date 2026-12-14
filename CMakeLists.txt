@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.20)
+project(midair VERSION 0.1.0 LANGUAGES C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+option(MIDAIR_MONOLITH "Build every MIDAIR process into one binary (comparison build)" OFF)
+option(MIDAIR_SANITIZE "Build host code with AddressSanitizer and UBSan" OFF)
+
+if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
+  set(MIDAIR_QNX ON)
+  add_compile_definitions(_QNX_SOURCE)
+else()
+  set(MIDAIR_QNX OFF)
+  add_compile_definitions(_POSIX_C_SOURCE=200809L _DEFAULT_SOURCE)
+endif()
+
+add_compile_options(-Wall -Wextra -Werror -Wshadow -Wstrict-prototypes -Wmissing-prototypes)
+if(MIDAIR_SANITIZE AND NOT MIDAIR_QNX)
+  add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
+enable_testing()
+add_subdirectory(qnx)
+if(NOT MIDAIR_QNX)
+  add_subdirectory(host)
+  add_subdirectory(tests/host)
+endif()
