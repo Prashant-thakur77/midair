@@ -6,8 +6,8 @@
   "sv_frames": 1920000,
   "ticks": 240000,
   "seconds": 60.0,
-  "late_ticks": 350,
-  "max_late_ms": 3.503
+  "late_ticks": 102,
+  "max_late_ms": 1.863
  },
  "samplerd_rejected": 0,
  "per_feeder": [
@@ -16,93 +16,93 @@
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 74,
-   "max_latency_us": 3607.6
+   "feederd_lost": 0,
+   "deadline_misses": 3,
+   "max_latency_us": 1833.1
   },
   {
    "feeder": 2,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 21,
-   "max_latency_us": 3393.4
+   "feederd_lost": 0,
+   "deadline_misses": 12,
+   "max_latency_us": 2998.1
   },
   {
    "feeder": 3,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 15,
-   "max_latency_us": 3048.4
+   "feederd_lost": 0,
+   "deadline_misses": 32,
+   "max_latency_us": 3026.9
   },
   {
    "feeder": 4,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
+   "feederd_lost": 0,
    "deadline_misses": 1,
-   "max_latency_us": 1042.2
+   "max_latency_us": 1014.1
   },
   {
    "feeder": 5,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 39,
-   "max_latency_us": 3607.0
+   "feederd_lost": 0,
+   "deadline_misses": 1,
+   "max_latency_us": 1005.2
   },
   {
    "feeder": 6,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 9,
-   "max_latency_us": 2879.4
+   "feederd_lost": 0,
+   "deadline_misses": 1,
+   "max_latency_us": 1009.1
   },
   {
    "feeder": 7,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 33,
-   "max_latency_us": 2122.1
+   "feederd_lost": 0,
+   "deadline_misses": 9,
+   "max_latency_us": 2996.6
   },
   {
    "feeder": 8,
    "sent": 240000,
    "received": 240000,
    "never_received": 0,
-   "smpcnt_gaps": 34000,
+   "smpcnt_gaps": 0,
    "feederd_samples": 240000,
-   "feederd_lost": 34000,
-   "deadline_misses": 19,
-   "max_latency_us": 3582.8
+   "feederd_lost": 0,
+   "deadline_misses": 3,
+   "max_latency_us": 1755.0
   }
  ],
  "total_sent": 1920000,
  "total_lost": 0,
- "total_deadline_misses": 211,
- "max_latency_us": 3607.6,
+ "total_deadline_misses": 62,
+ "max_latency_us": 3026.9,
  "note": "Deadline miss: a sample processed more than 1 ms after samplerd received it. Host processes run without real-time privileges here (SCHED_FIFO refused), so this is a functional check of the pipeline, not a timing claim."
 }

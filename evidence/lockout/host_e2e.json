@@ -197,23 +197,23 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5175,
-      "sample_decision": 5175,
+      "sample_event": 5163,
+      "sample_decision": 5163,
       "path": 16,
       "margin": 0.0,
       "lockoutd": 0,
-      "ack_us": 317.0
+      "ack_us": 121.2
      }
     ],
     "lockoutd": [
      {
-      "t": 115454.138074,
+      "t": 117634.355661,
       "ev": "trip",
       "feeder": 1,
       "cause": 8,
       "phases": 7,
-      "sample_decision": 5175,
-      "persist_us": 48
+      "sample_decision": 5163,
+      "persist_us": 22
      }
     ]
    }
@@ -226,9 +226,9 @@
      {
       "ev": "trip_rx",
       "feeder": 1,
-      "sample": 5051,
-      "t_s": 1.26275,
-      "wall_ns": 1262829863,
+      "sample": 5050,
+      "t_s": 1.2625,
+      "wall_ns": 1262571392,
       "stnum": 3
      }
     ],
@@ -236,9 +236,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 5291,
-      "t_s": 1.32275,
-      "wall_ns": 1322806471
+      "sample": 5290,
+      "t_s": 1.3225,
+      "wall_ns": 1322555907
      }
     ],
     "fault_t_s": 0.5547
@@ -327,7 +327,7 @@
     },
     "boot": [
      {
-      "t": 115455.418226,
+      "t": 117635.69965,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "valid",
@@ -363,7 +363,7 @@
     },
     "boot": [
      {
-      "t": 115455.455532,
+      "t": 117635.737464,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "none_or_invalid",
@@ -447,12 +447,12 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5127,
-      "sample_decision": 5127,
+      "sample_event": 5131,
+      "sample_decision": 5131,
       "path": 16,
       "margin": 0.0,
       "lockoutd": -1000,
-      "ack_us": 48.1
+      "ack_us": 74.4
      }
     ]
    }
@@ -466,7 +466,7 @@
       "event": "trip_resent",
       "feeder": 1,
       "lockoutd": 0,
-      "held_ms": 514.0,
+      "held_ms": 505.0,
       "evidence_id": 1
      }
     ],
@@ -474,9 +474,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 7346,
-      "t_s": 1.8365,
-      "wall_ns": 1836555987
+      "sample": 7311,
+      "t_s": 1.82775,
+      "wall_ns": 1827763347
      }
     ],
     "status": {

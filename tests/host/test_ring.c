@@ -5,6 +5,7 @@
 
 #include "check.h"
 #include "ring.h"
+#include "tables.h"
 
 static midair_ring ring;
 static const uint64_t TOTAL = 3000000;
@@ -40,8 +41,29 @@ static void *writer(void *arg)
     return NULL;
 }
 
+/* A writer killed between begin and end, then restarted: readers recover. */
+static void test_seq_after_killed_writer(void)
+{
+    static struct {
+        _Atomic uint32_t seq;
+        int v;
+    } blk;
+    int got = 0;
+    mt_seq_begin(&blk.seq);
+    blk.v = 1;                          /* killed here: no mt_seq_end */
+    CHECK(!mt_seq_read(&blk.seq, &got, &blk.v, sizeof got));
+    for (int i = 2; i < 5; i++) {       /* the restarted writer */
+        mt_seq_begin(&blk.seq);
+        CHECK(atomic_load(&blk.seq) & 1u);
+        blk.v = i;
+        mt_seq_end(&blk.seq);
+        CHECK(mt_seq_read(&blk.seq, &got, &blk.v, sizeof got) && got == i);
+    }
+}
+
 int main(void)
 {
+    test_seq_after_killed_writer();
     midair_ring_init(&ring, 3);
     CHECK(midair_ring_valid(&ring) && ring.feeder == 3);
     CHECK(sizeof(midair_sample) == 48);

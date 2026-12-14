@@ -51,3 +51,37 @@ wait
     assert op["sample"] - rx["sample"] == 240        # 60 ms breaker opening time at 4 kHz
     st = json.loads(stats.read_text())
     assert st["ticks"] == 6000
+
+
+@pytest.mark.skipif(not netns_ok(), reason="needs unshare -rn and a host build")
+def test_svpub_smpcnt_runs_on_across_loops(tmp_path):
+    """A looped wave keeps counting: smpCnt must not jump back to 0 at each lap."""
+    import struct
+    sc = {"id": "q", "feeder": "ieee13", "seed": 3, "duration_s": 1.1, "events": []}
+    _, out = render.run(sc)
+    mdw = tmp_path / "q.mdw"
+    render.write_mdw(str(mdw), [out])
+    pcap = tmp_path / "q.pcap"
+    script = f"""
+set -e
+ip link add v0 type veth peer name v1; ip link set v0 up; ip link set v1 up
+{BIN}/capture v1 3.0 0 {pcap} > /dev/null &
+sleep 0.3
+{BIN}/svpub v0 {mdw} --loop --duration 2.4 &
+wait
+"""
+    subprocess.run(["unshare", "-rn", "bash", "-c", script], check=True, timeout=30)
+    raw = pcap.read_bytes()
+    off, counts = 24, []
+    while off + 16 <= len(raw):
+        incl = struct.unpack_from("<I", raw, off + 8)[0]
+        frame = raw[off + 16: off + 16 + incl]
+        off += 16 + incl
+        i = frame.find(b"MIDAIR_F1")
+        if i < 0:
+            continue
+        j = frame.find(b"\x82\x02", i + 9)
+        counts.append(struct.unpack_from(">H", frame, j + 2)[0])
+    assert len(counts) > 2 * 4400                      # more than two laps of the 1.1 s wave
+    steps = [(b - a) % 4000 for a, b in zip(counts, counts[1:])]
+    assert all(s == 1 for s in steps), sorted(set(steps))

@@ -314,7 +314,8 @@ int main(int argc, char **argv)
             sv_feeder_mac((uint8_t)(k + 1), f.hdr.dst);
             f.hdr.appid = (uint16_t)(SV_APPID_BASE + k + 1);
             snprintf(f.asdu[0].svid, sizeof f.asdu[0].svid, "MIDAIR_F%u", k + 1);
-            f.asdu[0].smpcnt = (uint16_t)(s % 4000);
+            /* a merging unit counts on across a loop of the file: smpCnt never jumps */
+            f.asdu[0].smpcnt = (uint16_t)(((uint64_t)lap * (uint64_t)m.n_samples + (uint64_t)s) % 4000u);
             sv_pack_92le(&f.asdu[0], v, q);
             int n = sv_encode(&f, buf, sizeof buf);
             if (n > 0 && rawsock_send(&rs, buf, (size_t)n) == 0) {

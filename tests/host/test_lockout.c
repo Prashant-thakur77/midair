@@ -314,7 +314,14 @@ static void test_image_and_file(void)
     /* write to a directory that does not exist fails and leaves the generation alone */
     uint64_t g = c.generation;
     CHECK(lockfile_write("/nonexistent-dir/lock.bin", &c) == -1 && c.generation == g);
+
+    /* after a failed write: no copy may outlive it, whatever it says */
+    CHECK(lockfile_write(path, &c) == 0 && lockfile_write(path, &c) == 0);
+    CHECK(lockfile_read(path, &got) == 1);
+    CHECK(lockfile_invalidate(path) == 0 && lockfile_read(path, &got) == 0);
+    CHECK(lockfile_write(path, &c) == 0 && lockfile_read(path, &got) == 1);   /* and the file works again */
     unlink(path);
+    CHECK(lockfile_invalidate(path) == 0);          /* no file is already no valid copy */
 }
 
 int main(void)

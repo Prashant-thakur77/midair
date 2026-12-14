@@ -3,6 +3,8 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -44,4 +46,20 @@ int lockfile_write(const char *path, lk_core *c)
         return -1;
     c->generation = gen;
     return 0;
+}
+
+int lockfile_invalidate(const char *path)
+{
+    static const uint8_t zero[sizeof(lk_image)];
+    int fd = open(path, O_WRONLY);
+    if (fd >= 0) {
+        bool ok = pwrite(fd, zero, sizeof zero, 0) == (ssize_t)sizeof zero &&
+                  pwrite(fd, zero, sizeof zero, LOCKFILE_SLOT) == (ssize_t)sizeof zero && fsync(fd) == 0;
+        close(fd);
+        if (ok)
+            return 0;
+    } else if (errno == ENOENT) {
+        return 0;
+    }
+    return unlink(path) == 0 || errno == ENOENT ? 0 : -1;
 }
