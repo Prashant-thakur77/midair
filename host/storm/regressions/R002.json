@@ -1,0 +1,58 @@
+{
+ "comtrade": [
+  "R002.cfg",
+  "R002.dat"
+ ],
+ "comtrade_window_s": [
+  0.4,
+  2.5
+ ],
+ "detector": {
+  "git": "e398216",
+  "sha256_16": "73be94f9ff3afd5f",
+  "uncommitted_changes": true
+ },
+ "expected": "break",
+ "explanation": "On IEEE13 at 100 % load, at 0.90 s a 300 hp motor (ABC) starts at bus 671; at 1.00 s phase C breaks on span 632670 and falls 9 m onto dry sod. The relay should trip before the wire lands; MIDAIR did not trip. Decision path: no_drop. Why the storm-maker tried it: A motor starting on the same feeder within a few cycles of the break adds an inrush and a voltage dip that can hide the drop in phase current or block the break verdict as a voltage dip.",
+ "family": "break_inside_motor_inrush",
+ "found_by": "hand-written",
+ "id": "R002",
+ "outcome_when_found": "missed",
+ "reason": "A motor starting on the same feeder within a few cycles of the break adds an inrush and a voltage dip that can hide the drop in phase current or block the break verdict as a voltage dip.",
+ "scenario": {
+  "duration_s": 4.0,
+  "events": [
+   {
+    "bus": "671",
+    "hp": 300.0,
+    "kind": "motor_start",
+    "lr_mult": 6.0,
+    "phases": [
+     1,
+     2,
+     3
+    ],
+    "t": 0.9
+   },
+   {
+    "height_m": 9.0,
+    "kind": "break",
+    "phase": 3,
+    "span": "632670",
+    "surface": "dry_sod",
+    "t": 1.0
+   }
+  ],
+  "f_hz": 50.0,
+  "feeder": "ieee13",
+  "id": "storm-R002",
+  "load_scale": 1.0,
+  "seed": 0
+ },
+ "shrink": {
+  "evals": 8,
+  "events_after": 2,
+  "events_before": 2,
+  "kept": 6
+ }
+}

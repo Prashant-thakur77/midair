@@ -18,7 +18,7 @@ int md_replay(const md_settings *s, const md_farend_cfg *cfg, const int32_t *row
         md_fe_track_init(&tr, cfg->n_nodes, cfg->phases, cfg->v_thr);
     else
         md_fe_track_init(&tr, 0, NULL, NULL);
-    uint32_t vi = 0;
+    uint32_t vi = 0, seen = 0;
     const uint64_t fresh_ns = (uint64_t)s->farend_fresh_us * 1000u;
     const md_farend *fe = &tr.fe;
     for (uint64_t i = 0; i < n; i++) {
@@ -30,12 +30,19 @@ int md_replay(const md_settings *s, const md_farend_cfg *cfg, const int32_t *row
         md_fe_track_tick(&tr, t_ns, fresh_ns);
         int32_t x[MD_NCH];
         md_phase_channels(rows8 + i * 8, x);
-        if (md_feeder_sample(&f, x, fe->n_nodes ? fe : NULL)) {
-            r->trip = f.trip;
-            r->samples = i + 1;
-            break;
+        bool tripped = md_feeder_sample(&f, x, fe->n_nodes ? fe : NULL);
+        if (f.n_events != seen) {
+            seen = f.n_events;
+            if (!f.last_event.trip && (r->n_closed == 0 || f.last_event.margin > r->closest.margin))
+                r->closest = f.last_event;
+            if (!f.last_event.trip)
+                r->n_closed++;
         }
         r->samples = i + 1;
+        if (tripped) {
+            r->trip = f.trip;
+            break;
+        }
     }
     r->first_event = f.first_event;
     r->n_events = f.n_events;

@@ -28,6 +28,8 @@ typedef struct {
     bool feat_valid;
     float feat[MD_NFEAT];       /* features at the first event's verdict */
     uint64_t samples;           /* samples processed */
+    md_decision closest;        /* non-trip verdict with the highest margin (nearest to a trip) */
+    uint32_t n_closed;          /* non-trip verdicts seen */
 } md_replay_result;
 
 /* rows8: n rows of 8 int32 (Ia Ib Ic In Va Vb Vc Vn); In and Vn are ignored.

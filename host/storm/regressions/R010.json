@@ -1,0 +1,60 @@
+{
+ "comtrade": [
+  "R010.cfg",
+  "R010.dat"
+ ],
+ "comtrade_window_s": [
+  0.5,
+  8.0
+ ],
+ "detector": {
+  "git": "e398216",
+  "sha256_16": "73be94f9ff3afd5f",
+  "uncommitted_changes": true
+ },
+ "expected": "none",
+ "explanation": "On IEEE13 at 110 % load, at 1.00 s a load of 8 % of the feeder (A) switches on at bus 675; at 3.00 s a load of 8 % of the feeder (A) switches on at bus 675. The relay should stay closed; MIDAIR tripped. Decision path: oc_recent. Why the storm-maker tried it: A large single-phase load that repeatedly drops out and comes back produces a string of one-phase current losses. These look like an intermittent break and can trip a relay that counts repeated events or latches on the first drop.",
+ "family": "intermittent_single_phase_load_dropout",
+ "found_by": "host/storm/proposals/claude-3c0abacefbe2.json",
+ "id": "R010",
+ "outcome_when_found": "false_trip",
+ "reason": "A large single-phase load that repeatedly drops out and comes back produces a string of one-phase current losses. These look like an intermittent break and can trip a relay that counts repeated events or latches on the first drop.",
+ "scenario": {
+  "duration_s": 8.0,
+  "events": [
+   {
+    "bus": "675",
+    "kind": "load_step",
+    "kw_frac": 0.08,
+    "on": true,
+    "pf": 0.9,
+    "phases": [
+     1
+    ],
+    "t": 1.0
+   },
+   {
+    "bus": "675",
+    "kind": "load_step",
+    "kw_frac": 0.08,
+    "on": true,
+    "pf": 0.9,
+    "phases": [
+     1
+    ],
+    "t": 3.0
+   }
+  ],
+  "f_hz": 50.0,
+  "feeder": "ieee13",
+  "id": "storm-R010",
+  "load_scale": 1.1,
+  "seed": 0
+ },
+ "shrink": {
+  "evals": 39,
+  "events_after": 2,
+  "events_before": 4,
+  "kept": 8
+ }
+}

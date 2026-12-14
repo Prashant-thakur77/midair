@@ -1,0 +1,251 @@
+{
+ "budget_per_family": 200,
+ "detector": {
+  "git": "e398216",
+  "sha256_16": "73be94f9ff3afd5f",
+  "uncommitted_changes": true
+ },
+ "evaluations": 2946,
+ "families": [
+  {
+   "best_margin": 0.6104195877909661,
+   "evals": 200,
+   "expect": "break",
+   "family": "motor_backfeeds_open_phase",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "A large three-phase motor running beyond the break keeps spinning and regenerates voltage on the open phase, so the far-end node may still see the phase present after the conductor parts.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.7760857934132219,
+   "evals": 200,
+   "expect": "break",
+   "family": "capacitor_holds_open_phase",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "A switched capacitor bank downstream of the break couples voltage onto the open phase through the other two phases, which can hold the far-end phase voltage above the presence threshold.",
+   "saved": []
+  },
+  {
+   "best_margin": -1.0,
+   "evals": 16,
+   "expect": "break",
+   "family": "break_inside_motor_inrush",
+   "fooling_points": 2,
+   "origin": "hand-written",
+   "outcomes": [
+    "missed",
+    "missed"
+   ],
+   "reason": "A motor starting on the same feeder within a few cycles of the break adds an inrush and a voltage dip that can hide the drop in phase current or block the break verdict as a voltage dip.",
+   "saved": []
+  },
+  {
+   "best_margin": -1.0,
+   "evals": 24,
+   "expect": "break",
+   "family": "break_during_cold_load",
+   "fooling_points": 2,
+   "origin": "hand-written",
+   "outcomes": [
+    "ground",
+    "ground"
+   ],
+   "reason": "A cold-load pickup on another branch makes the station current rise and decay for seconds, so a break during the decay sees a smaller net drop on the broken phase.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.579703238606453,
+   "evals": 200,
+   "expect": "break",
+   "family": "light_load_break",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "At very light load a broken phase carries little current, so the drop at the station is close to the noise and the far-end node is the only witness.",
+   "saved": []
+  },
+  {
+   "best_margin": -1.0,
+   "evals": 64,
+   "expect": "none",
+   "family": "high_impedance_fuse_blow",
+   "fooling_points": 2,
+   "origin": "hand-written",
+   "outcomes": [
+    "false_trip",
+    "false_trip"
+   ],
+   "reason": "A fuse on a branch with a far-end node blows on a high-resistance fault: the node loses the phase exactly as for a break, and the fault current may be too small to mark the event as an overcurrent.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6170894712209701,
+   "evals": 200,
+   "expect": "none",
+   "family": "single_phase_lateral_load_off",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "A large single-phase load on a branch switching off drops one phase current at the station exactly like a break, while every far-end node still sees full voltage.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6890686124563218,
+   "evals": 200,
+   "expect": "none",
+   "family": "motors_stall_after_load_off",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "Single-phase motors on the lateral stall when a nearby load drops off and the voltage swings, so the other phases see a load change right after a one-phase drop, as they would after a break.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6233626633882523,
+   "evals": 200,
+   "expect": "none",
+   "family": "big_motor_sags_far_end",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "A large motor starting near a far-end node sags its voltage; if a one-phase load drops at the same moment, the station sees a drop while the node's voltage dips toward its presence threshold.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6603312700986862,
+   "evals": 200,
+   "expect": "none",
+   "family": "capacitor_off_light_load",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "Switching a capacitor bank off at light load removes leading current, which changes the phase currents at the station by as much as a load loss would.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6221154540777206,
+   "evals": 200,
+   "expect": "none",
+   "family": "der_trip_then_load_off",
+   "fooling_points": 0,
+   "origin": "hand-written",
+   "outcomes": [],
+   "reason": "A solar inverter on a branch trips off and a second later a load on the same phase drops: the two steps in opposite directions can leave a net current change that looks like a conductor loss.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.609816586971283,
+   "evals": 200,
+   "expect": "break",
+   "family": "delta_load_backfeeds_open_phase",
+   "fooling_points": 0,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [],
+   "reason": "The 646 load is connected line-to-line across phases 2 and 3. If phase 3 opens on the 645-646 span, that load pushes phase-2 voltage onto the dead conductor, so the far-end node at 646 can still report phase 3 as present. With light load, the current lost at the station is also small.",
+   "saved": []
+  },
+  {
+   "best_margin": -1.0,
+   "evals": 24,
+   "expect": "break",
+   "family": "break_masked_by_upstream_load_pickup",
+   "fooling_points": 2,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [
+    "missed",
+    "missed"
+   ],
+   "reason": "A load turning on upstream on the same phase at the moment of the break makes up for the current the break removes. The station then sees almost no change in that phase's current magnitude, and only the far-end nodes show the open phase.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6103955283761024,
+   "evals": 200,
+   "expect": "break",
+   "family": "der_holds_open_phase_until_trip",
+   "fooling_points": 0,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [],
+   "reason": "An inverter downstream of the break on the same phase can briefly supply the islanded load. That keeps the far-end voltage up and makes the current change at the station small, until anti-islanding trips the inverter late in the fall.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6041221767663956,
+   "evals": 200,
+   "expect": "break",
+   "family": "break_before_prefault_memory_fills",
+   "fooling_points": 0,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [],
+   "reason": "A break very early in the record, combined with off-nominal frequency, leaves the relay little settled pre-break data and leaks error into its phasor estimates. Incremental or memory-based checks can then miss the change or confirm it too late.",
+   "saved": []
+  },
+  {
+   "best_margin": 0.6184356033802033,
+   "evals": 200,
+   "expect": "none",
+   "family": "cap_on_with_load_off_same_phase",
+   "fooling_points": 0,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [],
+   "reason": "Switching a single-phase capacitor on while a large load on that phase drops out causes a sudden fall in that phase's current and a large angle swing. At the station this looks like an open phase, while the far-end voltage rises instead of collapsing.",
+   "saved": []
+  },
+  {
+   "best_margin": -1.0,
+   "evals": 18,
+   "expect": "none",
+   "family": "intermittent_single_phase_load_dropout",
+   "fooling_points": 2,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [
+    "false_trip",
+    "false_trip"
+   ],
+   "reason": "A large single-phase load that repeatedly drops out and comes back produces a string of one-phase current losses. These look like an intermittent break and can trip a relay that counts repeated events or latches on the first drop.",
+   "saved": [
+    "R009",
+    "R010"
+   ]
+  },
+  {
+   "best_margin": 1.0,
+   "evals": 200,
+   "expect": "none",
+   "family": "unbalanced_cold_load_on_two_phase_lateral",
+   "fooling_points": 0,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [],
+   "reason": "Cold-load pickup on the two-phase 645/646 lateral draws a large, slowly decaying current on phases 2 and 3 only. The resulting negative-sequence current and phase-1 current share can look like a phase-1 open condition on the trunk.",
+   "saved": []
+  },
+  {
+   "best_margin": 1.0,
+   "evals": 200,
+   "expect": "none",
+   "family": "bolted_fault_fuse_clears_uncovered_lateral",
+   "fooling_points": 0,
+   "origin": "host/storm/proposals/claude-3c0abacefbe2.json",
+   "outcomes": [],
+   "reason": "A low-impedance fault on the 684-611 lateral, which no far-end node covers, causes a voltage dip and is then cleared by the fuse. That permanently removes a large share of phase-3 current at light load, so the station sees a break-like current loss that no far-end node can confirm or rule out.",
+   "saved": []
+  }
+ ],
+ "llm": {
+  "backend": "claude",
+  "families_returned": 8,
+  "file": "host/storm/proposals/claude-3c0abacefbe2.json"
+ },
+ "new_regressions": [
+  "R009",
+  "R010"
+ ],
+ "rejected": [],
+ "seconds": 57.2,
+ "seed": 0,
+ "split": "dev (IEEE 13) only; held-out guard installed"
+}

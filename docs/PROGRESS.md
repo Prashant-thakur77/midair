@@ -82,10 +82,10 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 12.5 On-target refusal tests, policy enforced at boot: needs QNX SDP 8.0 and a booted target (QEMU or Pi 5); run scripts/target-test.sh HOST
 
 ## 13. Storm-maker
-- [ ] 13.1 Scenario language with physical ranges and the physics validator
-- [ ] 13.2 CMA-ES optimiser over the decision margin
-- [ ] 13.3 Shrinker (deterministic), regression files with explanation, COMTRADE and detector hash
-- [ ] 13.4 LLM proposer (claude headless / API / --no-llm) for scenario families
+- [x] 13.1 Scenario language with physical ranges and the physics validator
+- [x] 13.2 CMA-ES optimiser over the decision margin
+- [x] 13.3 Shrinker (deterministic), regression files with explanation, COMTRADE and detector hash
+- [x] 13.4 LLM proposer (claude headless / API / --no-llm) for scenario families
 - [ ] 13.5 Storm loop on dev only, detector fixes, report.json with held-out before/after; heldout guard test
 
 ## 14. Labeller

@@ -38,7 +38,8 @@ class Decision(C.Structure):
 
 class ReplayResult(C.Structure):
     _fields_ = [("trip", Decision), ("first_event", Decision), ("n_events", C.c_uint32),
-                ("feat_valid", C.c_bool), ("feat", C.c_float * NFEAT), ("samples", C.c_uint64)]
+                ("feat_valid", C.c_bool), ("feat", C.c_float * NFEAT), ("samples", C.c_uint64),
+                ("closest", Decision), ("n_closed", C.c_uint32)]
 
 
 class VpresMsg(C.Structure):
@@ -148,4 +149,5 @@ def replay(settings: Settings | dict, samples: np.ndarray, vpres=(), farend_phas
     if rc != 0:
         raise ValueError("md_replay refused its arguments")
     return {"trip": res.trip.to_dict(), "first_event": res.first_event.to_dict(), "n_events": int(res.n_events),
-            "features": list(res.feat) if res.feat_valid else None, "samples": int(res.samples)}
+            "features": list(res.feat) if res.feat_valid else None, "samples": int(res.samples),
+            "closest": res.closest.to_dict() if res.n_closed else None, "n_closed": int(res.n_closed)}

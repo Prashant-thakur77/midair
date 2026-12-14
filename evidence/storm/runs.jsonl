@@ -1,0 +1,2 @@
+{"detector": {"git": "e398216", "sha256_16": "73be94f9ff3afd5f", "uncommitted_changes": true}, "evaluations": 1704, "llm": null, "new_regressions": ["R001", "R002", "R003", "R004", "R005", "R006"], "seconds": 28.3}
+{"detector": {"git": "e398216", "sha256_16": "73be94f9ff3afd5f", "uncommitted_changes": true}, "evaluations": 2946, "llm": {"backend": "claude", "families_returned": 8, "file": "host/storm/proposals/claude-3c0abacefbe2.json"}, "new_regressions": ["R009", "R010"], "seconds": 57.2}

@@ -1,0 +1,126 @@
+[
+ {
+  "name": "motor_backfeeds_open_phase",
+  "reason": "A large three-phase motor running beyond the break keeps spinning and regenerates voltage on the open phase, so the far-end node may still see the phase present after the conductor parts.",
+  "expect": "break",
+  "base": {"feeder": "ieee13", "seed": 11, "duration_s": 6.0, "load_scale": 0.7, "f_hz": 50.0,
+           "events": [{"t": 0.6, "kind": "motor_start", "bus": "675", "phases": [1, 2, 3], "hp": 300.0},
+                      {"t": 2.5, "kind": "break", "span": "692675", "phase": 1, "height_m": 9.0, "surface": "dry_grass"}]},
+  "params": [{"at": "events.0.hp", "lo": 20.0, "hi": 600.0, "log": true},
+             {"at": "events.0.accel_s", "lo": 0.3, "hi": 1.5},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3},
+             {"at": "events.1.height_m", "lo": 6.0, "hi": 12.0}]
+ },
+ {
+  "name": "capacitor_holds_open_phase",
+  "reason": "A switched capacitor bank downstream of the break couples voltage onto the open phase through the other two phases, which can hold the far-end phase voltage above the presence threshold.",
+  "expect": "break",
+  "base": {"feeder": "ieee13", "seed": 12, "duration_s": 6.0, "load_scale": 0.5, "f_hz": 50.0,
+           "events": [{"t": 0.6, "kind": "cap_switch", "bus": "675", "phases": [1, 2, 3], "kvar": 600.0, "on": true},
+                      {"t": 1.5, "kind": "break", "span": "692675", "phase": 2, "height_m": 9.0, "surface": "wet_grass"}]},
+  "params": [{"at": "events.0.kvar", "lo": 25.0, "hi": 1200.0, "log": true},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3},
+             {"at": "events.1.height_m", "lo": 6.0, "hi": 12.0}]
+ },
+ {
+  "name": "break_inside_motor_inrush",
+  "reason": "A motor starting on the same feeder within a few cycles of the break adds an inrush and a voltage dip that can hide the drop in phase current or block the break verdict as a voltage dip.",
+  "expect": "break",
+  "base": {"feeder": "ieee13", "seed": 13, "duration_s": 6.0, "load_scale": 0.8, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "break", "span": "632670", "phase": 3, "height_m": 9.0, "surface": "dry_sod"},
+                      {"t": 1.02, "kind": "motor_start", "bus": "671", "phases": [1, 2, 3], "hp": 200.0}]},
+  "params": [{"at": "events.1.t", "after": 0, "lo": -0.3, "hi": 0.3},
+             {"at": "events.1.hp", "lo": 20.0, "hi": 600.0, "log": true},
+             {"at": "events.1.lr_mult", "lo": 4.0, "hi": 8.0},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3}]
+ },
+ {
+  "name": "break_during_cold_load",
+  "reason": "A cold-load pickup on another branch makes the station current rise and decay for seconds, so a break during the decay sees a smaller net drop on the broken phase.",
+  "expect": "break",
+  "base": {"feeder": "ieee13", "seed": 14, "duration_s": 7.0, "load_scale": 0.6, "f_hz": 50.0,
+           "events": [{"t": 0.6, "kind": "cold_load", "span": "632645", "mult": 3.0, "decay_s": 3.0},
+                      {"t": 1.6, "kind": "break", "span": "632633", "phase": 1, "height_m": 9.0, "surface": "dry_grass"}]},
+  "params": [{"at": "events.0.mult", "lo": 1.2, "hi": 4.0},
+             {"at": "events.0.decay_s", "lo": 0.5, "hi": 10.0, "log": true},
+             {"at": "events.1.t", "after": 0, "lo": 0.05, "hi": 3.0},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3}]
+ },
+ {
+  "name": "light_load_break",
+  "reason": "At very light load a broken phase carries little current, so the drop at the station is close to the noise and the far-end node is the only witness.",
+  "expect": "break",
+  "base": {"feeder": "ieee13", "seed": 15, "duration_s": 5.0, "load_scale": 0.3, "f_hz": 50.0,
+           "events": [{"t": 0.8, "kind": "break", "span": "645646", "phase": 3, "height_m": 9.0, "surface": "dry_asphalt"}]},
+  "params": [{"at": "load_scale", "lo": 0.2, "hi": 1.3, "log": true},
+             {"at": "f_hz", "lo": 49.9, "hi": 50.1},
+             {"at": "events.0.height_m", "lo": 6.0, "hi": 12.0},
+             {"at": "events.0.t", "lo": 0.3, "hi": 1.5}]
+ },
+ {
+  "name": "high_impedance_fuse_blow",
+  "reason": "A fuse on a branch with a far-end node blows on a high-resistance fault: the node loses the phase exactly as for a break, and the fault current may be too small to mark the event as an overcurrent.",
+  "expect": "none",
+  "base": {"feeder": "ieee13", "seed": 16, "duration_s": 5.0, "load_scale": 0.8, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "fuse_blow", "span": "645646", "phase": 3, "r_ohm": 5.0, "clear_cycles": 3.0}]},
+  "params": [{"at": "events.0.r_ohm", "lo": 0.05, "hi": 20.0, "log": true},
+             {"at": "events.0.clear_cycles", "lo": 0.5, "hi": 8.0},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3}]
+ },
+ {
+  "name": "single_phase_lateral_load_off",
+  "reason": "A large single-phase load on a branch switching off drops one phase current at the station exactly like a break, while every far-end node still sees full voltage.",
+  "expect": "none",
+  "base": {"feeder": "ieee13", "seed": 17, "duration_s": 4.0, "load_scale": 0.5, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "load_step", "bus": "675", "phases": [1], "kw_frac": 0.1, "pf": 0.9, "on": false}]},
+  "params": [{"at": "events.0.kw_frac", "lo": 0.002, "hi": 0.35, "log": true},
+             {"at": "events.0.pf", "lo": 0.7, "hi": 1.0},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3}]
+ },
+ {
+  "name": "motors_stall_after_load_off",
+  "reason": "Single-phase motors on the lateral stall when a nearby load drops off and the voltage swings, so the other phases see a load change right after a one-phase drop, as they would after a break.",
+  "expect": "none",
+  "base": {"feeder": "ieee13", "seed": 18, "duration_s": 5.0, "load_scale": 0.7, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "load_step", "bus": "646", "phases": [2, 3], "kw_frac": 0.1, "pf": 0.85, "on": false},
+                      {"t": 1.05, "kind": "motor_start", "bus": "645", "phases": [2], "hp": 30.0}]},
+  "params": [{"at": "events.0.kw_frac", "lo": 0.002, "hi": 0.35, "log": true},
+             {"at": "events.1.t", "after": 0, "lo": 0.0, "hi": 0.5},
+             {"at": "events.1.hp", "lo": 2.0, "hi": 100.0, "log": true},
+             {"at": "events.1.pf_lr", "lo": 0.15, "hi": 0.45}]
+ },
+ {
+  "name": "big_motor_sags_far_end",
+  "reason": "A large motor starting near a far-end node sags its voltage; if a one-phase load drops at the same moment, the station sees a drop while the node's voltage dips toward its presence threshold.",
+  "expect": "none",
+  "base": {"feeder": "ieee13", "seed": 19, "duration_s": 6.0, "load_scale": 1.0, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "motor_start", "bus": "675", "phases": [1, 2, 3], "hp": 500.0},
+                      {"t": 1.01, "kind": "load_step", "bus": "675", "phases": [3], "kw_frac": 0.08, "pf": 0.9, "on": false}]},
+  "params": [{"at": "events.0.hp", "lo": 50.0, "hi": 600.0, "log": true},
+             {"at": "events.0.lr_mult", "lo": 4.0, "hi": 8.0},
+             {"at": "events.0.accel_s", "lo": 0.3, "hi": 4.0},
+             {"at": "events.1.t", "after": 0, "lo": -0.2, "hi": 0.5},
+             {"at": "events.1.kw_frac", "lo": 0.002, "hi": 0.35, "log": true}]
+ },
+ {
+  "name": "capacitor_off_light_load",
+  "reason": "Switching a capacitor bank off at light load removes leading current, which changes the phase currents at the station by as much as a load loss would.",
+  "expect": "none",
+  "base": {"feeder": "ieee13", "seed": 20, "duration_s": 4.0, "load_scale": 0.3, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "cap_switch", "bus": "611", "phases": [3], "kvar": 100.0, "on": false}]},
+  "params": [{"at": "events.0.kvar", "lo": 25.0, "hi": 1200.0, "log": true},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3}]
+ },
+ {
+  "name": "der_trip_then_load_off",
+  "reason": "A solar inverter on a branch trips off and a second later a load on the same phase drops: the two steps in opposite directions can leave a net current change that looks like a conductor loss.",
+  "expect": "none",
+  "base": {"feeder": "ieee13", "seed": 21, "duration_s": 5.0, "load_scale": 0.6, "f_hz": 50.0,
+           "events": [{"t": 1.0, "kind": "der_trip", "bus": "634", "phases": [1], "kw_frac": 0.05},
+                      {"t": 1.2, "kind": "load_step", "bus": "634", "phases": [1], "kw_frac": 0.05, "pf": 0.9, "on": false}]},
+  "params": [{"at": "events.0.kw_frac", "lo": 0.01, "hi": 0.4, "log": true},
+             {"at": "events.1.t", "after": 0, "lo": 0.0, "hi": 1.0},
+             {"at": "events.1.kw_frac", "lo": 0.002, "hi": 0.35, "log": true},
+             {"at": "load_scale", "lo": 0.2, "hi": 1.3}]
+ }
+]

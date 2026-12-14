@@ -1,0 +1,53 @@
+{
+ "comtrade": [
+  "R004.cfg",
+  "R004.dat"
+ ],
+ "comtrade_window_s": [
+  0.09975,
+  4.53875
+ ],
+ "detector": {
+  "git": "e398216",
+  "sha256_16": "73be94f9ff3afd5f",
+  "uncommitted_changes": true
+ },
+ "expected": "break",
+ "explanation": "On IEEE13 at 100 % load, at 0.60 s span 632645 picks up cold load at 2 times, decaying over 6.2 s; at 3.00 s phase A breaks on span 632633 and falls 9 m onto dry grass. The relay should trip before the wire lands; MIDAIR tripped only after the wire landed. Decision path: v_healthy, farend_lost, farend_event. Why the storm-maker tried it: A cold-load pickup on another branch makes the station current rise and decay for seconds, so a break during the decay sees a smaller net drop on the broken phase.",
+ "family": "break_during_cold_load",
+ "found_by": "hand-written",
+ "id": "R004",
+ "outcome_when_found": "ground",
+ "reason": "A cold-load pickup on another branch makes the station current rise and decay for seconds, so a break during the decay sees a smaller net drop on the broken phase.",
+ "scenario": {
+  "duration_s": 6.0,
+  "events": [
+   {
+    "decay_s": 6.2,
+    "kind": "cold_load",
+    "mult": 2.0,
+    "span": "632645",
+    "t": 0.6
+   },
+   {
+    "height_m": 9.0,
+    "kind": "break",
+    "phase": 1,
+    "span": "632633",
+    "surface": "dry_grass",
+    "t": 3.0
+   }
+  ],
+  "f_hz": 50.0,
+  "feeder": "ieee13",
+  "id": "storm-R004",
+  "load_scale": 1.0,
+  "seed": 0
+ },
+ "shrink": {
+  "evals": 31,
+  "events_after": 2,
+  "events_before": 2,
+  "kept": 10
+ }
+}

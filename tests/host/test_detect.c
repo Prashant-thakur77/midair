@@ -601,6 +601,7 @@ static void test_replay(void)
     CHECK(r.trip.trip && r.trip.cause == MD_CAUSE_BREAK_FAREND && r.trip.phases == MD_PH_C);
     CHECK(r.trip.sample_decision >= 2080 && r.trip.sample_decision < 2120);
     CHECK(r.feat_valid && r.n_events == 1);
+    CHECK(r.n_closed == 0);   /* the only event tripped: nothing nearer a trip to report */
     CHECK(r.samples == r.trip.sample_decision + 1);
     /* In/Vn slots carry anything: same result with them zeroed */
     for (int n = 0; n < N; n++)

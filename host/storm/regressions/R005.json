@@ -1,0 +1,46 @@
+{
+ "comtrade": [
+  "R005.cfg",
+  "R005.dat"
+ ],
+ "comtrade_window_s": [
+  0.5,
+  2.0
+ ],
+ "detector": {
+  "git": "e398216",
+  "sha256_16": "73be94f9ff3afd5f",
+  "uncommitted_changes": true
+ },
+ "expected": "none",
+ "explanation": "On IEEE13 at 100 % load, at 1.00 s a 12 ohm fault on phase C of span 645646 blows its fuse in 3 cycles. The relay should stay closed; MIDAIR tripped. Decision path: v_healthy, farend_lost, farend_event. Why the storm-maker tried it: A fuse on a branch with a far-end node blows on a high-resistance fault: the node loses the phase exactly as for a break, and the fault current may be too small to mark the event as an overcurrent.",
+ "family": "high_impedance_fuse_blow",
+ "found_by": "hand-written",
+ "id": "R005",
+ "outcome_when_found": "false_trip",
+ "reason": "A fuse on a branch with a far-end node blows on a high-resistance fault: the node loses the phase exactly as for a break, and the fault current may be too small to mark the event as an overcurrent.",
+ "scenario": {
+  "duration_s": 2.0,
+  "events": [
+   {
+    "clear_cycles": 3.0,
+    "kind": "fuse_blow",
+    "phase": 3,
+    "r_ohm": 12.0,
+    "span": "645646",
+    "t": 1.0
+   }
+  ],
+  "f_hz": 50.0,
+  "feeder": "ieee13",
+  "id": "storm-R005",
+  "load_scale": 1.0,
+  "seed": 16
+ },
+ "shrink": {
+  "evals": 20,
+  "events_after": 1,
+  "events_before": 1,
+  "kept": 7
+ }
+}

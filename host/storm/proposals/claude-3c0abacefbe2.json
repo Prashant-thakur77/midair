@@ -1,0 +1,537 @@
+{
+ "backend": "claude",
+ "model": "claude-code-default",
+ "prompt": "You are helping test a protection relay for overhead distribution feeders. The relay must trip a broken, falling conductor before it reaches the ground (within about 1 s) using the station currents and voltages plus small far-end voltage nodes that report whether each phase is present, and it must never trip for normal switching, load changes, motor starts, capacitor switching, inverter trips, cold-load pickup or a fault that a downstream fuse clears.\n\nPropose 8 new FAMILIES of hard scenarios for the feeder below, each built around a distinct physical mechanism that could make the relay either miss or delay a break, or trip when nothing broke. An optimiser will search each family's parameters, so give ranges wide enough to explore. Prefer mechanisms not already covered by these existing families: big_motor_sags_far_end, break_during_cold_load, break_inside_motor_inrush, capacitor_holds_open_phase, capacitor_off_light_load, der_trip_then_load_off, high_impedance_fuse_blow, light_load_break, motor_backfeeds_open_phase, motors_stall_after_load_off, single_phase_lateral_load_off.\n\nFeeder ieee13: relay at the substation on line line.650632, nominal 2402 V phase-to-neutral, total load 3466 kW at load_scale 1.0.\nSpans (name: from bus -> to bus, phases; 'covered' means a far-end node downstream sees a break there):\n  650632: rg60 -> 632, phases [1, 2, 3], covered phases [1, 2, 3]\n  632670: 632 -> 670, phases [1, 2, 3], covered phases [1, 2, 3]\n  670671: 670 -> 671, phases [1, 2, 3], covered phases [1, 2, 3]\n  671680: 671 -> 680, phases [1, 2, 3], covered phases [1, 2, 3]\n  632633: 632 -> 633, phases [1, 2, 3], covered phases [1, 2, 3]\n  632645: 632 -> 645, phases [2, 3], covered phases [2, 3]\n  645646: 645 -> 646, phases [2, 3], covered phases [2, 3]\n  692675: 692 -> 675, phases [1, 2, 3], covered phases [1, 2, 3]\n  671684: 671 -> 684, phases [1, 3], covered phases []\n  684611: 684 -> 611, phases [3], covered phases []\n  684652: 684 -> 652, phases [1], covered phases []\nFar-end voltage nodes (bus, phases): 680 [1, 2, 3], 646 [2, 3], 634 [1, 2, 3], 675 [1, 2, 3]\nBuses in the protected zone with their phases: 611 [3], 632 [1, 2, 3], 633 [1, 2, 3], 634 [1, 2, 3], 645 [2, 3], 646 [2, 3], 652 [1], 670 [1, 2, 3], 671 [1, 2, 3], 675 [1, 2, 3], 680 [1, 2, 3], 684 [1, 3], 692 [1, 2, 3]\nLoads (bus, phases, kW): 671 [1, 2, 3] 1155, 634 [1] 160, 634 [2] 120, 634 [3] 120, 645 [2] 170, 646 [2, 3] 230, 692 [3, 1] 170, 675 [1] 485, 675 [2] 68, 675 [3] 290, 611 [3] 170, 652 [1] 128, 670 [1] 17, 670 [2] 66, 670 [3] 117\n\nA family is a JSON object:\n{\n \"name\": \"snake_case_name\",\n \"reason\": \"one or two sentences: the physical reason this could fool a broken-conductor relay\",\n \"expect\": \"break\" or \"none\"   (break: a correct relay trips before the wire lands; none: it must not trip),\n \"base\": {\"feeder\": \"ieee13\", \"seed\": <int>, \"duration_s\": <s>, \"load_scale\": <x>, \"f_hz\": <Hz>, \"events\": [ ... ]},\n \"params\": [ {\"at\": \"<path>\", \"lo\": <x>, \"hi\": <x>, \"log\": true|false, \"int\": false, \"after\": <event index, only for times>} ]\n}\nEvent kinds and fields:\n  break:       t, span, phase (1..3, on the span), height_m, surface (one of dry_asphalt, dry_concrete, dry_sand, wet_sand, dry_sod, dry_grass, wet_sod, wet_grass, reinforced_concreteACES)  - at most one per scenario\n  load_step:   t, bus, phases (list), kw_frac (fraction of feeder load), pf, on (true/false)\n  motor_start: t, bus, phases, hp, lr_mult, accel_s, pf_lr\n  cap_switch:  t, bus, phases, kvar, on\n  der_trip:    t, bus, phases, kw_frac\n  fuse_blow:   t, span, phase, r_ohm, clear_cycles\n  cold_load:   t, span, mult, decay_s\nPhysical ranges (every value and every parameter range must stay inside):\n  duration_s: 1.0 .. 30.0\n  load_scale: 0.2 .. 1.3\n  f_hz: 49.9 .. 50.1\n  t: 0.25 .. (duration - 0.2)\n  height_m: 6.0 .. 12.0\n  kw_frac: 0.002 .. 0.35\n  pf: 0.7 .. 1.0\n  hp: 2.0 .. 600.0\n  lr_mult: 4.0 .. 8.0\n  accel_s: 0.3 .. 4.0\n  motor_pf_lr: 0.15 .. 0.45\n  cap_kvar: 25.0 .. 1200.0\n  der_kw_frac: 0.01 .. 0.4\n  r_ohm: 0.05 .. 20.0\n  clear_cycles: 0.5 .. 8.0\n  cold_mult: 1.2 .. 4.0\n  decay_s: 0.5 .. 10.0\ndry_asphalt, dry_concrete, dry_sand, wet_sand, dry_sod, dry_grass, wet_sod, wet_grass, reinforced_concreteACES: dry_asphalt, dry_concrete, dry_sand, wet_sand, dry_sod, dry_grass, wet_sod, wet_grass, reinforced_concrete\nParameter paths: \"load_scale\", \"f_hz\", \"duration_s\", or \"events.<i>.<field>\" for a numeric field of event i.\nA time parameter with \"after\": j gives event i's time as an offset (seconds, within +-5) from event j's time.\nRules: event times >= 0.25 s and <= duration_s - 0.2; a break's record must run at least 1 s past the moment\nthe wire lands (fall time sqrt(2 h / 9.81)); only covered span phases for breaks; buses must be in the zone and\nhave the phases named; do not use fault_main; 1 to 8 parameters.\n\nAnswer with only a JSON array of the families, no other text.",
+ "answer": "```json\n[\n  {\n    \"name\": \"delta_load_backfeeds_open_phase\",\n    \"reason\": \"The 646 load is connected line-to-line across phases 2 and 3. If phase 3 opens on the 645-646 span, that load pushes phase-2 voltage onto the dead conductor, so the far-end node at 646 can still report phase 3 as present. With light load, the current lost at the station is also small.\",\n    \"expect\": \"break\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 101, \"duration_s\": 6.0, \"load_scale\": 0.6, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"load_step\", \"t\": 1.0, \"bus\": \"645\", \"phases\": [2], \"kw_frac\": 0.03, \"pf\": 0.9, \"on\": false},\n      {\"kind\": \"break\", \"t\": 2.0, \"span\": \"645646\", \"phase\": 3, \"height_m\": 9.0, \"surface\": \"dry_grass\"}\n    ]},\n    \"params\": [\n      {\"at\": \"load_scale\", \"lo\": 0.2, \"hi\": 1.3, \"log\": false, \"int\": false},\n      {\"at\": \"events.0.kw_frac\", \"lo\": 0.002, \"hi\": 0.05, \"log\": true, \"int\": false},\n      {\"at\": \"events.1.t\", \"lo\": 1.2, \"hi\": 3.0, \"log\": false, \"int\": false},\n      {\"at\": \"events.1.height_m\", \"lo\": 6.0, \"hi\": 12.0, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"break_masked_by_upstream_load_pickup\",\n    \"reason\": \"A load turning on upstream on the same phase at the moment of the break makes up for the current the break removes. The station then sees almost no change in that phase's current magnitude, and only the far-end nodes show the open phase.\",\n    \"expect\": \"break\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 202, \"duration_s\": 6.0, \"load_scale\": 1.0, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"break\", \"t\": 2.0, \"span\": \"670671\", \"phase\": 2, \"height_m\": 8.0, \"surface\": \"wet_sod\"},\n      {\"kind\": \"load_step\", \"t\": 2.0, \"bus\": \"670\", \"phases\": [2], \"kw_frac\": 0.13, \"pf\": 0.9, \"on\": true}\n    ]},\n    \"params\": [\n      {\"at\": \"events.1.kw_frac\", \"lo\": 0.03, \"hi\": 0.25, \"log\": false, \"int\": false},\n      {\"at\": \"events.1.t\", \"lo\": -0.1, \"hi\": 0.3, \"log\": false, \"int\": false, \"after\": 0},\n      {\"at\": \"events.1.pf\", \"lo\": 0.7, \"hi\": 1.0, \"log\": false, \"int\": false},\n      {\"at\": \"events.0.height_m\", \"lo\": 6.0, \"hi\": 12.0, \"log\": false, \"int\": false},\n      {\"at\": \"load_scale\", \"lo\": 0.5, \"hi\": 1.3, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"der_holds_open_phase_until_trip\",\n    \"reason\": \"An inverter downstream of the break on the same phase can briefly supply the islanded load. That keeps the far-end voltage up and makes the current change at the station small, until anti-islanding trips the inverter late in the fall.\",\n    \"expect\": \"break\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 303, \"duration_s\": 6.0, \"load_scale\": 0.6, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"break\", \"t\": 2.0, \"span\": \"692675\", \"phase\": 1, \"height_m\": 10.0, \"surface\": \"dry_sod\"},\n      {\"kind\": \"der_trip\", \"t\": 2.3, \"bus\": \"675\", \"phases\": [1], \"kw_frac\": 0.14}\n    ]},\n    \"params\": [\n      {\"at\": \"events.1.kw_frac\", \"lo\": 0.03, \"hi\": 0.3, \"log\": false, \"int\": false},\n      {\"at\": \"events.1.t\", \"lo\": 0.05, \"hi\": 1.0, \"log\": false, \"int\": false, \"after\": 0},\n      {\"at\": \"load_scale\", \"lo\": 0.3, \"hi\": 1.0, \"log\": false, \"int\": false},\n      {\"at\": \"events.0.height_m\", \"lo\": 6.0, \"hi\": 12.0, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"break_before_prefault_memory_fills\",\n    \"reason\": \"A break very early in the record, combined with off-nominal frequency, leaves the relay little settled pre-break data and leaks error into its phasor estimates. Incremental or memory-based checks can then miss the change or confirm it too late.\",\n    \"expect\": \"break\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 404, \"duration_s\": 4.0, \"load_scale\": 0.5, \"f_hz\": 49.95, \"events\": [\n      {\"kind\": \"break\", \"t\": 0.3, \"span\": \"632633\", \"phase\": 1, \"height_m\": 7.0, \"surface\": \"dry_asphalt\"}\n    ]},\n    \"params\": [\n      {\"at\": \"events.0.t\", \"lo\": 0.25, \"hi\": 0.8, \"log\": false, \"int\": false},\n      {\"at\": \"f_hz\", \"lo\": 49.9, \"hi\": 50.1, \"log\": false, \"int\": false},\n      {\"at\": \"load_scale\", \"lo\": 0.2, \"hi\": 1.3, \"log\": false, \"int\": false},\n      {\"at\": \"events.0.height_m\", \"lo\": 6.0, \"hi\": 12.0, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"cap_on_with_load_off_same_phase\",\n    \"reason\": \"Switching a single-phase capacitor on while a large load on that phase drops out causes a sudden fall in that phase's current and a large angle swing. At the station this looks like an open phase, while the far-end voltage rises instead of collapsing.\",\n    \"expect\": \"none\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 505, \"duration_s\": 5.0, \"load_scale\": 0.8, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"cap_switch\", \"t\": 2.0, \"bus\": \"675\", \"phases\": [1], \"kvar\": 300.0, \"on\": true},\n      {\"kind\": \"load_step\", \"t\": 2.0, \"bus\": \"675\", \"phases\": [1], \"kw_frac\": 0.1, \"pf\": 0.85, \"on\": false}\n    ]},\n    \"params\": [\n      {\"at\": \"events.0.kvar\", \"lo\": 50.0, \"hi\": 900.0, \"log\": true, \"int\": false},\n      {\"at\": \"events.1.t\", \"lo\": -0.1, \"hi\": 0.1, \"log\": false, \"int\": false, \"after\": 0},\n      {\"at\": \"events.1.kw_frac\", \"lo\": 0.02, \"hi\": 0.14, \"log\": false, \"int\": false},\n      {\"at\": \"events.1.pf\", \"lo\": 0.7, \"hi\": 1.0, \"log\": false, \"int\": false},\n      {\"at\": \"load_scale\", \"lo\": 0.3, \"hi\": 1.3, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"intermittent_single_phase_load_dropout\",\n    \"reason\": \"A large single-phase load that repeatedly drops out and comes back produces a string of one-phase current losses. These look like an intermittent break and can trip a relay that counts repeated events or latches on the first drop.\",\n    \"expect\": \"none\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 606, \"duration_s\": 8.0, \"load_scale\": 0.7, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"load_step\", \"t\": 1.0, \"bus\": \"675\", \"phases\": [1], \"kw_frac\": 0.08, \"pf\": 0.9, \"on\": false},\n      {\"kind\": \"load_step\", \"t\": 1.5, \"bus\": \"675\", \"phases\": [1], \"kw_frac\": 0.08, \"pf\": 0.9, \"on\": true},\n      {\"kind\": \"load_step\", \"t\": 2.0, \"bus\": \"675\", \"phases\": [1], \"kw_frac\": 0.08, \"pf\": 0.9, \"on\": false},\n      {\"kind\": \"load_step\", \"t\": 2.5, \"bus\": \"675\", \"phases\": [1], \"kw_frac\": 0.08, \"pf\": 0.9, \"on\": true}\n    ]},\n    \"params\": [\n      {\"at\": \"events.0.kw_frac\", \"lo\": 0.01, \"hi\": 0.14, \"log\": true, \"int\": false},\n      {\"at\": \"events.2.kw_frac\", \"lo\": 0.01, \"hi\": 0.14, \"log\": true, \"int\": false},\n      {\"at\": \"events.1.t\", \"lo\": 0.1, \"hi\": 1.2, \"log\": false, \"int\": false, \"after\": 0},\n      {\"at\": \"events.2.t\", \"lo\": 0.1, \"hi\": 1.2, \"log\": false, \"int\": false, \"after\": 1},\n      {\"at\": \"events.3.t\", \"lo\": 0.1, \"hi\": 1.2, \"log\": false, \"int\": false, \"after\": 2},\n      {\"at\": \"load_scale\", \"lo\": 0.2, \"hi\": 1.3, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"unbalanced_cold_load_on_two_phase_lateral\",\n    \"reason\": \"Cold-load pickup on the two-phase 645/646 lateral draws a large, slowly decaying current on phases 2 and 3 only. The resulting negative-sequence current and phase-1 current share can look like a phase-1 open condition on the trunk.\",\n    \"expect\": \"none\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 707, \"duration_s\": 15.0, \"load_scale\": 0.6, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"cold_load\", \"t\": 1.0, \"span\": \"632645\", \"mult\": 3.0, \"decay_s\": 4.0}\n    ]},\n    \"params\": [\n      {\"at\": \"events.0.mult\", \"lo\": 1.2, \"hi\": 4.0, \"log\": false, \"int\": false},\n      {\"at\": \"events.0.decay_s\", \"lo\": 0.5, \"hi\": 10.0, \"log\": true, \"int\": false},\n      {\"at\": \"events.0.t\", \"lo\": 0.5, \"hi\": 3.0, \"log\": false, \"int\": false},\n      {\"at\": \"load_scale\", \"lo\": 0.2, \"hi\": 1.3, \"log\": false, \"int\": false}\n    ]\n  },\n  {\n    \"name\": \"bolted_fault_fuse_clears_uncovered_lateral\",\n    \"reason\": \"A low-impedance fault on the 684-611 lateral, which no far-end node covers, causes a voltage dip and is then cleared by the fuse. That permanently removes a large share of phase-3 current at light load, so the station sees a break-like current loss that no far-end node can confirm or rule out.\",\n    \"expect\": \"none\",\n    \"base\": {\"feeder\": \"ieee13\", \"seed\": 808, \"duration_s\": 6.0, \"load_scale\": 0.4, \"f_hz\": 50.0, \"events\": [\n      {\"kind\": \"fuse_blow\", \"t\": 1.5, \"span\": \"684611\", \"phase\": 3, \"r_ohm\": 0.5, \"clear_cycles\": 4.0}\n    ]},\n    \"params\": [\n      {\"at\": \"events.0.r_ohm\", \"lo\": 0.05, \"hi\": 2.0, \"log\": true, \"int\": false},\n      {\"at\": \"events.0.clear_cycles\", \"lo\": 0.5, \"hi\": 8.0, \"log\": false, \"int\": false},\n      {\"at\": \"events.0.t\", \"lo\": 0.5, \"hi\": 3.0, \"log\": false, \"int\": false},\n      {\"at\": \"load_scale\", \"lo\": 0.2, \"hi\": 1.3, \"log\": false, \"int\": false}\n    ]\n  }\n]\n```",
+ "families": [
+  {
+   "name": "delta_load_backfeeds_open_phase",
+   "reason": "The 646 load is connected line-to-line across phases 2 and 3. If phase 3 opens on the 645-646 span, that load pushes phase-2 voltage onto the dead conductor, so the far-end node at 646 can still report phase 3 as present. With light load, the current lost at the station is also small.",
+   "expect": "break",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 101,
+    "duration_s": 6.0,
+    "load_scale": 0.6,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "load_step",
+      "t": 1.0,
+      "bus": "645",
+      "phases": [
+       2
+      ],
+      "kw_frac": 0.03,
+      "pf": 0.9,
+      "on": false
+     },
+     {
+      "kind": "break",
+      "t": 2.0,
+      "span": "645646",
+      "phase": 3,
+      "height_m": 9.0,
+      "surface": "dry_grass"
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "load_scale",
+     "lo": 0.2,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.0.kw_frac",
+     "lo": 0.002,
+     "hi": 0.05,
+     "log": true,
+     "int": false
+    },
+    {
+     "at": "events.1.t",
+     "lo": 1.2,
+     "hi": 3.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.1.height_m",
+     "lo": 6.0,
+     "hi": 12.0,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "break_masked_by_upstream_load_pickup",
+   "reason": "A load turning on upstream on the same phase at the moment of the break makes up for the current the break removes. The station then sees almost no change in that phase's current magnitude, and only the far-end nodes show the open phase.",
+   "expect": "break",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 202,
+    "duration_s": 6.0,
+    "load_scale": 1.0,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "break",
+      "t": 2.0,
+      "span": "670671",
+      "phase": 2,
+      "height_m": 8.0,
+      "surface": "wet_sod"
+     },
+     {
+      "kind": "load_step",
+      "t": 2.0,
+      "bus": "670",
+      "phases": [
+       2
+      ],
+      "kw_frac": 0.13,
+      "pf": 0.9,
+      "on": true
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.1.kw_frac",
+     "lo": 0.03,
+     "hi": 0.25,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.1.t",
+     "lo": -0.1,
+     "hi": 0.3,
+     "log": false,
+     "int": false,
+     "after": 0
+    },
+    {
+     "at": "events.1.pf",
+     "lo": 0.7,
+     "hi": 1.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.0.height_m",
+     "lo": 6.0,
+     "hi": 12.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.5,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "der_holds_open_phase_until_trip",
+   "reason": "An inverter downstream of the break on the same phase can briefly supply the islanded load. That keeps the far-end voltage up and makes the current change at the station small, until anti-islanding trips the inverter late in the fall.",
+   "expect": "break",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 303,
+    "duration_s": 6.0,
+    "load_scale": 0.6,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "break",
+      "t": 2.0,
+      "span": "692675",
+      "phase": 1,
+      "height_m": 10.0,
+      "surface": "dry_sod"
+     },
+     {
+      "kind": "der_trip",
+      "t": 2.3,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kw_frac": 0.14
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.1.kw_frac",
+     "lo": 0.03,
+     "hi": 0.3,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.1.t",
+     "lo": 0.05,
+     "hi": 1.0,
+     "log": false,
+     "int": false,
+     "after": 0
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.3,
+     "hi": 1.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.0.height_m",
+     "lo": 6.0,
+     "hi": 12.0,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "break_before_prefault_memory_fills",
+   "reason": "A break very early in the record, combined with off-nominal frequency, leaves the relay little settled pre-break data and leaks error into its phasor estimates. Incremental or memory-based checks can then miss the change or confirm it too late.",
+   "expect": "break",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 404,
+    "duration_s": 4.0,
+    "load_scale": 0.5,
+    "f_hz": 49.95,
+    "events": [
+     {
+      "kind": "break",
+      "t": 0.3,
+      "span": "632633",
+      "phase": 1,
+      "height_m": 7.0,
+      "surface": "dry_asphalt"
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.0.t",
+     "lo": 0.25,
+     "hi": 0.8,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "f_hz",
+     "lo": 49.9,
+     "hi": 50.1,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.2,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.0.height_m",
+     "lo": 6.0,
+     "hi": 12.0,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "cap_on_with_load_off_same_phase",
+   "reason": "Switching a single-phase capacitor on while a large load on that phase drops out causes a sudden fall in that phase's current and a large angle swing. At the station this looks like an open phase, while the far-end voltage rises instead of collapsing.",
+   "expect": "none",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 505,
+    "duration_s": 5.0,
+    "load_scale": 0.8,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "cap_switch",
+      "t": 2.0,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kvar": 300.0,
+      "on": true
+     },
+     {
+      "kind": "load_step",
+      "t": 2.0,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kw_frac": 0.1,
+      "pf": 0.85,
+      "on": false
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.0.kvar",
+     "lo": 50.0,
+     "hi": 900.0,
+     "log": true,
+     "int": false
+    },
+    {
+     "at": "events.1.t",
+     "lo": -0.1,
+     "hi": 0.1,
+     "log": false,
+     "int": false,
+     "after": 0
+    },
+    {
+     "at": "events.1.kw_frac",
+     "lo": 0.02,
+     "hi": 0.14,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.1.pf",
+     "lo": 0.7,
+     "hi": 1.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.3,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "intermittent_single_phase_load_dropout",
+   "reason": "A large single-phase load that repeatedly drops out and comes back produces a string of one-phase current losses. These look like an intermittent break and can trip a relay that counts repeated events or latches on the first drop.",
+   "expect": "none",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 606,
+    "duration_s": 8.0,
+    "load_scale": 0.7,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "load_step",
+      "t": 1.0,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kw_frac": 0.08,
+      "pf": 0.9,
+      "on": false
+     },
+     {
+      "kind": "load_step",
+      "t": 1.5,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kw_frac": 0.08,
+      "pf": 0.9,
+      "on": true
+     },
+     {
+      "kind": "load_step",
+      "t": 2.0,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kw_frac": 0.08,
+      "pf": 0.9,
+      "on": false
+     },
+     {
+      "kind": "load_step",
+      "t": 2.5,
+      "bus": "675",
+      "phases": [
+       1
+      ],
+      "kw_frac": 0.08,
+      "pf": 0.9,
+      "on": true
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.0.kw_frac",
+     "lo": 0.01,
+     "hi": 0.14,
+     "log": true,
+     "int": false
+    },
+    {
+     "at": "events.2.kw_frac",
+     "lo": 0.01,
+     "hi": 0.14,
+     "log": true,
+     "int": false
+    },
+    {
+     "at": "events.1.t",
+     "lo": 0.1,
+     "hi": 1.2,
+     "log": false,
+     "int": false,
+     "after": 0
+    },
+    {
+     "at": "events.2.t",
+     "lo": 0.1,
+     "hi": 1.2,
+     "log": false,
+     "int": false,
+     "after": 1
+    },
+    {
+     "at": "events.3.t",
+     "lo": 0.1,
+     "hi": 1.2,
+     "log": false,
+     "int": false,
+     "after": 2
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.2,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "unbalanced_cold_load_on_two_phase_lateral",
+   "reason": "Cold-load pickup on the two-phase 645/646 lateral draws a large, slowly decaying current on phases 2 and 3 only. The resulting negative-sequence current and phase-1 current share can look like a phase-1 open condition on the trunk.",
+   "expect": "none",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 707,
+    "duration_s": 15.0,
+    "load_scale": 0.6,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "cold_load",
+      "t": 1.0,
+      "span": "632645",
+      "mult": 3.0,
+      "decay_s": 4.0
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.0.mult",
+     "lo": 1.2,
+     "hi": 4.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.0.decay_s",
+     "lo": 0.5,
+     "hi": 10.0,
+     "log": true,
+     "int": false
+    },
+    {
+     "at": "events.0.t",
+     "lo": 0.5,
+     "hi": 3.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.2,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    }
+   ]
+  },
+  {
+   "name": "bolted_fault_fuse_clears_uncovered_lateral",
+   "reason": "A low-impedance fault on the 684-611 lateral, which no far-end node covers, causes a voltage dip and is then cleared by the fuse. That permanently removes a large share of phase-3 current at light load, so the station sees a break-like current loss that no far-end node can confirm or rule out.",
+   "expect": "none",
+   "base": {
+    "feeder": "ieee13",
+    "seed": 808,
+    "duration_s": 6.0,
+    "load_scale": 0.4,
+    "f_hz": 50.0,
+    "events": [
+     {
+      "kind": "fuse_blow",
+      "t": 1.5,
+      "span": "684611",
+      "phase": 3,
+      "r_ohm": 0.5,
+      "clear_cycles": 4.0
+     }
+    ]
+   },
+   "params": [
+    {
+     "at": "events.0.r_ohm",
+     "lo": 0.05,
+     "hi": 2.0,
+     "log": true,
+     "int": false
+    },
+    {
+     "at": "events.0.clear_cycles",
+     "lo": 0.5,
+     "hi": 8.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "events.0.t",
+     "lo": 0.5,
+     "hi": 3.0,
+     "log": false,
+     "int": false
+    },
+    {
+     "at": "load_scale",
+     "lo": 0.2,
+     "hi": 1.3,
+     "log": false,
+     "int": false
+    }
+   ]
+  }
+ ]
+}
