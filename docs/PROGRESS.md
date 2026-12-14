@@ -66,8 +66,8 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 9.5 Flash and bench-test both boards (needs hardware: NUCLEO-H743ZI2, W5500-EVB-Pico, DRV8313 rig; flash `scripts/build-fw.sh` images, check pins against UM2407, calibrate with `zero`/`cal`)
 
 ## 10. Physical line
-- [ ] 10.1 Hardware docs: hardware/BOM.md, hardware/WIRING.md, safety notes
-- [ ] 10.2 Build the table-top line and run first live drops (sim + physical together)
+- [x] 10.1 Hardware docs: hardware/BOM.md, hardware/WIRING.md, safety notes
+- [B] 10.2 Build the table-top line and run first live drops (sim + physical together) (needs hardware: the parts in hardware/BOM.md, wired per hardware/WIRING.md)
 
 ## 11. edged, linecheck, recorder
 - [ ] 11.1 `edged`: VPRES freshness per feeder, lost/late counters, shared block
