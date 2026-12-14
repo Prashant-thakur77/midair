@@ -52,8 +52,8 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 7.5 Lost-sample measurement at 1 and 8 feeders on the QNX target — needs hardware: QNX SDP 8.0 build and a Pi 5 or QEMU target to run `scripts/target-test.sh lost`
 
 ## 8. lockoutd and /dev/breaker
-- [ ] 8.1 Lock state machine, close rules and refusal codes (OS-free, tested)
-- [ ] 8.2 Lock file: two alternating copies, generation + CRC32, fsync before ack, boot recovery ("unknown is locked")
+- [x] 8.1 Lock state machine, close rules and refusal codes (OS-free, tested)
+- [x] 8.2 Lock file: two alternating copies, generation + CRC32, fsync before ack, boot recovery ("unknown is locked")
 - [ ] 8.3 `/dev/breaker/F1..F8` resource manager with `secpol_resmgr_attach`, `_NTO_CHF_DISCONNECT`, devctl codes; host transport
 - [ ] 8.4 BLIND on disconnect, fire-season action, GOOSE TRIP publisher with retransmission, GPIO hardwired trip
 - [ ] 8.5 End-to-end host test: feederd trips, lockoutd persists, kill feederd -> BLIND, refusals

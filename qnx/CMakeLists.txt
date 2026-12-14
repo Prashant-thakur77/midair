@@ -39,3 +39,6 @@ endfunction()
 
 midair_daemon(samplerd samplerd/samplerd.c)
 midair_daemon(feederd feederd/feederd.c)
+add_library(midair_lockcore STATIC lockoutd/lock_core.c lockoutd/lockfile.c)
+target_include_directories(midair_lockcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lockoutd)
+target_link_libraries(midair_lockcore PUBLIC midair_common)
