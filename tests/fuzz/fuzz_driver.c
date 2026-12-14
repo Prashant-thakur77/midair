@@ -23,7 +23,7 @@ void __sanitizer_cov_trace_pc(void);
 
 #define MAP_SIZE (1u << 16)
 #define MAX_CORPUS 4096
-#define MAX_INPUT 1600
+#define FUZZ_MAX_INPUT 1600
 
 static uint8_t edge_map[MAP_SIZE];
 static uint8_t virgin[MAP_SIZE];
@@ -127,7 +127,7 @@ static size_t mutate(uint8_t *buf, size_t len)
         case 1: buf[pos] = (uint8_t)rnd(); break;
         case 2: buf[pos] = interesting[rnd() % sizeof interesting]; break;
         case 3: /* insert */
-            if (len < MAX_INPUT) {
+            if (len < FUZZ_MAX_INPUT) {
                 memmove(buf + pos + 1, buf + pos, len - pos);
                 buf[pos] = (uint8_t)rnd();
                 len++;
@@ -143,8 +143,8 @@ static size_t mutate(uint8_t *buf, size_t len)
             if (e->len) {
                 size_t from = rnd() % e->len;
                 size_t n = 1 + rnd() % (e->len - from);
-                if (pos + n > MAX_INPUT) {
-                    n = MAX_INPUT - pos;
+                if (pos + n > FUZZ_MAX_INPUT) {
+                    n = FUZZ_MAX_INPUT - pos;
                 }
                 memcpy(buf + pos, e->data + from, n);
                 if (pos + n > len) {
@@ -185,7 +185,7 @@ static void load_seeds(const char *dir)
         if (!f) {
             continue;
         }
-        uint8_t buf[MAX_INPUT];
+        uint8_t buf[FUZZ_MAX_INPUT];
         size_t n = fread(buf, 1, sizeof buf, f);
         fclose(f);
         run_one(buf, n);
@@ -223,7 +223,7 @@ int main(int argc, char **argv)
     struct timespec t0, t;
     clock_gettime(CLOCK_MONOTONIC, &t0);
     uint64_t execs = 0;
-    uint8_t buf[MAX_INPUT + 1];
+    uint8_t buf[FUZZ_MAX_INPUT + 1];
     double next_report = 60.0;
     for (;;) {
         const entry *e = &corpus[rnd() % n_corpus];
