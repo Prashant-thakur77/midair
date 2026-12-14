@@ -74,3 +74,13 @@ def test_target_conf_files_load(tmp_path):
         p = subprocess.run([edged, "--conf", str(tmp_path / "farend.conf"), "--duration", "0.01"],
                            capture_output=True, text=True, env=env)
         assert p.returncode == 0, p.stderr
+
+
+def test_site_calls_f1_physical_only_with_the_rig(tmp_path):
+    import json
+    target_conf.write(str(tmp_path / "sim"))
+    site = json.load(open(tmp_path / "sim" / "site.json"))
+    assert not any(f["physical"] for f in site["feeders"])          # no rig: every feeder is simulated
+    target_conf.write(str(tmp_path / "rig"), rig=True)
+    site = json.load(open(tmp_path / "rig" / "site.json"))
+    assert [f["physical"] for f in site["feeders"]] == [True, False, False]
