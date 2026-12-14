@@ -1,0 +1,421 @@
+{
+ "platform": "host",
+ "per_fault": 50,
+ "window_s": 2.0,
+ "scenarios": 10,
+ "flood": {
+  "rate": 100000,
+  "seconds": 3
+ },
+ "summary": {
+  "none": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 1.6,
+    "blind_ms_max": 40.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 1.2,
+    "blind_ms_max": 20.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 50,
+    "isolated_only": 0,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "hmi_crash": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 1.2,
+    "blind_ms_max": 20.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 50
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 9,
+    "never_opened": 41,
+    "live_on_ground_s_total": 123.001,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 1959.8,
+    "blind_ms_max": 5433.0,
+    "wrong_closes": 0,
+    "hmi_answered_after": 49,
+    "trip_recorded": 9,
+    "trip_labelled": 10,
+    "restarts": 49
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 9,
+    "isolated_only": 41,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "recorder_stall": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 2.0,
+    "blind_ms_max": 40.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 1.2,
+    "blind_ms_max": 20.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 50,
+    "isolated_only": 0,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "labeller_spin": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 0.8,
+    "blind_ms_max": 20.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 1.6,
+    "blind_ms_max": 20.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 50,
+    "isolated_only": 0,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "feederd_kill": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 49,
+    "never_opened": 1,
+    "live_on_ground_s_total": 3.0,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 75.4,
+    "blind_ms_max": 100.4,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 49,
+    "trip_labelled": 50,
+    "restarts": 50
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 46,
+    "never_opened": 4,
+    "live_on_ground_s_total": 12.001,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 244.8,
+    "blind_ms_max": 261.0,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 46,
+    "trip_labelled": 46,
+    "restarts": 50
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 46,
+    "isolated_only": 3,
+    "monolith_only": 0,
+    "neither": 1,
+    "scenarios_never_dead": []
+   }
+  },
+  "samplerd_kill": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 49,
+    "never_opened": 1,
+    "live_on_ground_s_total": 3.0,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 18.9,
+    "blind_ms_max": 80.3,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 49,
+    "trip_labelled": 50,
+    "restarts": 50
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 42,
+    "never_opened": 8,
+    "live_on_ground_s_total": 24.001,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 248.6,
+    "blind_ms_max": 286.0,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 42,
+    "trip_labelled": 42,
+    "restarts": 50
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 42,
+    "isolated_only": 7,
+    "monolith_only": 0,
+    "neither": 1,
+    "scenarios_never_dead": []
+   }
+  },
+  "lockoutd_kill": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 19.7,
+    "blind_ms_max": 60.2,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 50
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 46,
+    "never_opened": 4,
+    "live_on_ground_s_total": 12.0,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 249.2,
+    "blind_ms_max": 301.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 46,
+    "trip_labelled": 46,
+    "restarts": 50
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 46,
+    "isolated_only": 4,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "power_cut": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 3.6,
+    "blind_ms_max": 80.2,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0,
+    "lock_held": 50
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 7.2,
+    "blind_ms_max": 160.4,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0,
+    "lock_held": 50
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 50,
+    "isolated_only": 0,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "goose_flood": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 4.8,
+    "blind_ms_max": 100.2,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 50,
+    "never_opened": 0,
+    "live_on_ground_s_total": 0.0,
+    "live_on_ground_s_max": 0.0,
+    "blind_ms_mean": 8.0,
+    "blind_ms_max": 280.8,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 50,
+    "trip_labelled": 50,
+    "restarts": 0
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 50,
+    "isolated_only": 0,
+    "monolith_only": 0,
+    "neither": 0,
+    "scenarios_never_dead": []
+   }
+  },
+  "farend_unplug": {
+   "isolated": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 24,
+    "never_opened": 26,
+    "live_on_ground_s_total": 77.999,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 4.8,
+    "blind_ms_max": 40.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 24,
+    "trip_labelled": 36,
+    "restarts": 0
+   },
+   "monolith": {
+    "trials": 50,
+    "errors": 0,
+    "dead_before_ground": 24,
+    "never_opened": 26,
+    "live_on_ground_s_total": 77.999,
+    "live_on_ground_s_max": 3.0,
+    "blind_ms_mean": 4.0,
+    "blind_ms_max": 20.1,
+    "wrong_closes": 0,
+    "hmi_answered_after": 50,
+    "trip_recorded": 24,
+    "trip_labelled": 36,
+    "restarts": 0
+   },
+   "paired": {
+    "pairs": 50,
+    "both_dead": 24,
+    "isolated_only": 0,
+    "monolith_only": 0,
+    "neither": 26,
+    "scenarios_never_dead": [
+     "dev-ieee13-brk-00027",
+     "dev-ieee13-brk-00036",
+     "dev-ieee13-brk-00045",
+     "dev-ieee13-brk-00051",
+     "dev-ieee13-brk-00057"
+    ]
+   }
+  }
+ },
+ "note": "Linux development host, not real-time: a functional A/B of isolation, not a timing claim."
+}

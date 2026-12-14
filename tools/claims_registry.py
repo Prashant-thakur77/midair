@@ -102,6 +102,17 @@ def _both_breaks(root: str) -> str:
     return num(sum(_heldout(root, f, "full")["breaks"] for f in HELDOUT_FEEDERS))
 
 
+def _register_both():
+    for m in METHODS:
+        claim(f"heldout.both.{m}.air")(
+            lambda root, m=m: num(sum(_heldout(root, f, m)["air"] for f in HELDOUT_FEEDERS)))
+    claim("heldout.both.full.not_air")(lambda root: num(sum(
+        _heldout(root, f, "full")["breaks"] - _heldout(root, f, "full")["air"] for f in HELDOUT_FEEDERS)))
+
+
+_register_both()
+
+
 # ---------------------------------------------------------------- coverage map
 def _cov(root: str, feeder: str) -> dict:
     spans = load_json(root, "coverage/coverage.json")["feeders"][feeder]["spans"]
@@ -244,3 +255,18 @@ def _covered_word(root: str) -> str:
     a = sum(_heldout(root, f, "full")["air_covered"] for f in HELDOUT_FEEDERS)
     b = sum(_heldout(root, f, "full")["covered_breaks"] for f in HELDOUT_FEEDERS)
     return "every" if a == b else f"{num(a)} of {num(b)}"
+
+
+@claim("soak.overload_trips")
+def _sot(root: str) -> str:
+    return num(_soak(root)["overload_trips"])
+
+
+@claim("soak.overload_clips")
+def _soc(root: str) -> str:
+    return num(len(_soak(root)["overload_clips"]))
+
+
+@claim("soak.n_clips")
+def _snc(root: str) -> str:
+    return num(_soak(root)["n_clips"])
