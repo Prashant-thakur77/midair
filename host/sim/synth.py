@@ -176,6 +176,13 @@ def synthesize(sc: dict, solved: dict) -> dict:
             a = arc[k]
             t0 = ov["t"]
             i0 = int(math.ceil(t0 * FS))
+            if i0 < n and str(ov.get("surface", "")).startswith("recorded:"):
+                from . import vegetation
+                rec = vegetation.overlay(vegetation.h5_path(), ov["surface"].split(":", 1)[1], abs(ov["v_contact"]), n - i0)
+                i_w[i0:, ov["phase"] - 1] += rec
+                ground[i0:] = rec
+                truth["t_ground_contact"] = t0
+                continue
             if i0 >= n or ov["i_target"] <= 0:
                 truth["t_ground_contact"] = t0
                 continue

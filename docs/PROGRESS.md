@@ -33,7 +33,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 5.3 Waveform synthesis at 4 kHz (harmonics, noise, CT/VT error, arc burst, fall timing, Emanuel ground arc)
 - [x] 5.4 `host/svpub` (C): multi-feeder SV publisher with absolute-time pacing, VPRES GOOSE, linecheck probe answers
 - [x] 5.5 Dataset generation: dev (IEEE 13) and heldout (IEEE 34/123), heldout hashed in evidence/HELDOUT.sha256, tuning guard
-- [ ] 5.6 Real vegetation high-impedance fault recordings converted for held-out ground-stage replay
+- [B] 5.6 Real vegetation high-impedance fault recordings converted for held-out ground-stage replay: converter done and tested (`host/sim/vegetation.py`); the data itself is not reachable without an account: the Victorian data site's S3 bucket returns NoSuchBucket (2026-12-14) and the compiled HDF5 is on Kaggle behind a login. Prashant: download `hif_vegetation_dataset.h5` from kaggle.com/dougpsg/highimpedance-vegetation-fault-data-set, set MIDAIR_VEG_H5, then add `recorded:<id>` break scenarios to heldout
 
 ## 6. Detection library
 - [ ] 6.1 `dft.c` recursive one-cycle DFT, `seqcomp.c` symmetrical components, residual energy, memory phasors (tests vs numpy and hand examples)

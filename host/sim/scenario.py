@@ -100,7 +100,11 @@ def validate(sc: dict, feeder) -> dict:
             _in(f"event {i} height_m", ev["height_m"], *RANGES["height_m"])
             if ev["fall"] not in ("free", "hinged"):
                 raise ScenarioError(f"event {i}: fall must be free or hinged")
-            if ev["surface"] not in SURFACES:
+            if str(ev["surface"]).startswith("recorded:"):
+                from .vegetation import h5_path
+                if not sc["id"].startswith("heldout") or h5_path() is None:
+                    raise ScenarioError(f"event {i}: recorded ground faults are held-out only and need MIDAIR_VEG_H5")
+            elif ev["surface"] not in SURFACES:
                 raise ScenarioError(f"event {i}: unknown surface")
         elif kind in ("load_step", "motor_start", "cap_switch", "der_trip", "fault_main"):
             bus = ev.get("bus")

@@ -132,7 +132,8 @@ def solve_scenario(sc: dict, feeder: Feeder) -> dict:
             t_land = t + fall
             ph = ev["phase"] - 1
             v_contact = st.v_bus[sp.bus1][ph]
-            i_target = SURFACES[ev["surface"]] * (abs(v_contact) / 7200.0)
+            recorded = str(ev["surface"]).startswith("recorded:")
+            i_target = -1.0 if recorded else SURFACES[ev["surface"]] * (abs(v_contact) / 7200.0)
             overlays.append({"kind": "arc_break", "t": t, "phase": ev["phase"]})
             overlays.append({"kind": "hif", "t": t_land, "phase": ev["phase"], "v_contact": v_contact,
                              "i_target": i_target, "surface": ev["surface"]})
