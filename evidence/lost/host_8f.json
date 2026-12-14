@@ -1,0 +1,108 @@
+{
+ "platform": "host",
+ "feeders": 8,
+ "seconds": 60.0,
+ "svpub": {
+  "sv_frames": 1920000,
+  "ticks": 240000,
+  "seconds": 60.0,
+  "late_ticks": 350,
+  "max_late_ms": 3.503
+ },
+ "samplerd_rejected": 0,
+ "per_feeder": [
+  {
+   "feeder": 1,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 74,
+   "max_latency_us": 3607.6
+  },
+  {
+   "feeder": 2,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 21,
+   "max_latency_us": 3393.4
+  },
+  {
+   "feeder": 3,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 15,
+   "max_latency_us": 3048.4
+  },
+  {
+   "feeder": 4,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 1,
+   "max_latency_us": 1042.2
+  },
+  {
+   "feeder": 5,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 39,
+   "max_latency_us": 3607.0
+  },
+  {
+   "feeder": 6,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 9,
+   "max_latency_us": 2879.4
+  },
+  {
+   "feeder": 7,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 33,
+   "max_latency_us": 2122.1
+  },
+  {
+   "feeder": 8,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 19,
+   "max_latency_us": 3582.8
+  }
+ ],
+ "total_sent": 1920000,
+ "total_lost": 0,
+ "total_deadline_misses": 211,
+ "max_latency_us": 3607.6,
+ "note": "Deadline miss: a sample processed more than 1 ms after samplerd received it. Host processes run without real-time privileges here (SCHED_FIFO refused), so this is a functional check of the pipeline, not a timing claim."
+}

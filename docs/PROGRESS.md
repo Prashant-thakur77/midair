@@ -45,11 +45,11 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 6.7 First dev-set results in evidence/dev/
 
 ## 7. samplerd and minimal feederd
-- [ ] 7.1 `ring.h` SPSC shared-memory ring with acquire/release atomics (tests incl. a two-process test)
-- [ ] 7.2 `samplerd`: BPF capture (QNX) and AF_PACKET/pcap capture (host), APPID routing, smpCnt continuity, pulses
-- [ ] 7.3 `feederd` running the detect library on its ring, status block, `--selftest`
-- [ ] 7.4 Lost-sample measurement at 1 and 8 feeders (host build, labelled)
-- [ ] 7.5 Lost-sample measurement at 1 and 8 feeders on the QNX target
+- [x] 7.1 `ring.h` SPSC shared-memory ring with acquire/release atomics (tests incl. a two-process test)
+- [x] 7.2 `samplerd`: BPF capture (QNX) and AF_PACKET/pcap capture (host), APPID routing, smpCnt continuity, pulses
+- [x] 7.3 `feederd` running the detect library on its ring, status block, `--selftest`
+- [x] 7.4 Lost-sample measurement at 1 and 8 feeders (host build, labelled)
+- [B] 7.5 Lost-sample measurement at 1 and 8 feeders on the QNX target — needs hardware: QNX SDP 8.0 build and a Pi 5 or QEMU target to run `scripts/target-test.sh lost`
 
 ## 8. lockoutd and /dev/breaker
 - [ ] 8.1 Lock state machine, close rules and refusal codes (OS-free, tested)

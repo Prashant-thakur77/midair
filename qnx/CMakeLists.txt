@@ -1,7 +1,7 @@
 # MIDAIR target code. Everything under common/ and detect/ is OS-free and also
 # built on the host; daemons pick a QNX or POSIX transport at compile time.
 add_library(midair_common STATIC
-  common/ber.c common/sv.c common/goose.c common/crc32.c)
+  common/ber.c common/sv.c common/goose.c common/crc32.c common/ipc.c common/shm.c common/rt.c common/bkr.c)
 target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
 
 # Detection library: one set of object files for feederd (static), the host
@@ -20,3 +20,22 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
   set_target_properties(midair_detect_shared PROPERTIES OUTPUT_NAME mdetect)
   target_link_libraries(midair_detect_shared PUBLIC m)
 endif()
+target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/detect)
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
+  find_package(Threads REQUIRED)
+  target_link_libraries(midair_common PUBLIC Threads::Threads)
+else()
+  target_link_libraries(midair_common PUBLIC socket)
+endif()
+
+# Daemons: each is a library (for the monolith build) plus a small main.
+function(midair_daemon name)
+  add_library(${name}_lib STATIC ${ARGN})
+  target_include_directories(${name}_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/${name})
+  target_link_libraries(${name}_lib PUBLIC midair_detect midair_common)
+  add_executable(${name} ${name}/main.c)
+  target_link_libraries(${name} PRIVATE ${name}_lib)
+endfunction()
+
+midair_daemon(samplerd samplerd/samplerd.c)
+midair_daemon(feederd feederd/feederd.c)

@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <sys/uio.h>
+#include <time.h>
 
 typedef long rcvid_t;
 
@@ -82,5 +84,16 @@ struct _thread_runmask { int size; };
 #define RMSK_SIZE(num_cpu) (((num_cpu) - 1) / (int)(8 * sizeof(unsigned)) + 1)
 #define RMSK_SET(cpu, p) ((p)[(cpu) / (8 * sizeof(unsigned))] |= (1u << ((cpu) % (8 * sizeof(unsigned)))))
 #define ND_LOCAL_NODE 0
+
+/* --- unverified: written from usage in working QNX 8.0 code, docs pages not reachable --- */
+#ifndef EOK
+#define EOK 0
+#endif
+typedef struct iovec iov_t;
+#define SETIOV(_iov, _addr, _len) ((_iov)->iov_base = (void *)(_addr), (_iov)->iov_len = (_len))
+long MsgSendv(int coid, const iov_t *siov, size_t sparts, const iov_t *riov, size_t rparts);
+int MsgReplyv(rcvid_t rcvid, long status, const iov_t *riov, size_t rparts);
+#define _NTO_TIMEOUT_RECEIVE (1 << 2)
+int TimerTimeout(clockid_t id, int flags, const struct sigevent *notify, const uint64_t *ntime, uint64_t *otime);
 
 #endif

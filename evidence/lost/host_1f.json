@@ -1,0 +1,31 @@
+{
+ "platform": "host",
+ "feeders": 1,
+ "seconds": 60.0,
+ "svpub": {
+  "sv_frames": 240000,
+  "ticks": 240000,
+  "seconds": 60.0,
+  "late_ticks": 173,
+  "max_late_ms": 2.633
+ },
+ "samplerd_rejected": 0,
+ "per_feeder": [
+  {
+   "feeder": 1,
+   "sent": 240000,
+   "received": 240000,
+   "never_received": 0,
+   "smpcnt_gaps": 34000,
+   "feederd_samples": 240000,
+   "feederd_lost": 34000,
+   "deadline_misses": 36,
+   "max_latency_us": 2366.4
+  }
+ ],
+ "total_sent": 240000,
+ "total_lost": 0,
+ "total_deadline_misses": 36,
+ "max_latency_us": 2366.4,
+ "note": "Deadline miss: a sample processed more than 1 ms after samplerd received it. Host processes run without real-time privileges here (SCHED_FIFO refused), so this is a functional check of the pipeline, not a timing claim."
+}

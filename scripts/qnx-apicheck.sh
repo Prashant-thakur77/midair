@@ -10,7 +10,7 @@ for f in "${files[@]}"; do
     *.h) src=$(mktemp --suffix=.c); printf '#include "%s"\n' "$PWD/$f" > "$src" ;;
     *)   src="$f" ;;
   esac
-  if gcc -std=c11 -fsyntax-only -Wall -Wextra -Werror -D__QNX__ -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L \
+  if gcc -std=c11 -fsyntax-only -Wall -Wextra -Werror -D__QNX__ -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE \
        -I"$INC" -Iqnx/common -Iqnx/detect -Iqnx -x c "$src"; then
     echo "ok   $f"
   else
