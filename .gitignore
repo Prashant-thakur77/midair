@@ -1,0 +1,50 @@
+# Local planning notes and assistant config
+CLAUDE.md
+PLAN.md
+INSPIRATION.md
+scripts/get-inspiration.sh
+.claude/
+notes/
+*.local.md
+
+# Secrets and keys
+.env
+*.key
+*.pem
+secrets/
+
+# Build output
+build/
+build-*/
+*.o
+*.a
+*.so
+*.out
+*.gcda
+*.gcno
+fuzz-*.log
+crash-*
+leak-*
+timeout-*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+hmi/dist/
+
+# Large generated data (hashes and summaries are committed)
+data/dev/waves/
+data/heldout/waves/
+data/raw/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
