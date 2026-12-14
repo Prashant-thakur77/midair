@@ -132,6 +132,10 @@ bool lb_label_status(lb_feeder *F, const midair_status *c)
         L->n_top = lb_rank_spans(F->spans, F->n_spans, L->phases ? L->phases : MD_PH_ALL, L->out.lost_frac, L->top,
                                  LB_TOP_SPANS);
     F->labelled = true;
+    if (L->tripped) {
+        F->trip_lab = *L;
+        F->have_trip = true;
+    }
     return true;
 }
 
@@ -142,6 +146,26 @@ bool lb_label_status(lb_feeder *F, const midair_status *c)
             return -1;                                              \
         len += (size_t)w_;                                          \
     } while (0)
+
+static int put_label(char *buf, size_t cap, size_t *lenp, const lb_feeder *F, const lb_label *L)
+{
+    size_t len = *lenp;
+    PUT(",\"count\":%u,\"n_events\":%u,\"trip_seq\":%u,\"evidence_id\":%u,\"tripped\":%s,\"cause\":\"%s\","
+        "\"phases\":%u,\"label\":\"%s\",\"probabilities\":{",
+        L->count, L->n_events, L->trip_seq, L->evidence_id, L->tripped ? "true" : "false",
+        md_cause_name(L->cause), L->phases, lb_class_name(L->out.cls));
+    for (int k = 0; k < lb_n_classes(); k++)
+        PUT("%s\"%s\":%.4f", k ? "," : "", lb_class_name(k), (double)L->out.prob[k]);
+    PUT("},\"lost_frac\":%.4f,\"likely_spans\":[", (double)L->out.lost_frac);
+    for (unsigned j = 0; j < L->n_top; j++) {
+        const lb_span *s = &F->spans[L->top[j]];
+        PUT("%s{\"span\":\"%s\",\"phase\":\"%c\",\"lost_frac\":%.4f}", j ? "," : "", s->name,
+            "ABC"[s->phase - 1], (double)s->lost);
+    }
+    PUT("]");
+    *lenp = len;
+    return 0;
+}
 
 int lb_json(const lb_feeder *fs, unsigned n, char *buf, size_t cap)
 {
@@ -156,20 +180,17 @@ int lb_json(const lb_feeder *fs, unsigned n, char *buf, size_t cap)
             F->spans_path ? "\"" : "", F->spans_path ? F->spans_path : "null", F->spans_path ? "\"" : "",
             F->labelled ? "true" : "false");
         if (F->labelled) {
-            const lb_label *L = &F->lab;
-            PUT(",\"count\":%u,\"n_events\":%u,\"trip_seq\":%u,\"evidence_id\":%u,\"tripped\":%s,\"cause\":\"%s\","
-                "\"phases\":%u,\"label\":\"%s\",\"probabilities\":{",
-                L->count, L->n_events, L->trip_seq, L->evidence_id, L->tripped ? "true" : "false",
-                md_cause_name(L->cause), L->phases, lb_class_name(L->out.cls));
-            for (int k = 0; k < lb_n_classes(); k++)
-                PUT("%s\"%s\":%.4f", k ? "," : "", lb_class_name(k), (double)L->out.prob[k]);
-            PUT("},\"lost_frac\":%.4f,\"likely_spans\":[", (double)L->out.lost_frac);
-            for (unsigned j = 0; j < L->n_top; j++) {
-                const lb_span *s = &F->spans[L->top[j]];
-                PUT("%s{\"span\":\"%s\",\"phase\":\"%c\",\"lost_frac\":%.4f}", j ? "," : "", s->name,
-                    "ABC"[s->phase - 1], (double)s->lost);
+            if (put_label(buf, cap, &len, F, &F->lab) < 0)
+                return -1;
+            PUT(",\"last_trip\":");
+            if (F->have_trip) {
+                PUT("{\"labelled\":true");
+                if (put_label(buf, cap, &len, F, &F->trip_lab) < 0)
+                    return -1;
+                PUT("}");
+            } else {
+                PUT("null");
             }
-            PUT("]");
         }
         PUT("}");
     }
@@ -379,11 +400,18 @@ static int selftest(void)
               strstr(js, lb_class_name(F.lab.out.cls)) && strstr(js, "\"cause\":\"break_farend\""),
           "labels json: %s", js);
     CHECK(lb_json(&F, 1, js, 64) == -1, "json overflow not refused");
+    /* a later event that is not a trip replaces the newest label but keeps the trip's */
+    st.n_events = 3;
+    st.trip.trip = false;
+    CHECK(lb_label_status(&F, &st) && !F.lab.tripped && F.have_trip && F.trip_lab.tripped && F.trip_lab.count == 2,
+          "trip label lost to a later event");
+    len = lb_json(&F, 1, js, sizeof js);
+    CHECK(len > 0 && strstr(js, "\"last_trip\":{\"labelled\":true"), "last trip missing from json: %s", js);
     /* feederd restarted: counters go back to zero and the next event is new */
     st.trip_seq = 0;
     st.trip.trip = false;
     st.n_events = 1;
-    CHECK(lb_label_status(&F, &st) && F.lab.count == 3, "restart of feederd not seen");
+    CHECK(lb_label_status(&F, &st) && F.lab.count == 4, "restart of feederd not seen");
     printf("labeller selftest: %s (model %08x)\n", fails ? "FAIL" : "pass", (unsigned)lb_model_id());
     return fails ? 1 : 0;
 #undef CHECK

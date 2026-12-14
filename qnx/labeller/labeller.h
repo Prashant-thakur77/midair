@@ -42,7 +42,9 @@ typedef struct {
     bool seen_any;
     uint32_t seen_events, seen_trips;
     bool labelled;
-    lb_label lab;
+    lb_label lab;           /* the newest verdict, trip or not */
+    bool have_trip;
+    lb_label trip_lab;      /* the newest trip: kept for the crew ticket when later events arrive */
 } lb_feeder;
 
 /* Parse a span table ("span phase lost" per line, '#' comments). Returns the

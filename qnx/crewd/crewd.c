@@ -81,6 +81,9 @@ typedef struct {
     bool brk_seen[MIDAIR_MAX_FEEDERS];
     uint64_t opened_ns[MIDAIR_MAX_FEEDERS], trip_ns[MIDAIR_MAX_FEEDERS];
     uint32_t trip_seq[MIDAIR_MAX_FEEDERS];
+    /* the last trip, kept here: feederd clears its own when the feeder is re-armed */
+    md_decision last_trip[MIDAIR_MAX_FEEDERS];
+    uint64_t last_trip_wall_ms[MIDAIR_MAX_FEEDERS];
     char labels_json[LABELS_CAP];
     size_t labels_n;
     time_t labels_mtime;
@@ -343,8 +346,14 @@ static void track_breaker(crewd_t *D, unsigned k, const midair_status *c)
 {
     if (c && c->magic == MIDAIR_TABLE_MAGIC && c->trip_seq != D->trip_seq[k]) {
         D->trip_seq[k] = c->trip_seq;
-        D->trip_ns[k] = c->trip.trip ? mt_cycles_to_ns(c->trip_cycles) : 0;
-        D->opened_ns[k] = 0;
+        if (c->trip.trip) {
+            struct timespec w;
+            clock_gettime(CLOCK_REALTIME, &w);
+            D->trip_ns[k] = mt_cycles_to_ns(c->trip_cycles);
+            D->opened_ns[k] = 0;
+            D->last_trip[k] = c->trip;
+            D->last_trip_wall_ms[k] = (uint64_t)w.tv_sec * 1000ull + (uint64_t)w.tv_nsec / 1000000ull;
+        }
     }
     if (!D->bk || D->bk->magic != MIDAIR_TABLE_MAGIC)
         return;
@@ -428,6 +437,12 @@ static size_t build_state(crewd_t *D, char *buf, size_t cap, uint64_t now)
             jp(&j, "null");
         jp(&j, ",\"farend\":");
         j_farend(&j, D, k);
+        jp(&j, ",\"last_trip\":");
+        if (D->last_trip[k].trip) {
+            j_decision(&j, &D->last_trip[k]);
+            jp(&j, ",\"last_trip_wall_ms\":%llu", (unsigned long long)D->last_trip_wall_ms[k]);
+        } else
+            jp(&j, "null,\"last_trip_wall_ms\":null");
         jp(&j, ",\"timing\":{\"trip_mono_ms\":");
         if (D->trip_ns[k])
             jp(&j, "%.3f", (double)D->trip_ns[k] / 1e6);

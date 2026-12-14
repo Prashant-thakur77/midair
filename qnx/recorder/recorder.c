@@ -448,6 +448,12 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
 #endif
             FS);
     put_decision(f, "decision", dec);
+    /* the relay's own measurements at the verdict (features), for the decision in words */
+    const float *ft = c->snap.features;
+    fprintf(f, ",\"measures\":{\"i_change\":[%.4f,%.4f,%.4f],\"v_pu\":[%.4f,%.4f,%.4f],\"farend_lost_frac\":%.3f,"
+               "\"farend_data\":%s}",
+            (double)ft[6], (double)ft[7], (double)ft[8], (double)ft[9], (double)ft[10], (double)ft[11], (double)ft[25],
+            ft[26] > 0.5f ? "true" : "false");
     fprintf(f, ",\"settings_crc\":\"0x%08x\",\"samples\":%u,\"pre_samples\":%llu,\"post_samples\":%llu,"
                "\"pre_truncated\":%llu,\"lost_in_record\":%llu,",
             c->snap.settings_crc, n, (unsigned long long)(c->trig - first), (unsigned long long)(last - c->trig),
