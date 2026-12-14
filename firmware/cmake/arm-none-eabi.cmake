@@ -1,0 +1,20 @@
+# Bare-metal Arm toolchain (Arm GNU Toolchain, arm-none-eabi). Uses
+# .deps/arm-gnu-toolchain from scripts/fetch-fw-deps.sh when present,
+# otherwise arm-none-eabi-gcc from PATH.
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+get_filename_component(_midair_root "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+set(_tc "${_midair_root}/.deps/arm-gnu-toolchain/bin")
+if(EXISTS "${_tc}/arm-none-eabi-gcc")
+  set(_p "${_tc}/arm-none-eabi-")
+else()
+  set(_p "arm-none-eabi-")
+endif()
+set(CMAKE_C_COMPILER "${_p}gcc")
+set(CMAKE_ASM_COMPILER "${_p}gcc")
+set(CMAKE_OBJCOPY "${_p}objcopy" CACHE FILEPATH "")
+set(CMAKE_SIZE "${_p}size" CACHE FILEPATH "")
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

@@ -20,3 +20,11 @@ jobs:
         run: python -m pytest -q tests/py
       - name: Claims check
         run: python tools/check_claims.py
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain and SDKs (pinned, checksummed)
+        run: scripts/fetch-fw-deps.sh
+      - name: Build station box and far-end node firmware
+        run: scripts/build-fw.sh

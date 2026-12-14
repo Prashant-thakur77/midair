@@ -59,11 +59,11 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 8.5 End-to-end host test: feederd trips, lockoutd persists, kill feederd -> BLIND, refusals
 
 ## 9. Firmware
-- [ ] 9.1 ARM toolchain on the host; shared codec builds for Cortex-M7 and Cortex-M0+
-- [ ] 9.2 Station box: SPWM sine source, 4 kHz ADC trigger, SV publisher, ground-truth slots
-- [ ] 9.3 Station box: GOOSE TRIP subscriber, relay + driver disable, TAL supervision, BKR publish, independent timing log
-- [ ] 9.4 Far-end node: 3-channel ADC, half-cycle RMS, VPRES GOOSE over W5500 MACRAW
-- [ ] 9.5 Flash and bench-test both boards
+- [x] 9.1 ARM toolchain on the host; shared codec builds for Cortex-M7 and Cortex-M0+
+- [x] 9.2 Station box: SPWM sine source, 4 kHz ADC trigger, SV publisher, ground-truth slots
+- [x] 9.3 Station box: GOOSE TRIP subscriber, relay + driver disable, TAL supervision, BKR publish, independent timing log
+- [x] 9.4 Far-end node: 3-channel ADC, half-cycle RMS, VPRES GOOSE over W5500 MACRAW
+- [B] 9.5 Flash and bench-test both boards (needs hardware: NUCLEO-H743ZI2, W5500-EVB-Pico, DRV8313 rig; flash `scripts/build-fw.sh` images, check pins against UM2407, calibrate with `zero`/`cal`)
 
 ## 10. Physical line
 - [ ] 10.1 Hardware docs: hardware/BOM.md, hardware/WIRING.md, safety notes

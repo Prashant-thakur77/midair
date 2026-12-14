@@ -48,3 +48,6 @@ data/raw/
 .idea/
 .DS_Store
 *.swp
+
+# Downloaded firmware toolchain and SDKs (scripts/fetch-fw-deps.sh)
+.deps/

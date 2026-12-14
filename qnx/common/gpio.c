@@ -12,6 +12,8 @@
 
 static int pins[MIDAIR_MAX_FEEDERS + 1] = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
 static int level[MIDAIR_MAX_FEEDERS + 1] = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+static int line[MIDAIR_MAX_FEEDERS + 1];
+static uint64_t last_edge_ns[MIDAIR_MAX_FEEDERS + 1];
 
 int midair_gpio_setup(int feeder, int pin)
 {
@@ -41,6 +43,32 @@ int midair_gpio_set(int feeder, int trip)
         return -1;
     fprintf(f, "%d\n", level[feeder]);
     fclose(f);
+    return 0;
+#endif
+}
+
+int midair_gpio_tick(int feeder, int trip, uint64_t now_ns)
+{
+    if (feeder < 1 || feeder > MIDAIR_MAX_FEEDERS || pins[feeder] < 0)
+        return -1;
+    uint64_t half = trip ? MIDAIR_HW_TRIP_HALF_NS : MIDAIR_HW_OK_HALF_NS;
+    if (last_edge_ns[feeder] == 0 || now_ns - last_edge_ns[feeder] >= half) {
+        line[feeder] ^= 1;
+        /* keep the grid: late ticks do not stretch the next half period */
+        last_edge_ns[feeder] = last_edge_ns[feeder] == 0 || now_ns - last_edge_ns[feeder] >= 2 * half
+                                   ? now_ns : last_edge_ns[feeder] + half;
+#if defined(__QNX__) && defined(MIDAIR_HAVE_RPI_GPIO)
+        rpi_gpio_output(pins[feeder], line[feeder] ? GPIO_HIGH : GPIO_LOW);
+#endif
+    }
+    return line[feeder];
+}
+
+int midair_gpio_hardware(void)
+{
+#if defined(__QNX__) && defined(MIDAIR_HAVE_RPI_GPIO)
+    return 1;
+#else
     return 0;
 #endif
 }

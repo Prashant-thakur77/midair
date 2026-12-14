@@ -27,6 +27,22 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
   target_link_libraries(midair_common PUBLIC Threads::Threads)
 else()
   target_link_libraries(midair_common PUBLIC socket)
+  # Hardwired trip output through the Pi's rpi_gpio resource manager. Its public
+  # header (sys/rpi_gpio.h) is not redistributable, so it is taken from the
+  # build machine: -DMIDAIR_RPI_GPIO_INCLUDE=<rpi-gpio>/resmgr/public
+  set(MIDAIR_RPI_GPIO_INCLUDE "" CACHE PATH "directory holding sys/rpi_gpio.h")
+  find_path(MIDAIR_RPI_GPIO_SYS sys/rpi_gpio.h HINTS ${MIDAIR_RPI_GPIO_INCLUDE} NO_CMAKE_FIND_ROOT_PATH)
+  if(MIDAIR_RPI_GPIO_SYS)
+    add_library(rpi_gpio_client STATIC ${PROJECT_SOURCE_DIR}/third_party/rpi-gpio-client/rpi_gpio.c)
+    target_include_directories(rpi_gpio_client PUBLIC ${PROJECT_SOURCE_DIR}/third_party/rpi-gpio-client
+                               ${MIDAIR_RPI_GPIO_SYS})
+    target_compile_options(rpi_gpio_client PRIVATE -Wno-error)
+    target_link_libraries(midair_common PUBLIC rpi_gpio_client)
+    target_compile_definitions(midair_common PRIVATE MIDAIR_HAVE_RPI_GPIO)
+  else()
+    message(WARNING "sys/rpi_gpio.h not found: lockoutd builds WITHOUT the hardwired trip output. "
+                    "Set MIDAIR_RPI_GPIO_INCLUDE.")
+  endif()
 endif()
 
 # Daemons: each is a library (for the monolith build) plus a small main.

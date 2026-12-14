@@ -318,6 +318,8 @@ static int handle(lockoutd_t *L, conn_t *c, int path_feeder, int code, const uin
 static void tick(lockoutd_t *L)
 {
     uint64_t now = mt_now_ns();
+    for (unsigned k = 1; k <= L->core.n_feeders; k++)
+        midair_gpio_tick((int)k, L->core.f[k - 1].p.state != BKR_ST_CLOSED_OK, now);
     if (goose_retx_due(&L->retx, now))
         send_goose(L);
     if (L->bk && L->bk->magic == MIDAIR_TABLE_MAGIC)
@@ -471,6 +473,10 @@ int lockoutd_main(int argc, char **argv)
     }
     if (n_feeders < 1 || n_feeders > MIDAIR_MAX_FEEDERS)
         return 2;
+#if defined(__QNX__)
+    if (gpios && !midair_gpio_hardware())
+        fprintf(stderr, "lockoutd: WARNING: built without the rpi_gpio client; --gpio drives no pin\n");
+#endif
     /* 1. hold every hardwired trip line in TRIP before anything else */
     for (unsigned k = 1; k <= n_feeders; k++) {
 #if defined(__QNX__)
@@ -490,6 +496,8 @@ int lockoutd_main(int argc, char **argv)
         }
         midair_gpio_setup((int)k, pin);
         midair_gpio_set((int)k, 1);
+        midair_gpio_tick((int)k, 1, mt_now_ns());   /* TRIP pattern; until it runs the line is static,
+                                                       which the station box also treats as unsafe */
     }
     /* 2. lock file: newest valid copy, or everything LOCKED */
     lk_image img;
