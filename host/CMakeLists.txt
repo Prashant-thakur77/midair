@@ -6,3 +6,6 @@ add_executable(inject tools/inject.c)
 target_link_libraries(inject PRIVATE midair_hostlib midair_common)
 add_executable(capture tools/capture.c)
 target_link_libraries(capture PRIVATE midair_hostlib midair_common)
+
+add_executable(svpub svpub/svpub.c)
+target_link_libraries(svpub PRIVATE midair_hostlib midair_common)
