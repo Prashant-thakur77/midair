@@ -44,6 +44,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import signal
 import subprocess
 import sys
@@ -55,7 +56,7 @@ import urllib.request
 import numpy as np
 
 from host.eval import pipeline, runner, settings
-from host.eval.lockrun import BIN_HOST, BIN_QNX, CREW, ROOT, Run
+from host.eval.lockrun import drop_shm, BIN_HOST, BIN_QNX, CREW, ROOT, Run
 from host.sim import render, synth
 
 FAULTS = ["none", "hmi_crash", "recorder_stall", "labeller_spin", "feederd_kill", "samplerd_kill", "lockoutd_kill",
@@ -475,6 +476,24 @@ def worker(trials: list[dict], out_path: str) -> None:
                 r["error"] = f"{type(e).__name__}: {e}"
             fo.write(json.dumps(r) + "\n")
             fo.flush()
+            if "error" not in r and not os.environ.get("MIDAIR_FAULTS_KEEP"):
+                drop_trial_files(R.tmp, f"t{k}")
+    drop_shm(R.env["MIDAIR_SHM"])
+
+
+def drop_trial_files(tmp: str, tag: str) -> None:
+    """A finished trial's waves, logs and records: its row holds what was measured (about 3 MB a trial).
+    Trials that errored keep theirs; MIDAIR_FAULTS_KEEP=1 keeps everything."""
+    for name in os.listdir(tmp):
+        if name.startswith((f"{tag}-", f"{tag}.", f"{tag}b-", f"{tag}b.")):
+            path = os.path.join(tmp, name)
+            if os.path.isdir(path):
+                shutil.rmtree(path, ignore_errors=True)
+            else:
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
 
 
 def summarise(rows: list[dict]) -> dict:

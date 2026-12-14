@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -354,6 +355,8 @@ def inner(n: int, out_dir: str, screens: str | None = None) -> dict:
     with open(os.path.join(out_dir, "host_break.json"), "w") as fh:
         json.dump(res, fh, indent=1)
         fh.write("\n")
+    if res["passed"] == res["total"]:      # keep waves, logs and records only when something failed
+        shutil.rmtree(tmp, ignore_errors=True)
     return res
 
 

@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -39,6 +40,20 @@ BIN_HOST = os.path.join(ROOT, "build", "host")
 BIN_QNX = os.path.join(ROOT, "build", "qnx")
 SCENARIO = "dev-ieee13-fault_main-00006"
 CREW = [(11, "4821"), (22, "7350")]
+
+
+def drop_shm(prefix: str) -> None:
+    """The shared-memory tables a run left in /dev/shm (the host build names them <prefix>_<name>)."""
+    try:
+        names = os.listdir("/dev/shm")
+    except OSError:
+        return
+    for n in names:
+        if n.startswith(prefix + "_"):
+            try:
+                os.remove(os.path.join("/dev/shm", n))
+            except OSError:
+                pass
 
 
 class Run:
@@ -69,6 +84,7 @@ class Run:
     def stop_all(self):
         for name in list(self.procs):
             self.kill(name, signal.SIGTERM)
+        drop_shm(self.env["MIDAIR_SHM"])
 
     def lockoutd(self, *extra: str) -> None:
         self.n_lockoutd += 1
@@ -129,9 +145,12 @@ def inner(out_dir: str) -> dict:
     tmp = tempfile.mkdtemp(prefix="midair-lockrun-")
     R = Run(tmp)
     try:
-        return walk(R, out_dir)
+        res = walk(R, out_dir)
     finally:
         R.stop_all()
+    if res["passed"] == res["total"]:      # keep the logs only when something failed
+        shutil.rmtree(tmp, ignore_errors=True)
+    return res
 
 
 def walk(R: Run, out_dir: str) -> dict:
