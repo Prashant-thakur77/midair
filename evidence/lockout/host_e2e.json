@@ -1,8 +1,8 @@
 {
  "platform": "host",
  "scenario": "dev-ieee13-fault_main-00006",
- "passed": 25,
- "total": 25,
+ "passed": 27,
+ "total": 27,
  "checks": [
   {
    "check": "boot without lock file: LOCKED, cause boot-unknown",
@@ -166,6 +166,28 @@
    }
   },
   {
+   "check": "refuse: probe energise from a crew connection",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -1,
+     "reason": "role",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "refuse: probe energise from linecheck when no close test is pending",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -2,
+     "reason": "state",
+     "state": 0
+    }
+   }
+  },
+  {
    "check": "fault: feederd trips and lockoutd accepts",
    "pass": true,
    "seen": {
@@ -180,18 +202,18 @@
       "path": 16,
       "margin": 0.0,
       "lockoutd": 0,
-      "ack_us": 418.0
+      "ack_us": 200.1
      }
     ],
     "lockoutd": [
      {
-      "t": 108417.985968,
+      "t": 108595.576304,
       "ev": "trip",
       "feeder": 1,
       "cause": 8,
       "phases": 7,
       "sample_decision": 5159,
-      "persist_us": 48
+      "persist_us": 32
      }
     ]
    }
@@ -204,9 +226,9 @@
      {
       "ev": "trip_rx",
       "feeder": 1,
-      "sample": 5051,
-      "t_s": 1.26275,
-      "wall_ns": 1262820920,
+      "sample": 5048,
+      "t_s": 1.262,
+      "wall_ns": 1262078713,
       "stnum": 3
      }
     ],
@@ -214,9 +236,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 5291,
-      "t_s": 1.32275,
-      "wall_ns": 1322807978
+      "sample": 5288,
+      "t_s": 1.322,
+      "wall_ns": 1322056075
      }
     ],
     "fault_t_s": 0.5547
@@ -305,7 +327,7 @@
     },
     "boot": [
      {
-      "t": 108419.321613,
+      "t": 108596.871652,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "valid",
@@ -341,7 +363,7 @@
     },
     "boot": [
      {
-      "t": 108419.333675,
+      "t": 108596.892994,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "none_or_invalid",

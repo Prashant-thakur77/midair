@@ -95,10 +95,28 @@ static void test_core(void)
     m2 = lc(12, 1, 0);
     CHECK(lk_linecheck(&c, &m2, t + 2 * S, t, &a) == MIDAIR_REFUSE_FEEDER);
 
+    /* the probe: only for the feeder waiting for its test, only through a healthy breaker IED,
+     * at most 250 ms, released by the result */
+    a = 0;
+    CHECK(lk_probe(&c, 2, true, t + S, &a) == MIDAIR_REFUSE_STATE && lk_probe_bits(&c, t + S) == 0);
+    CHECK(lk_probe(&c, 12, true, t + S, &a) == MIDAIR_REFUSE_FEEDER);
+    lk_breaker_health(&c, 1, false);
+    CHECK(lk_probe(&c, 1, true, t + S, &a) == MIDAIR_REFUSE_BREAKER && !(a & LK_ACT_PROBE));
+    lk_breaker_health(&c, 1, true);
+    CHECK(lk_probe(&c, 1, true, t + S, &a) == 0 && (a & LK_ACT_PROBE));
+    CHECK(lk_probe_bits(&c, t + S + 249000000ull) == 1u);
+    CHECK(lk_probe_bits(&c, t + S + 250000000ull) == 0);          /* expired by itself */
+    a = 0;
+    CHECK(lk_probe(&c, 1, true, t + S + S / 2, &a) == 0 && lk_probe_bits(&c, t + S + S / 2) == 1u);
+    CHECK(lk_probe(&c, 1, false, t + S + S / 2, &a) == 0 && lk_probe_bits(&c, t + S + S / 2) == 0);
+    CHECK(lk_probe(&c, 1, true, t + 2 * S - 1000, &a) == 0 && lk_probe_bits(&c, t + 2 * S - 1000) == 1u);
+
     /* line check fails: back to LOCKED with the missing phase and span */
     midair_linecheck_msg m = lc(1, 0, MD_PH_B);
     a = 0;
     CHECK(lk_linecheck(&c, &m, t + 2 * S, t, &a) == 0);
+    CHECK((a & LK_ACT_PROBE) && lk_probe_bits(&c, t + 2 * S) == 0);   /* the result releases the probe */
+    CHECK(lk_probe(&c, 1, true, t + 2 * S, &a) == MIDAIR_REFUSE_STATE); /* LOCKED again: no probe */
     lk_status(&c, 1, t + 2 * S, &st);
     CHECK(st.state == BKR_ST_LOCKED && st.cause == LK_CAUSE_LINECHECK_FAIL && st.phases == MD_PH_B);
     CHECK(st.span_hint == 3 && st.tokens == 0 && (a & LK_ACT_PERSIST));

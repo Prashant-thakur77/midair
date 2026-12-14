@@ -20,6 +20,7 @@
 
 #define LK_TOKEN_WINDOW_NS (60ull * 1000000000ull)
 #define LK_LINECHECK_WINDOW_NS (10ull * 1000000000ull)
+#define LK_PROBE_MAX_NS (250ull * 1000000ull)  /* one probe energises the line for at most 250 ms */
 #define LK_MAX_CREW 16
 
 /* causes that are not detector causes */
@@ -33,7 +34,8 @@ typedef enum {
     LK_ACT_PERSIST = 1,         /* write the lock file (before replying) */
     LK_ACT_GOOSE = 2,           /* publish the new TRIP dataset */
     LK_ACT_LINECHECK = 4,       /* ask linecheck to test this feeder */
-    LK_ACT_ALARM = 8            /* raise an alarm (HMI, log) */
+    LK_ACT_ALARM = 8,           /* raise an alarm (HMI, log) */
+    LK_ACT_PROBE = 16           /* publish the new PROBE dataset */
 } lk_action;
 
 /* Per-feeder state that survives a crash, a reboot and a power cut. */
@@ -65,6 +67,7 @@ typedef struct {
     uint8_t lc_missing;
     uint64_t lc_t_ns;
     bool lc_requested;
+    uint64_t probe_until_ns;    /* probe energise request in force until (0 = none) */
 } lk_feeder;
 
 typedef struct {
@@ -96,6 +99,13 @@ int lk_linecheck(lk_core *c, const midair_linecheck_msg *m, uint64_t mono_ns, ui
 void lk_feederd_connected(lk_core *c, int feeder, uint64_t mono_ns, unsigned *act);
 void lk_feederd_disconnected(lk_core *c, int feeder, uint64_t mono_ns, uint64_t wall_ns, unsigned *act);
 void lk_breaker_health(lk_core *c, int feeder, bool healthy);
+/* linecheck asks to energise (on) or release (off) the probe contact. Only
+ * while the feeder waits for the line check that lockoutd asked for, and only
+ * through a healthy breaker IED. Sets LK_ACT_PROBE when the PROBE bits change. */
+int lk_probe(lk_core *c, int feeder, bool on, uint64_t mono_ns, unsigned *act);
+/* PROBE dataset bits now. A request older than LK_PROBE_MAX_NS, or for a
+ * feeder no longer waiting for its test, is dropped. */
+uint8_t lk_probe_bits(lk_core *c, uint64_t mono_ns);
 
 /* TRIP dataset bits: trip for every feeder not CLOSED_OK; close permit for CLOSED_OK ones. */
 void lk_goose_bits(const lk_core *c, uint8_t *trip, uint8_t *close_permit);

@@ -93,7 +93,7 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.start("samplerd", [f"{BIN_QNX}/samplerd", "--if", "v1", "--feeders", "1"], f"samplerd{idx}.log")
     R.start("edged", [f"{BIN_QNX}/edged", "--conf", econf, "--stats", os.path.join(tmp, f"edged{idx}.json")],
             f"edged{idx}.log")
-    R.start("linecheck", [f"{BIN_QNX}/linecheck", "--if", "v1", "--conf", econf], f"linecheck{idx}.log")
+    R.start("linecheck", [f"{BIN_QNX}/linecheck", "--conf", econf], f"linecheck{idx}.log")
     events = os.path.join(tmp, f"events{idx}")
     R.start("recorder", [f"{BIN_QNX}/recorder", "--feeders", "1", "--out", events], f"recorder{idx}.log")
     flog = f"feederd{idx}.log"

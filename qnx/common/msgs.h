@@ -57,6 +57,14 @@ typedef struct {
     uint64_t done_ns;
 } midair_linecheck_msg;
 
+/* DCMD_BKR_PROBE payload (linecheck -> lockoutd). lockoutd publishes the
+ * GOOSE PROBE dataset itself: only it and samplerd touch the network. */
+typedef struct {
+    uint8_t feeder;
+    uint8_t on;              /* 1 = energise through the limiting resistor, 0 = release */
+    uint8_t reserved[2];
+} midair_probe_msg;
+
 /* Reply to every lockoutd command: a result and, on refusal, a reason. */
 typedef struct {
     int32_t result;          /* 0 accepted, otherwise a MIDAIR_REFUSE_* code */

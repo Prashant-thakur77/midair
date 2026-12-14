@@ -56,6 +56,7 @@ static void clear_close(lk_feeder *f)
     f->n_tok = 0;
     f->lc_pass = false;
     f->lc_requested = false;
+    f->probe_until_ns = 0;
 }
 
 int lk_trip(lk_core *c, const midair_trip_msg *m, uint64_t wall_ns, unsigned *act)
@@ -185,6 +186,9 @@ int lk_linecheck(lk_core *c, const midair_linecheck_msg *m, uint64_t mono_ns, ui
     if (!f->lc_requested || f->p.state != BKR_ST_CLOSE_PENDING_TEST)
         return MIDAIR_REFUSE_STATE;
     f->lc_requested = false;
+    if (f->probe_until_ns)
+        *act |= LK_ACT_PROBE;   /* the test is over: release the probe */
+    f->probe_until_ns = 0;
     f->lc_pass = m->pass != 0;
     f->lc_missing = m->missing;
     f->lc_t_ns = mono_ns;
@@ -252,6 +256,40 @@ void lk_feederd_disconnected(lk_core *c, int feeder, uint64_t mono_ns, uint64_t 
         m.span_hint = -1;
         lk_trip(c, &m, wall_ns, act);
     }
+}
+
+int lk_probe(lk_core *c, int feeder, bool on, uint64_t mono_ns, unsigned *act)
+{
+    if (!feeder_ok(c, feeder))
+        return MIDAIR_REFUSE_FEEDER;
+    lk_feeder *f = &c->f[feeder - 1];
+    if (!on) {
+        if (f->probe_until_ns)
+            *act |= LK_ACT_PROBE;
+        f->probe_until_ns = 0;
+        return 0;
+    }
+    if (f->p.state != BKR_ST_CLOSE_PENDING_TEST || !f->lc_requested)
+        return MIDAIR_REFUSE_STATE;
+    if (!c->breaker_healthy[feeder - 1])
+        return MIDAIR_REFUSE_BREAKER;
+    if (!f->probe_until_ns)
+        *act |= LK_ACT_PROBE;
+    f->probe_until_ns = mono_ns + LK_PROBE_MAX_NS;
+    return 0;
+}
+
+uint8_t lk_probe_bits(lk_core *c, uint64_t mono_ns)
+{
+    uint8_t bits = 0;
+    for (unsigned k = 0; k < c->n_feeders; k++) {
+        lk_feeder *f = &c->f[k];
+        if (f->probe_until_ns && (mono_ns >= f->probe_until_ns || f->p.state != BKR_ST_CLOSE_PENDING_TEST))
+            f->probe_until_ns = 0;
+        if (f->probe_until_ns)
+            bits |= (uint8_t)(1u << k);
+    }
+    return bits;
 }
 
 void lk_breaker_health(lk_core *c, int feeder, bool healthy)

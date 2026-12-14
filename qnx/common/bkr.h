@@ -18,6 +18,7 @@
 #define BKR_CMD_STATUS 3         /* anyone: reply midair_bkr_status */
 #define BKR_CMD_LINECHECK 4      /* linecheck: midair_linecheck_msg */
 #define BKR_CMD_HELLO 5          /* client says which role it speaks for */
+#define BKR_CMD_PROBE 6          /* linecheck: midair_probe_msg, energise or release the probe contact */
 
 /* refusal codes (negative statuses) */
 #define MIDAIR_REFUSE_ROLE        (-1)  /* this connection may not send this command */

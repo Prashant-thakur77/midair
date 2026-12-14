@@ -190,10 +190,15 @@ def walk(R: Run, out_dir: str) -> dict:
     r2 = R.bkr("--role", "observer", "close", "1", str(CREW[0][0]), CREW[0][1])
     r3 = R.bkr("--role", "crew", "linecheck", "1", "pass")
     r4 = R.bkr("close", "1", str(CREW[0][0]), CREW[0][1])
+    r5 = R.bkr("--role", "crew", "probe", "1", "on")
+    r6 = R.bkr("probe", "1", "on")
     R.check("refuse: trip from a crew connection", r1["reason"] == "role", reply=r1)
     R.check("refuse: close from an observer connection", r2["reason"] == "role", reply=r2)
     R.check("refuse: line-check result from a crew connection", r3["reason"] == "role", reply=r3)
     R.check("refuse: close on a feeder that is already closed", r4["reason"] == "state", reply=r4)
+    R.check("refuse: probe energise from a crew connection", r5["reason"] == "role", reply=r5)
+    R.check("refuse: probe energise from linecheck when no close test is pending", r6["reason"] == "state",
+            reply=r6)
 
     # 4. the fault: feederd trips, lockoutd persists and publishes, the breaker opens
     R.kill("svpub", signal.SIGTERM)

@@ -3,6 +3,7 @@
  *   bkrctl status F                      lock state of feeder F (JSON)
  *   bkrctl close F CREW PIN              one crew confirmation (role crew)
  *   bkrctl linecheck F pass|fail [MISSING]  line-check result (role linecheck)
+ *   bkrctl probe F on|off                energise or release the probe (role linecheck)
  *   bkrctl trip F [CAUSE]                trip request (role feeder)
  *   bkrctl hold F SECONDS                hold a feeder connection open (role feeder)
  *   bkrctl pinhash CREW PIN              print the crew-file line for a PIN
@@ -51,7 +52,7 @@ static const char *refuse_name(int rc)
 
 static int usage(void)
 {
-    fprintf(stderr, "usage: bkrctl [--role R] status|close|linecheck|trip|hold|pinhash F ...\n");
+    fprintf(stderr, "usage: bkrctl [--role R] status|close|linecheck|probe|trip|hold|pinhash F ...\n");
     return 2;
 }
 
@@ -84,7 +85,7 @@ int main(int argc, char **argv)
     if (feeder < 1 || feeder > MIDAIR_MAX_FEEDERS)
         return usage();
     int def = !strcmp(cmd, "close") ? MIDAIR_ROLE_CREW
-            : !strcmp(cmd, "linecheck") ? MIDAIR_ROLE_LINECHECK
+            : (!strcmp(cmd, "linecheck") || !strcmp(cmd, "probe")) ? MIDAIR_ROLE_LINECHECK
             : (!strcmp(cmd, "trip") || !strcmp(cmd, "hold")) ? MIDAIR_ROLE_FEEDER : MIDAIR_ROLE_OBSERVER;
     if (role < 0)
         role = def;
@@ -131,6 +132,11 @@ int main(int argc, char **argv)
         clock_gettime(CLOCK_MONOTONIC, &ts);
         m.done_ns = (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
         rc = bkr_cmd(c, BKR_CMD_LINECHECK, &m, sizeof m, &r, sizeof r);
+    } else if (!strcmp(cmd, "probe")) {
+        if (i + 2 >= argc || (strcmp(argv[i + 2], "on") && strcmp(argv[i + 2], "off")))
+            return usage();
+        midair_probe_msg m = { (uint8_t)feeder, (uint8_t)!strcmp(argv[i + 2], "on"), { 0, 0 } };
+        rc = bkr_cmd(c, BKR_CMD_PROBE, &m, sizeof m, &r, sizeof r);
     } else if (!strcmp(cmd, "trip")) {
         midair_trip_msg m;
         memset(&m, 0, sizeof m);

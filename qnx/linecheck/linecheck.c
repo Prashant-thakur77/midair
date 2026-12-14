@@ -2,10 +2,12 @@
  *
  * lockoutd sends a pulse (MIDAIR_PULSE_LINECHECK, value = feeder) when two
  * crew members have asked to close a locked feeder. linecheck then:
- *   1. sets that feeder's bit in the GOOSE PROBE dataset (retransmitted): the
- *      station box closes the probe contact, which energises the line through
- *      a limiting resistor for 200 ms (in sim mode svpub answers from the
- *      feeder model),
+ *   1. asks lockoutd to energise the probe (lockoutd sets the feeder's bit in
+ *      the GOOSE PROBE dataset, only while it waits for this test, for at
+ *      most 250 ms): the station box closes the probe contact, which
+ *      energises the line through a limiting resistor for 200 ms (in sim mode
+ *      svpub answers from the feeder model). linecheck never touches the
+ *      network itself,
  *   2. watches the feeder's far-end VPRES (samplerd's table) for the probe
  *      window: only messages received after the probe went out count,
  *   3. PASS when every configured far-end node reported every one of its
@@ -13,9 +15,9 @@
  *      reach the node's presence threshold); FAIL otherwise, naming the
  *      missing phases and the first node that did not see them (the span
  *      hint for the crew ticket),
- *   4. clears the PROBE bit and sends the result to lockoutd over
+ *   4. releases the probe and sends the result to lockoutd over
  *      /dev/breaker/F<n> with the LINECHECK role.
- * No answer, no network, no far-end node configured, or the breaker IED says
+ * No answer, lockoutd refusing the probe, no far-end node configured, or the breaker IED says
  * the breaker is closed (the far end would answer from the live line): FAIL.
  * Unknown is never present. Priority 40 (PLAN 6.1). No heap after init. */
 #include "linecheck.h"
@@ -30,9 +32,7 @@
 #include <time.h>
 
 #include "bkr.h"
-#include "ethio.h"
 #include "feconf.h"
-#include "goose.h"
 #include "ipc.h"
 #include "rt.h"
 #include "shm.h"
@@ -53,10 +53,6 @@ typedef struct {
     feconf conf;
     midair_vpres_table *vp;
     midair_bkr_table *bk;
-    ethio eth;
-    bool have_eth;
-    goose_retx retx;
-    uint8_t probe_bits;
     probe_t pr[MIDAIR_MAX_FEEDERS];
     bkr_conn *bkr[MIDAIR_MAX_FEEDERS];
     unsigned runs, passes, fails;
@@ -123,38 +119,9 @@ bool lc_verdict(const lc_probe_view *v, unsigned n_nodes, const uint8_t *want, u
     return *span_hint < 0;
 }
 
-static void send_probe(lc_t *C)
+/* One command to lockoutd on this feeder's /dev/breaker node, reconnecting once. */
+static int to_lockoutd(lc_t *C, int feeder, int cmd, const void *req, unsigned len)
 {
-    goose_frame g;
-    memset(&g, 0, sizeof g);
-    goose_mac(0x03, g.hdr.dst);
-    memcpy(g.hdr.src, C->eth.mac, 6);
-    g.hdr.appid = GOOSE_APPID_PROBE;
-    snprintf(g.gocbref, sizeof g.gocbref, "MIDAIRRelay/LLN0$GO$gcbProbe");
-    snprintf(g.datset, sizeof g.datset, "MIDAIRRelay/LLN0$PROBE");
-    snprintf(g.goid, sizeof g.goid, "PROBE");
-    g.confrev = 1;
-    goose_utc_from_ns(wall_ns(), g.t);
-    ds_probe d = { C->probe_bits };
-    ds_probe_put(&g, &d);
-    goose_retx_sent(&C->retx, &g, mt_now_ns());
-    uint8_t buf[1518];
-    int n = goose_encode(&g, buf, sizeof buf);
-    if (n > 0 && C->have_eth)
-        (void)ethio_send(&C->eth, buf, (size_t)n);
-}
-
-static void finish(lc_t *C, int feeder, bool pass, uint8_t missing, int32_t span, const char *why)
-{
-    probe_t *p = &C->pr[feeder - 1];
-    uint64_t now = mt_now_ns();
-    if (C->probe_bits & (1u << (feeder - 1))) {
-        C->probe_bits &= (uint8_t)~(1u << (feeder - 1));
-        goose_retx_change(&C->retx, now);
-        send_probe(C);
-    }
-    p->active = false;
-    midair_linecheck_msg m = { (uint8_t)feeder, pass ? 1 : 0, missing, 0, span, wall_ns() };
     midair_reply r;
     memset(&r, 0, sizeof r);
     int rc = IPC_ERR_LINK;
@@ -163,12 +130,30 @@ static void finish(lc_t *C, int feeder, bool pass, uint8_t missing, int32_t span
             C->bkr[feeder - 1] = bkr_open(feeder, MIDAIR_ROLE_LINECHECK);
         if (!C->bkr[feeder - 1])
             break;
-        rc = bkr_cmd(C->bkr[feeder - 1], BKR_CMD_LINECHECK, &m, sizeof m, &r, sizeof r);
+        rc = bkr_cmd(C->bkr[feeder - 1], cmd, req, len, &r, sizeof r);
         if (rc == IPC_ERR_LINK) {
             bkr_close(C->bkr[feeder - 1]);
             C->bkr[feeder - 1] = NULL;
         }
     }
+    return rc;
+}
+
+static int probe(lc_t *C, int feeder, bool on)
+{
+    midair_probe_msg m = { (uint8_t)feeder, on ? 1 : 0, { 0, 0 } };
+    return to_lockoutd(C, feeder, BKR_CMD_PROBE, &m, sizeof m);
+}
+
+static void finish(lc_t *C, int feeder, bool pass, uint8_t missing, int32_t span, const char *why)
+{
+    probe_t *p = &C->pr[feeder - 1];
+    uint64_t now = mt_now_ns();
+    if (p->active)
+        (void)probe(C, feeder, false);  /* lockoutd also releases it when the result arrives */
+    p->active = false;
+    midair_linecheck_msg m = { (uint8_t)feeder, pass ? 1 : 0, missing, 0, span, wall_ns() };
+    int rc = to_lockoutd(C, feeder, BKR_CMD_LINECHECK, &m, sizeof m);
     C->runs++;
     if (pass)
         C->passes++;
@@ -213,8 +198,8 @@ static void start(lc_t *C, int feeder)
         finish(C, feeder, false, 7, -1, "no far-end node configured");
         return;
     }
-    if (!C->have_eth || !C->vp) {
-        finish(C, feeder, false, 7, -1, "no network: cannot probe");
+    if (!C->vp) {
+        finish(C, feeder, false, 7, -1, "no VPRES table: cannot hear the far end");
         return;
     }
     if (breaker_closed(C, feeder, p->t0)) {
@@ -226,18 +211,20 @@ static void start(lc_t *C, int feeder)
         midair_vpres_slot c;
         p->count[i] = mt_seq_read(&sl->seq, &c, sl, sizeof c) ? c.count : 0;
     }
+    int rc = probe(C, feeder, true);
+    if (rc != 0) {
+        char why[64];
+        snprintf(why, sizeof why, "lockoutd refused the probe (%d)", rc);
+        finish(C, feeder, false, 7, -1, why);
+        return;
+    }
     p->active = true;
-    C->probe_bits |= (uint8_t)(1u << (feeder - 1));
-    goose_retx_change(&C->retx, p->t0);
-    send_probe(C);
     printf("{\"ev\":\"probe_start\",\"feeder\":%d,\"nodes\":%u}\n", feeder, n);
     fflush(stdout);
 }
 
 static void tick(lc_t *C, uint64_t now)
 {
-    if (goose_retx_due(&C->retx, now))
-        send_probe(C);
     for (unsigned k = 0; k < MIDAIR_MAX_FEEDERS; k++) {
         probe_t *p = &C->pr[k];
         if (!p->active)
@@ -302,19 +289,17 @@ int linecheck_main(int argc, char **argv)
 {
     static lc_t C;
     memset(&C, 0, sizeof C);
-    const char *conf = NULL, *ifname = NULL;
+    const char *conf = NULL;
     double duration = 0;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--selftest"))
             return selftest();
         if (!strcmp(argv[i], "--conf") && i + 1 < argc)
             conf = argv[++i];
-        else if (!strcmp(argv[i], "--if") && i + 1 < argc)
-            ifname = argv[++i];
         else if (!strcmp(argv[i], "--duration") && i + 1 < argc)
             duration = atof(argv[++i]);
         else {
-            fprintf(stderr, "usage: linecheck --conf FILE --if IFACE [--duration S] | --selftest\n");
+            fprintf(stderr, "usage: linecheck --conf FILE [--duration S] | --selftest\n");
             return 2;
         }
     }
@@ -330,11 +315,6 @@ int linecheck_main(int argc, char **argv)
             fprintf(stderr, "linecheck: %s: bad line %d\n", conf, bad_line);
         return 2;
     }
-    if (ifname && ethio_open(&C.eth, ifname) == 0)
-        C.have_eth = true;
-    else
-        fprintf(stderr, "linecheck: no network interface%s%s: every request will FAIL\n", ifname ? " " : "",
-                ifname ? ifname : "");
     C.vp = midair_shm_map("vpres", sizeof(midair_vpres_table), 1);
     C.bk = midair_shm_map("bkr", sizeof(midair_bkr_table), 1);
     if (!C.vp)
@@ -344,7 +324,6 @@ int linecheck_main(int argc, char **argv)
         fprintf(stderr, "linecheck: cannot register: %s\n", strerror(errno));
         return 1;
     }
-    goose_retx_init(&C.retx, 1000, mt_now_ns());
     signal(SIGINT, on_sig);
     signal(SIGTERM, on_sig);
     signal(SIGPIPE, SIG_IGN);

@@ -49,6 +49,8 @@ typedef struct {
     ethio eth;
     int have_eth;
     goose_retx retx;
+    goose_retx probe_retx;
+    uint8_t probe_bits;
     midair_bkr_table *bk;
     int lc_coid;
     uint64_t lc_next_ns;
@@ -114,6 +116,43 @@ static void send_goose(lockoutd_t *L)
         L->goose_sent++;
 }
 
+/* PROBE dataset: the probe-energise request bits, retransmitted like TRIP. */
+static void send_probe(lockoutd_t *L)
+{
+    goose_frame g;
+    memset(&g, 0, sizeof g);
+    goose_mac(0x03, g.hdr.dst);
+    memcpy(g.hdr.src, L->eth.mac, 6);
+    g.hdr.appid = GOOSE_APPID_PROBE;
+    snprintf(g.gocbref, sizeof g.gocbref, "MIDAIRRelay/LLN0$GO$gcbProbe");
+    snprintf(g.datset, sizeof g.datset, "MIDAIRRelay/LLN0$PROBE");
+    snprintf(g.goid, sizeof g.goid, "PROBE");
+    g.confrev = 1;
+    goose_utc_from_ns(wall_ns(), g.t);
+    ds_probe d = { L->probe_bits };
+    ds_probe_put(&g, &d);
+    goose_retx_sent(&L->probe_retx, &g, mt_now_ns());
+    uint8_t buf[1518];
+    int n = goose_encode(&g, buf, sizeof buf);
+    if (n > 0 && L->have_eth && ethio_send(&L->eth, buf, (size_t)n) == 0)
+        L->goose_sent++;
+}
+
+static void update_probe(lockoutd_t *L, uint64_t now)
+{
+    uint8_t bits = lk_probe_bits(&L->core, now);
+    if (bits != L->probe_bits) {
+        for (unsigned k = 0; k < L->core.n_feeders; k++)
+            if ((bits ^ L->probe_bits) & (1u << k))
+                logj(bits & (1u << k) ? "probe_on" : "probe_off", (int)k + 1, "\"bits\":%u", bits);
+        L->probe_bits = bits;
+        goose_retx_change(&L->probe_retx, now);
+        send_probe(L);
+    } else if (goose_retx_due(&L->probe_retx, now)) {
+        send_probe(L);
+    }
+}
+
 static void set_gpio(lockoutd_t *L)
 {
     for (unsigned k = 1; k <= L->core.n_feeders; k++)
@@ -153,6 +192,8 @@ static void apply(lockoutd_t *L, unsigned act, int feeder)
         send_goose(L);
         set_gpio(L);
     }
+    if (act & LK_ACT_PROBE)
+        update_probe(L, mt_now_ns());
     if (act & LK_ACT_LINECHECK)
         ask_linecheck(L, feeder);
     if (act & LK_ACT_ALARM) {
@@ -292,6 +333,22 @@ static int handle(lockoutd_t *L, conn_t *c, int path_feeder, int code, const uin
         }
         break;
     }
+    case BKR_CMD_PROBE: {
+        midair_probe_msg m;
+        if (len < sizeof m)
+            return MIDAIR_REFUSE_BAD;
+        memcpy(&m, body, sizeof m);
+        if (c->role != MIDAIR_ROLE_LINECHECK)
+            rc = MIDAIR_REFUSE_ROLE;
+        else if (m.feeder != path_feeder)
+            rc = MIDAIR_REFUSE_FEEDER;
+        else {
+            rc = lk_probe(&L->core, m.feeder, m.on != 0, now, &act);
+            apply(L, act, m.feeder);
+            logj(rc == 0 ? "probe" : "probe_refused", m.feeder, "\"on\":%u,\"result\":%d", m.on, rc);
+        }
+        break;
+    }
     case BKR_CMD_STATUS: {
         midair_bkr_status st;
         lk_status(&L->core, path_feeder, now, &st);
@@ -322,6 +379,7 @@ static void tick(lockoutd_t *L)
         midair_gpio_tick((int)k, L->core.f[k - 1].p.state != BKR_ST_CLOSED_OK, now);
     if (goose_retx_due(&L->retx, now))
         send_goose(L);
+    update_probe(L, now);
     if (L->bk && L->bk->magic == MIDAIR_TABLE_MAGIC)
         for (unsigned k = 0; k < L->core.n_feeders; k++) {
             __typeof__(L->bk->b[0]) b;
@@ -518,6 +576,7 @@ int lockoutd_main(int argc, char **argv)
     else if (ifname)
         fprintf(stderr, "lockoutd: cannot open %s for GOOSE: %s\n", ifname, strerror(errno));
     goose_retx_init(&L.retx, 1000, mt_now_ns());
+    goose_retx_init(&L.probe_retx, 1000, mt_now_ns());
     send_goose(&L);
     set_gpio(&L);
     L.bk = midair_shm_map("bkr", sizeof(midair_bkr_table), 1);
