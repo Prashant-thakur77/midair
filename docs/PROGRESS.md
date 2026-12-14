@@ -54,9 +54,9 @@ Order follows the build order. Sections 16 and 18 come last.
 ## 8. lockoutd and /dev/breaker
 - [x] 8.1 Lock state machine, close rules and refusal codes (OS-free, tested)
 - [x] 8.2 Lock file: two alternating copies, generation + CRC32, fsync before ack, boot recovery ("unknown is locked")
-- [ ] 8.3 `/dev/breaker/F1..F8` resource manager with `secpol_resmgr_attach`, `_NTO_CHF_DISCONNECT`, devctl codes; host transport
-- [ ] 8.4 BLIND on disconnect, fire-season action, GOOSE TRIP publisher with retransmission, GPIO hardwired trip
-- [ ] 8.5 End-to-end host test: feederd trips, lockoutd persists, kill feederd -> BLIND, refusals
+- [x] 8.3 `/dev/breaker/F1..F8` resource manager with `secpol_resmgr_attach`, `_NTO_CHF_DISCONNECT`, devctl codes; host transport
+- [x] 8.4 BLIND on disconnect, fire-season action, GOOSE TRIP publisher with retransmission, GPIO hardwired trip
+- [x] 8.5 End-to-end host test: feederd trips, lockoutd persists, kill feederd -> BLIND, refusals
 
 ## 9. Firmware
 - [ ] 9.1 ARM toolchain on the host; shared codec builds for Cortex-M7 and Cortex-M0+

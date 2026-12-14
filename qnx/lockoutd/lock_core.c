@@ -107,10 +107,10 @@ static int close_allowed(const lk_core *c, int feeder, uint64_t now)
         return MIDAIR_REFUSE_BLIND;
     if (f->n_tok < 2)
         return MIDAIR_REFUSE_TOKENS;
+    if (!c->breaker_healthy[feeder - 1])
+        return MIDAIR_REFUSE_BREAKER;   /* before the line check: no probe through an IED we cannot hear */
     if (!f->lc_pass || now - f->lc_t_ns > LK_LINECHECK_WINDOW_NS)
         return MIDAIR_REFUSE_LINECHECK;
-    if (!c->breaker_healthy[feeder - 1])
-        return MIDAIR_REFUSE_BREAKER;
     return 0;
 }
 

@@ -24,4 +24,28 @@ struct _io_connect {
     uint16_t extra_len;
     char path[1];
 };
+
+/* resource-manager I/O messages (unverified layout) */
+struct _io_devctl {
+    uint16_t type;
+    uint16_t combine_len;
+    int32_t dcmd;
+    uint32_t nbytes;
+    int32_t zero;
+};
+struct _io_devctl_reply {
+    uint32_t zero;
+    int32_t ret_val;
+    uint32_t nbytes;
+    int32_t zero2;
+};
+typedef union {
+    struct _io_devctl i;
+    struct _io_devctl_reply o;
+} io_devctl_t;
+#define _DEVCTL_DATA(msg) ((void *)(sizeof(msg) + (char *)(&(msg))))
+typedef union { struct _io_connect connect; } io_open_t;
+typedef union { struct { uint16_t type; uint16_t combine_len; uint32_t nbytes; uint32_t xtype; uint32_t zero; } i; } io_read_t;
+typedef union { struct { uint16_t type; uint16_t combine_len; uint32_t nbytes; uint32_t xtype; uint32_t zero; } i; } io_write_t;
+typedef struct { uint16_t type; uint16_t subtype; int8_t code; uint8_t zero[3]; int32_t value; int32_t scoid; } io_pulse_t;
 #endif

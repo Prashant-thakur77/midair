@@ -57,8 +57,6 @@ typedef struct {
     uint64_t frames[MIDAIR_MAX_FEEDERS], lost[MIDAIR_MAX_FEEDERS], rejected, other, goose;
     int coid[MIDAIR_MAX_FEEDERS];
     uint64_t next_connect_ns[MIDAIR_MAX_FEEDERS];
-    int lock_coid;
-    uint64_t lock_next_ns;
     midair_vpres_table *vp;
     midair_bkr_table *bk;
     unsigned n_feeders;
@@ -181,10 +179,8 @@ static void on_goose(sd_t *sd, const uint8_t *f, size_t len)
         ds_bkr b;
         if (ds_bkr_get(&g, &b) != GOOSE_OK)
             return;
-        bool changed = false;
         for (unsigned k = 0; k < sd->n_feeders; k++) {
             uint8_t closed = (uint8_t)((b.closed >> k) & 1u);
-            changed |= !sd->bk->b[k].valid || sd->bk->b[k].closed != closed;
             mt_seq_begin(&sd->bk->b[k].seq);
             sd->bk->b[k].closed = closed;
             sd->bk->b[k].healthy = b.healthy;
@@ -192,16 +188,6 @@ static void on_goose(sd_t *sd, const uint8_t *f, size_t len)
             sd->bk->b[k].stnum = g.stnum;
             sd->bk->b[k].rx_ns = now;
             mt_seq_end(&sd->bk->b[k].seq);
-        }
-        if (changed) {
-            if (sd->lock_coid < 0 && now >= sd->lock_next_ns) {
-                sd->lock_coid = ipc_connect("lockoutd-events");
-                sd->lock_next_ns = now + 100000000ull;
-            }
-            if (sd->lock_coid >= 0 && ipc_pulse(sd->lock_coid, MIDAIR_PULSE_BKR, 0) != 0 && errno != EAGAIN) {
-                ipc_close(sd->lock_coid);
-                sd->lock_coid = -1;
-            }
         }
     }
 }
@@ -304,10 +290,8 @@ static int selftest(void)
     sd.ring[0] = &r;
     sd.vp = &vp;
     sd.bk = &bk;
-    sd.lock_coid = -1;
     sd.coid[0] = sd.coid[1] = -1;
     sd.next_connect_ns[0] = sd.next_connect_ns[1] = UINT64_MAX;
-    sd.lock_next_ns = UINT64_MAX;
     sv_frame fr;
     memset(&fr, 0, sizeof fr);
     sv_feeder_mac(2, fr.hdr.dst);
@@ -363,7 +347,6 @@ int samplerd_main(int argc, char **argv)
     static sd_t sd;
     memset(&sd, 0, sizeof sd);
     sd.n_feeders = n_feeders;
-    sd.lock_coid = -1;
     for (unsigned k = 0; k < n_feeders; k++) {
         char nm[32];
         snprintf(nm, sizeof nm, "ring_F%u", k + 1);

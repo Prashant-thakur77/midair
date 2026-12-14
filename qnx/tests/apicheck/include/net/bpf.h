@@ -40,4 +40,5 @@ struct bpf_hdr {
 #define BIOCSETIF _IOW('B', 108, struct ifreq)
 #define BIOCSRTIMEOUT _IOW('B', 109, struct timeval)
 #define BIOCIMMEDIATE _IOW('B', 112, unsigned)
+#define BIOCSHDRCMPLT _IOW('B', 117, unsigned)
 #endif

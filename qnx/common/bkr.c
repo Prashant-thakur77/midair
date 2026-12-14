@@ -7,6 +7,20 @@
 
 #include "ipc.h"
 
+uint32_t midair_pin_hash(uint32_t crew_id, const char *pin)
+{
+    uint32_t h = 2166136261u;
+    for (int i = 0; i < 4; i++) {
+        h ^= (crew_id >> (8 * i)) & 0xffu;
+        h *= 16777619u;
+    }
+    for (const char *p = pin; p && *p; p++) {
+        h ^= (uint8_t)*p;
+        h *= 16777619u;
+    }
+    return h;
+}
+
 #if defined(__QNX__)
 #include <devctl.h>
 #include <fcntl.h>

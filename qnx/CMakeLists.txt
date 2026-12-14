@@ -1,7 +1,8 @@
 # MIDAIR target code. Everything under common/ and detect/ is OS-free and also
 # built on the host; daemons pick a QNX or POSIX transport at compile time.
 add_library(midair_common STATIC
-  common/ber.c common/sv.c common/goose.c common/crc32.c common/ipc.c common/shm.c common/rt.c common/bkr.c)
+  common/ber.c common/sv.c common/goose.c common/crc32.c common/ipc.c common/shm.c common/rt.c common/bkr.c
+  common/ethio.c common/gpio.c)
 target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
 
 # Detection library: one set of object files for feederd (static), the host
@@ -42,3 +43,12 @@ midair_daemon(feederd feederd/feederd.c)
 add_library(midair_lockcore STATIC lockoutd/lock_core.c lockoutd/lockfile.c)
 target_include_directories(midair_lockcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lockoutd)
 target_link_libraries(midair_lockcore PUBLIC midair_common)
+midair_daemon(lockoutd lockoutd/lockoutd.c)
+target_link_libraries(lockoutd_lib PUBLIC midair_lockcore)
+if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
+  target_link_libraries(lockoutd_lib PUBLIC secpol)
+endif()
+
+# Shell client for lockoutd (crew close, line-check result, status).
+add_executable(bkrctl tools/bkrctl.c)
+target_link_libraries(bkrctl PRIVATE midair_common)

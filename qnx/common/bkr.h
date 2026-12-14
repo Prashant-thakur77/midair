@@ -55,6 +55,11 @@ typedef struct {
     uint8_t reserved[2];
 } midair_hello_msg;
 
+/* PIN hash kept in the crew file and sent in a close request: FNV-1a over the
+ * crew id (4 bytes, little endian) then the PIN digits. Not a password store:
+ * the HMI and lockoutd are on the same box; it keeps PINs out of logs. */
+uint32_t midair_pin_hash(uint32_t crew_id, const char *pin);
+
 typedef struct bkr_conn bkr_conn;
 
 /* Open a connection for one feeder in a role. NULL if lockoutd is not there. */

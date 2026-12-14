@@ -6,6 +6,7 @@
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/uio.h>
+#include <string.h>
 #include <time.h>
 
 typedef long rcvid_t;
@@ -94,6 +95,10 @@ typedef struct iovec iov_t;
 long MsgSendv(int coid, const iov_t *siov, size_t sparts, const iov_t *riov, size_t rparts);
 int MsgReplyv(rcvid_t rcvid, long status, const iov_t *riov, size_t rparts);
 #define _NTO_TIMEOUT_RECEIVE (1 << 2)
+#define SIGEV_PULSE 4
+#define SIGEV_PULSE_INIT(e, c, p, cd, v) \
+    (memset((e), 0, sizeof *(e)), (e)->sigev_notify = SIGEV_PULSE, (e)->sigev_signo = (c), \
+     (e)->sigev_value.sival_int = (int)(v), (void)(p), (void)(cd))
 int TimerTimeout(clockid_t id, int flags, const struct sigevent *notify, const uint64_t *ntime, uint64_t *otime);
 
 #endif

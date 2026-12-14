@@ -163,11 +163,22 @@ static void test_core(void)
     CHECK(lk_linecheck(&c, &m, t, t, &a) == MIDAIR_REFUSE_STATE);
     lk_feederd_connected(&c, 1, t, &a);
 
-    /* breaker IED unhealthy: refused even after a passing line check */
+    /* breaker IED unhealthy before the close: refused, and no line check is asked for */
     t += S;
     lk_breaker_health(&c, 1, false);
+    a = 0;
+    lk_close_request(&c, 1, 11, 1111, t, t, &a);
+    CHECK(lk_close_request(&c, 1, 22, 2222, t, t, &a) == MIDAIR_REFUSE_BREAKER);
+    CHECK(!(a & LK_ACT_LINECHECK));
+    lk_status(&c, 1, t, &st);
+    CHECK(st.state == BKR_ST_LOCKED);
+    lk_breaker_health(&c, 1, true);
+
+    /* breaker IED goes unhealthy while the line check runs: refused even after it passes */
+    t += S;
     lk_close_request(&c, 1, 11, 1111, t, t, &a);
     lk_close_request(&c, 1, 22, 2222, t, t, &a);
+    lk_breaker_health(&c, 1, false);
     m = lc(1, 1, 0);
     CHECK(lk_linecheck(&c, &m, t + S, t, &a) == MIDAIR_REFUSE_BREAKER);
     lk_status(&c, 1, t, &st);
