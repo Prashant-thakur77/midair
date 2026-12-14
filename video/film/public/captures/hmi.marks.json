@@ -1,0 +1,108 @@
+{
+ "source": "host build of every MIDAIR process, simulated feeder (dev scenarios), headless browser",
+ "length_s": 55.35,
+ "marks": [
+  {
+   "t": 0.005,
+   "mark": "network"
+  },
+  {
+   "t": 9.524,
+   "mark": "play"
+  },
+  {
+   "t": 16.561,
+   "mark": "fall"
+  },
+  {
+   "t": 19.748,
+   "mark": "fall_slow"
+  },
+  {
+   "t": 27.289,
+   "mark": "phasors"
+  },
+  {
+   "t": 32.33,
+   "mark": "events"
+  },
+  {
+   "t": 37.359,
+   "mark": "lockout"
+  },
+  {
+   "t": 42.082,
+   "mark": "crew1"
+  },
+  {
+   "t": 46.295,
+   "mark": "crew2"
+  },
+  {
+   "t": 54.799,
+   "mark": "refused"
+  },
+  {
+   "t": 54.799,
+   "mark": "end"
+  }
+ ],
+ "svpub": [
+  {
+   "ev": "trip_rx",
+   "feeder": 1,
+   "sample": 2496,
+   "t_s": 0.624,
+   "wall_ns": 624068832,
+   "ms_after_break": 19.7,
+   "stnum": 5
+  },
+  {
+   "ev": "breaker_open",
+   "feeder": 1,
+   "sample": 2736,
+   "t_s": 0.684,
+   "wall_ns": 684056260,
+   "ms_after_break": 79.7
+  },
+  {
+   "ev": "trip_rx",
+   "feeder": 2,
+   "sample": 5048,
+   "t_s": 1.262,
+   "wall_ns": 1262063768,
+   "stnum": 6
+  },
+  {
+   "ev": "breaker_open",
+   "feeder": 2,
+   "sample": 5288,
+   "t_s": 1.322,
+   "wall_ns": 1322060945
+  }
+ ],
+ "lock_after": {
+  "state": "locked",
+  "blind": false,
+  "breaker_closed": false,
+  "breaker_healthy": true,
+  "tokens": 0,
+  "linecheck_pass": false,
+  "cause": 102,
+  "phases": 1,
+  "fire_season": false,
+  "span_hint": 0,
+  "evidence_id": 1,
+  "since_ms": 1797289424245,
+  "blind_ms_total": 0,
+  "trips": 1,
+  "closes": 1
+ },
+ "fall": {
+  "decision_ms": 17.0,
+  "open_after_trip_ms": 74.742,
+  "height_m": 8.46,
+  "cause": "break_farend"
+ },
+ "lockout_text": "Lockout\nF1: the lock lives in lockoutd and survives a crash, a reboot and a power cut\nLocked out\nWHY IT IS LOCKED\nLocked out\nthe line check found a phase missing at the far end \nA\nfor 8 s \u00b7 evidence #1 \u00b7 1 trip, 1 close recorded\ncrew ticket for the phone\nA CLOSE HAPPENS ONLY WHEN ALL OF THESE HOLD\n\u2713\nthe feeder is tripped or locked\n\u2717\ntwo different crew members confirmed within 60 s\n0 of 2\n\u2717\nthe line check passed in the last 10 s (the far end sees every phase)\n\u2713\nthe feeder's relay is not blind\n\u2713\nthe feeder's relay process is running\n\u2713\nthe breaker IED is answering and healthy\n0\ncrew confirmations\n0ms\nblind time, total\noff\nfire-season mode\nTWO-PERSON RELEASE\n\nEach crew member enters their own number and PIN. lockoutd then runs the line check and closes only if it passes.\n\nCREW MEMBER 1\nConfirm close of F1\nCREW MEMBER 2\nConfirm close of F1\nANSWERS FROM LOCKOUTD\nlinecheck\ncrew 22\n04:33:44\nTwo crew agree. The line check is running now: the feeder closes only if the far end sees every phase.\ntokens\ncrew 11\n04:33:39\nRecorded. A second, different crew member must confirm within 60 seconds."
+}

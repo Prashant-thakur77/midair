@@ -1,0 +1,17 @@
+# Generated media: rebuilt by the commands in video/README.md
+film/node_modules/
+film/out/
+film/public/captures/*.mp4
+film/public/captions/
+narration/
+audio/music/
+audio/sfx/
+audio/sfx_track.wav
+audio/sfx_cues.json
+refs/
+out/
+*.mp4
+*.wav
+fonts/
+qa/
+research.md

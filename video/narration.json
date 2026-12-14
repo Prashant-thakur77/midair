@@ -1,0 +1,212 @@
+[
+ {
+  "scene": "S1",
+  "id": "s1a",
+  "voice": "A",
+  "caption": "When a power line snaps, the loose end takes a little over a second to hit the ground.",
+  "spoken": "When a power line snaps, the loose end takes a little over a second to hit the ground."
+ },
+ {
+  "scene": "S1b",
+  "id": "s1b",
+  "voice": "A",
+  "caption": "MIDAIR switches the line off before it lands.",
+  "spoken": "mid-air switches the line off before it lands."
+ },
+ {
+  "scene": "S2",
+  "id": "s2a",
+  "voice": "B",
+  "caption": "A wire on dry ground can draw so little current that ordinary protection never notices.",
+  "spoken": "A wire on dry ground can draw so little current that ordinary protection never notices."
+ },
+ {
+  "scene": "S2",
+  "id": "s2b",
+  "voice": "B",
+  "caption": "On feeders we never tuned on, plain overcurrent made none of 481 falling wires dead before landing.",
+  "spoken": "On feeders we never tuned on, plain overcurrent made none of 481 falling wires dead before landing."
+ },
+ {
+  "scene": "S3",
+  "id": "s3a",
+  "voice": "A",
+  "caption": "And switching a broken line back on starts fires. In Lahaina, the official report found that broken lines, switched back on, threw the sparks.",
+  "spoken": "And switching a broken line back on starts fires. In Lahaina, the official report found that broken lines, switched back on, threw the sparks."
+ },
+ {
+  "scene": "S4",
+  "id": "s4a",
+  "voice": "B",
+  "caption": "So the wire has to be dead before it lands, and stay dead until the line proves it's whole.",
+  "spoken": "So the wire has to be dead before it lands, and stay dead until the line proves it's whole."
+ },
+ {
+  "scene": "S5",
+  "id": "s5a",
+  "voice": "A",
+  "caption": "Here's MIDAIR's control room, on a simulated feeder. It reads four thousand samples a second from the substation, and listens to nodes at the far end of the line.",
+  "spoken": "Here's mid-air's control room, on a simulated feeder. It reads four thousand samples a second from the substation, and listens to nodes at the far end of the line."
+ },
+ {
+  "scene": "S5",
+  "id": "s5b",
+  "voice": "B",
+  "caption": "The wire breaks. Phase A goes missing at the far end. The relay trips, and the breaker opens.",
+  "spoken": "The wire breaks. Phase A goes missing at the far end. The relay trips, and the breaker opens."
+ },
+ {
+  "scene": "S6b",
+  "id": "s6a",
+  "voice": "B",
+  "caption": "The line was dead more than a second before the wire hit the ground.",
+  "spoken": "The line was dead more than a second before the wire hit the ground."
+ },
+ {
+  "scene": "S7",
+  "id": "s7a",
+  "voice": "A",
+  "caption": "Now the crew wants the power back. Two people confirm.",
+  "spoken": "Now the crew wants the power back. Two people confirm."
+ },
+ {
+  "scene": "S7",
+  "id": "s7b",
+  "voice": "B",
+  "caption": "Refused. The line check finds phase A still missing, and names it.",
+  "spoken": "Refused. The line check finds phase A still missing, and names it."
+ },
+ {
+  "scene": "S8",
+  "id": "s8a",
+  "voice": "A",
+  "caption": "Pull the power, and the lock is still there: 50 times out of 50.",
+  "spoken": "Pull the power, and the lock is still there: 50 times out of 50."
+ },
+ {
+  "scene": "S9",
+  "id": "s9a",
+  "voice": "B",
+  "caption": "Under the hood, it's QNX 8.0: every job is its own process, with a fixed priority.",
+  "spoken": "Under the hood, it's Q N X eight point oh: every job is its own process, with a fixed priority."
+ },
+ {
+  "scene": "S9",
+  "id": "s9b",
+  "voice": "A",
+  "caption": "samplerd takes in the samples. A feederd per feeder decides. lockoutd, at the highest priority, owns the breaker and the lock.",
+  "spoken": "sampler D takes in the samples. A feeder D per feeder decides. lockout D, at the highest priority, owns the breaker and the lock."
+ },
+ {
+  "scene": "S9",
+  "id": "s9c",
+  "voice": "B",
+  "caption": "The breaker is a QNX resource manager under a security policy: the crew screen can only ask.",
+  "spoken": "The breaker is a Q N X resource manager under a security policy: the crew screen can only ask."
+ },
+ {
+  "scene": "S9",
+  "id": "s9d",
+  "voice": "A",
+  "caption": "If a feederd dies, the kernel tells lockoutd at once, and the launch manager starts it again.",
+  "spoken": "If a feeder D dies, the kernel tells lockout D at once, and the launch manager starts it again."
+ },
+ {
+  "scene": "S10",
+  "id": "s10a",
+  "voice": "B",
+  "caption": "So we crashed it on purpose, 50 times per fault, just before the wire breaks.",
+  "spoken": "So we crashed it on purpose, 50 times per fault, just before the wire breaks."
+ },
+ {
+  "scene": "S10",
+  "id": "s10b",
+  "voice": "A",
+  "caption": "Kill the crew screen's server, and the isolated build still gets the line dead in time, every time.",
+  "spoken": "Kill the crew screen's server, and the isolated build still gets the line dead in time, every time."
+ },
+ {
+  "scene": "S10b",
+  "id": "s10c",
+  "voice": "B",
+  "caption": "With everything in one process: 9 times out of 50.",
+  "spoken": "With everything in one process: 9 times out of 50."
+ },
+ {
+  "scene": "S11",
+  "id": "s11a",
+  "voice": "A",
+  "caption": "On two feeder models we never tuned on, 312 of 481 breaks were dead in the air. The best baseline we built: 124.",
+  "spoken": "On two feeder models we never tuned on, 312 of 481 breaks were dead in the air. The best baseline we built: 124."
+ },
+ {
+  "scene": "S11",
+  "id": "s11b",
+  "voice": "B",
+  "caption": "That's every break with a far-end node beyond it. The other 169, we publish as misses.",
+  "spoken": "That's every break with a far-end node beyond it. The other 169, we publish as misses."
+ },
+ {
+  "scene": "S12",
+  "id": "s12a",
+  "voice": "A",
+  "caption": "Then we built an attacker. The storm-maker uses AI to invent grid events that fool the relay.",
+  "spoken": "Then we built an attacker. The storm maker uses A I to invent grid events that fool the relay."
+ },
+ {
+  "scene": "S12",
+  "id": "s12b",
+  "voice": "B",
+  "caption": "It found 14. We fixed 7, published the rest, and kept every case as a test. The AI never touches the trip path.",
+  "spoken": "It found 14. We fixed 7, published the rest, and kept every case as a test. The A I never touches the trip path."
+ },
+ {
+  "scene": "S13",
+  "id": "s13a",
+  "voice": "A",
+  "caption": "What makes it different?",
+  "spoken": "What makes it different?"
+ },
+ {
+  "scene": "S13",
+  "id": "s13b",
+  "voice": "B",
+  "caption": "A crash in the screen can't stop the trip.",
+  "spoken": "A crash in the screen can't stop the trip."
+ },
+ {
+  "scene": "S13",
+  "id": "s13c",
+  "voice": "A",
+  "caption": "The lock survives a power cut.",
+  "spoken": "The lock survives a power cut."
+ },
+ {
+  "scene": "S13",
+  "id": "s13d",
+  "voice": "B",
+  "caption": "An attacker hunts for its blind spots.",
+  "spoken": "An attacker hunts for its blind spots."
+ },
+ {
+  "scene": "S13",
+  "id": "s13e",
+  "voice": "A",
+  "caption": "And every number comes from a script.",
+  "spoken": "And every number comes from a script."
+ },
+ {
+  "scene": "S14",
+  "id": "s14a",
+  "voice": "B",
+  "caption": "The clock runs again.",
+  "spoken": "The clock runs again."
+ },
+ {
+  "scene": "S14",
+  "id": "s14b",
+  "voice": "A",
+  "caption": "It lands on a line that's already dead. MIDAIR, on QNX 8.0.",
+  "spoken": "It lands on a line that's already dead. mid-air, on Q N X eight point oh."
+ }
+]

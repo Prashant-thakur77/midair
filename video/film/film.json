@@ -1,0 +1,748 @@
+{
+ "title": "MIDAIR",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "theme": {
+  "bg": "#0b1220",
+  "surface": "#101826",
+  "fg": "#e8eef4",
+  "muted": "#8a9bb2",
+  "accent": "#2dd4bf",
+  "accent2": "#38bdf8",
+  "good": "#2dd4bf",
+  "bad": "#ef4444",
+  "display": "Inter",
+  "mono": "JetBrainsMono"
+ },
+ "scenes": [
+  {
+   "id": "S1",
+   "type": "world",
+   "duration": 5.6,
+   "clock": [
+    [
+     0,
+     -1200
+    ],
+    [
+     1.6,
+     0
+    ],
+    [
+     3.4,
+     40
+    ]
+   ],
+   "showClock": true,
+   "cam": {
+    "from": [
+     0,
+     4.0,
+     25
+    ],
+    "to": [
+     -2.5,
+     5.4,
+     15.5
+    ],
+    "look": [
+     0,
+     5.6,
+     0
+    ],
+    "lookTo": [
+     -4,
+     7.2,
+     0
+    ]
+   },
+   "note": "built scene · times from the recorded run",
+   "transition": {
+    "type": "blur",
+    "dur": 0.5
+   },
+   "min": 5.6
+  },
+  {
+   "id": "S1b",
+   "type": "screen",
+   "duration": 3.6,
+   "src": "captures/hmi.mp4",
+   "trimBefore": 17.0,
+   "chrome": false,
+   "min": 3.4,
+   "zooms": [
+    {
+     "at": 0.0,
+     "dur": 3.0,
+     "box": {
+      "x": 370,
+      "y": 160,
+      "w": 1510,
+      "h": 150
+     },
+     "scale": 1.25
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "host build · simulated feeder · the real HMI",
+     "at": 0.2,
+     "dur": 3.1,
+     "x": 1180,
+     "y": 40,
+     "tone": "plain"
+    }
+   ],
+   "transition": {
+    "type": "blur",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "S2",
+   "type": "world",
+   "duration": 12.133,
+   "clock": [
+    [
+     0,
+     40
+    ]
+   ],
+   "frozen": true,
+   "showClock": true,
+   "cam": {
+    "from": [
+     -9,
+     3.2,
+     9
+    ],
+    "to": [
+     -7.5,
+     4.6,
+     7
+    ],
+    "look": [
+     -5.5,
+     6.8,
+     0.8
+    ],
+    "lookTo": [
+     -5.5,
+     7.4,
+     0.8
+    ]
+   },
+   "lines": [
+    {
+     "text": "Plain overcurrent: {heldout.both.base_51.air} of {heldout.both.breaks} falling wires dead before landing.",
+     "at": 5.6,
+     "small": true
+    },
+    {
+     "text": "Held-out feeders IEEE 34 and IEEE 123, simulated. Our own baseline.",
+     "at": 6.0,
+     "small": true
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S3",
+   "type": "world",
+   "duration": 10.2,
+   "clock": [
+    [
+     0,
+     40
+    ]
+   ],
+   "frozen": true,
+   "cam": {
+    "from": [
+     6,
+     2.2,
+     14
+    ],
+    "to": [
+     3,
+     2.8,
+     12
+    ],
+    "look": [
+     -3,
+     4,
+     0
+    ],
+    "lookTo": [
+     -4,
+     4.6,
+     0
+    ]
+   },
+   "card": {
+    "quote": "the re-energization of broken power lines caused sparks that ignited unmaintained vegetation",
+    "source": "Lahaina, 8 Aug 2023 · origin and cause report, County of Maui, released 2 Oct 2024",
+    "at": 3.2
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S4",
+   "type": "world",
+   "duration": 6.3,
+   "clock": [
+    [
+     0,
+     40
+    ]
+   ],
+   "frozen": true,
+   "showClock": true,
+   "cam": {
+    "from": [
+     -4,
+     6,
+     12
+    ],
+    "to": [
+     -5.2,
+     7.2,
+     5.5
+    ],
+    "look": [
+     -5.5,
+     7.4,
+     0.8
+    ]
+   },
+   "lines": [
+    {
+     "text": "Dead before it lands.",
+     "at": 0.4
+    },
+    {
+     "text": "Dead until the line proves it's whole.",
+     "at": 2.7,
+     "accent": true
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "S5",
+   "type": "screen",
+   "duration": 16.633,
+   "src": "captures/hmi.mp4",
+   "trimBefore": 0,
+   "chrome": false,
+   "zooms": [
+    {
+     "at": 6.2,
+     "dur": 3.0,
+     "box": {
+      "x": 1137,
+      "y": 320,
+      "w": 360,
+      "h": 170
+     },
+     "scale": 1.7
+    },
+    {
+     "at": 10.5,
+     "dur": 3.4,
+     "box": {
+      "x": 370,
+      "y": 205,
+      "w": 1510,
+      "h": 290
+     },
+     "scale": 1.25
+    }
+   ],
+   "callouts": [
+    {
+     "at": 10.8,
+     "dur": 3.4,
+     "text": "feederd decides · lockoutd trips",
+     "x": 1280,
+     "y": 120
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "host build · simulated feeder · the real HMI",
+     "at": 0.3,
+     "dur": 16.3,
+     "x": 1180,
+     "y": 40,
+     "tone": "plain"
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S6",
+   "type": "world",
+   "duration": 3.6,
+   "clock": [
+    [
+     0,
+     40
+    ],
+    [
+     1.0,
+     84
+    ],
+    [
+     2.6,
+     500
+    ]
+   ],
+   "frozen": false,
+   "showClock": true,
+   "cam": {
+    "from": [
+     0.5,
+     5.8,
+     18
+    ],
+    "to": [
+     -0.5,
+     5.4,
+     15.5
+    ],
+    "look": [
+     -1.5,
+     6.4,
+     0
+    ],
+    "lookTo": [
+     -2.5,
+     6.4,
+     0
+    ]
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S6b",
+   "type": "screen",
+   "duration": 4.1,
+   "src": "captures/hmi.mp4",
+   "trimBefore": 17.6,
+   "chrome": false,
+   "zooms": [
+    {
+     "at": 0.3,
+     "dur": 2.2,
+     "box": {
+      "x": 370,
+      "y": 160,
+      "w": 1510,
+      "h": 140
+     },
+     "scale": 1.2
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "host build · simulated feeder · the real HMI · replay 4× slower",
+     "at": 0.3,
+     "dur": 7,
+     "x": 1060,
+     "y": 40,
+     "tone": "plain"
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S7",
+   "type": "screen",
+   "duration": 9.433,
+   "src": "captures/hmi.mp4",
+   "trimBefore": 37.4,
+   "playbackRate": 2.0,
+   "chrome": false,
+   "zooms": [
+    {
+     "at": 0.7,
+     "dur": 2.6,
+     "box": {
+      "x": 1140,
+      "y": 360,
+      "w": 730,
+      "h": 440
+     },
+     "scale": 1.45
+    },
+    {
+     "at": 4.3,
+     "dur": 4.2,
+     "box": {
+      "x": 370,
+      "y": 215,
+      "w": 742,
+      "h": 270
+     },
+     "scale": 1.7
+    }
+   ],
+   "callouts": [
+    {
+     "at": 4.6,
+     "dur": 3.8,
+     "text": "lockoutd refuses: the line check failed",
+     "x": 740,
+     "y": 520
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "host build · simulated feeder · the real HMI · sped up 2×",
+     "at": 0.3,
+     "dur": 9.2,
+     "x": 1120,
+     "y": 40,
+     "tone": "plain"
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S8",
+   "type": "units",
+   "duration": 4.633,
+   "grids": [
+    {
+     "label": "Power pulled while the feeder was locked",
+     "sub": "host build: every process killed at once, then all restarted from nothing",
+     "cols": 25,
+     "size": 34,
+     "at": 0.6,
+     "fill": 1.6,
+     "totalKey": "faults.power_cut.isolated.lock_held",
+     "segments": [
+      {
+       "key": "faults.power_cut.isolated.lock_held",
+       "color": "#2dd4bf",
+       "label": "{n} lock held"
+      },
+      {
+       "rest": "x",
+       "color": "#ef4444",
+       "label": "{n} lock lost"
+      }
+     ]
+    }
+   ],
+   "footnote": "evidence/faults/RESULTS.md · produced by host/eval/faults.py",
+   "transition": {
+    "type": "slide",
+    "dur": 0.5,
+    "dir": "from-right"
+   }
+  },
+  {
+   "id": "S9",
+   "type": "processes",
+   "duration": 28.033,
+   "title": "Under the hood · QNX 8.0",
+   "cues": {
+    "samplerd": 6.8,
+    "feederd": 8.9,
+    "lockoutd": 11.1,
+    "edged": 0.6,
+    "linecheck": 1.2,
+    "recorder": 1.8,
+    "crewd": 2.4,
+    "labeller": 3.0
+   },
+   "packets": [
+    12.6,
+    21.6
+   ],
+   "policyAt": 15.2,
+   "transition": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "S10",
+   "type": "processes",
+   "duration": 11.533,
+   "title": "Crash in the worst second",
+   "cam": "push",
+   "cues": {
+    "samplerd": 0.1,
+    "feederd": 0.1,
+    "lockoutd": 0.1,
+    "edged": 0.1,
+    "linecheck": 0.1,
+    "recorder": 0.1,
+    "crewd": 0.1,
+    "labeller": 0.1
+   },
+   "crash": {
+    "id": "crewd",
+    "at": 6.0,
+    "back": 10.6,
+    "text": "null dereference: killed"
+   },
+   "packets": [
+    7.0
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S10b",
+   "type": "units",
+   "duration": 4.233,
+   "layout": "split",
+   "grids": [
+    {
+     "label": "Isolated processes",
+     "sub": "HMI server crash, 2 s before the break",
+     "cols": 10,
+     "size": 34,
+     "at": 0.3,
+     "fill": 1.0,
+     "totalKey": "faults.hmi_crash.isolated.dead",
+     "segments": [
+      {
+       "key": "faults.hmi_crash.isolated.dead",
+       "color": "#2dd4bf",
+       "label": "{n} dead before ground"
+      },
+      {
+       "rest": "x",
+       "color": "#ef4444",
+       "label": "{n} landed live"
+      }
+     ]
+    },
+    {
+     "label": "Our own monolith build",
+     "sub": "same code, one process",
+     "cols": 10,
+     "size": 34,
+     "at": 1.2,
+     "fill": 1.2,
+     "totalKey": "faults.hmi_crash.monolith.dead",
+     "segments": [
+      {
+       "key": "faults.hmi_crash.monolith.dead",
+       "color": "#2dd4bf",
+       "label": "{n} dead before ground"
+      },
+      {
+       "rest": "x",
+       "color": "#ef4444",
+       "label": "{n} landed live"
+      }
+     ]
+    }
+   ],
+   "footnote": "{faults.per_fault} trials per fault per build, paired · host build, not a timing claim · evidence/faults/RESULTS.md",
+   "transition": {
+    "type": "slide",
+    "dur": 0.5,
+    "dir": "from-right"
+   }
+  },
+  {
+   "id": "S11",
+   "type": "units",
+   "duration": 14.867,
+   "layout": "split",
+   "grids": [
+    {
+     "label": "{heldout.both.breaks} breaks on feeders never tuned on",
+     "sub": "one dot per break · IEEE 34 and IEEE 123, simulated",
+     "cols": 26,
+     "size": 19,
+     "at": 0.6,
+     "fill": 2.2,
+     "segments": [
+      {
+       "key": "heldout.both.full.air",
+       "color": "#2dd4bf",
+       "label": "{n} dead in the air"
+      },
+      {
+       "key": "heldout.both.full.not_air",
+       "color": "#56657c",
+       "label": "{n} no node beyond the break: misses"
+      }
+     ]
+    }
+   ],
+   "bars": [
+    {
+     "label": "Overcurrent (51)",
+     "key": "heldout.both.base_51.air",
+     "maxKey": "heldout.both.breaks",
+     "at": 3.2
+    },
+    {
+     "label": "Broken-conductor I2/I1 (46BC)",
+     "key": "heldout.both.base_46bc.air",
+     "maxKey": "heldout.both.breaks",
+     "at": 3.9000000000000004
+    },
+    {
+     "label": "MIDAIR, station only",
+     "key": "heldout.both.single.air",
+     "maxKey": "heldout.both.breaks",
+     "at": 4.6
+    },
+    {
+     "label": "MIDAIR with far-end nodes",
+     "key": "heldout.both.full.air",
+     "maxKey": "heldout.both.breaks",
+     "at": 5.3,
+     "ours": true
+    }
+   ],
+   "footnote": "Dead before ground, held-out simulated breaks. False trips on {heldout.both.nonbreak} normal events: {heldout.both.full.false_trips}. evidence/heldout",
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S12",
+   "type": "storm",
+   "duration": 14.9,
+   "title": "The storm-maker",
+   "landAt": 0.6,
+   "verdictAt": 7.2,
+   "note": "{storm.found_by_ai} of {storm.cases_found} found in AI-proposed event families · runs offline, never on the relay · evidence/storm",
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S13",
+   "type": "checklist",
+   "duration": 12.967,
+   "title": "What makes it different",
+   "items": [
+    {
+     "text": "A crash in the screen can't stop the trip.",
+     "evidence": "HMI crash: {faults.hmi_crash.isolated.dead} isolated, {faults.hmi_crash.monolith.dead} monolith",
+     "at": 2.4
+    },
+    {
+     "text": "The lock survives a power cut.",
+     "evidence": "{faults.power_cut.isolated.lock_held} trials",
+     "at": 5.5
+    },
+    {
+     "text": "An attacker hunts for its blind spots.",
+     "evidence": "{storm.cases_found} found · {storm.fixed} fixed · {storm.still_failing} published",
+     "at": 8.1
+    },
+    {
+     "text": "Every number comes from a script.",
+     "evidence": "scripts/make-evidence.sh · tools/check_claims.py",
+     "at": 10.6
+    }
+   ],
+   "transition": {
+    "type": "blur",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "S14",
+   "type": "world",
+   "duration": 7.6,
+   "clock": [
+    [
+     0,
+     500
+    ],
+    [
+     0.4,
+     500
+    ],
+    [
+     2.2,
+     1313
+    ]
+   ],
+   "showClock": true,
+   "cam": {
+    "from": [
+     0,
+     4.6,
+     25
+    ],
+    "to": [
+     -1.5,
+     3.4,
+     19
+    ],
+    "look": [
+     -0.5,
+     4.6,
+     0
+    ],
+    "lookTo": [
+     -1.5,
+     3.0,
+     0
+    ]
+   },
+   "landText": "landed on a dead line",
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "S15",
+   "type": "endcard",
+   "duration": 4.6,
+   "name": "MIDAIR",
+   "tagline": "A snapped power line is dead before it lands, and stays dead until the line proves it's whole. On QNX 8.0.",
+   "links": [
+    "Code, evidence and every number: link in the description"
+   ]
+  }
+ ],
+ "thumbFull": "thumb-bg.jpg",
+ "thumbLine": "Dead before it lands"
+}
