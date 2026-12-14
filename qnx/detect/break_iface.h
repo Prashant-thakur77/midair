@@ -34,6 +34,7 @@ typedef struct {
     bool steady;                /* the superimposed currents have settled (one cycle past the change) */
     bool strict;                /* single-ended scoring as a fallback inside the full method */
     uint8_t dropped;            /* MD_PH_* bits that meet the drop rule */
+    double rise_pk_a[3];        /* largest current rise per phase in fault_rise_ms, A */
     uint8_t fe_pre[MD_MAX_FAREND];  /* far-end present bits just before the event */
     const md_farend *farend;
 } md_break_ctx;

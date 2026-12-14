@@ -170,7 +170,7 @@ static void test_settings(void)
     unsigned n = 0;
     while (md_settings_name(n))
         n++;
-    CHECK(n == 45);
+    CHECK(n == 47);
     CHECK(strcmp(md_cause_name(MD_CAUSE_BREAK_FAREND), "break_farend") == 0);
     CHECK(strcmp(md_cause_name((md_cause)99), "unknown") == 0);
 }
@@ -297,6 +297,66 @@ static void test_break_single(void)
     c.v_healthy = true;
     c.ms_since_event = 10;
     CHECK(md_break_single.judge(&c, &s, &m, &path, &ph) == MD_BV_WAIT);
+}
+
+/* Cleared-fault rule: a rise on the lost phase beyond the other phases vetoes;
+ * a rise shared by every phase (a motor starting) does not, nor does a bare
+ * overcurrent flag once the rule is on. */
+static void test_fault_rise(void)
+{
+    md_settings s;
+    md_settings_default(&s);
+    s.fault_rise_a = 50.0;
+    md_farend fe;
+    memset(&fe, 0, sizeof fe);
+    fe.n_nodes = 1;
+    fe.node[0].phases = MD_PH_ALL;
+    fe.node[0].fresh = true;
+    fe.node[0].present = MD_PH_B | MD_PH_C;
+    fe.node[0].v_thr = 4000.0f;
+    fe.node[0].rms_v[0] = 300.0f;
+    fe.node[0].rms_v[1] = fe.node[0].rms_v[2] = 7000.0f;
+    md_break_ctx c;
+    memset(&c, 0, sizeof c);
+    c.ms_since_event = 20;
+    c.dropped = MD_PH_A;
+    c.v_healthy = true;
+    c.steady = true;
+    c.fe_pre[0] = MD_PH_ALL;
+    c.farend = &fe;
+    float m = 0;
+    uint32_t path = 0;
+    uint8_t ph = 0;
+    /* fault on A cleared by a fuse: A rose 250 A, the others did not */
+    c.rise_pk_a[0] = 250.0;
+    CHECK(md_break_far.judge(&c, &s, &m, &path, &ph) == MD_BV_NOBREAK);
+    CHECK((path & MD_PATH_FAULT_RISE) != 0 && m > 0.0f);
+    /* motor inrush on every phase, then A breaks: shared rise, still a break */
+    c.rise_pk_a[1] = c.rise_pk_a[2] = 240.0;
+    CHECK(md_break_far.judge(&c, &s, &m, &path, &ph) == MD_BV_BREAK && ph == MD_PH_A);
+    CHECK((path & MD_PATH_FAULT_RISE) == 0);
+    /* the overcurrent flag alone no longer vetoes; with the rule off it does */
+    c.rise_pk_a[0] = c.rise_pk_a[1] = c.rise_pk_a[2] = 0.0;
+    c.oc_recent = true;
+    CHECK(md_break_far.judge(&c, &s, &m, &path, &ph) == MD_BV_BREAK);
+    s.fault_rise_a = 0.0;
+    CHECK(md_break_far.judge(&c, &s, &m, &path, &ph) == MD_BV_NOBREAK && (path & MD_PATH_OC_RECENT));
+    /* a small excess is a break, with a margin that shows how near the rule came */
+    s.fault_rise_a = 50.0;
+    c.oc_recent = false;
+    c.rise_pk_a[0] = 40.0;
+    CHECK(md_break_far.judge(&c, &s, &m, &path, &ph) == MD_BV_BREAK);
+    CHECK(m > 0.15f && m < 0.25f);
+    /* a two-phase node: C went with the fuse before the event, B follows now;
+     * the fault rise on C still counts */
+    c.rise_pk_a[0] = c.rise_pk_a[1] = 0.0;
+    c.rise_pk_a[2] = 900.0;
+    c.dropped = MD_PH_B;
+    fe.node[0].phases = MD_PH_B | MD_PH_C;
+    fe.node[0].present = 0;
+    c.fe_pre[0] = MD_PH_B;
+    CHECK(md_break_far.judge(&c, &s, &m, &path, &ph) == MD_BV_NOBREAK && (path & MD_PATH_FAULT_RISE));
+    CHECK(strcmp(md_path_name(16), "fault_rise") == 0 && md_path_name(MD_PATH_BITS) == NULL);
 }
 
 /* ---------- engine on synthetic waveforms ---------- */
@@ -511,6 +571,18 @@ static void test_engine(void)
     sc.burst_a = 0.0;
     CHECK(run_scen(&ss, &sc, &d, NULL) == 0);
 
+    /* a phase lost at the far end during the hold-off after a no-break verdict
+     * opens an event at once (the hold-off swallowed it before) */
+    sc = base_scen();
+    sc.i_post[0] = 30.0;
+    sc.fe_nodes = 1;
+    sc.fe_lost = MD_PH_A;
+    sc.fe_delay_s = 0.10;       /* verdict FAREND_PRES at 60 ms, hold-off to 160 ms */
+    CHECK(run_scen(&s, &sc, &d, &fo) == 1 && d.cause == MD_CAUSE_BREAK_FAREND && d.phases == MD_PH_A);
+    CHECK((fo.first_event.path & MD_PATH_FAREND_PRES) != 0);
+    CHECK((d.path & MD_PATH_FAREND_EVENT) != 0);
+    CHECK(dec_ms(&d, &sc) > 100.0 && dec_ms(&d, &sc) < 130.0);
+
     /* deadline: window longer than the deadline keeps the verdict open */
     md_settings sd = s;
     sd.decide_window_ms = 400;
@@ -627,5 +699,6 @@ int main(void)
     test_break_single();
     test_engine();
     test_replay();
+    test_fault_rise();
     return check_report("test_detect");
 }

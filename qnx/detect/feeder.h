@@ -46,6 +46,8 @@ typedef struct {
     /* overcurrent */
     md_oc51 oc51[3], oc51n;
     int64_t oc_last_ms;                 /* last pickup or fault-like rise (-1 none) */
+    double rise_pk[3];                  /* largest rise of |I| over MD_MEM_BACK_MS, per phase, A */
+    int64_t rise_ms[3];                 /* ...and when it was seen */
 
     /* break state machine */
     md_state state;

@@ -21,7 +21,7 @@ CAUSES = ["none", "break_farend", "break_single", "break_deadline", "hif_ground"
 MODES = {"full": 0, "single": 1, "base_51": 2, "base_46bc": 3}
 PATH_BITS = ["drop_a", "drop_b", "drop_c", "v_healthy", "oc_recent", "farend_lost", "farend_present",
              "farend_stale", "single_ended", "burst", "deadline", "hif", "farend_event", "v_dip",
-             "three_phase", "no_drop"]
+             "three_phase", "no_drop", "fault_rise"]
 
 
 class Decision(C.Structure):

@@ -101,6 +101,14 @@ typedef struct {
     uint16_t deadline_ms;           /* hard decision deadline */
     uint16_t oc_lookback_ms;        /* overcurrent within this window blocks break trip */
     uint16_t holdoff_ms;            /* after a no-break verdict, ignore new events this long */
+    /* Far-end method, cleared-fault rule: a fuse or recloser that clears a
+     * fault removes a node's phase as a break does, but the faulted phase's
+     * current rose first. A break only removes current. Veto the break when
+     * the lost or dropped phases rose by this many amps more than the other
+     * phases within fault_rise_ms. 0 uses the older rule: any overcurrent or
+     * rise in oc_lookback_ms vetoes. */
+    double fault_rise_a;
+    uint16_t fault_rise_ms;
     double single_threshold;        /* single-ended score threshold */
     double single_w[MD_SINGLE_W];   /* single-ended weights: drop, burst, others, ambiguity, two-phase, bias */
     bool full_single_fallback;      /* full mode: score uncovered drops single-ended too */
@@ -150,9 +158,11 @@ typedef struct {
 #define MD_PATH_V_DIP         (1u << 13)
 #define MD_PATH_THREE_PHASE   (1u << 14)
 #define MD_PATH_NO_DROP       (1u << 15)
+#define MD_PATH_FAULT_RISE    (1u << 16)
+#define MD_PATH_BITS          17u
 
 const char *md_cause_name(md_cause c);
-/* Name of MD_PATH_* bit number bit (0..15), or NULL. */
+/* Name of MD_PATH_* bit number bit (0..MD_PATH_BITS-1), or NULL. */
 const char *md_path_name(unsigned bit);
 void md_settings_default(md_settings *s);
 

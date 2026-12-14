@@ -139,6 +139,10 @@ def synthesize(sc: dict, solved: dict) -> dict:
             i_wave_extra[i0:] += jump[None, :] * np.exp(-(t[i0:] - t0) / tau_dc)[:, None]
         elif s["transition"] == "ramp":
             j1 = min(n, int(math.ceil((t0 + max(s["ramp_s"], 1e-3)) * FS)))
+            if k + 1 < nst:
+                # a ramp stops where the next stage starts: a later event (a break
+                # during a cold-load decay) is never painted over
+                j1 = min(j1, int(math.ceil(stages[k + 1]["t"] * FS)))
             frac = np.clip((t[i0:j1] - t0) / max(s["ramp_s"], 1e-3), 0, 1)[:, None]
             Pi[i0:j1] = P_i[k - 1] + (P_i[k] - P_i[k - 1]) * frac
             Pv[i0:j1] = P_v[k - 1] + (P_v[k] - P_v[k - 1]) * frac
@@ -235,12 +239,14 @@ def synthesize(sc: dict, solved: dict) -> dict:
             cs = np.vstack([np.zeros((1, 3)), np.cumsum(sq, axis=0)])
             rms = np.sqrt(np.maximum(cs[evals] - cs[evals - HALF_CYCLE], 0.0) / HALF_CYCLE)
             # A phase is present when its own RMS is above 0.6 pu and its
-            # line-to-line RMS to every other measured phase is above 0.6 pu
-            # of the line-to-line base. The second test catches an open phase
-            # back-fed through a delta load, which keeps full magnitude but
-            # sits in phase with its neighbour.
+            # line-to-line RMS to every other measured phase that also has full
+            # magnitude is above 0.6 pu of the line-to-line base. The second
+            # test catches an open phase back-fed through a delta load, which
+            # keeps full magnitude but sits in phase with its neighbour; a dead
+            # phase fails the first test and does not take its neighbour with it.
             cfg_ph = [p for p in range(3) if mask_cfg >> p & 1]
-            ok = {p: rms[:, p] > PRESENT_PU * fe["v_ln_nom"] for p in cfg_ph}
+            mag = {p: rms[:, p] > PRESENT_PU * fe["v_ln_nom"] for p in cfg_ph}
+            ok = dict(mag)
             for a in cfg_ph:
                 for b in cfg_ph:
                     if b <= a:
@@ -248,9 +254,9 @@ def synthesize(sc: dict, solved: dict) -> dict:
                     dsq = (fw[:, j, a] - fw[:, j, b]) ** 2
                     cd = np.vstack([np.zeros((1,)), np.cumsum(dsq)[:, None]])[:, 0]
                     ll = np.sqrt(np.maximum(cd[evals] - cd[evals - HALF_CYCLE], 0.0) / HALF_CYCLE)
-                    good = ll > PRESENT_PU * math.sqrt(3) * fe["v_ln_nom"]
-                    ok[a] = ok[a] & good
-                    ok[b] = ok[b] & good
+                    bad = mag[a] & mag[b] & ~(ll > PRESENT_PU * math.sqrt(3) * fe["v_ln_nom"])
+                    ok[a] = ok[a] & ~bad
+                    ok[b] = ok[b] & ~bad
             present = np.zeros(len(evals), int)
             for p in cfg_ph:
                 present |= (ok[p].astype(int) << p)

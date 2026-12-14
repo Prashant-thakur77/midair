@@ -1,0 +1,62 @@
+{
+ "comtrade": [
+  "R012.cfg",
+  "R012.dat"
+ ],
+ "comtrade_window_s": [
+  0.5,
+  4.25875
+ ],
+ "detector": {
+  "git": "6bc98a3",
+  "sha256_16": "ca246b194085b0ef",
+  "uncommitted_changes": true
+ },
+ "expected": "none",
+ "explanation": "On IEEE13 at 100 % load, at 1.00 s a 500 hp motor (ABC) starts at bus 675; at 1.30 s a load of 30 % of the feeder (C) switches off at bus 675. The relay should stay closed; MIDAIR tripped. Decision path: oc_recent. Why the storm-maker tried it: A large motor starting near a far-end node sags its voltage; if a one-phase load drops at the same moment, the station sees a drop while the node's voltage dips toward its presence threshold.",
+ "family": "big_motor_sags_far_end",
+ "found_by": "hand-written",
+ "id": "R012",
+ "outcome_when_found": "false_trip",
+ "reason": "A large motor starting near a far-end node sags its voltage; if a one-phase load drops at the same moment, the station sees a drop while the node's voltage dips toward its presence threshold.",
+ "scenario": {
+  "duration_s": 6.0,
+  "events": [
+   {
+    "accel_s": 3.0,
+    "bus": "675",
+    "hp": 500.0,
+    "kind": "motor_start",
+    "lr_mult": 7.0,
+    "phases": [
+     1,
+     2,
+     3
+    ],
+    "t": 1.0
+   },
+   {
+    "bus": "675",
+    "kind": "load_step",
+    "kw_frac": 0.3,
+    "on": false,
+    "pf": 0.9,
+    "phases": [
+     3
+    ],
+    "t": 1.3
+   }
+  ],
+  "f_hz": 50.0,
+  "feeder": "ieee13",
+  "id": "storm-R012",
+  "load_scale": 1.0,
+  "seed": 0
+ },
+ "shrink": {
+  "evals": 58,
+  "events_after": 2,
+  "events_before": 2,
+  "kept": 15
+ }
+}

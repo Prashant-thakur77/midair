@@ -1,0 +1,57 @@
+{
+ "comtrade": [
+  "R014.cfg",
+  "R014.dat"
+ ],
+ "comtrade_window_s": [
+  1.5,
+  3.5
+ ],
+ "detector": {
+  "git": "6bc98a3",
+  "sha256_16": "ca246b194085b0ef",
+  "uncommitted_changes": true
+ },
+ "expected": "break",
+ "explanation": "On IEEE13 at 100 % load, at 2.00 s phase B breaks on span 670671 and falls 9 m onto wet sod; at 2.00 s a load of 20 % of the feeder (B) switches on at bus 670. The relay should trip before the wire lands; MIDAIR did not trip. Decision path: oc_recent, fault_rise. Why the storm-maker tried it: A load turning on upstream on the same phase at the moment of the break makes up for the current the break removes. The station then sees almost no change in that phase's current magnitude, and only the far-end nodes show the open phase.",
+ "family": "break_masked_by_upstream_load_pickup",
+ "found_by": "host/storm/proposals/claude-3c0abacefbe2.json",
+ "id": "R014",
+ "outcome_when_found": "missed",
+ "reason": "A load turning on upstream on the same phase at the moment of the break makes up for the current the break removes. The station then sees almost no change in that phase's current magnitude, and only the far-end nodes show the open phase.",
+ "scenario": {
+  "duration_s": 5.0,
+  "events": [
+   {
+    "height_m": 9.0,
+    "kind": "break",
+    "phase": 2,
+    "span": "670671",
+    "surface": "wet_sod",
+    "t": 2.0
+   },
+   {
+    "bus": "670",
+    "kind": "load_step",
+    "kw_frac": 0.2,
+    "on": true,
+    "pf": 0.9,
+    "phases": [
+     2
+    ],
+    "t": 2.0
+   }
+  ],
+  "f_hz": 50.0,
+  "feeder": "ieee13",
+  "id": "storm-R014",
+  "load_scale": 1.0,
+  "seed": 0
+ },
+ "shrink": {
+  "evals": 9,
+  "events_after": 2,
+  "events_before": 2,
+  "kept": 7
+ }
+}

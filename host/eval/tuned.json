@@ -22,7 +22,9 @@
   "hif_window_cycles": 19,
   "settle_ms": 32
  },
- "full": {},
+ "full": {
+  "fault_rise_pu": 0.15
+ },
  "single": {
   "single_w0": 3.7522470326604562,
   "single_w1": 1.7612942005573071,

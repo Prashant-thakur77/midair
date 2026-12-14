@@ -86,7 +86,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 13.2 CMA-ES optimiser over the decision margin
 - [x] 13.3 Shrinker (deterministic), regression files with explanation, COMTRADE and detector hash
 - [x] 13.4 LLM proposer (claude headless / API / --no-llm) for scenario families
-- [ ] 13.5 Storm loop on dev only, detector fixes, report.json with held-out before/after; heldout guard test
+- [x] 13.5 Storm loop on dev only, detector fixes, report.json with held-out before/after; heldout guard test
 
 ## 14. Labeller
 - [ ] 14.1 Training on dev + regressions, held-out confusion matrix

@@ -1,14 +1,14 @@
 {
  "budget_per_family": 200,
  "detector": {
-  "git": "e398216",
-  "sha256_16": "73be94f9ff3afd5f",
+  "git": "6bc98a3",
+  "sha256_16": "ca246b194085b0ef",
   "uncommitted_changes": true
  },
- "evaluations": 2946,
+ "evaluations": 3346,
  "families": [
   {
-   "best_margin": 0.6104195877909661,
+   "best_margin": 0.7751981793611776,
    "evals": 200,
    "expect": "break",
    "family": "motor_backfeeds_open_phase",
@@ -30,30 +30,24 @@
    "saved": []
   },
   {
-   "best_margin": -1.0,
-   "evals": 16,
+   "best_margin": 0.6188255369663239,
+   "evals": 200,
    "expect": "break",
    "family": "break_inside_motor_inrush",
-   "fooling_points": 2,
+   "fooling_points": 0,
    "origin": "hand-written",
-   "outcomes": [
-    "missed",
-    "missed"
-   ],
+   "outcomes": [],
    "reason": "A motor starting on the same feeder within a few cycles of the break adds an inrush and a voltage dip that can hide the drop in phase current or block the break verdict as a voltage dip.",
    "saved": []
   },
   {
-   "best_margin": -1.0,
-   "evals": 24,
+   "best_margin": 0.8060211185365915,
+   "evals": 200,
    "expect": "break",
    "family": "break_during_cold_load",
-   "fooling_points": 2,
+   "fooling_points": 0,
    "origin": "hand-written",
-   "outcomes": [
-    "ground",
-    "ground"
-   ],
+   "outcomes": [],
    "reason": "A cold-load pickup on another branch makes the station current rise and decay for seconds, so a break during the decay sees a smaller net drop on the broken phase.",
    "saved": []
   },
@@ -69,21 +63,18 @@
    "saved": []
   },
   {
-   "best_margin": -1.0,
-   "evals": 64,
+   "best_margin": 0.20823498144745828,
+   "evals": 200,
    "expect": "none",
    "family": "high_impedance_fuse_blow",
-   "fooling_points": 2,
+   "fooling_points": 0,
    "origin": "hand-written",
-   "outcomes": [
-    "false_trip",
-    "false_trip"
-   ],
+   "outcomes": [],
    "reason": "A fuse on a branch with a far-end node blows on a high-resistance fault: the node loses the phase exactly as for a break, and the fault current may be too small to mark the event as an overcurrent.",
    "saved": []
   },
   {
-   "best_margin": 0.6170894712209701,
+   "best_margin": 0.592189508676529,
    "evals": 200,
    "expect": "none",
    "family": "single_phase_lateral_load_off",
@@ -105,18 +96,24 @@
    "saved": []
   },
   {
-   "best_margin": 0.6233626633882523,
-   "evals": 200,
+   "best_margin": -1.0,
+   "evals": 112,
    "expect": "none",
    "family": "big_motor_sags_far_end",
-   "fooling_points": 0,
+   "fooling_points": 2,
    "origin": "hand-written",
-   "outcomes": [],
+   "outcomes": [
+    "false_trip",
+    "false_trip"
+   ],
    "reason": "A large motor starting near a far-end node sags its voltage; if a one-phase load drops at the same moment, the station sees a drop while the node's voltage dips toward its presence threshold.",
-   "saved": []
+   "saved": [
+    "R011",
+    "R012"
+   ]
   },
   {
-   "best_margin": 0.6603312700986862,
+   "best_margin": 0.0503183815148077,
    "evals": 200,
    "expect": "none",
    "family": "capacitor_off_light_load",
@@ -127,7 +124,7 @@
    "saved": []
   },
   {
-   "best_margin": 0.6221154540777206,
+   "best_margin": 0.0527168415253982,
    "evals": 200,
    "expect": "none",
    "family": "der_trip_then_load_off",
@@ -150,7 +147,7 @@
   },
   {
    "best_margin": -1.0,
-   "evals": 24,
+   "evals": 16,
    "expect": "break",
    "family": "break_masked_by_upstream_load_pickup",
    "fooling_points": 2,
@@ -160,10 +157,13 @@
     "missed"
    ],
    "reason": "A load turning on upstream on the same phase at the moment of the break makes up for the current the break removes. The station then sees almost no change in that phase's current magnitude, and only the far-end nodes show the open phase.",
-   "saved": []
+   "saved": [
+    "R013",
+    "R014"
+   ]
   },
   {
-   "best_margin": 0.6103955283761024,
+   "best_margin": 0.6236369505524636,
    "evals": 200,
    "expect": "break",
    "family": "der_holds_open_phase_until_trip",
@@ -174,7 +174,7 @@
    "saved": []
   },
   {
-   "best_margin": 0.6041221767663956,
+   "best_margin": 0.9092337653040887,
    "evals": 200,
    "expect": "break",
    "family": "break_before_prefault_memory_fills",
@@ -185,7 +185,7 @@
    "saved": []
   },
   {
-   "best_margin": 0.6184356033802033,
+   "best_margin": 0.6022884160280227,
    "evals": 200,
    "expect": "none",
    "family": "cap_on_with_load_off_same_phase",
@@ -207,10 +207,7 @@
     "false_trip"
    ],
    "reason": "A large single-phase load that repeatedly drops out and comes back produces a string of one-phase current losses. These look like an intermittent break and can trip a relay that counts repeated events or latches on the first drop.",
-   "saved": [
-    "R009",
-    "R010"
-   ]
+   "saved": []
   },
   {
    "best_margin": 1.0,
@@ -241,11 +238,13 @@
   "file": "host/storm/proposals/claude-3c0abacefbe2.json"
  },
  "new_regressions": [
-  "R009",
-  "R010"
+  "R011",
+  "R012",
+  "R013",
+  "R014"
  ],
  "rejected": [],
- "seconds": 57.2,
+ "seconds": 61.6,
  "seed": 0,
  "split": "dev (IEEE 13) only; held-out guard installed"
 }

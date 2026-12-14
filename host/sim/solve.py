@@ -214,26 +214,36 @@ def solve_scenario(sc: dict, feeder: Feeder) -> dict:
                 f.cmd(f"New Fault.{nm} bus1={bus_spec(ev['bus'], ph)} phases={len(ph)} r={ev['r_ohm']:.4f}")
             stages.append(_stage_dict(f.solve(extra), t, "inductive"))
         elif kind == "cold_load":
-            sp = next(s for s in f.spans if s.name == ev["span"])
-            for p in sp.phases:
-                f.close_phase(sp.name, p)
-            below = f.downstream(sp.bus2)
-            names = [ld["name"] for ld in f.loads if ld["bus"] in below]
-            base = {}
+            # The decay is a series of solves, each scheduled at its own time so
+            # that any event in between (a break, a switch) is in the circuit
+            # for every later step.
             from opendssdirect import Loads
-            for nm in names:
-                Loads.Name(nm)
-                base[nm] = (Loads.kW(), Loads.kvar())
             n_pts = 6
-            for k in range(n_pts):
-                tk = t + ev["decay_s"] * k / (n_pts - 1) * 1.5
-                m = 1.0 + (ev["mult"] - 1.0) * math.exp(-1.5 * k / (n_pts - 1) * 1.5)
+            if what == "main":
+                sp = next(s for s in f.spans if s.name == ev["span"])
+                for p in sp.phases:
+                    f.close_phase(sp.name, p)
+                below = f.downstream(sp.bus2)
+                names = [ld["name"] for ld in f.loads if ld["bus"] in below]
+                base = {}
                 for nm in names:
                     Loads.Name(nm)
-                    Loads.kW(base[nm][0] * m)
-                    Loads.kvar(base[nm][1] * m)
-                stages.append(_stage_dict(f.solve(extra), tk, "inductive" if k == 0 else "ramp",
-                                          ramp_s=0.0 if k == 0 else ev["decay_s"] * 1.5 / (n_pts - 1)))
+                    base[nm] = (Loads.kW(), Loads.kvar())
+                ev["_cold"] = (names, base)
+                for k in range(1, n_pts):
+                    pending.append((t + ev["decay_s"] * k / (n_pts - 1) * 1.5, i, f"decay{k}", ev))
+                pending.sort(key=lambda x: (x[0], x[1]))
+                k = 0
+            else:
+                k = int(what[len("decay"):])
+            names, base = ev["_cold"]
+            m = 1.0 + (ev["mult"] - 1.0) * math.exp(-1.5 * k / (n_pts - 1) * 1.5)
+            for nm in names:
+                Loads.Name(nm)
+                Loads.kW(base[nm][0] * m)
+                Loads.kvar(base[nm][1] * m)
+            stages.append(_stage_dict(f.solve(extra), t, "inductive" if k == 0 else "ramp",
+                                      ramp_s=0.0 if k == 0 else ev["decay_s"] * 1.5 / (n_pts - 1)))
     stages.sort(key=lambda s: s["t"])
     if truth["kind"] != "break":
         truth["kind"] = "oc" if "fault_main" in truth["events"] else "none"

@@ -34,7 +34,8 @@ def sim_rule(fw: np.ndarray, mask: int, v_nom: float) -> np.ndarray:
     cs = np.vstack([np.zeros((1, 3)), np.cumsum(sq, axis=0)])
     rms = np.sqrt(np.maximum(cs[evals] - cs[evals - HALF], 0.0) / HALF)
     cfg = [p for p in range(3) if mask >> p & 1]
-    ok = {p: rms[:, p] > synth.PRESENT_PU * v_nom for p in cfg}
+    mag = {p: rms[:, p] > synth.PRESENT_PU * v_nom for p in cfg}
+    ok = dict(mag)
     for a in cfg:
         for b in cfg:
             if b <= a:
@@ -42,9 +43,9 @@ def sim_rule(fw: np.ndarray, mask: int, v_nom: float) -> np.ndarray:
             d = (fw[:, a] - fw[:, b]) ** 2
             cd = np.concatenate([[0.0], np.cumsum(d)])
             ll = np.sqrt(np.maximum(cd[evals] - cd[evals - HALF], 0.0) / HALF)
-            good = ll > synth.PRESENT_PU * math.sqrt(3) * v_nom
-            ok[a] = ok[a] & good
-            ok[b] = ok[b] & good
+            bad = mag[a] & mag[b] & ~(ll > synth.PRESENT_PU * math.sqrt(3) * v_nom)
+            ok[a] = ok[a] & ~bad
+            ok[b] = ok[b] & ~bad
     out = np.zeros(len(evals), int)
     for p in cfg:
         out |= ok[p].astype(int) << p

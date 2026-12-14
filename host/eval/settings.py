@@ -20,7 +20,8 @@ TUNED_PATH = os.path.join(ROOT, "host", "eval", "tuned.json")
 PEAK_LOAD_SCALE = 1.1      # top of the simulated load range
 # tuned amps parameters stored per unit of the feeder's peak load current
 PU_KEYS = {"ev_di_min_pu": "ev_di_min_a", "drop_min_pu": "drop_min_a", "fd_min_pu": "fd_min_a",
-           "hif_i3_min_pu": "hif_i3_min_a", "bc46_i1_min_pu": "bc46_i1_min_a"}
+           "hif_i3_min_pu": "hif_i3_min_a", "bc46_i1_min_pu": "bc46_i1_min_a",
+           "fault_rise_pu": "fault_rise_a"}
 
 _study_cache: dict[str, dict] = {}
 

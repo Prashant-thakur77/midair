@@ -330,7 +330,7 @@ static void put_path(FILE *f, uint32_t path)
 {
     fputc('[', f);
     int first = 1;
-    for (unsigned b = 0; b < 16; b++)
+    for (unsigned b = 0; b < MD_PATH_BITS; b++)
         if (path & (1u << b)) {
             fprintf(f, "%s\"%s\"", first ? "" : ",", md_path_name(b));
             first = 0;

@@ -20,14 +20,15 @@ const char *md_cause_name(md_cause c)
     return cause_names[c];
 }
 
-static const char *const path_names[16] = {
+static const char *const path_names[MD_PATH_BITS] = {
     "drop_a", "drop_b", "drop_c", "v_healthy", "oc_recent", "farend_lost", "farend_present", "farend_stale",
-    "single_ended", "burst", "deadline", "hif", "farend_event", "v_dip", "three_phase", "no_drop"
+    "single_ended", "burst", "deadline", "hif", "farend_event", "v_dip", "three_phase", "no_drop",
+    "fault_rise"
 };
 
 const char *md_path_name(unsigned bit)
 {
-    return bit < 16u ? path_names[bit] : NULL;
+    return bit < MD_PATH_BITS ? path_names[bit] : NULL;
 }
 
 void md_settings_default(md_settings *s)
@@ -56,6 +57,8 @@ void md_settings_default(md_settings *s)
     s->deadline_ms = 150u;
     s->oc_lookback_ms = 200u;
     s->holdoff_ms = 100u;
+    s->fault_rise_a = 0.0;
+    s->fault_rise_ms = 1000u;
     s->single_threshold = 1.0;
     s->single_w[MD_SF_DROP_FRAC] = 1.0;
     s->single_w[MD_SF_BURST] = 1.0;
@@ -97,6 +100,7 @@ static const field fields[] = {
     F(drop_frac, T_DBL), F(drop_min_a, T_DBL), F(v_healthy_pu, T_DBL),
     F(farend_fresh_us, T_U32), F(settle_ms, T_U16), F(decide_window_ms, T_U16),
     F(deadline_ms, T_U16), F(oc_lookback_ms, T_U16), F(holdoff_ms, T_U16),
+    F(fault_rise_a, T_DBL), F(fault_rise_ms, T_U16),
     F(single_threshold, T_DBL),
     FI(single_w, 0, T_DBL), FI(single_w, 1, T_DBL), FI(single_w, 2, T_DBL),
     FI(single_w, 3, T_DBL), FI(single_w, 4, T_DBL), FI(single_w, 5, T_DBL),

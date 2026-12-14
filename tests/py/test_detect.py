@@ -21,7 +21,7 @@ pytestmark = pytest.mark.skipif(not os.path.exists(os.path.join(ROOT, "build", "
 
 def test_settings_by_name():
     names = mdetect.setting_names()
-    assert len(names) == len(set(names)) == 45
+    assert len(names) == len(set(names)) == 47
     s = mdetect.Settings({"mode": "single", "oc51_pickup_a": 123.0, "single_w2": -1.5})
     assert s["mode"] == 1 and s["oc51_pickup_a"] == 123.0 and s["single_w2"] == -1.5
     with pytest.raises(ValueError):
@@ -113,5 +113,5 @@ def test_path_bit_names_match_c():
     L = mdetect.lib()
     L.md_path_name.restype = C.c_char_p
     L.md_path_name.argtypes = [C.c_uint]
-    assert [L.md_path_name(b).decode() for b in range(16)] == mdetect.PATH_BITS
-    assert L.md_path_name(16) is None
+    assert [L.md_path_name(b).decode() for b in range(len(mdetect.PATH_BITS))] == mdetect.PATH_BITS
+    assert L.md_path_name(len(mdetect.PATH_BITS)) is None

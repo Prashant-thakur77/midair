@@ -22,3 +22,58 @@ stage 4: baseline I2/I1 (46BC)
   [16] score=19.00 air=19 ground=0 missed=59 false=0 early=0 p50=856.95
   best air=19 ground=0 missed=59 false=0 early=0 p50=856.95
 wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 237 s
+tuning on dev only: 438 scenarios, false-trip budget 0, 160 evaluations per stage
+stage 5: far-end cleared-fault rule (dev + storm regressions)
+  fault_rise_pu 0.02: score=-11934.00 regressions passing 8/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  fault_rise_pu 0.05: score=-11934.00 regressions passing 8/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  fault_rise_pu 0.1: score=-11934.00 regressions passing 8/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  fault_rise_pu 0.15: score=-11934.00 regressions passing 8/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  fault_rise_pu 0.2: score=-11934.00 regressions passing 8/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  fault_rise_pu 0.3: score=-11934.00 regressions passing 7/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  fault_rise_pu 0.5: score=-11934.00 regressions passing 6/10 air=66 ground=0 missed=12 false=12 early=0 p50=24.75000000000005
+  chosen fault_rise_pu 0.02
+wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 9 s
+tuning on dev only: 438 scenarios, false-trip budget 0, 160 evaluations per stage
+stage 5: far-end cleared-fault rule (dev + storm regressions)
+  fault_rise_pu 0.02: score=-1934.00 regressions passing 4/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  fault_rise_pu 0.05: score=-1934.00 regressions passing 4/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  fault_rise_pu 0.1: score=-1934.00 regressions passing 4/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  fault_rise_pu 0.15: score=-1934.00 regressions passing 6/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  fault_rise_pu 0.2: score=-1934.00 regressions passing 6/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  fault_rise_pu 0.3: score=-1934.00 regressions passing 6/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  fault_rise_pu 0.5: score=-1934.00 regressions passing 6/10 air=66 ground=0 missed=12 false=2 early=0 p50=24.75000000000005
+  chosen fault_rise_pu 0.15
+wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 7 s
+tuning on dev only: 438 scenarios, false-trip budget 0, 160 evaluations per stage
+stage 5: far-end cleared-fault rule (dev + storm regressions)
+  fault_rise_pu 0.02: score=66.00 regressions passing 4/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.05: score=66.00 regressions passing 4/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.1: score=66.00 regressions passing 4/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.15: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.2: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.3: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.5: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  chosen fault_rise_pu 0.15
+wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 7 s
+tuning on dev only: 438 scenarios, false-trip budget 0, 160 evaluations per stage
+stage 5: far-end cleared-fault rule (dev + storm regressions)
+  fault_rise_pu 0.02: score=66.00 regressions passing 4/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.05: score=66.00 regressions passing 4/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.1: score=66.00 regressions passing 4/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.15: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.2: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.3: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.5: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  chosen fault_rise_pu 0.15
+wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 7 s
+tuning on dev only: 438 scenarios, false-trip budget 0, 160 evaluations per stage
+stage 5: far-end cleared-fault rule (dev + storm regressions)
+  fault_rise_pu 0.02: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.05: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.1: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.15: score=66.00 regressions passing 7/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.2: score=66.00 regressions passing 7/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.3: score=66.00 regressions passing 7/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  fault_rise_pu 0.5: score=66.00 regressions passing 6/10 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  chosen fault_rise_pu 0.15
+wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 9 s

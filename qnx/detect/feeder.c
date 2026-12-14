@@ -156,6 +156,7 @@ static bool break_step(md_feeder *f, const md_farend *fe, uint8_t trig)
         if (f->delta_a[p] > f->delta_peak[p])
             f->delta_peak[p] = f->delta_a[p];
         c->i_pre[p] = md_abs(f->pre[MD_IA + p]);
+        c->rise_pk_a[p] = f->rise_pk[p];
         c->i_now[p] = md_abs(f->ph[MD_IA + p]);
         double vp = md_abs(f->pre[MD_VA + p]), vn = md_abs(f->ph[MD_VA + p]);
         double base = vnom > 0.0 ? vnom : (vp > 1e-3 ? vp : 1e-3);
@@ -281,6 +282,12 @@ static bool ms_tick(md_feeder *f, const md_farend *fe)
             thr = s->fd_min_a;
         if (now - was > thr)
             oc_pick = true;
+        /* largest rise in the last fault_rise_ms (restarts from now when the old peak expires) */
+        double rise = now - was > 0.0 ? now - was : 0.0;
+        if (rise >= f->rise_pk[p] || (int64_t)f->ms - f->rise_ms[p] > (int64_t)s->fault_rise_ms) {
+            f->rise_pk[p] = rise;
+            f->rise_ms[p] = (int64_t)f->ms;
+        }
         /* burst ratio against a slow baseline with a floor tied to the load */
         double floor_raw = 0.002 * 1.41421356 * now / MD_I_SCALE_A + 50.0;
         double base = f->hp_base[p] > floor_raw ? f->hp_base[p] : floor_raw;
@@ -323,8 +330,19 @@ static bool ms_tick(md_feeder *f, const md_farend *fe)
         trig |= MD_TRIG_FAREND;
 
     bool tripped = false;
-    if (f->state == MD_ST_NORMAL || f->state == MD_ST_EVENT)
+    /* The hold-off after a no-break verdict mutes current-triggered events
+     * only: a far-end node reporting a lost phase opens an event at once, while
+     * it is still fresh (a node fed by the phase it watches may go silent next). */
+    if (f->state == MD_ST_HOLDOFF && (trig & MD_TRIG_FAREND)) {
+        f->state = MD_ST_NORMAL;
+        trig = MD_TRIG_FAREND;
+    }
+    if (f->state == MD_ST_NORMAL || f->state == MD_ST_EVENT) {
         tripped = break_step(f, fe, f->state == MD_ST_EVENT ? (uint8_t)(trig & MD_TRIG_FAREND) : trig);
+        /* the verdict covered the far-end picture as it is now: it is consumed */
+        if (!tripped && f->state == MD_ST_HOLDOFF)
+            fe_track(f, fe);
+    }
 
     if (f->state == MD_ST_NORMAL || f->state == MD_ST_HOLDOFF) {
         for (unsigned p = 0; p < 3; p++)

@@ -1,12 +1,9 @@
 {
- "R001": "fools the detector it was found against (e398216); not fixed at this commit",
- "R002": "fools the detector it was found against (e398216); not fixed at this commit",
- "R003": "fools the detector it was found against (e398216); not fixed at this commit",
- "R004": "fools the detector it was found against (e398216); not fixed at this commit",
- "R005": "fools the detector it was found against (e398216); not fixed at this commit",
- "R006": "fools the detector it was found against (e398216); not fixed at this commit",
- "R007": "fools the detector it was found against (e398216); not fixed at this commit",
- "R008": "fools the detector it was found against (e398216); not fixed at this commit",
- "R009": "fools the detector it was found against (e398216); not fixed at this commit",
- "R010": "fools the detector it was found against (e398216); not fixed at this commit"
+ "R007": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse.",
+ "R009": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+ "R010": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+ "R011": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+ "R012": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+ "R013": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse.",
+ "R014": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
 }

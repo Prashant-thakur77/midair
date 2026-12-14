@@ -111,19 +111,49 @@ def short(s):
             f"early={s['early_trip']} p50={s['decision_ms_p50']}")
 
 
+FAULT_RISE_GRID = [0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5]
+
+
+def fault_rise_stage(tuned: dict, paths: list[str], budget: int, log):
+    """Stage 5: the far-end method's cleared-fault rule (fault_rise_pu, per
+    unit of peak load current). Scored on dev under the same hard false-trip
+    budget, then by the storm-maker's regressions (dev feeder only) that pass;
+    ties keep the smaller value."""
+    from host.storm import regress
+    from host.storm.judge import judge
+    log("stage 5: far-end cleared-fault rule (dev + storm regressions)")
+    obj = Objective(paths, "full", budget, {"common": tuned["common"], "full": {}})
+    base_full = {k: v for k, v in tuned.get("full", {}).items() if k != "fault_rise_pu"}
+    regs = regress.existing()
+    best = None
+    for v in FAULT_RISE_GRID:
+        vals = dict(base_full, fault_rise_pu=v)
+        sc, s = obj.run(vals)
+        t = {"common": tuned["common"], "full": vals}
+        passed = sum(not judge(r["scenario"], t)["fooled"] for r in regs)
+        log(f"  fault_rise_pu {v}: score={sc:.2f} regressions passing {passed}/{len(regs)} {short(s)}")
+        key = (sc, passed)
+        if best is None or key > best[0]:
+            best = (key, v)
+    tuned["full"] = dict(base_full, fault_rise_pu=best[1])
+    log(f"  chosen fault_rise_pu {best[1]}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--evals", type=int, default=160)
     ap.add_argument("--budget", type=int, default=0)
     ap.add_argument("--out", default=os.path.join(ROOT, "host", "eval", "tuned.json"))
     ap.add_argument("--log", default=os.path.join(ROOT, "evidence", "dev", "tune.log"))
+    ap.add_argument("--only-fault-rise", action="store_true",
+                    help="keep the tuned settings and run stage 5 only (log appended)")
     a = ap.parse_args(argv)
     guard.enter_tuning("host.eval.tune")
     from host.eval import runner
     from host.eval.settings import load_tuned
 
     os.makedirs(os.path.dirname(a.log), exist_ok=True)
-    logf = open(a.log, "w")
+    logf = open(a.log, "a" if a.only_fault_rise else "w")
 
     def log(msg):
         print(msg, flush=True)
@@ -135,6 +165,13 @@ def main(argv=None) -> int:
     t0 = time.time()
     tuned = load_tuned()
     tuned.setdefault("common", {})
+    if a.only_fault_rise:
+        fault_rise_stage(tuned, paths, a.budget, log)
+        with open(a.out, "w") as fh:
+            json.dump(tuned, fh, indent=1, sort_keys=True)
+            fh.write("\n")
+        log(f"wrote {a.out} in {time.time() - t0:.0f} s")
+        return 0
 
     # 1. MIDAIR full: event, drop, fault-detector and second-layer parameters
     log("stage 1: MIDAIR full (common parameters)")
@@ -177,6 +214,8 @@ def main(argv=None) -> int:
     tuned["base_46bc"] = best
     tuned["base_51"] = {}
     log(f"  best {short(s)}")
+
+    fault_rise_stage(tuned, paths, a.budget, log)
 
     tuned["_note"] = (f"Tuned on the dev split only (IEEE 13, {len(paths)} scenarios) by host/eval/tune.py "
                       f"with a false-trip budget of {a.budget}. Amps parameters ending in _pu are per unit "

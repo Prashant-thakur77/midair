@@ -1,6 +1,8 @@
 /* Far-end method: a phase that dropped at the station and lost its voltage at
- * a fresh far-end node, with healthy station voltages and no overcurrent, is a
- * broken conductor; if the far end still sees the phase it was a load change.
+ * a fresh far-end node, with healthy station voltages and no fault current on
+ * that phase before it went (a fuse clearing a fault looks the same at the far
+ * end), is a broken conductor; if the far end still sees the phase it was a
+ * load change.
  * See docs/PRIOR_ART.md: this file is the swappable piece. */
 #include "break_iface.h"
 
@@ -13,13 +15,13 @@ static md_bverdict judge(const md_break_ctx *c, const md_settings *s,
                          float *margin, uint32_t *path, uint8_t *phases)
 {
     const md_farend *fe = c->farend;
-    uint8_t lost = 0, covered = 0, stale = 0;
+    uint8_t lost = 0, covered = 0, stale = 0, missing = 0;
     float lost_m = 1.0f, pres_m = 1.0f;
 
     *path = 0;
     *phases = 0;
     *margin = 1.0f;
-    if (c->oc_recent) {
+    if (s->fault_rise_a <= 0.0 && c->oc_recent) {
         *path |= MD_PATH_OC_RECENT;
         return MD_BV_NOBREAK;
     }
@@ -36,6 +38,8 @@ static md_bverdict judge(const md_break_ctx *c, const md_settings *s,
         covered |= ph;
         uint8_t l = (uint8_t)(c->fe_pre[i] & (uint8_t)~fe->node[i].present & ph);
         lost |= l;
+        if (l)      /* every phase this node now lacks, including ones lost before the event */
+            missing |= (uint8_t)(ph & (uint8_t)~fe->node[i].present);
         for (unsigned p = 0; p < 3; p++) {
             float r = rel(fe->node[i].rms_v[p], fe->node[i].v_thr);
             if (l & (1u << p)) {
@@ -51,6 +55,31 @@ static md_bverdict judge(const md_break_ctx *c, const md_settings *s,
         *path |= MD_PATH_FAREND_STALE;
     *path |= (uint32_t)(c->dropped & MD_PH_ALL);   /* MD_PATH_DROP_x share bit positions */
 
+    if (s->fault_rise_a > 0.0 && (lost | c->dropped)) {
+        /* Cleared fault: the phases that went missing rose more than the rest.
+         * A two-phase node loses its second phase a moment after a fuse clears
+         * the first, so the node's earlier missing phases count too. */
+        uint8_t sus = (uint8_t)((lost | missing | c->dropped) & MD_PH_ALL);
+        double in = 0.0, out = 0.0;
+        for (unsigned p = 0; p < 3; p++) {
+            double r = c->rise_pk_a[p];
+            if (sus & (1u << p)) {
+                if (r > in)
+                    in = r;
+            } else if (r > out) {
+                out = r;
+            }
+        }
+        double excess = in - out;
+        if (excess > s->fault_rise_a) {
+            *path |= MD_PATH_FAULT_RISE | MD_PATH_OC_RECENT;
+            *margin = (float)(excess / s->fault_rise_a - 1.0);
+            return MD_BV_NOBREAK;
+        }
+        float fm = (float)(1.0 - excess / s->fault_rise_a);
+        if (lost && fm < lost_m)
+            lost_m = fm;
+    }
     if (lost) {
         /* A far-end loss is only trusted once a fault would have shown itself. */
         if (c->ms_since_event < 5u)

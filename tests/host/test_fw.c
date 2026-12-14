@@ -173,12 +173,12 @@ static void test_farend(void)
     /* phase A fails too: AB is small, so both A and B are flagged; C stays */
     CHECK((s.present & 0x4) && !(s.present & 0x1));
 
-    /* phase C dead: B-C and C-A are only 1/sqrt(3) of the line-to-line base, so the
-     * rule (the simulator's) flags every phase; the per-phase RMS names the dead one */
+    /* phase C dead: B-C and C-A are only 1/sqrt(3) of the line-to-line base, but
+     * C fails its own test, so only C is flagged; A and B stay present */
     fe_init(&s, &c);
     const double cdead[3] = { 230000, 230000, 0 };
     feed(&s, 0, 400, cdead, ang, &sends, &changes);
-    CHECK(s.present == 0);
+    CHECK(s.present == 0x3);
     CHECK(s.rms_mv[2] < 1000 && s.rms_mv[0] > 220000 && s.rms_mv[1] > 220000);
     /* just below and above the 0.6 pu line on every phase */
     fe_init(&s, &c);

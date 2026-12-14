@@ -38,11 +38,16 @@ static uint8_t evaluate(fe_state *s)
         ok[p] = ((s->c.phases >> p) & 1u) && s->sq[p] > s->thr_ln_sq;
         s->rms_mv[p] = (int32_t)fe_isqrt64((uint64_t)(s->sq[p] / FE_HALF));
     }
-    /* line-to-line pairs: 0 = AB, 1 = BC, 2 = CA */
+    /* line-to-line pairs: 0 = AB, 1 = BC, 2 = CA. Only a pair whose phases
+     * both have full magnitude is tested: two healthy-looking phases with a
+     * low voltage between them are an open phase back-fed in step with its
+     * neighbour (either could be the open one). A phase that is simply dead
+     * fails its own test and must not take its healthy neighbour with it. */
     static const int pa[3] = { 0, 1, 2 }, pb[3] = { 1, 2, 0 };
+    bool mag[3] = { ok[0], ok[1], ok[2] };
     for (int k = 0; k < 3; k++) {
         int a = pa[k], b = pb[k];
-        if (!((s->c.phases >> a) & 1u) || !((s->c.phases >> b) & 1u))
+        if (!mag[a] || !mag[b])
             continue;
         if (!(s->ll[k] > s->thr_ll_sq)) {
             ok[a] = false;

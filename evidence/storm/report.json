@@ -1,0 +1,533 @@
+{
+ "cases": [
+  {
+   "expected": "break",
+   "family": "break_inside_motor_inrush",
+   "fixed": true,
+   "id": "R001",
+   "known_failing": false,
+   "outcome_now": "air",
+   "outcome_when_found": "missed",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "break",
+   "family": "break_inside_motor_inrush",
+   "fixed": true,
+   "id": "R002",
+   "known_failing": false,
+   "outcome_now": "air",
+   "outcome_when_found": "missed",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "break",
+   "family": "break_during_cold_load",
+   "fixed": true,
+   "id": "R003",
+   "known_failing": false,
+   "outcome_now": "air",
+   "outcome_when_found": "ground",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "break",
+   "family": "break_during_cold_load",
+   "fixed": true,
+   "id": "R004",
+   "known_failing": false,
+   "outcome_now": "air",
+   "outcome_when_found": "ground",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "none",
+   "family": "high_impedance_fuse_blow",
+   "fixed": true,
+   "id": "R005",
+   "known_failing": false,
+   "outcome_now": "ok",
+   "outcome_when_found": "false_trip",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "none",
+   "family": "high_impedance_fuse_blow",
+   "fixed": true,
+   "id": "R006",
+   "known_failing": false,
+   "outcome_now": "ok",
+   "outcome_when_found": "false_trip",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "break",
+   "family": "break_masked_by_upstream_load_pickup",
+   "fixed": false,
+   "id": "R007",
+   "known_failing": true,
+   "outcome_now": "missed",
+   "outcome_when_found": "missed",
+   "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+  },
+  {
+   "expected": "break",
+   "family": "break_masked_by_upstream_load_pickup",
+   "fixed": true,
+   "id": "R008",
+   "known_failing": false,
+   "outcome_now": "air",
+   "outcome_when_found": "missed",
+   "why_not_fixed": null
+  },
+  {
+   "expected": "none",
+   "family": "intermittent_single_phase_load_dropout",
+   "fixed": false,
+   "id": "R009",
+   "known_failing": true,
+   "outcome_now": "false_trip",
+   "outcome_when_found": "false_trip",
+   "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "expected": "none",
+   "family": "intermittent_single_phase_load_dropout",
+   "fixed": false,
+   "id": "R010",
+   "known_failing": true,
+   "outcome_now": "false_trip",
+   "outcome_when_found": "false_trip",
+   "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "expected": "none",
+   "family": "big_motor_sags_far_end",
+   "fixed": false,
+   "id": "R011",
+   "known_failing": true,
+   "outcome_now": "false_trip",
+   "outcome_when_found": "false_trip",
+   "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "expected": "none",
+   "family": "big_motor_sags_far_end",
+   "fixed": false,
+   "id": "R012",
+   "known_failing": true,
+   "outcome_now": "false_trip",
+   "outcome_when_found": "false_trip",
+   "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "expected": "break",
+   "family": "break_masked_by_upstream_load_pickup",
+   "fixed": false,
+   "id": "R013",
+   "known_failing": true,
+   "outcome_now": "missed",
+   "outcome_when_found": "missed",
+   "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+  },
+  {
+   "expected": "break",
+   "family": "break_masked_by_upstream_load_pickup",
+   "fixed": false,
+   "id": "R014",
+   "known_failing": true,
+   "outcome_now": "missed",
+   "outcome_when_found": "missed",
+   "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+  }
+ ],
+ "changes": [
+  {
+   "cases": [
+    "R001",
+    "R002",
+    "R008"
+   ],
+   "what": "detector: a far-end node reporting a lost phase opens an event at once, even in the hold-off after a no-break verdict (the hold-off mutes current-triggered events only); the far-end picture a verdict covered is marked as seen",
+   "where": "qnx/detect/feeder.c"
+  },
+  {
+   "cases": [
+    "R001",
+    "R002",
+    "R005",
+    "R006"
+   ],
+   "what": "detector: the far-end method vetoes a break only when the phases that went missing rose in current more than the other phases (a fuse clearing a fault), not on any recent overcurrent or rise (setting fault_rise_pu, tuned on dev and the regressions)",
+   "where": "qnx/detect/break_far.c"
+  },
+  {
+   "cases": [
+    "R003",
+    "R004"
+   ],
+   "what": "simulator: a cold-load pickup's decay steps are solved in time order, and a ramp stops where the next stage starts, so a break during the decay is no longer painted over",
+   "where": "host/sim/solve.py, host/sim/synth.py"
+  },
+  {
+   "cases": [
+    "R002"
+   ],
+   "what": "far-end node rule (firmware and simulator): the line-to-line test only applies to two phases that both have full magnitude, so a dead phase no longer takes its healthy neighbours with it",
+   "where": "firmware/farend/fe_logic.c, host/sim/synth.py"
+  }
+ ],
+ "fixed": [
+  "R001",
+  "R002",
+  "R003",
+  "R004",
+  "R005",
+  "R006",
+  "R008"
+ ],
+ "fooling_cases_found": 14,
+ "found_by": {
+  "hand-written families": 8,
+  "llm-proposed families": 6
+ },
+ "heldout_before_after": {
+  "ieee123/base_46bc": {
+   "after": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 857.75,
+    "decision_ms_p99": 864.6499999999999,
+    "false_trips": 2,
+    "ground": 0,
+    "missed": 227,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 857.75,
+    "decision_ms_p99": 864.6499999999999,
+    "false_trips": 2,
+    "ground": 0,
+    "missed": 227,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee123/base_51": {
+   "after": {
+    "air": 0,
+    "breaks": 241,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 0,
+    "ground": 1,
+    "missed": 240,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 0,
+    "breaks": 241,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 0,
+    "ground": 1,
+    "missed": 240,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee123/full": {
+   "after": {
+    "air": 120,
+    "breaks": 241,
+    "dead_before_ground_pct": 49.79253112033195,
+    "decision_ms_p50": 25.74999999999994,
+    "decision_ms_p99": 41.65000000000008,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 121,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 120,
+    "breaks": 241,
+    "dead_before_ground_pct": 49.79253112033195,
+    "decision_ms_p50": 25.74999999999994,
+    "decision_ms_p99": 41.65000000000008,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 121,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee123/single": {
+   "after": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 39.349999999999994,
+    "decision_ms_p99": 52.14999999999992,
+    "false_trips": 1,
+    "ground": 1,
+    "missed": 226,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 39.349999999999994,
+    "decision_ms_p99": 52.14999999999992,
+    "false_trips": 1,
+    "ground": 1,
+    "missed": 226,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/base_46bc": {
+   "after": {
+    "air": 103,
+    "breaks": 240,
+    "dead_before_ground_pct": 42.916666666666664,
+    "decision_ms_p50": 856.3499999999999,
+    "decision_ms_p99": 864.7499999999999,
+    "false_trips": 3,
+    "ground": 26,
+    "missed": 111,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 103,
+    "breaks": 240,
+    "dead_before_ground_pct": 42.916666666666664,
+    "decision_ms_p50": 856.3499999999999,
+    "decision_ms_p99": 864.7499999999999,
+    "false_trips": 3,
+    "ground": 26,
+    "missed": 111,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/base_51": {
+   "after": {
+    "air": 0,
+    "breaks": 240,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 2,
+    "ground": 36,
+    "missed": 204,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 0,
+    "breaks": 240,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 2,
+    "ground": 36,
+    "missed": 204,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/full": {
+   "after": {
+    "air": 192,
+    "breaks": 240,
+    "dead_before_ground_pct": 80.0,
+    "decision_ms_p50": 24.849999999999927,
+    "decision_ms_p99": 36.25000000000001,
+    "false_trips": 2,
+    "ground": 6,
+    "missed": 42,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 192,
+    "breaks": 240,
+    "dead_before_ground_pct": 80.0,
+    "decision_ms_p50": 24.849999999999927,
+    "decision_ms_p99": 36.25000000000001,
+    "false_trips": 3,
+    "ground": 6,
+    "missed": 42,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": -1,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/single": {
+   "after": {
+    "air": 110,
+    "breaks": 240,
+    "dead_before_ground_pct": 45.833333333333336,
+    "decision_ms_p50": 41.94999999999993,
+    "decision_ms_p99": 53.5500000000001,
+    "false_trips": 2,
+    "ground": 23,
+    "missed": 107,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 110,
+    "breaks": 240,
+    "dead_before_ground_pct": 45.833333333333336,
+    "decision_ms_p50": 41.94999999999993,
+    "decision_ms_p99": 53.5500000000001,
+    "false_trips": 2,
+    "ground": 23,
+    "missed": 107,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  }
+ },
+ "heldout_meta": {
+  "after": {
+   "git": "6bc98a3",
+   "label": "after the storm-maker fixes",
+   "scenarios": 1081,
+   "tuned_sha256_16": "9fbb09a7d4ba25dd"
+  },
+  "before": {
+   "git": "6bc98a3",
+   "label": "6bc98a3 (before the storm-maker fixes)",
+   "scenarios": 1081,
+   "tuned_sha256_16": "d20470bb08927f4d"
+  }
+ },
+ "heldout_midair_full_change": {
+  "ieee123/full": {
+   "air": 0,
+   "false_trips": 0,
+   "ground": 0,
+   "missed": 0
+  },
+  "ieee34/full": {
+   "air": 0,
+   "false_trips": -1,
+   "ground": 0,
+   "missed": 0
+  }
+ },
+ "search": {
+  "evaluations_all_runs": 7996,
+  "last_run": {
+   "detector": {
+    "git": "6bc98a3",
+    "sha256_16": "ca246b194085b0ef",
+    "uncommitted_changes": true
+   },
+   "evaluations": 3346,
+   "families": 19,
+   "families_that_fooled_the_relay": 3,
+   "hand_written": 11,
+   "llm": {
+    "backend": "claude",
+    "families_returned": 8,
+    "file": "host/storm/proposals/claude-3c0abacefbe2.json"
+   },
+   "llm_proposed": 8,
+   "rejected_by_validator": 0,
+   "seconds": 61.6
+  },
+  "runs": 3
+ },
+ "split": "storm-maker runs on dev (IEEE 13) only; held-out (IEEE 34, IEEE 123) evaluated separately",
+ "still_failing": [
+  {
+   "family": "break_masked_by_upstream_load_pickup",
+   "id": "R007",
+   "outcome": "missed",
+   "why": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+  },
+  {
+   "family": "intermittent_single_phase_load_dropout",
+   "id": "R009",
+   "outcome": "false_trip",
+   "why": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "family": "intermittent_single_phase_load_dropout",
+   "id": "R010",
+   "outcome": "false_trip",
+   "why": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "family": "big_motor_sags_far_end",
+   "id": "R011",
+   "outcome": "false_trip",
+   "why": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "family": "big_motor_sags_far_end",
+   "id": "R012",
+   "outcome": "false_trip",
+   "why": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+  },
+  {
+   "family": "break_masked_by_upstream_load_pickup",
+   "id": "R013",
+   "outcome": "missed",
+   "why": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+  },
+  {
+   "family": "break_masked_by_upstream_load_pickup",
+   "id": "R014",
+   "outcome": "missed",
+   "why": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+  }
+ ],
+ "unexpected_failures": []
+}

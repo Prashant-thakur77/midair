@@ -5,7 +5,9 @@
    "io_s": 0.005,
    "rule": "dead before ground iff t_decision + io + breaker < t_land"
   },
-  "git": "e398216",
+  "detector_library": "built from git 6bc98a3 (before the storm-maker fixes)",
+  "git": "6bc98a3",
+  "label": "6bc98a3 (before the storm-maker fixes)",
   "platform": "host (detection library via ctypes; same object code as feederd)",
   "scenarios": 1081,
   "split": "heldout",

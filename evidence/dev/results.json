@@ -5,12 +5,14 @@
    "io_s": 0.005,
    "rule": "dead before ground iff t_decision + io + breaker < t_land"
   },
-  "git": "0268bfa",
+  "detector_library": "build/qnx/libmdetect.so",
+  "git": "6bc98a3",
+  "label": null,
   "platform": "host (detection library via ctypes; same object code as feederd)",
   "scenarios": 438,
   "split": "dev",
   "tuned_note": "Tuned on the dev split only (IEEE 13, 438 scenarios) by host/eval/tune.py with a false-trip budget of 0. Amps parameters ending in _pu are per unit of the feeder's peak load current from the setting study.",
-  "tuned_sha256_16": "d20470bb08927f4d"
+  "tuned_sha256_16": "9fbb09a7d4ba25dd"
  },
  "summary": {
   "ieee13/base_46bc": {
