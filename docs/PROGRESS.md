@@ -1,0 +1,145 @@
+# MIDAIR progress
+
+Legend: `- [ ]` to do, `- [x]` done and tested, `- [B]` blocked (reason given).
+Order follows the build order. Sections 16 and 18 come last.
+
+## 1. Setup
+- [x] 1.1 Inspiration folder cloned and read-only
+- [x] 1.2 QNX platform facts read; QNX-specific rules recorded in BUILD_LOG
+- [B] 1.3 Install QNX SDP 8.0 (qcc available on the host): needs Prashant's myQNX account and the QNX Software Center login (licence is per user)
+- [B] 1.4 Pi 5 QSTI flashed, SSH works, `pidin` shows `rpi_gpio` and `io-sock`: needs hardware (Raspberry Pi 5 + microSD) and the QSTI download (myQNX login)
+- [B] 1.5 QEMU QNX image builds and boots: needs the SDP (mkqnximage) or the QSTI QEMU image, both behind the myQNX login; scripts are written so it is one command once installed
+
+## 2. Repo skeleton
+- [ ] 2.1 Directory layout, Apache-2.0 LICENSE, short README, third_party/README.md
+- [ ] 2.2 Host CMake build (C11, -Wall -Wextra -Werror), QNX toolchain files for aarch64 and x86_64
+- [ ] 2.3 Unit test runner (ctest + pytest) and CI workflow (host build, tests, check_claims)
+- [ ] 2.4 QNX API declaration check (compiles the `__QNX__` code paths against declared QNX 8.0 signatures)
+
+## 3. Prior art
+- [ ] 3.1 Read the independent claims of both patents and the public methods; write docs/PRIOR_ART.md
+- [ ] 3.2 Final detector interface (`detect/break_iface.h`, swappable `break_*.c`)
+
+## 4. Codecs
+- [ ] 4.1 `qnx/common/sv.[ch]`: 9-2LE encode/decode, zero allocation, golden frames
+- [ ] 4.2 `qnx/common/goose.[ch]`: GOOSE encode/decode for TRIP, BKR, VPRES; retransmission schedule; golden frames
+- [ ] 4.3 `crc32.[ch]`, `timeutil.h`, `msgs.h`
+- [ ] 4.4 Fuzz harnesses for both decoders, 10 minutes each with sanitizers, logs in evidence/fuzz/
+- [ ] 4.5 Interop: our frames decoded by an independent IEC 61850 implementation and theirs by ours, logs in evidence/interop/
+
+## 5. Simulator and svpub
+- [ ] 5.1 IEEE 13/34/123 feeder models loaded with OpenDSS; pre/post phasors at the relay and far ends
+- [ ] 5.2 Scenario JSON schema with seeds, all event types (break, load step, motor start, capacitor, DER trip, fuse, cold-load pickup)
+- [ ] 5.3 Waveform synthesis at 4 kHz (harmonics, noise, CT/VT error, arc burst, fall timing, Emanuel ground arc)
+- [ ] 5.4 `host/svpub` (C): multi-feeder SV publisher with absolute-time pacing, VPRES GOOSE, linecheck probe answers
+- [ ] 5.5 Dataset generation: dev (IEEE 13) and heldout (IEEE 34/123), heldout hashed in evidence/HELDOUT.sha256, tuning guard
+- [ ] 5.6 Real vegetation high-impedance fault recordings converted for held-out ground-stage replay
+
+## 6. Detection library
+- [ ] 6.1 `dft.c` recursive one-cycle DFT, `seqcomp.c` symmetrical components, residual energy, memory phasors (tests vs numpy and hand examples)
+- [ ] 6.2 `oc51.c` 50/51 and 50N/51N with IEC standard inverse (table tests)
+- [ ] 6.3 `break_far.c` / `break_single.c` break state machine with deadline and fire-season fallback (table-driven tests)
+- [ ] 6.4 `hif.c` second-layer ground fault detector and `features.c` feature vector
+- [ ] 6.5 Host replay tool and Python ctypes binding (same object code)
+- [ ] 6.6 Baselines: 51+51N relay, published single-ended ratio method, MIDAIR single-ended, MIDAIR full
+- [ ] 6.7 First dev-set results in evidence/dev/
+
+## 7. samplerd and minimal feederd
+- [ ] 7.1 `ring.h` SPSC shared-memory ring with acquire/release atomics (tests incl. a two-process test)
+- [ ] 7.2 `samplerd`: BPF capture (QNX) and AF_PACKET/pcap capture (host), APPID routing, smpCnt continuity, pulses
+- [ ] 7.3 `feederd` running the detect library on its ring, status block, `--selftest`
+- [ ] 7.4 Lost-sample measurement at 1 and 8 feeders (host build, labelled)
+- [ ] 7.5 Lost-sample measurement at 1 and 8 feeders on the QNX target
+
+## 8. lockoutd and /dev/breaker
+- [ ] 8.1 Lock state machine, close rules and refusal codes (OS-free, tested)
+- [ ] 8.2 Lock file: two alternating copies, generation + CRC32, fsync before ack, boot recovery ("unknown is locked")
+- [ ] 8.3 `/dev/breaker/F1..F8` resource manager with `secpol_resmgr_attach`, `_NTO_CHF_DISCONNECT`, devctl codes; host transport
+- [ ] 8.4 BLIND on disconnect, fire-season action, GOOSE TRIP publisher with retransmission, GPIO hardwired trip
+- [ ] 8.5 End-to-end host test: feederd trips, lockoutd persists, kill feederd -> BLIND, refusals
+
+## 9. Firmware
+- [ ] 9.1 ARM toolchain on the host; shared codec builds for Cortex-M7 and Cortex-M0+
+- [ ] 9.2 Station box: SPWM sine source, 4 kHz ADC trigger, SV publisher, ground-truth slots
+- [ ] 9.3 Station box: GOOSE TRIP subscriber, relay + driver disable, TAL supervision, BKR publish, independent timing log
+- [ ] 9.4 Far-end node: 3-channel ADC, half-cycle RMS, VPRES GOOSE over W5500 MACRAW
+- [ ] 9.5 Flash and bench-test both boards
+
+## 10. Physical line
+- [ ] 10.1 Hardware docs: hardware/BOM.md, hardware/WIRING.md, safety notes
+- [ ] 10.2 Build the table-top line and run first live drops (sim + physical together)
+
+## 11. edged, linecheck, recorder
+- [ ] 11.1 `edged`: VPRES freshness per feeder, lost/late counters, shared block
+- [ ] 11.2 `linecheck`: pre-close probe sequence, PASS/FAIL with missing phase and likely span; sim answers
+- [ ] 11.3 `recorder`: rolling 2 s pre / 3 s post, COMTRADE .cfg/.dat + event.json, checked with a COMTRADE reader
+
+## 12. Security, supervision, image
+- [ ] 12.1 Security policy file with all MIDAIR types and the four required refusals
+- [ ] 12.2 SLM configuration (lockoutd first, restart on death, one feederd per feeder)
+- [ ] 12.3 Image build files (Pi 5 and QEMU) with lockoutd before io-sock and wdtkick
+- [ ] 12.4 CPU pinning (runmask), SCHED_FIFO priorities, mlockall, slog2 in every process
+- [ ] 12.5 On-target refusal tests, policy enforced at boot
+
+## 13. Storm-maker
+- [ ] 13.1 Scenario language with physical ranges and the physics validator
+- [ ] 13.2 CMA-ES optimiser over the decision margin
+- [ ] 13.3 Shrinker (deterministic), regression files with explanation, COMTRADE and detector hash
+- [ ] 13.4 LLM proposer (claude headless / API / --no-llm) for scenario families
+- [ ] 13.5 Storm loop on dev only, detector fixes, report.json with held-out before/after; heldout guard test
+
+## 14. Labeller
+- [ ] 14.1 Training on dev + regressions, held-out confusion matrix
+- [ ] 14.2 C inference + `labeller_weights.h` export, host-vs-C equivalence on 1,000 vectors
+- [ ] 14.3 `labeller` process (priority 8, core 0, no channel to lockoutd)
+
+## 15. crewd and HMI
+- [ ] 15.1 `crewd`: static files + WebSocket at 10 Hz, crew tokens, close requests only
+- [ ] 15.2 HMI shell (React + Vite + TS), live state client, Network screen
+- [ ] 15.3 Fall clock screen
+- [ ] 15.4 Phasors and waveforms screen
+- [ ] 15.5 Events screen with decision path in words and COMTRADE download
+- [ ] 15.6 Lockout panel with two-person release and refusal reasons
+- [ ] 15.7 Crew ticket (phone, printable)
+- [ ] 15.8 Evidence screen and coverage map screen
+
+## 16. Monolith, faults, soak, physical, coverage
+- [ ] 16.1 Monolith build (`-DMIDAIR_MONOLITH=ON`): same modules, one process
+- [ ] 16.2 Fault campaign script (9 faults x 50) and results, isolated vs monolith (host build, labelled)
+- [ ] 16.3 Fault campaign on the QNX target
+- [ ] 16.4 Detector soak: 8 feeders x 24 h of simulated switching and storms
+- [ ] 16.5 Real-time 24 h soak on the target
+- [ ] 16.6 Coverage map on IEEE 34/123 with the blind zone
+- [ ] 16.7 Physical campaign: 100 drops, 100 non-break events, 20 power cuts, slow-motion clips
+
+## 17. Evidence, claims, docs
+- [ ] 17.1 `make evidence` regenerates every number
+- [ ] 17.2 `tools/check_claims.py` green on README and Devpost text
+- [ ] 17.3 docs: ARCHITECTURE, HAZARDS, REQUIREMENTS, PROTOCOL, CLAIMS, WHERE_QNX
+- [ ] 17.4 README complete (demo, numbers, why RTOS, where QNX code is, build/run, hardware, results, non-claims, licence)
+- [ ] 17.5 Scripts: build-qnx.sh, deploy.sh, target-test.sh, run-qemu.sh, make-evidence.sh
+
+## 18. Video and Devpost
+- [ ] 18.1 Video script and shot list (section 17 direction)
+- [ ] 18.2 Video rendered and uploaded
+- [ ] 18.3 Devpost text in docs/DEVPOST.md (numbers checked by check_claims)
+
+## Submission checklist (section 16)
+- [ ] S1 Public repo created after the submission period opened, licence in About panel
+- [ ] S2 README names QNX SDP 8.0, Pi 5, QEMU x86_64, qcc version, exact build/run steps, expected output
+- [ ] S3 "Where the QNX code is" table with file:function for every QNX API
+- [ ] S4 No QNX-vs-other-OS numbers anywhere (code, docs, images, history, video)
+- [ ] S5 check_claims.py green; every Devpost number appears in README and evidence
+- [ ] S6 Negative result published (coverage blind zone + storm cases still failing)
+- [ ] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music
+- [ ] S8 Category and bonus prize selected with one-sentence reason
+- [ ] S9 Page, README and video use the same numbers and one-line pitch
+- [ ] S10 No credit lines and no AI attribution lines
+- [ ] S11 Final collision check on Devpost
+
+## Definition of done (section 18)
+- [ ] D1 A judge boots the QEMU image with one command and watches a simulated break trip before landing, from the README alone
+- [ ] D2 The physical rig drops a wire 100 times with published results
+- [ ] D3 Every claim recomputes from evidence/
+- [ ] D4 Security policy refusals and lockout survival tests pass on the Pi
+- [ ] D5 The HMI looks like a product a utility would buy
