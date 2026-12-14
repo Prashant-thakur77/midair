@@ -1,0 +1,8107 @@
+{
+ "kinds": [
+  "cap_switch",
+  "cold_load",
+  "der_trip",
+  "fuse_blow",
+  "load_step",
+  "motor_start",
+  "storm:big_motor_sags_far_end",
+  "storm:capacitor_off_light_load",
+  "storm:der_trip_then_load_off",
+  "storm:high_impedance_fuse_blow",
+  "storm:motors_stall_after_load_off",
+  "storm:single_phase_lateral_load_off"
+ ],
+ "sha256_16": "6c08208681a10b5b",
+ "bytes": 251960176,
+ "farend_phases": [
+  7,
+  6,
+  7,
+  7
+ ],
+ "farend_vthr": [
+  1441.066271897306,
+  1441.066271897306,
+  166.27687752661222,
+  1441.066271897306
+ ],
+ "n_clips": 402,
+ "skipped": [
+  {
+   "family": null,
+   "why": "feeder None is not a dev feeder"
+  }
+ ],
+ "storm_files": [
+  "host/storm/families/builtin.json",
+  "host/storm/proposals/claude-3c0abacefbe2.json"
+ ],
+ "start_farend": [
+  7,
+  6,
+  7,
+  7
+ ],
+ "unreachable": [
+  "dev-ieee13-cold_load-00003",
+  "dev-ieee13-cold_load-00023",
+  "dev-ieee13-cold_load-00048",
+  "dev-ieee13-cold_load-00058",
+  "dev-ieee13-cold_load-00071",
+  "dev-ieee13-cold_load-00082",
+  "dev-ieee13-cold_load-00113",
+  "dev-ieee13-cold_load-00114",
+  "dev-ieee13-cold_load-00140",
+  "dev-ieee13-cold_load-00148",
+  "dev-ieee13-cold_load-00161",
+  "dev-ieee13-cold_load-00192",
+  "dev-ieee13-cold_load-00213",
+  "dev-ieee13-cold_load-00308",
+  "dev-ieee13-cold_load-00345",
+  "dev-ieee13-cold_load-00347"
+ ],
+ "clips": [
+  {
+   "id": "dev-ieee13-cap_switch-00020",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2322,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.355,
+   "steady_51n_pu": 0.235
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00026",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.472,
+   "steady_51n_pu": 0.226
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00043",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.316,
+   "steady_51n_pu": 0.099
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00050",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2562,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.706,
+   "steady_51n_pu": 0.359
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00056",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.215,
+   "steady_51n_pu": 0.048
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00057",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.356,
+   "steady_51n_pu": 0.123
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00061",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2322,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.615,
+   "steady_51n_pu": 0.318
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00099",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2401,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.581,
+   "steady_51n_pu": 0.272
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00102",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.625,
+   "steady_51n_pu": 0.295
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00105",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1921,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.709,
+   "steady_51n_pu": 0.401
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00116",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.814,
+   "steady_51n_pu": 0.417
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00131",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.249,
+   "steady_51n_pu": 0.056
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00132",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.44,
+   "steady_51n_pu": 0.194
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00135",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.827,
+   "steady_51n_pu": 0.417
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00162",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.258,
+   "steady_51n_pu": 0.063
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00164",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2322,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.529,
+   "steady_51n_pu": 0.235
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00165",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2161,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.629,
+   "steady_51n_pu": 0.325
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00167",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2797,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.506,
+   "steady_51n_pu": 0.269
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00174",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.216,
+   "steady_51n_pu": 0.037
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00182",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1922,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.535,
+   "steady_51n_pu": 0.246
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00185",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2721,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.641,
+   "steady_51n_pu": 0.299
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00205",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.256,
+   "steady_51n_pu": 0.072
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00206",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.333,
+   "steady_51n_pu": 0.087
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00207",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.448,
+   "steady_51n_pu": 0.179
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00214",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1998,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.294,
+   "steady_51n_pu": 0.093
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00215",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2161,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.688,
+   "steady_51n_pu": 0.331
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00220",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2002,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.529,
+   "steady_51n_pu": 0.241
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00226",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2001,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.625,
+   "steady_51n_pu": 0.308
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00227",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1998,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.456,
+   "steady_51n_pu": 0.221
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00228",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.271,
+   "steady_51n_pu": 0.128
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00233",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.45,
+   "steady_51n_pu": 0.191
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00234",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.625,
+   "steady_51n_pu": 0.29
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00236",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.218,
+   "steady_51n_pu": 0.041
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00253",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2958,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.351,
+   "steady_51n_pu": 0.139
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00261",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.381,
+   "steady_51n_pu": 0.144
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00279",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.448,
+   "steady_51n_pu": 0.188
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00291",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.791,
+   "steady_51n_pu": 0.396
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00296",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2082,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.37,
+   "steady_51n_pu": 0.133
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00298",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2401,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.468,
+   "steady_51n_pu": 0.205
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00329",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 3121,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.419,
+   "steady_51n_pu": 0.269
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00333",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2879,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.728,
+   "steady_51n_pu": 0.397
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00336",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.501,
+   "steady_51n_pu": 0.237
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00337",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2799,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.682,
+   "steady_51n_pu": 0.33
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00339",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.213,
+   "steady_51n_pu": 0.036
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00353",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2242,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.469,
+   "steady_51n_pu": 0.222
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00354",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.748,
+   "steady_51n_pu": 0.406
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00357",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.502,
+   "steady_51n_pu": 0.232
+  },
+  {
+   "id": "dev-ieee13-cap_switch-00359",
+   "kind": "cap_switch",
+   "samples": 14000,
+   "quiet": 3037,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.329,
+   "steady_51n_pu": 0.1
+  },
+  {
+   "id": "dev-ieee13-cold_load-00003",
+   "kind": "cold_load",
+   "samples": 34788,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.74,
+   "steady_51n_pu": 0.391
+  },
+  {
+   "id": "dev-ieee13-cold_load-00019",
+   "kind": "cold_load",
+   "samples": 26044,
+   "quiet": 2880,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.758,
+   "steady_51n_pu": 0.478
+  },
+  {
+   "id": "dev-ieee13-cold_load-00023",
+   "kind": "cold_load",
+   "samples": 24752,
+   "quiet": 2081,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.533,
+   "steady_51n_pu": 0.197
+  },
+  {
+   "id": "dev-ieee13-cold_load-00030",
+   "kind": "cold_load",
+   "samples": 23020,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.573,
+   "steady_51n_pu": 0.255
+  },
+  {
+   "id": "dev-ieee13-cold_load-00047",
+   "kind": "cold_load",
+   "samples": 16800,
+   "quiet": 3123,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.498,
+   "steady_51n_pu": 0.296
+  },
+  {
+   "id": "dev-ieee13-cold_load-00048",
+   "kind": "cold_load",
+   "samples": 33528,
+   "quiet": 1921,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.286,
+   "steady_51n_pu": 0.14
+  },
+  {
+   "id": "dev-ieee13-cold_load-00051",
+   "kind": "cold_load",
+   "samples": 27716,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.201,
+   "steady_51n_pu": 0.097
+  },
+  {
+   "id": "dev-ieee13-cold_load-00058",
+   "kind": "cold_load",
+   "samples": 30804,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.409,
+   "steady_51n_pu": 0.176
+  },
+  {
+   "id": "dev-ieee13-cold_load-00071",
+   "kind": "cold_load",
+   "samples": 18832,
+   "quiet": 1760,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.428,
+   "steady_51n_pu": 0.168
+  },
+  {
+   "id": "dev-ieee13-cold_load-00074",
+   "kind": "cold_load",
+   "samples": 29640,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.303,
+   "steady_51n_pu": 0.106
+  },
+  {
+   "id": "dev-ieee13-cold_load-00075",
+   "kind": "cold_load",
+   "samples": 18004,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.289,
+   "steady_51n_pu": 0.192
+  },
+  {
+   "id": "dev-ieee13-cold_load-00082",
+   "kind": "cold_load",
+   "samples": 26152,
+   "quiet": 3123,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.578,
+   "steady_51n_pu": 0.285
+  },
+  {
+   "id": "dev-ieee13-cold_load-00085",
+   "kind": "cold_load",
+   "samples": 36356,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.222,
+   "steady_51n_pu": 0.048
+  },
+  {
+   "id": "dev-ieee13-cold_load-00101",
+   "kind": "cold_load",
+   "samples": 33108,
+   "quiet": 2879,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.278,
+   "steady_51n_pu": 0.173
+  },
+  {
+   "id": "dev-ieee13-cold_load-00103",
+   "kind": "cold_load",
+   "samples": 24524,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.613,
+   "steady_51n_pu": 0.504
+  },
+  {
+   "id": "dev-ieee13-cold_load-00113",
+   "kind": "cold_load",
+   "samples": 20296,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.364,
+   "steady_51n_pu": 0.148
+  },
+  {
+   "id": "dev-ieee13-cold_load-00114",
+   "kind": "cold_load",
+   "samples": 17400,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.656,
+   "steady_51n_pu": 0.342
+  },
+  {
+   "id": "dev-ieee13-cold_load-00122",
+   "kind": "cold_load",
+   "samples": 34428,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.521,
+   "steady_51n_pu": 0.256
+  },
+  {
+   "id": "dev-ieee13-cold_load-00136",
+   "kind": "cold_load",
+   "samples": 33372,
+   "quiet": 2158,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.642,
+   "steady_51n_pu": 0.386
+  },
+  {
+   "id": "dev-ieee13-cold_load-00140",
+   "kind": "cold_load",
+   "samples": 16040,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.202,
+   "steady_51n_pu": 0.131
+  },
+  {
+   "id": "dev-ieee13-cold_load-00146",
+   "kind": "cold_load",
+   "samples": 22688,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.229,
+   "steady_51n_pu": 0.127
+  },
+  {
+   "id": "dev-ieee13-cold_load-00148",
+   "kind": "cold_load",
+   "samples": 35500,
+   "quiet": 2398,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.54,
+   "steady_51n_pu": 0.166
+  },
+  {
+   "id": "dev-ieee13-cold_load-00159",
+   "kind": "cold_load",
+   "samples": 32836,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.296,
+   "steady_51n_pu": 0.153
+  },
+  {
+   "id": "dev-ieee13-cold_load-00161",
+   "kind": "cold_load",
+   "samples": 27220,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.352,
+   "steady_51n_pu": 0.16
+  },
+  {
+   "id": "dev-ieee13-cold_load-00192",
+   "kind": "cold_load",
+   "samples": 32960,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.427,
+   "steady_51n_pu": 0.17
+  },
+  {
+   "id": "dev-ieee13-cold_load-00210",
+   "kind": "cold_load",
+   "samples": 23724,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.335,
+   "steady_51n_pu": 0.224
+  },
+  {
+   "id": "dev-ieee13-cold_load-00213",
+   "kind": "cold_load",
+   "samples": 16592,
+   "quiet": 2238,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.2,
+   "steady_51n_pu": 0.036
+  },
+  {
+   "id": "dev-ieee13-cold_load-00219",
+   "kind": "cold_load",
+   "samples": 24856,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.211,
+   "steady_51n_pu": 0.137
+  },
+  {
+   "id": "dev-ieee13-cold_load-00221",
+   "kind": "cold_load",
+   "samples": 18812,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.329,
+   "steady_51n_pu": 0.199
+  },
+  {
+   "id": "dev-ieee13-cold_load-00241",
+   "kind": "cold_load",
+   "samples": 36000,
+   "quiet": 1439,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.469,
+   "steady_51n_pu": 0.279
+  },
+  {
+   "id": "dev-ieee13-cold_load-00247",
+   "kind": "cold_load",
+   "samples": 28264,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.38,
+   "steady_51n_pu": 0.153
+  },
+  {
+   "id": "dev-ieee13-cold_load-00254",
+   "kind": "cold_load",
+   "samples": 24212,
+   "quiet": 2402,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.397,
+   "steady_51n_pu": 0.198
+  },
+  {
+   "id": "dev-ieee13-cold_load-00259",
+   "kind": "cold_load",
+   "samples": 29004,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.199,
+   "steady_51n_pu": 0.127
+  },
+  {
+   "id": "dev-ieee13-cold_load-00282",
+   "kind": "cold_load",
+   "samples": 30048,
+   "quiet": 2082,
+   "farend_head": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.369,
+   "steady_51n_pu": 0.269
+  },
+  {
+   "id": "dev-ieee13-cold_load-00308",
+   "kind": "cold_load",
+   "samples": 16000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.689,
+   "steady_51n_pu": 0.344
+  },
+  {
+   "id": "dev-ieee13-cold_load-00325",
+   "kind": "cold_load",
+   "samples": 38712,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.726,
+   "steady_51n_pu": 0.341
+  },
+  {
+   "id": "dev-ieee13-cold_load-00331",
+   "kind": "cold_load",
+   "samples": 16264,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.767,
+   "steady_51n_pu": 0.349
+  },
+  {
+   "id": "dev-ieee13-cold_load-00345",
+   "kind": "cold_load",
+   "samples": 18392,
+   "quiet": 2802,
+   "farend_head": [
+    7,
+    6,
+    0,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.25,
+   "steady_51n_pu": 0.062
+  },
+  {
+   "id": "dev-ieee13-cold_load-00347",
+   "kind": "cold_load",
+   "samples": 28372,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.403,
+   "steady_51n_pu": 0.172
+  },
+  {
+   "id": "dev-ieee13-der_trip-00017",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1998,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.233,
+   "steady_51n_pu": 0.159
+  },
+  {
+   "id": "dev-ieee13-der_trip-00018",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.359,
+   "steady_51n_pu": 0.51
+  },
+  {
+   "id": "dev-ieee13-der_trip-00021",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.64,
+   "steady_51n_pu": 0.335
+  },
+  {
+   "id": "dev-ieee13-der_trip-00031",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2799,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.392,
+   "steady_51n_pu": 0.318
+  },
+  {
+   "id": "dev-ieee13-der_trip-00055",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2160,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.35,
+   "steady_51n_pu": 0.172
+  },
+  {
+   "id": "dev-ieee13-der_trip-00073",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.52,
+   "steady_51n_pu": 0.437
+  },
+  {
+   "id": "dev-ieee13-der_trip-00090",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.549,
+   "steady_51n_pu": 0.33
+  },
+  {
+   "id": "dev-ieee13-der_trip-00092",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.628,
+   "steady_51n_pu": 0.364
+  },
+  {
+   "id": "dev-ieee13-der_trip-00108",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2960,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.226,
+   "steady_51n_pu": 0.068
+  },
+  {
+   "id": "dev-ieee13-der_trip-00111",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.741,
+   "steady_51n_pu": 0.51
+  },
+  {
+   "id": "dev-ieee13-der_trip-00112",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.235,
+   "steady_51n_pu": 0.335
+  },
+  {
+   "id": "dev-ieee13-der_trip-00121",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1921,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.798,
+   "steady_51n_pu": 0.411
+  },
+  {
+   "id": "dev-ieee13-der_trip-00147",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2398,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.43,
+   "steady_51n_pu": 0.399
+  },
+  {
+   "id": "dev-ieee13-der_trip-00151",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1999,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.355,
+   "steady_51n_pu": 0.239
+  },
+  {
+   "id": "dev-ieee13-der_trip-00154",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2001,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.474,
+   "steady_51n_pu": 0.232
+  },
+  {
+   "id": "dev-ieee13-der_trip-00155",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.571,
+   "steady_51n_pu": 0.297
+  },
+  {
+   "id": "dev-ieee13-der_trip-00157",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.617,
+   "steady_51n_pu": 0.325
+  },
+  {
+   "id": "dev-ieee13-der_trip-00158",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.598,
+   "steady_51n_pu": 0.361
+  },
+  {
+   "id": "dev-ieee13-der_trip-00160",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.258,
+   "steady_51n_pu": 0.098
+  },
+  {
+   "id": "dev-ieee13-der_trip-00166",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.582,
+   "steady_51n_pu": 0.228
+  },
+  {
+   "id": "dev-ieee13-der_trip-00168",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.72,
+   "steady_51n_pu": 0.199
+  },
+  {
+   "id": "dev-ieee13-der_trip-00170",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.26,
+   "steady_51n_pu": 0.16
+  },
+  {
+   "id": "dev-ieee13-der_trip-00178",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.204,
+   "steady_51n_pu": 0.046
+  },
+  {
+   "id": "dev-ieee13-der_trip-00181",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.197,
+   "steady_51n_pu": 0.095
+  },
+  {
+   "id": "dev-ieee13-der_trip-00198",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 3121,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.472,
+   "steady_51n_pu": 0.215
+  },
+  {
+   "id": "dev-ieee13-der_trip-00201",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.278,
+   "steady_51n_pu": 0.217
+  },
+  {
+   "id": "dev-ieee13-der_trip-00212",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.284,
+   "steady_51n_pu": 0.121
+  },
+  {
+   "id": "dev-ieee13-der_trip-00216",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.382,
+   "steady_51n_pu": 0.218
+  },
+  {
+   "id": "dev-ieee13-der_trip-00225",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.581,
+   "steady_51n_pu": 0.569
+  },
+  {
+   "id": "dev-ieee13-der_trip-00235",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2799,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.479,
+   "steady_51n_pu": 0.474
+  },
+  {
+   "id": "dev-ieee13-der_trip-00242",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.476,
+   "steady_51n_pu": 0.213
+  },
+  {
+   "id": "dev-ieee13-der_trip-00258",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.237,
+   "steady_51n_pu": 0.06
+  },
+  {
+   "id": "dev-ieee13-der_trip-00263",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1841,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.258,
+   "steady_51n_pu": 0.085
+  },
+  {
+   "id": "dev-ieee13-der_trip-00272",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.387,
+   "steady_51n_pu": 0.182
+  },
+  {
+   "id": "dev-ieee13-der_trip-00275",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.757,
+   "steady_51n_pu": 0.497
+  },
+  {
+   "id": "dev-ieee13-der_trip-00277",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.661,
+   "steady_51n_pu": 0.364
+  },
+  {
+   "id": "dev-ieee13-der_trip-00280",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.772,
+   "steady_51n_pu": 0.429
+  },
+  {
+   "id": "dev-ieee13-der_trip-00301",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.259,
+   "steady_51n_pu": 0.117
+  },
+  {
+   "id": "dev-ieee13-der_trip-00302",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2401,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.372,
+   "steady_51n_pu": 0.17
+  },
+  {
+   "id": "dev-ieee13-der_trip-00303",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2642,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.312,
+   "steady_51n_pu": 0.133
+  },
+  {
+   "id": "dev-ieee13-der_trip-00305",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1922,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.587,
+   "steady_51n_pu": 0.397
+  },
+  {
+   "id": "dev-ieee13-der_trip-00312",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2322,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.577,
+   "steady_51n_pu": 0.485
+  },
+  {
+   "id": "dev-ieee13-der_trip-00323",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 2401,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.503,
+   "steady_51n_pu": 0.298
+  },
+  {
+   "id": "dev-ieee13-der_trip-00343",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.348,
+   "steady_51n_pu": 0.14
+  },
+  {
+   "id": "dev-ieee13-der_trip-00356",
+   "kind": "der_trip",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.457,
+   "steady_51n_pu": 0.233
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00004",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    4,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.219,
+   "steady_51n_pu": 0.033
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00010",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1998,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.739,
+   "steady_51n_pu": 0.356
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00013",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.45,
+   "steady_51n_pu": 0.191
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00014",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.757,
+   "steady_51n_pu": 0.395
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00065",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.83,
+   "steady_51n_pu": 0.421
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00068",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.461,
+   "steady_51n_pu": 0.206
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00076",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2238,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.515,
+   "steady_51n_pu": 0.224
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00089",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.614,
+   "steady_51n_pu": 0.291
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00152",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2802,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.604,
+   "steady_51n_pu": 0.292
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00169",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.638,
+   "steady_51n_pu": 0.32
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00171",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.671,
+   "steady_51n_pu": 0.337
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00187",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.224,
+   "steady_51n_pu": 0.042
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00195",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2799,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.507,
+   "steady_51n_pu": 0.215
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00203",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1998,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    3,
+    7
+   ],
+   "steady_51_pu": 0.265,
+   "steady_51n_pu": 0.072
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00255",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.231,
+   "steady_51n_pu": 0.045
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00262",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    6,
+    7
+   ],
+   "steady_51_pu": 0.665,
+   "steady_51n_pu": 0.315
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00266",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.318,
+   "steady_51n_pu": 0.105
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00267",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1999,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    3,
+    7
+   ],
+   "steady_51_pu": 0.294,
+   "steady_51n_pu": 0.098
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00293",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 3197,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.645,
+   "steady_51n_pu": 0.317
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00304",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.301,
+   "steady_51n_pu": 0.098
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00321",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    5
+   ],
+   "steady_51_pu": 0.587,
+   "steady_51n_pu": 0.266
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00326",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.61,
+   "steady_51n_pu": 0.288
+  },
+  {
+   "id": "dev-ieee13-fuse_blow-00328",
+   "kind": "fuse_blow",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.716,
+   "steady_51n_pu": 0.357
+  },
+  {
+   "id": "dev-ieee13-load_step-00000",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.216,
+   "steady_51n_pu": 0.042
+  },
+  {
+   "id": "dev-ieee13-load_step-00001",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.414,
+   "steady_51n_pu": 0.217
+  },
+  {
+   "id": "dev-ieee13-load_step-00005",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.813,
+   "steady_51n_pu": 0.423
+  },
+  {
+   "id": "dev-ieee13-load_step-00008",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.732,
+   "steady_51n_pu": 0.371
+  },
+  {
+   "id": "dev-ieee13-load_step-00009",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1439,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.796,
+   "steady_51n_pu": 0.383
+  },
+  {
+   "id": "dev-ieee13-load_step-00011",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2402,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.328,
+   "steady_51n_pu": 0.035
+  },
+  {
+   "id": "dev-ieee13-load_step-00012",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2078,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.526,
+   "steady_51n_pu": 0.278
+  },
+  {
+   "id": "dev-ieee13-load_step-00016",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.421,
+   "steady_51n_pu": 0.317
+  },
+  {
+   "id": "dev-ieee13-load_step-00022",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.451,
+   "steady_51n_pu": 0.174
+  },
+  {
+   "id": "dev-ieee13-load_step-00024",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2242,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.66,
+   "steady_51n_pu": 0.51
+  },
+  {
+   "id": "dev-ieee13-load_step-00025",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.458,
+   "steady_51n_pu": 0.2
+  },
+  {
+   "id": "dev-ieee13-load_step-00027",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.538,
+   "steady_51n_pu": 0.244
+  },
+  {
+   "id": "dev-ieee13-load_step-00028",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.431,
+   "steady_51n_pu": 0.251
+  },
+  {
+   "id": "dev-ieee13-load_step-00029",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1519,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.75,
+   "steady_51n_pu": 0.375
+  },
+  {
+   "id": "dev-ieee13-load_step-00033",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.774,
+   "steady_51n_pu": 0.346
+  },
+  {
+   "id": "dev-ieee13-load_step-00035",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.557,
+   "steady_51n_pu": 0.253
+  },
+  {
+   "id": "dev-ieee13-load_step-00036",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2721,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.26,
+   "steady_51n_pu": 0.139
+  },
+  {
+   "id": "dev-ieee13-load_step-00038",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.638,
+   "steady_51n_pu": 0.326
+  },
+  {
+   "id": "dev-ieee13-load_step-00040",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.674,
+   "steady_51n_pu": 0.572
+  },
+  {
+   "id": "dev-ieee13-load_step-00041",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2879,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.367,
+   "steady_51n_pu": 0.147
+  },
+  {
+   "id": "dev-ieee13-load_step-00042",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.431,
+   "steady_51n_pu": 0.174
+  },
+  {
+   "id": "dev-ieee13-load_step-00046",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2238,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.753,
+   "steady_51n_pu": 0.361
+  },
+  {
+   "id": "dev-ieee13-load_step-00049",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.286,
+   "steady_51n_pu": 0.08
+  },
+  {
+   "id": "dev-ieee13-load_step-00054",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.268,
+   "steady_51n_pu": 0.074
+  },
+  {
+   "id": "dev-ieee13-load_step-00059",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2639,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.881,
+   "steady_51n_pu": 0.4
+  },
+  {
+   "id": "dev-ieee13-load_step-00062",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1359,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.237,
+   "steady_51n_pu": 0.058
+  },
+  {
+   "id": "dev-ieee13-load_step-00064",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.296,
+   "steady_51n_pu": 0.092
+  },
+  {
+   "id": "dev-ieee13-load_step-00066",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.47,
+   "steady_51n_pu": 0.192
+  },
+  {
+   "id": "dev-ieee13-load_step-00070",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.522,
+   "steady_51n_pu": 0.223
+  },
+  {
+   "id": "dev-ieee13-load_step-00072",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.72,
+   "steady_51n_pu": 0.355
+  },
+  {
+   "id": "dev-ieee13-load_step-00078",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.44,
+   "steady_51n_pu": 0.19
+  },
+  {
+   "id": "dev-ieee13-load_step-00081",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2401,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.686,
+   "steady_51n_pu": 0.301
+  },
+  {
+   "id": "dev-ieee13-load_step-00083",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.683,
+   "steady_51n_pu": 0.338
+  },
+  {
+   "id": "dev-ieee13-load_step-00084",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.421,
+   "steady_51n_pu": 0.164
+  },
+  {
+   "id": "dev-ieee13-load_step-00086",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.716,
+   "steady_51n_pu": 0.281
+  },
+  {
+   "id": "dev-ieee13-load_step-00091",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.924,
+   "steady_51n_pu": 0.68
+  },
+  {
+   "id": "dev-ieee13-load_step-00093",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.378,
+   "steady_51n_pu": 0.15
+  },
+  {
+   "id": "dev-ieee13-load_step-00094",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3123,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.397,
+   "steady_51n_pu": 0.15
+  },
+  {
+   "id": "dev-ieee13-load_step-00095",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.241,
+   "steady_51n_pu": 0.056
+  },
+  {
+   "id": "dev-ieee13-load_step-00096",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2802,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.913,
+   "steady_51n_pu": 0.385
+  },
+  {
+   "id": "dev-ieee13-load_step-00098",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.322,
+   "steady_51n_pu": 0.102
+  },
+  {
+   "id": "dev-ieee13-load_step-00104",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.448,
+   "steady_51n_pu": 0.186
+  },
+  {
+   "id": "dev-ieee13-load_step-00110",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.503,
+   "steady_51n_pu": 0.221
+  },
+  {
+   "id": "dev-ieee13-load_step-00115",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2962,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.482,
+   "steady_51n_pu": 0.213
+  },
+  {
+   "id": "dev-ieee13-load_step-00118",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.658,
+   "steady_51n_pu": 0.334
+  },
+  {
+   "id": "dev-ieee13-load_step-00119",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.699,
+   "steady_51n_pu": 0.639
+  },
+  {
+   "id": "dev-ieee13-load_step-00120",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3198,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.467,
+   "steady_51n_pu": 0.188
+  },
+  {
+   "id": "dev-ieee13-load_step-00123",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.353,
+   "steady_51n_pu": 0.218
+  },
+  {
+   "id": "dev-ieee13-load_step-00125",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1999,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.792,
+   "steady_51n_pu": 0.406
+  },
+  {
+   "id": "dev-ieee13-load_step-00127",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1921,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.728,
+   "steady_51n_pu": 0.366
+  },
+  {
+   "id": "dev-ieee13-load_step-00128",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2240,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.516,
+   "steady_51n_pu": 0.231
+  },
+  {
+   "id": "dev-ieee13-load_step-00129",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.421,
+   "steady_51n_pu": 0.171
+  },
+  {
+   "id": "dev-ieee13-load_step-00130",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.315,
+   "steady_51n_pu": 0.106
+  },
+  {
+   "id": "dev-ieee13-load_step-00133",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.486,
+   "steady_51n_pu": 0.203
+  },
+  {
+   "id": "dev-ieee13-load_step-00134",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.456,
+   "steady_51n_pu": 0.182
+  },
+  {
+   "id": "dev-ieee13-load_step-00139",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.969,
+   "steady_51n_pu": 0.711
+  },
+  {
+   "id": "dev-ieee13-load_step-00141",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.311,
+   "steady_51n_pu": 0.095
+  },
+  {
+   "id": "dev-ieee13-load_step-00142",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1519,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 1.13,
+   "steady_51n_pu": 1.081
+  },
+  {
+   "id": "dev-ieee13-load_step-00143",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.699,
+   "steady_51n_pu": 0.311
+  },
+  {
+   "id": "dev-ieee13-load_step-00144",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.305,
+   "steady_51n_pu": 0.089
+  },
+  {
+   "id": "dev-ieee13-load_step-00149",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3042,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.686,
+   "steady_51n_pu": 0.341
+  },
+  {
+   "id": "dev-ieee13-load_step-00150",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2642,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.616,
+   "steady_51n_pu": 0.291
+  },
+  {
+   "id": "dev-ieee13-load_step-00153",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.21,
+   "steady_51n_pu": 0.031
+  },
+  {
+   "id": "dev-ieee13-load_step-00156",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2478,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.373,
+   "steady_51n_pu": 0.143
+  },
+  {
+   "id": "dev-ieee13-load_step-00163",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.721,
+   "steady_51n_pu": 0.651
+  },
+  {
+   "id": "dev-ieee13-load_step-00172",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.45,
+   "steady_51n_pu": 0.187
+  },
+  {
+   "id": "dev-ieee13-load_step-00175",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.289,
+   "steady_51n_pu": 0.089
+  },
+  {
+   "id": "dev-ieee13-load_step-00176",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3198,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.552,
+   "steady_51n_pu": 0.255
+  },
+  {
+   "id": "dev-ieee13-load_step-00177",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3197,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.544,
+   "steady_51n_pu": 0.416
+  },
+  {
+   "id": "dev-ieee13-load_step-00179",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.447,
+   "steady_51n_pu": 0.259
+  },
+  {
+   "id": "dev-ieee13-load_step-00180",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 1.049,
+   "steady_51n_pu": 0.879
+  },
+  {
+   "id": "dev-ieee13-load_step-00183",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.856,
+   "steady_51n_pu": 0.386
+  },
+  {
+   "id": "dev-ieee13-load_step-00184",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1761,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.989,
+   "steady_51n_pu": 0.754
+  },
+  {
+   "id": "dev-ieee13-load_step-00186",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3117,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 1.045,
+   "steady_51n_pu": 0.855
+  },
+  {
+   "id": "dev-ieee13-load_step-00188",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2162,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.751,
+   "steady_51n_pu": 0.421
+  },
+  {
+   "id": "dev-ieee13-load_step-00189",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.71,
+   "steady_51n_pu": 0.407
+  },
+  {
+   "id": "dev-ieee13-load_step-00191",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.684,
+   "steady_51n_pu": 0.354
+  },
+  {
+   "id": "dev-ieee13-load_step-00193",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.491,
+   "steady_51n_pu": 0.214
+  },
+  {
+   "id": "dev-ieee13-load_step-00194",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.548,
+   "steady_51n_pu": 0.299
+  },
+  {
+   "id": "dev-ieee13-load_step-00197",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1761,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.868,
+   "steady_51n_pu": 0.408
+  },
+  {
+   "id": "dev-ieee13-load_step-00199",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.398,
+   "steady_51n_pu": 0.15
+  },
+  {
+   "id": "dev-ieee13-load_step-00200",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2478,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.233,
+   "steady_51n_pu": 0.056
+  },
+  {
+   "id": "dev-ieee13-load_step-00202",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.75,
+   "steady_51n_pu": 0.373
+  },
+  {
+   "id": "dev-ieee13-load_step-00204",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1759,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.212,
+   "steady_51n_pu": 0.05
+  },
+  {
+   "id": "dev-ieee13-load_step-00208",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.752,
+   "steady_51n_pu": 0.709
+  },
+  {
+   "id": "dev-ieee13-load_step-00209",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2881,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.835,
+   "steady_51n_pu": 0.314
+  },
+  {
+   "id": "dev-ieee13-load_step-00222",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.519,
+   "steady_51n_pu": 0.225
+  },
+  {
+   "id": "dev-ieee13-load_step-00223",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2158,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.362,
+   "steady_51n_pu": 0.194
+  },
+  {
+   "id": "dev-ieee13-load_step-00230",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3123,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.871,
+   "steady_51n_pu": 0.376
+  },
+  {
+   "id": "dev-ieee13-load_step-00231",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.661,
+   "steady_51n_pu": 0.573
+  },
+  {
+   "id": "dev-ieee13-load_step-00232",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.413,
+   "steady_51n_pu": 0.165
+  },
+  {
+   "id": "dev-ieee13-load_step-00237",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1359,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.767,
+   "steady_51n_pu": 0.687
+  },
+  {
+   "id": "dev-ieee13-load_step-00239",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2799,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.391,
+   "steady_51n_pu": 0.147
+  },
+  {
+   "id": "dev-ieee13-load_step-00240",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.978,
+   "steady_51n_pu": 0.662
+  },
+  {
+   "id": "dev-ieee13-load_step-00244",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.316,
+   "steady_51n_pu": 0.143
+  },
+  {
+   "id": "dev-ieee13-load_step-00250",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.801,
+   "steady_51n_pu": 0.372
+  },
+  {
+   "id": "dev-ieee13-load_step-00251",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2802,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.239,
+   "steady_51n_pu": 0.051
+  },
+  {
+   "id": "dev-ieee13-load_step-00252",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.875,
+   "steady_51n_pu": 0.722
+  },
+  {
+   "id": "dev-ieee13-load_step-00256",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.754,
+   "steady_51n_pu": 0.38
+  },
+  {
+   "id": "dev-ieee13-load_step-00257",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.582,
+   "steady_51n_pu": 0.116
+  },
+  {
+   "id": "dev-ieee13-load_step-00264",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.224,
+   "steady_51n_pu": 0.05
+  },
+  {
+   "id": "dev-ieee13-load_step-00265",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.801,
+   "steady_51n_pu": 0.396
+  },
+  {
+   "id": "dev-ieee13-load_step-00270",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.207,
+   "steady_51n_pu": 0.044
+  },
+  {
+   "id": "dev-ieee13-load_step-00276",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.327,
+   "steady_51n_pu": 0.104
+  },
+  {
+   "id": "dev-ieee13-load_step-00281",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1359,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.202,
+   "steady_51n_pu": 0.043
+  },
+  {
+   "id": "dev-ieee13-load_step-00283",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.308,
+   "steady_51n_pu": 0.12
+  },
+  {
+   "id": "dev-ieee13-load_step-00284",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1921,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.364,
+   "steady_51n_pu": 0.145
+  },
+  {
+   "id": "dev-ieee13-load_step-00285",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.206,
+   "steady_51n_pu": 0.027
+  },
+  {
+   "id": "dev-ieee13-load_step-00287",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2800,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.535,
+   "steady_51n_pu": 0.245
+  },
+  {
+   "id": "dev-ieee13-load_step-00290",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.293,
+   "steady_51n_pu": 0.09
+  },
+  {
+   "id": "dev-ieee13-load_step-00292",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.538,
+   "steady_51n_pu": 0.25
+  },
+  {
+   "id": "dev-ieee13-load_step-00297",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.5,
+   "steady_51n_pu": 0.175
+  },
+  {
+   "id": "dev-ieee13-load_step-00306",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2479,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.722,
+   "steady_51n_pu": 0.352
+  },
+  {
+   "id": "dev-ieee13-load_step-00310",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3121,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.647,
+   "steady_51n_pu": 0.326
+  },
+  {
+   "id": "dev-ieee13-load_step-00311",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1279,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.538,
+   "steady_51n_pu": 0.246
+  },
+  {
+   "id": "dev-ieee13-load_step-00314",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1361,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.566,
+   "steady_51n_pu": 0.251
+  },
+  {
+   "id": "dev-ieee13-load_step-00315",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1761,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.575,
+   "steady_51n_pu": 0.26
+  },
+  {
+   "id": "dev-ieee13-load_step-00319",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.634,
+   "steady_51n_pu": 0.338
+  },
+  {
+   "id": "dev-ieee13-load_step-00320",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.266,
+   "steady_51n_pu": 0.139
+  },
+  {
+   "id": "dev-ieee13-load_step-00322",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2879,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.555,
+   "steady_51n_pu": 0.342
+  },
+  {
+   "id": "dev-ieee13-load_step-00327",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.648,
+   "steady_51n_pu": 0.315
+  },
+  {
+   "id": "dev-ieee13-load_step-00330",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.719,
+   "steady_51n_pu": 0.343
+  },
+  {
+   "id": "dev-ieee13-load_step-00335",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2719,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.772,
+   "steady_51n_pu": 0.394
+  },
+  {
+   "id": "dev-ieee13-load_step-00341",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 3197,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.735,
+   "steady_51n_pu": 0.363
+  },
+  {
+   "id": "dev-ieee13-load_step-00344",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2478,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.487,
+   "steady_51n_pu": 0.188
+  },
+  {
+   "id": "dev-ieee13-load_step-00346",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2001,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.876,
+   "steady_51n_pu": 0.279
+  },
+  {
+   "id": "dev-ieee13-load_step-00348",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2799,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.48,
+   "steady_51n_pu": 0.272
+  },
+  {
+   "id": "dev-ieee13-load_step-00349",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.267,
+   "steady_51n_pu": 0.064
+  },
+  {
+   "id": "dev-ieee13-load_step-00352",
+   "kind": "load_step",
+   "samples": 14000,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.261,
+   "steady_51n_pu": 0.072
+  },
+  {
+   "id": "dev-ieee13-motor_start-00002",
+   "kind": "motor_start",
+   "samples": 19508,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.604,
+   "steady_51n_pu": 0.292
+  },
+  {
+   "id": "dev-ieee13-motor_start-00007",
+   "kind": "motor_start",
+   "samples": 18016,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.242,
+   "steady_51n_pu": 0.052
+  },
+  {
+   "id": "dev-ieee13-motor_start-00015",
+   "kind": "motor_start",
+   "samples": 20260,
+   "quiet": 1599,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.448,
+   "steady_51n_pu": 0.194
+  },
+  {
+   "id": "dev-ieee13-motor_start-00032",
+   "kind": "motor_start",
+   "samples": 18948,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.268,
+   "steady_51n_pu": 0.08
+  },
+  {
+   "id": "dev-ieee13-motor_start-00034",
+   "kind": "motor_start",
+   "samples": 13260,
+   "quiet": 1760,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.769,
+   "steady_51n_pu": 0.375
+  },
+  {
+   "id": "dev-ieee13-motor_start-00037",
+   "kind": "motor_start",
+   "samples": 12440,
+   "quiet": 1601,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.261,
+   "steady_51n_pu": 0.07
+  },
+  {
+   "id": "dev-ieee13-motor_start-00039",
+   "kind": "motor_start",
+   "samples": 21060,
+   "quiet": 1922,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.399,
+   "steady_51n_pu": 0.17
+  },
+  {
+   "id": "dev-ieee13-motor_start-00045",
+   "kind": "motor_start",
+   "samples": 17512,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.263,
+   "steady_51n_pu": 0.063
+  },
+  {
+   "id": "dev-ieee13-motor_start-00053",
+   "kind": "motor_start",
+   "samples": 19236,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.59,
+   "steady_51n_pu": 0.276
+  },
+  {
+   "id": "dev-ieee13-motor_start-00063",
+   "kind": "motor_start",
+   "samples": 16888,
+   "quiet": 1921,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.729,
+   "steady_51n_pu": 0.362
+  },
+  {
+   "id": "dev-ieee13-motor_start-00067",
+   "kind": "motor_start",
+   "samples": 13492,
+   "quiet": 3197,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.755,
+   "steady_51n_pu": 0.377
+  },
+  {
+   "id": "dev-ieee13-motor_start-00069",
+   "kind": "motor_start",
+   "samples": 18308,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.528,
+   "steady_51n_pu": 0.23
+  },
+  {
+   "id": "dev-ieee13-motor_start-00077",
+   "kind": "motor_start",
+   "samples": 18316,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.232,
+   "steady_51n_pu": 0.046
+  },
+  {
+   "id": "dev-ieee13-motor_start-00079",
+   "kind": "motor_start",
+   "samples": 13964,
+   "quiet": 1521,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.214,
+   "steady_51n_pu": 0.041
+  },
+  {
+   "id": "dev-ieee13-motor_start-00080",
+   "kind": "motor_start",
+   "samples": 16356,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.382,
+   "steady_51n_pu": 0.152
+  },
+  {
+   "id": "dev-ieee13-motor_start-00087",
+   "kind": "motor_start",
+   "samples": 17972,
+   "quiet": 3199,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.269,
+   "steady_51n_pu": 0.088
+  },
+  {
+   "id": "dev-ieee13-motor_start-00088",
+   "kind": "motor_start",
+   "samples": 15712,
+   "quiet": 2000,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.237,
+   "steady_51n_pu": 0.044
+  },
+  {
+   "id": "dev-ieee13-motor_start-00097",
+   "kind": "motor_start",
+   "samples": 16612,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.306,
+   "steady_51n_pu": 0.095
+  },
+  {
+   "id": "dev-ieee13-motor_start-00100",
+   "kind": "motor_start",
+   "samples": 14620,
+   "quiet": 1679,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.366,
+   "steady_51n_pu": 0.144
+  },
+  {
+   "id": "dev-ieee13-motor_start-00106",
+   "kind": "motor_start",
+   "samples": 17044,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.615,
+   "steady_51n_pu": 0.278
+  },
+  {
+   "id": "dev-ieee13-motor_start-00107",
+   "kind": "motor_start",
+   "samples": 18764,
+   "quiet": 1680,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.624,
+   "steady_51n_pu": 0.311
+  },
+  {
+   "id": "dev-ieee13-motor_start-00117",
+   "kind": "motor_start",
+   "samples": 18256,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.499,
+   "steady_51n_pu": 0.217
+  },
+  {
+   "id": "dev-ieee13-motor_start-00124",
+   "kind": "motor_start",
+   "samples": 20260,
+   "quiet": 1359,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.538,
+   "steady_51n_pu": 0.259
+  },
+  {
+   "id": "dev-ieee13-motor_start-00126",
+   "kind": "motor_start",
+   "samples": 18284,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.208,
+   "steady_51n_pu": 0.028
+  },
+  {
+   "id": "dev-ieee13-motor_start-00138",
+   "kind": "motor_start",
+   "samples": 21612,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.384,
+   "steady_51n_pu": 0.153
+  },
+  {
+   "id": "dev-ieee13-motor_start-00145",
+   "kind": "motor_start",
+   "samples": 19472,
+   "quiet": 2798,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.552,
+   "steady_51n_pu": 0.272
+  },
+  {
+   "id": "dev-ieee13-motor_start-00173",
+   "kind": "motor_start",
+   "samples": 19732,
+   "quiet": 2399,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.525,
+   "steady_51n_pu": 0.248
+  },
+  {
+   "id": "dev-ieee13-motor_start-00190",
+   "kind": "motor_start",
+   "samples": 14036,
+   "quiet": 2478,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.77,
+   "steady_51n_pu": 0.393
+  },
+  {
+   "id": "dev-ieee13-motor_start-00196",
+   "kind": "motor_start",
+   "samples": 18792,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.292,
+   "steady_51n_pu": 0.087
+  },
+  {
+   "id": "dev-ieee13-motor_start-00218",
+   "kind": "motor_start",
+   "samples": 14244,
+   "quiet": 3197,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.339,
+   "steady_51n_pu": 0.122
+  },
+  {
+   "id": "dev-ieee13-motor_start-00224",
+   "kind": "motor_start",
+   "samples": 21952,
+   "quiet": 2478,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.476,
+   "steady_51n_pu": 0.212
+  },
+  {
+   "id": "dev-ieee13-motor_start-00229",
+   "kind": "motor_start",
+   "samples": 22904,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.34,
+   "steady_51n_pu": 0.121
+  },
+  {
+   "id": "dev-ieee13-motor_start-00238",
+   "kind": "motor_start",
+   "samples": 11536,
+   "quiet": 2722,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.6,
+   "steady_51n_pu": 0.273
+  },
+  {
+   "id": "dev-ieee13-motor_start-00245",
+   "kind": "motor_start",
+   "samples": 14820,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.494,
+   "steady_51n_pu": 0.211
+  },
+  {
+   "id": "dev-ieee13-motor_start-00248",
+   "kind": "motor_start",
+   "samples": 20036,
+   "quiet": 1839,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.538,
+   "steady_51n_pu": 0.244
+  },
+  {
+   "id": "dev-ieee13-motor_start-00249",
+   "kind": "motor_start",
+   "samples": 12888,
+   "quiet": 1360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.66,
+   "steady_51n_pu": 0.325
+  },
+  {
+   "id": "dev-ieee13-motor_start-00260",
+   "kind": "motor_start",
+   "samples": 21680,
+   "quiet": 1922,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.356,
+   "steady_51n_pu": 0.128
+  },
+  {
+   "id": "dev-ieee13-motor_start-00268",
+   "kind": "motor_start",
+   "samples": 17636,
+   "quiet": 2401,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.472,
+   "steady_51n_pu": 0.201
+  },
+  {
+   "id": "dev-ieee13-motor_start-00269",
+   "kind": "motor_start",
+   "samples": 21932,
+   "quiet": 2398,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.338,
+   "steady_51n_pu": 0.14
+  },
+  {
+   "id": "dev-ieee13-motor_start-00271",
+   "kind": "motor_start",
+   "samples": 16612,
+   "quiet": 2242,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.438,
+   "steady_51n_pu": 0.176
+  },
+  {
+   "id": "dev-ieee13-motor_start-00273",
+   "kind": "motor_start",
+   "samples": 12340,
+   "quiet": 3042,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.82,
+   "steady_51n_pu": 0.452
+  },
+  {
+   "id": "dev-ieee13-motor_start-00274",
+   "kind": "motor_start",
+   "samples": 20084,
+   "quiet": 2001,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.624,
+   "steady_51n_pu": 0.317
+  },
+  {
+   "id": "dev-ieee13-motor_start-00278",
+   "kind": "motor_start",
+   "samples": 13668,
+   "quiet": 1998,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.374,
+   "steady_51n_pu": 0.138
+  },
+  {
+   "id": "dev-ieee13-motor_start-00286",
+   "kind": "motor_start",
+   "samples": 19944,
+   "quiet": 3122,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.416,
+   "steady_51n_pu": 0.163
+  },
+  {
+   "id": "dev-ieee13-motor_start-00288",
+   "kind": "motor_start",
+   "samples": 19892,
+   "quiet": 2878,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.78,
+   "steady_51n_pu": 0.4
+  },
+  {
+   "id": "dev-ieee13-motor_start-00289",
+   "kind": "motor_start",
+   "samples": 20736,
+   "quiet": 2638,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.727,
+   "steady_51n_pu": 0.362
+  },
+  {
+   "id": "dev-ieee13-motor_start-00294",
+   "kind": "motor_start",
+   "samples": 16932,
+   "quiet": 3121,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.339,
+   "steady_51n_pu": 0.121
+  },
+  {
+   "id": "dev-ieee13-motor_start-00299",
+   "kind": "motor_start",
+   "samples": 17380,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.759,
+   "steady_51n_pu": 0.387
+  },
+  {
+   "id": "dev-ieee13-motor_start-00307",
+   "kind": "motor_start",
+   "samples": 16284,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.659,
+   "steady_51n_pu": 0.346
+  },
+  {
+   "id": "dev-ieee13-motor_start-00309",
+   "kind": "motor_start",
+   "samples": 13820,
+   "quiet": 2079,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.784,
+   "steady_51n_pu": 0.404
+  },
+  {
+   "id": "dev-ieee13-motor_start-00313",
+   "kind": "motor_start",
+   "samples": 14804,
+   "quiet": 1201,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.214,
+   "steady_51n_pu": 0.043
+  },
+  {
+   "id": "dev-ieee13-motor_start-00316",
+   "kind": "motor_start",
+   "samples": 18528,
+   "quiet": 2400,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.637,
+   "steady_51n_pu": 0.313
+  },
+  {
+   "id": "dev-ieee13-motor_start-00317",
+   "kind": "motor_start",
+   "samples": 12032,
+   "quiet": 2322,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.222,
+   "steady_51n_pu": 0.043
+  },
+  {
+   "id": "dev-ieee13-motor_start-00324",
+   "kind": "motor_start",
+   "samples": 22552,
+   "quiet": 2480,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.657,
+   "steady_51n_pu": 0.34
+  },
+  {
+   "id": "dev-ieee13-motor_start-00334",
+   "kind": "motor_start",
+   "samples": 17880,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.606,
+   "steady_51n_pu": 0.285
+  },
+  {
+   "id": "dev-ieee13-motor_start-00338",
+   "kind": "motor_start",
+   "samples": 16148,
+   "quiet": 2321,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.673,
+   "steady_51n_pu": 0.325
+  },
+  {
+   "id": "dev-ieee13-motor_start-00342",
+   "kind": "motor_start",
+   "samples": 16160,
+   "quiet": 2801,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.544,
+   "steady_51n_pu": 0.258
+  },
+  {
+   "id": "dev-ieee13-motor_start-00350",
+   "kind": "motor_start",
+   "samples": 21248,
+   "quiet": 1200,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.813,
+   "steady_51n_pu": 0.431
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-4f3b8dbd24",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.629,
+   "steady_51n_pu": 0.303
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-91ee75db02",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.934,
+   "steady_51n_pu": 0.489
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-c524f5d3e1",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.952,
+   "steady_51n_pu": 0.498
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-6ce5592400",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.546,
+   "steady_51n_pu": 0.251
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-fd28920b5a",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.233,
+   "steady_51n_pu": 0.049
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-cdf570aea3",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.547,
+   "steady_51n_pu": 0.252
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-c62a5ff89a",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.982,
+   "steady_51n_pu": 0.511
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-2fd435de0a",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.521,
+   "steady_51n_pu": 0.235
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-ecd733da6c",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.307,
+   "steady_51n_pu": 0.098
+  },
+  {
+   "id": "storm-high_impedance_fuse_blow-078fc7cd8b",
+   "kind": "storm:high_impedance_fuse_blow",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    0,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.227,
+   "steady_51n_pu": 0.044
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-01fc0cdf78",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.197,
+   "steady_51n_pu": 0.023
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-4d30744d42",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.282,
+   "steady_51n_pu": 0.15
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-77821b54e6",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 1.064,
+   "steady_51n_pu": 0.684
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-016aca67a3",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.278,
+   "steady_51n_pu": 0.077
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-47fbbd332f",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.912,
+   "steady_51n_pu": 0.498
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-13f0e45371",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.163,
+   "steady_51n_pu": 0.021
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-9fc94a3951",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.496,
+   "steady_51n_pu": 0.22
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-022e08eeb5",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.171,
+   "steady_51n_pu": 0.021
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-fd2c4f14a1",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.453,
+   "steady_51n_pu": 0.293
+  },
+  {
+   "id": "storm-single_phase_lateral_load_off-f1364fcc05",
+   "kind": "storm:single_phase_lateral_load_off",
+   "samples": 16000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.257,
+   "steady_51n_pu": 0.063
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-e6439f18b7",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.493,
+   "steady_51n_pu": 0.234
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-9b75434b80",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.538,
+   "steady_51n_pu": 0.216
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-23b313d7fb",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.597,
+   "steady_51n_pu": 0.249
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-543a5d8eca",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.493,
+   "steady_51n_pu": 0.234
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-4ddc236028",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.505,
+   "steady_51n_pu": 0.226
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-f717051891",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.495,
+   "steady_51n_pu": 0.232
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-725a073185",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.501,
+   "steady_51n_pu": 0.228
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-74fcade1a1",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.493,
+   "steady_51n_pu": 0.234
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-07012fe187",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.539,
+   "steady_51n_pu": 0.216
+  },
+  {
+   "id": "storm-motors_stall_after_load_off-e8d991ff69",
+   "kind": "storm:motors_stall_after_load_off",
+   "samples": 20000,
+   "quiet": 3440,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.55,
+   "steady_51n_pu": 0.217
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-86d68357c8",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.952,
+   "steady_51n_pu": 0.693
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-947bd088a9",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.755,
+   "steady_51n_pu": 0.398
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-00dc73e3a2",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.861,
+   "steady_51n_pu": 0.539
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-f19eb94272",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.76,
+   "steady_51n_pu": 0.404
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-afcc00ddb5",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.77,
+   "steady_51n_pu": 0.414
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-f0c0dc68a9",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.781,
+   "steady_51n_pu": 0.427
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-1c8487fb64",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 1.255,
+   "steady_51n_pu": 1.287
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-29807d5010",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.89,
+   "steady_51n_pu": 0.585
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-e56eacbff9",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.916,
+   "steady_51n_pu": 0.63
+  },
+  {
+   "id": "storm-big_motor_sags_far_end-3478daf518",
+   "kind": "storm:big_motor_sags_far_end",
+   "samples": 24000,
+   "quiet": 3520,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.762,
+   "steady_51n_pu": 0.405
+  },
+  {
+   "id": "storm-capacitor_off_light_load-f7a4ef21d8",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.431,
+   "steady_51n_pu": 0.133
+  },
+  {
+   "id": "storm-capacitor_off_light_load-e06409ea7b",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.346,
+   "steady_51n_pu": 0.086
+  },
+  {
+   "id": "storm-capacitor_off_light_load-2f4c7f0e1f",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.599,
+   "steady_51n_pu": 0.05
+  },
+  {
+   "id": "storm-capacitor_off_light_load-b8e81f8ca2",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.635,
+   "steady_51n_pu": 0.243
+  },
+  {
+   "id": "storm-capacitor_off_light_load-ba3d77192c",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.732,
+   "steady_51n_pu": 0.272
+  },
+  {
+   "id": "storm-capacitor_off_light_load-32ae46b19d",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.798,
+   "steady_51n_pu": 0.336
+  },
+  {
+   "id": "storm-capacitor_off_light_load-ae6623dea3",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.561,
+   "steady_51n_pu": 0.136
+  },
+  {
+   "id": "storm-capacitor_off_light_load-b8423cff2e",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.526,
+   "steady_51n_pu": 0.154
+  },
+  {
+   "id": "storm-capacitor_off_light_load-31e112564b",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.968,
+   "steady_51n_pu": 0.443
+  },
+  {
+   "id": "storm-capacitor_off_light_load-84a666daa5",
+   "kind": "storm:capacitor_off_light_load",
+   "samples": 16000,
+   "quiet": 3360,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.377,
+   "steady_51n_pu": 0.104
+  },
+  {
+   "id": "storm-der_trip_then_load_off-22e0df8175",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.818,
+   "steady_51n_pu": 0.247
+  },
+  {
+   "id": "storm-der_trip_then_load_off-d56a0cf8cf",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.874,
+   "steady_51n_pu": 0.481
+  },
+  {
+   "id": "storm-der_trip_then_load_off-fd12d8c846",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.772,
+   "steady_51n_pu": 0.342
+  },
+  {
+   "id": "storm-der_trip_then_load_off-8522375228",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.95,
+   "steady_51n_pu": 0.766
+  },
+  {
+   "id": "storm-der_trip_then_load_off-ef7459462d",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.489,
+   "steady_51n_pu": 0.07
+  },
+  {
+   "id": "storm-der_trip_then_load_off-a62bbdf15b",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.834,
+   "steady_51n_pu": 0.279
+  },
+  {
+   "id": "storm-der_trip_then_load_off-ae01551ec7",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.896,
+   "steady_51n_pu": 0.2
+  },
+  {
+   "id": "storm-der_trip_then_load_off-aba8b6d481",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3280,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.203,
+   "steady_51n_pu": 0.033
+  },
+  {
+   "id": "storm-der_trip_then_load_off-5a2b2cb67a",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.869,
+   "steady_51n_pu": 0.23
+  },
+  {
+   "id": "storm-der_trip_then_load_off-8a0af4e04f",
+   "kind": "storm:der_trip_then_load_off",
+   "samples": 20000,
+   "quiet": 3600,
+   "farend_head": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_tail": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "steady_51_pu": 0.563,
+   "steady_51n_pu": 0.257
+  }
+ ]
+}
