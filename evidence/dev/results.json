@@ -6,7 +6,7 @@
    "rule": "dead before ground iff t_decision + io + breaker < t_land"
   },
   "detector_library": "build/qnx/libmdetect.so",
-  "git": "6bc98a3",
+  "git": "0be95c2",
   "label": null,
   "platform": "host (detection library via ctypes; same object code as feederd)",
   "scenarios": 438,

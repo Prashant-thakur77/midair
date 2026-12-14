@@ -56,7 +56,7 @@ for s in "${STAGES[@]}"; do
         build)    stage build bash -c "cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMIDAIR_FAULT_HOOKS=ON \
                       && cmake --build build -j && ctest --test-dir build --output-on-failure && $PY -m pytest -q tests/py" ;;
         dev)      stage dev "$PY" -m host.eval.report dev ;;
-        heldout)  stage heldout "$PY" -m host.eval.report heldout ;;
+        heldout)  stage heldout "$PY" -m host.eval.report heldout --label "after the storm-maker fixes" ;;
         coverage) stage coverage "$PY" -m host.eval.coverage --split heldout ;;
         storm)    stage storm "$PY" -m host.eval.storm_report ;;
         labeller) stage labeller "$PY" -m host.ml.evaluate ;;
