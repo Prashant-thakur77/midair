@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="sans-serif">
+<rect width="900" height="640" fill="#0d1117"/>
+<text x="40.0" y="28" fill="#e6edf3" font-size="18">ieee34: where a falling wire is dead before it lands (heldout)</text>
+<line x1="79.0" y1="443.8" x2="131.1" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="131.1" y1="443.8" x2="170.2" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="170.2" y1="443.8" x2="209.2" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="209.2" y1="443.8" x2="209.2" y2="547.9" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="209.2" y1="443.8" x2="248.3" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="248.3" y1="443.8" x2="287.3" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="352.4" y1="443.8" x2="404.4" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="456.5" y1="443.8" x2="456.5" y2="391.7" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="456.5" y1="443.8" x2="495.6" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="456.5" y1="391.7" x2="456.5" y2="339.7" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="456.5" y1="339.7" x2="456.5" y2="300.6" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="495.6" y1="443.8" x2="534.6" y2="443.8" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="495.6" y1="443.8" x2="495.6" y2="600.0" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="495.6" y1="600.0" x2="560.6" y2="600.0" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="560.6" y1="600.0" x2="599.7" y2="600.0" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="599.7" y1="495.9" x2="599.7" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="651.7" y1="443.8" x2="729.8" y2="443.8" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="651.7" y1="443.8" x2="651.7" y2="391.7" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="807.9" y1="443.8" x2="860.0" y2="443.8" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="807.9" y1="443.8" x2="807.9" y2="495.9" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="651.7" y1="391.7" x2="651.7" y2="352.7" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="651.7" y1="352.7" x2="651.7" y2="300.6" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="651.7" y1="300.6" x2="651.7" y2="261.6" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="404.4" y1="443.8" x2="456.5" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="599.7" y1="521.9" x2="599.7" y2="495.9" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="599.7" y1="600.0" x2="651.7" y2="600.0" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="599.7" y1="600.0" x2="599.7" y2="561.0" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="599.7" y1="443.8" x2="599.7" y2="391.7" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="599.7" y1="443.8" x2="651.7" y2="443.8" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="729.8" y1="443.8" x2="807.9" y2="443.8" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="807.9" y1="495.9" x2="807.9" y2="547.9" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/>
+<line x1="690.8" y1="495.9" x2="729.8" y2="495.9" stroke="#2bd9a0" stroke-width="5" stroke-linecap="round"/>
+<line x1="40.0" y1="443.8" x2="79.0" y2="443.8" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="599.7" y1="495.9" x2="690.8" y2="495.9" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="287.3" y1="443.8" x2="352.4" y2="443.8" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="287.3" y1="443.8" x2="352.4" y2="443.8" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="287.3" y1="443.8" x2="352.4" y2="443.8" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="599.7" y1="561.0" x2="599.7" y2="521.9" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="599.7" y1="561.0" x2="599.7" y2="521.9" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="599.7" y1="561.0" x2="599.7" y2="521.9" stroke="#56606e" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="651.7" cy="261.6" r="9" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<circle cx="456.5" cy="300.6" r="9" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<circle cx="729.8" cy="495.9" r="9" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<circle cx="651.7" cy="600.0" r="9" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<rect x="71.0" y="435.8" width="16" height="16" fill="#e6edf3"/>
+<rect x="570.0" y="558.0" width="14" height="6" fill="#2bd9a0"/><text x="590.0" y="564.0" fill="#c9d1d9" font-size="11">dead before ground in at least 90% of tested breaks</text>
+<rect x="570.0" y="576.0" width="14" height="6" fill="#ffb020"/><text x="590.0" y="582.0" fill="#c9d1d9" font-size="11">sometimes</text>
+<rect x="570.0" y="594.0" width="14" height="6" fill="#ff4d6d"/><text x="590.0" y="600.0" fill="#c9d1d9" font-size="11">blind zone: no far-end node sees this phase</text>
+<rect x="570.0" y="612.0" width="14" height="6" fill="#3a4250"/><text x="590.0" y="618.0" fill="#c9d1d9" font-size="11">no test break on this span</text>
+<circle cx="577.0" cy="540.0" r="6" fill="none" stroke="#58a6ff" stroke-width="2"/><text x="590.0" y="544.0" fill="#c9d1d9" font-size="11">far-end node</text>
+</svg>

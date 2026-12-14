@@ -110,7 +110,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [ ] 16.3 Fault campaign on the QNX target
 - [ ] 16.4 Detector soak: 8 feeders x 24 h of simulated switching and storms
 - [ ] 16.5 Real-time 24 h soak on the target
-- [ ] 16.6 Coverage map on IEEE 34/123 with the blind zone
+- [x] 16.6 Coverage map on IEEE 34/123 with the blind zone
 - [ ] 16.7 Physical campaign: 100 drops, 100 non-break events, 20 power cuts, slow-motion clips
 
 ## 17. Evidence, claims, docs
