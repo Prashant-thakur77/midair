@@ -17,8 +17,8 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 2.4 QNX API declaration check (compiles the `__QNX__` code paths against declared QNX 8.0 signatures)
 
 ## 3. Prior art
-- [ ] 3.1 Read the independent claims of both patents and the public methods; write docs/PRIOR_ART.md
-- [ ] 3.2 Final detector interface (`detect/break_iface.h`, swappable `break_*.c`)
+- [x] 3.1 Read the independent claims of both patents and the public methods; write docs/PRIOR_ART.md
+- [x] 3.2 Final detector interface (`detect/break_iface.h`, swappable `break_*.c`)
 
 ## 4. Codecs
 - [ ] 4.1 `qnx/common/sv.[ch]`: 9-2LE encode/decode, zero allocation, golden frames
