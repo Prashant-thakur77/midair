@@ -125,12 +125,12 @@ static int qnx_serve(lockoutd_t *L, double duration)
     g_L = L;
     int chid = ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK);
     if (chid == -1) {
-        fprintf(stderr, "lockoutd: ChannelCreate: %s\n", strerror(errno));
+        mlog(MLOG_ERR, "ChannelCreate: %s", strerror(errno));
         return 1;
     }
     dispatch_t *dpp = dispatch_create_channel(chid, DISPATCH_FLAG_NOLOCK);
     if (!dpp) {
-        fprintf(stderr, "lockoutd: dispatch_create_channel: %s\n", strerror(errno));
+        mlog(MLOG_ERR, "dispatch_create_channel: %s", strerror(errno));
         return 1;
     }
     resmgr_attr_t rattr;
@@ -153,7 +153,7 @@ static int qnx_serve(lockoutd_t *L, double duration)
         snprintf(path, sizeof path, "/dev/breaker/F%u", k);
         bool from_policy = false;
         if (secpol_resmgr_attach(NULL, dpp, &rattr, path, _FTYPE_ANY, 0, &cfuncs, &iofuncs, a, &from_policy) == -1) {
-            fprintf(stderr, "lockoutd: attach %s: %s\n", path, strerror(errno));
+            mlog(MLOG_ERR, "attach %s: %s", path, strerror(errno));
             return 1;
         }
         logj("attached", (int)k, "\"path\":\"%s\",\"from_policy\":%s", path, from_policy ? "true" : "false");
@@ -162,14 +162,14 @@ static int qnx_serve(lockoutd_t *L, double duration)
     int code = pulse_attach(dpp, MSG_FLAG_ALLOC_PULSE, 0, on_tick, NULL);
     int self = message_connect(dpp, MSG_FLAG_SIDE_CHANNEL);
     if (code == -1 || self == -1) {
-        fprintf(stderr, "lockoutd: tick set-up: %s\n", strerror(errno));
+        mlog(MLOG_ERR, "tick set-up: %s", strerror(errno));
         return 1;
     }
     struct sigevent ev;
     SIGEV_PULSE_INIT(&ev, self, RT_PRIO_LOCKOUTD, code, 0);
     timer_t tid;
     if (timer_create(CLOCK_MONOTONIC, &ev, &tid) == -1) {
-        fprintf(stderr, "lockoutd: timer_create: %s\n", strerror(errno));
+        mlog(MLOG_ERR, "timer_create: %s", strerror(errno));
         return 1;
     }
     struct itimerspec its = { { 0, 1000000 }, { 0, 1000000 } };
@@ -183,7 +183,7 @@ static int qnx_serve(lockoutd_t *L, double duration)
         if (!got) {
             if (errno == EINTR)
                 continue;
-            fprintf(stderr, "lockoutd: dispatch_block: %s\n", strerror(errno));
+            mlog(MLOG_ERR, "dispatch_block: %s", strerror(errno));
             return 1;
         }
         ctp = got;

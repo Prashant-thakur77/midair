@@ -1,0 +1,18 @@
+# MIDAIR start-up on the QEMU reviewer image (copied into the image's
+# local/snippets by scripts/build-qemu-image.sh). Runs as root at the end of
+# the image's boot script; output goes to the serial console.
+echo "MIDAIR: simulation only, low-voltage demonstration software; never connect to a real feeder."
+echo "MIDAIR: starting slm (/data/midair/etc/slm.xml): lockoutd first, then the relay processes"
+on -T slm_t /data/midair/bin/slm -R 20/min /data/midair/etc/slm.xml &
+waitfor /dev/breaker/F1 20
+sleep 1
+echo "MIDAIR: supervised processes (pid uid name)"
+pidin -F "%a %U %N" | grep -E "slm|lockoutd|samplerd|feederd|edged|linecheck|recorder|crewd|labeller"
+# Policy development image only (built with --open): print the recorded rules.
+if [ -e /dev/secpolgenerate/policy ]; then
+    sleep 30
+    echo "MIDAIR: secpolgenerate begin"
+    cat /dev/secpolgenerate/policy
+    echo "MIDAIR: secpolgenerate end"
+fi
+echo "MIDAIR: boot done"

@@ -1,0 +1,5 @@
+# --- MIDAIR boot files (appended by scripts/build-rpi5-image.sh) ---
+# slm and the library it needs at boot. The MIDAIR programs and settings live on
+# the data partition (/data/midair, scripts/deploy.sh), next to the lock file.
+/proc/boot/slm=${QNX_TARGET}/aarch64le/usr/sbin/slm
+/proc/boot/libexpat.so.2=${QNX_TARGET}/aarch64le/usr/lib/libexpat.so.2

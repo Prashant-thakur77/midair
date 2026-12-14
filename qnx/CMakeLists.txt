@@ -2,7 +2,7 @@
 # built on the host; daemons pick a QNX or POSIX transport at compile time.
 add_library(midair_common STATIC
   common/ber.c common/sv.c common/goose.c common/crc32.c common/ipc.c common/shm.c common/rt.c common/bkr.c
-  common/ethio.c common/gpio.c common/feconf.c)
+  common/ethio.c common/gpio.c common/feconf.c common/mlog.c)
 target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
 
 # Detection library: one set of object files for feederd (static), the host
@@ -26,7 +26,7 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
   find_package(Threads REQUIRED)
   target_link_libraries(midair_common PUBLIC Threads::Threads)
 else()
-  target_link_libraries(midair_common PUBLIC socket)
+  target_link_libraries(midair_common PUBLIC socket slog2)
   # Hardwired trip output through the Pi's rpi_gpio resource manager. Its public
   # header (sys/rpi_gpio.h) is not redistributable, so it is taken from the
   # build machine: -DMIDAIR_RPI_GPIO_INCLUDE=<rpi-gpio>/resmgr/public
@@ -75,3 +75,6 @@ target_link_libraries(bkrctl PRIVATE midair_common)
 # Live status of one feeder from feederd's shared block.
 add_executable(mdstat tools/mdstat.c)
 target_link_libraries(mdstat PRIVATE midair_detect midair_common)
+
+# Refusal-test helper: does this process get PATH open?
+add_executable(tryopen tools/tryopen.c)

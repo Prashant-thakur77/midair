@@ -26,6 +26,7 @@
 #include "ipc.h"
 #include "lock_core.h"
 #include "lockfile.h"
+#include "mlog.h"
 #include "rt.h"
 #include "shm.h"
 #include "tables.h"
@@ -48,6 +49,8 @@ typedef struct {
     const char *status_path;
     ethio eth;
     int have_eth;
+    const char *ifname;         /* GOOSE interface; opened again until it works (io-sock starts after us) */
+    uint64_t eth_next_try_ns;
     goose_retx retx;
     goose_retx probe_retx;
     uint8_t probe_bits;
@@ -82,16 +85,25 @@ static uint64_t wall_ns(void)
 
 static void logj(const char *ev, int feeder, const char *fmt, ...)
 {
-    printf("{\"t\":%.6f,\"ev\":\"%s\",\"feeder\":%d", (double)mt_now_ns() / 1e9, ev, feeder);
-    if (fmt && *fmt) {
+    char line[512];
+    int n = snprintf(line, sizeof line, "{\"t\":%.6f,\"ev\":\"%s\",\"feeder\":%d", (double)mt_now_ns() / 1e9, ev,
+                     feeder);
+    if (fmt && *fmt && n > 0 && (size_t)n < sizeof line - 2) {
         va_list ap;
         va_start(ap, fmt);
-        putchar(',');
-        vprintf(fmt, ap);
+        line[n++] = ',';
+        int m = vsnprintf(line + n, sizeof line - (size_t)n - 1, fmt, ap);
         va_end(ap);
+        if (m > 0)
+            n += m < (int)(sizeof line - (size_t)n - 1) ? m : (int)(sizeof line - (size_t)n - 2);
     }
-    printf("}\n");
+    if (n > (int)sizeof line - 2)
+        n = (int)sizeof line - 2;
+    line[n++] = '}';
+    line[n] = '\0';
+    puts(line);
     fflush(stdout);
+    mlog_event(line);   /* every lock event also in slog2 on the target */
 }
 
 static void send_goose(lockoutd_t *L)
@@ -375,6 +387,15 @@ static int handle(lockoutd_t *L, conn_t *c, int path_feeder, int code, const uin
 static void tick(lockoutd_t *L)
 {
     uint64_t now = mt_now_ns();
+    if (!L->have_eth && L->ifname && now >= L->eth_next_try_ns) {
+        L->eth_next_try_ns = now + 1000000000ull;
+        if (ethio_open(&L->eth, L->ifname) == 0) {
+            L->have_eth = 1;
+            logj("goose_up", 0, "\"if\":\"%s\"", L->ifname);
+            goose_retx_change(&L->retx, now);   /* say the lock state at once */
+            send_goose(L);
+        }
+    }
     for (unsigned k = 1; k <= L->core.n_feeders; k++)
         midair_gpio_tick((int)k, L->core.f[k - 1].p.state != BKR_ST_CLOSED_OK, now);
     if (goose_retx_due(&L->retx, now))
@@ -482,6 +503,7 @@ static int selftest(void)
 
 int lockoutd_main(int argc, char **argv)
 {
+    mlog_init("lockoutd");
     static lockoutd_t L;
     memset(&L, 0, sizeof L);
     const char *ifname = NULL, *crew = NULL, *gpios = NULL;
@@ -532,7 +554,7 @@ int lockoutd_main(int argc, char **argv)
         return 2;
 #if defined(__QNX__)
     if (gpios && !midair_gpio_hardware())
-        fprintf(stderr, "lockoutd: WARNING: built without the rpi_gpio client; --gpio drives no pin\n");
+        mlog(MLOG_WARN, "built without the rpi_gpio client; --gpio drives no pin");
 #endif
     /* 1. hold every hardwired trip line in TRIP before anything else */
     for (unsigned k = 1; k <= n_feeders; k++) {
@@ -571,10 +593,12 @@ int lockoutd_main(int argc, char **argv)
         load_crew(&L, crew);
     /* 3. the wire and the lines follow the lock state */
     L.lc_coid = -1;
+    L.ifname = ifname;
     if (ifname && ethio_open(&L.eth, ifname) == 0)
         L.have_eth = 1;
     else if (ifname)
-        fprintf(stderr, "lockoutd: cannot open %s for GOOSE: %s\n", ifname, strerror(errno));
+        mlog(MLOG_ERR, "cannot open %s for GOOSE yet (%s): retrying every second; the hardwired "
+                        "trip line holds every feeder open meanwhile\n", ifname, strerror(errno));
     goose_retx_init(&L.retx, 1000, mt_now_ns());
     goose_retx_init(&L.probe_retx, 1000, mt_now_ns());
     send_goose(&L);
@@ -585,14 +609,14 @@ int lockoutd_main(int argc, char **argv)
     signal(SIGPIPE, SIG_IGN);
     rt_result rr = rt_setup(RT_PRIO_LOCKOUTD, RT_CORES_PROTECTION);
     char d[96];
-    fprintf(stderr, "lockoutd: %u feeders, fire season %s, %s\n", n_feeders, fire ? "on" : "off",
+    mlog(MLOG_INFO, "%u feeders, fire season %s, %s", n_feeders, fire ? "on" : "off",
             rt_describe(&rr, d, sizeof d));
 #if defined(__QNX__)
     return qnx_serve(&L, duration);
 #else
     ipc_server *srv = ipc_server_open("lockoutd");
     if (!srv) {
-        fprintf(stderr, "lockoutd: cannot open its channel\n");
+        mlog(MLOG_ERR, "cannot open its channel");
         return 1;
     }
     uint64_t t0 = mt_now_ns(), next_status = t0;

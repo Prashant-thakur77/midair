@@ -22,6 +22,7 @@
 
 #include "farend.h"
 #include "feconf.h"
+#include "mlog.h"
 #include "rt.h"
 #include "shm.h"
 #include "tables.h"
@@ -171,6 +172,7 @@ static int selftest(void)
 
 int edged_main(int argc, char **argv)
 {
+    mlog_init("edged");
     static edged_t E;
     memset(&E, 0, sizeof E);
     const char *conf = NULL, *stats = NULL;
@@ -192,16 +194,16 @@ int edged_main(int argc, char **argv)
         }
     }
     if (!conf) {
-        fprintf(stderr, "edged: --conf is required (one line per far-end node)\n");
+        mlog(MLOG_ERR, "--conf is required (one line per far-end node)");
         return 2;
     }
     int bad_line = 0;
     int r = feconf_load(&E.conf, conf, &bad_line);
     if (r != 0) {
         if (r == -1)
-            fprintf(stderr, "edged: %s: %s\n", conf, strerror(errno));
+            mlog(MLOG_ERR, "%s: %s", conf, strerror(errno));
         else
-            fprintf(stderr, "edged: %s: bad line %d (want: F<feeder> node <n> phases <1..7> vthr <volts>)\n", conf,
+            mlog(MLOG_ERR, "%s: bad line %d (want: F<feeder> node <n> phases <1..7> vthr <volts>)", conf,
                     bad_line);
         return 2;
     }
@@ -212,7 +214,7 @@ int edged_main(int argc, char **argv)
     E.vp = midair_shm_map("vpres", sizeof(midair_vpres_table), 1);
     E.ft = midair_shm_map("farend", sizeof(midair_farend_table), 1);
     if (!E.vp || !E.ft) {
-        fprintf(stderr, "edged: shared memory: %s\n", strerror(errno));
+        mlog(MLOG_ERR, "shared memory: %s", strerror(errno));
         return 1;
     }
     E.ft->magic = MIDAIR_TABLE_MAGIC;
@@ -220,7 +222,7 @@ int edged_main(int argc, char **argv)
     signal(SIGTERM, on_sig);
     rt_result rr = rt_setup(RT_PRIO_EDGED, RT_CORES_PROTECTION);
     char d[96];
-    fprintf(stderr, "edged: %u feeders, fresh %.0f ms, %s\n", E.n_feeders, fresh_ms, rt_describe(&rr, d, sizeof d));
+    mlog(MLOG_INFO, "%u feeders, fresh %.0f ms, %s", E.n_feeders, fresh_ms, rt_describe(&rr, d, sizeof d));
     struct timespec next;
     clock_gettime(CLOCK_MONOTONIC, &next);
     uint64_t t0 = mt_now_ns();

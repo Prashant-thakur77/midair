@@ -21,6 +21,7 @@
 #include "ipc.h"
 #include "msgs.h"
 #include "ring.h"
+#include "mlog.h"
 #include "rt.h"
 #include "shm.h"
 #include "sv.h"
@@ -321,6 +322,7 @@ static int selftest(void)
 
 int samplerd_main(int argc, char **argv)
 {
+    mlog_init("samplerd");
     const char *ifname = NULL, *stats = NULL;
     unsigned n_feeders = MIDAIR_MAX_FEEDERS;
     double duration = 0.0;
@@ -341,7 +343,7 @@ int samplerd_main(int argc, char **argv)
         }
     }
     if (!ifname || n_feeders < 1 || n_feeders > MIDAIR_MAX_FEEDERS) {
-        fprintf(stderr, "samplerd: --if is required, --feeders 1..8\n");
+        mlog(MLOG_ERR, "--if is required, --feeders 1..8");
         return 2;
     }
     static sd_t sd;
@@ -372,7 +374,7 @@ int samplerd_main(int argc, char **argv)
     rx_t rx;
     memset(&rx, 0, sizeof rx);
     if (rx_open(&rx, ifname) != 0) {
-        fprintf(stderr, "samplerd: cannot open %s: %s\n", ifname, strerror(errno));
+        mlog(MLOG_ERR, "cannot open %s: %s", ifname, strerror(errno));
         return 1;
     }
     signal(SIGINT, on_sig);
@@ -380,7 +382,7 @@ int samplerd_main(int argc, char **argv)
     signal(SIGPIPE, SIG_IGN);
     rt_result rr = rt_setup(RT_PRIO_SAMPLERD, RT_CORES_PROTECTION);
     char d[96];
-    fprintf(stderr, "samplerd: %s, %u feeders, %s\n", ifname, n_feeders, rt_describe(&rr, d, sizeof d));
+    mlog(MLOG_INFO, "%s, %u feeders, %s", ifname, n_feeders, rt_describe(&rr, d, sizeof d));
 
     uint64_t t0 = mt_now_ns(), next_stats = t0 + 1000000000ull;
     while (!atomic_load(&stop_flag)) {
@@ -419,6 +421,6 @@ int samplerd_main(int argc, char **argv)
             break;
     }
     write_stats(&sd, stats, (double)(mt_now_ns() - t0) / 1e9);
-    fprintf(stderr, "samplerd: stopped\n");
+    mlog(MLOG_INFO, "stopped");
     return 0;
 }

@@ -30,6 +30,7 @@
 #include "comtrade.h"
 #include "md_types.h"
 #include "ring.h"
+#include "mlog.h"
 #include "rt.h"
 #include "shm.h"
 #include "tables.h"
@@ -376,7 +377,7 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
              tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec,
              (unsigned)((trig_wall % 1000000000ull) / 1000000ull), c->is_trip ? md_cause_name(dec->cause) : "event");
     if (mkdirs(dir) != 0) {
-        fprintf(stderr, "recorder: %s: %s\n", dir, strerror(errno));
+        mlog(MLOG_ERR, "%s: %s", dir, strerror(errno));
         F->skipped++;
         return;
     }
@@ -420,7 +421,7 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
             }
     snprintf(base, sizeof base, "%s/record", dir);
     if (ct_write(base, &m, n, get_sample, &d) != 0) {
-        fprintf(stderr, "recorder: %s: write failed\n", base);
+        mlog(MLOG_ERR, "%s: write failed", base);
         F->skipped++;
         return;
     }
@@ -569,6 +570,7 @@ static int selftest(void)
 
 int recorder_main(int argc, char **argv)
 {
+    mlog_init("recorder");
     static rec_t R;
     memset(&R, 0, sizeof R);
     R.out = "evidence/events";
@@ -596,7 +598,7 @@ int recorder_main(int argc, char **argv)
         }
     }
     if (feeders < 1 || feeders > MIDAIR_MAX_FEEDERS || R.pre + R.post + 2048u > HIST_N - 1024u) {
-        fprintf(stderr, "recorder: --feeders 1..%d required; pre + post at most %u ms\n", MIDAIR_MAX_FEEDERS,
+        mlog(MLOG_ERR, "--feeders 1..%d required; pre + post at most %u ms", MIDAIR_MAX_FEEDERS,
                 (HIST_N - 3072u) * 1000u / FS);
         return 2;
     }
@@ -616,7 +618,7 @@ int recorder_main(int argc, char **argv)
         F->hist = calloc(HIST_N, sizeof *F->hist);
         F->vlog = calloc(VLOG_N, sizeof *F->vlog);
         if (!F->ring || !F->st || !F->hist || !F->vlog) {
-            fprintf(stderr, "recorder: F%u: %s\n", k + 1, strerror(errno));
+            mlog(MLOG_ERR, "F%u: %s", k + 1, strerror(errno));
             return 1;
         }
         F->gen = atomic_load(&F->ring->writer_gen);
@@ -627,7 +629,7 @@ int recorder_main(int argc, char **argv)
     signal(SIGTERM, on_sig);
     rt_result rr = rt_setup(RT_PRIO_RECORDER, RT_CORES_SERVICE);
     char d[96];
-    fprintf(stderr, "recorder: %u feeders -> %s, %s\n", R.n, R.out, rt_describe(&rr, d, sizeof d));
+    mlog(MLOG_INFO, "%u feeders -> %s, %s", R.n, R.out, rt_describe(&rr, d, sizeof d));
     struct timespec next;
     clock_gettime(CLOCK_MONOTONIC, &next);
     uint64_t t0 = mt_now_ns();
@@ -652,7 +654,7 @@ int recorder_main(int argc, char **argv)
     for (unsigned k = 0; k < R.n; k++) {
         drain(&R.f[k]);
         finish_captures(&R, &R.f[k], true);     /* stopping: write what we have */
-        fprintf(stderr, "recorder: F%u %u records, %u skipped, %llu samples overrun\n", k + 1, R.f[k].records,
+        mlog(MLOG_INFO, "F%u %u records, %u skipped, %llu samples overrun", k + 1, R.f[k].records,
                 R.f[k].skipped, (unsigned long long)R.f[k].overrun);
     }
     return 0;

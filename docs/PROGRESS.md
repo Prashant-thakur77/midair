@@ -75,11 +75,11 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 11.3 `recorder`: rolling 2 s pre / 3 s post, COMTRADE .cfg/.dat + event.json, checked with a COMTRADE reader
 
 ## 12. Security, supervision, image
-- [ ] 12.1 Security policy file with all MIDAIR types and the four required refusals
-- [ ] 12.2 SLM configuration (lockoutd first, restart on death, one feederd per feeder)
-- [ ] 12.3 Image build files (Pi 5 and QEMU) with lockoutd before io-sock and wdtkick
-- [ ] 12.4 CPU pinning (runmask), SCHED_FIFO priorities, mlockall, slog2 in every process
-- [ ] 12.5 On-target refusal tests, policy enforced at boot
+- [x] 12.1 Security policy file with all MIDAIR types and the four required refusals
+- [x] 12.2 SLM configuration (lockoutd first, restart on death, one feederd per feeder)
+- [B] 12.3 Image build files (Pi 5 and QEMU) with lockoutd before io-sock and wdtkick: needs QNX SDP 8.0 (mkqnximage, mkifs, qcc) and the Pi 5 BSP build file; scripts written, BSP edit tested on a sample
+- [x] 12.4 CPU pinning (runmask), SCHED_FIFO priorities, mlockall, slog2 in every process
+- [B] 12.5 On-target refusal tests, policy enforced at boot: needs QNX SDP 8.0 and a booted target (QEMU or Pi 5); run scripts/target-test.sh HOST
 
 ## 13. Storm-maker
 - [ ] 13.1 Scenario language with physical ranges and the physics validator

@@ -1,0 +1,160 @@
+# MIDAIR security policy: the MIDAIR part.
+#
+# The full policy for an image is the system part plus this file:
+#   1. build the image with an open policy (mkqnximage --secpol=open, or the
+#      Pi 5 build file with secpol in generate mode), boot it, run the whole
+#      demo, and save /dev/secpolgenerate/policy as
+#      qnx/image/secpol/system-<target>.policy (system services only);
+#   2. scripts/make-policy.sh <target> joins the two and runs secpolcompile;
+#   3. the image is rebuilt enforcing the compiled policy.
+# tools/policy_check.py reads this file and the SLM files and proves, before
+# any target exists, that the four refusals PLAN 6.10 requires follow from the
+# rules: no rule here grants them. scripts/target-test.sh proves them on the
+# booted image.
+#
+# Names of system types used here (slogger_t, devb_t, io_sock_t, slm_t,
+# user_root_t) are the ones secpolgenerate gives on QNX 8.0 images;
+# rpi_gpio_t is the type our Pi 5 build file starts the GPIO server with.
+#
+# Users (numeric, not in /etc/passwd), group 2000 = midair:
+#   uid  type                 process     may open /dev/breaker   may open /dev/bpf
+#   2001 midair_lockout_t     lockoutd    owns it                 yes (GOOSE TRIP, PROBE)
+#   2002 midair_sampler_t     samplerd    no                      yes (SV, GOOSE in)
+#   2003 midair_feeder_t      feederd     yes (trip own feeder)   no
+#   2004 midair_edge_t        edged       no                      no
+#   2005 midair_linecheck_t   linecheck   yes (line-check role)   no
+#   2006 midair_recorder_t    recorder    no                      no
+#   2007 midair_crew_t        crewd       yes (close requests)    no
+#   2008 midair_ml_t          labeller    no                      no
+# lockoutd also pins each role to its uid (--role-uid in slm.xml), so a crewd
+# connection can never speak as a feederd and send TRIP.
+
+type midair_lockout_t;
+type midair_sampler_t;
+type midair_feeder_t;
+type midair_edge_t;
+type midair_linecheck_t;
+type midair_recorder_t;
+type midair_crew_t;
+type midair_ml_t;
+type rpi_gpio_t;
+
+# === lockoutd: the lock, /dev/breaker/F1..F8, GOOSE TRIP and PROBE, the hardwired trip line
+allow_attach midair_lockout_t {
+    /dev/breaker/F1
+    /dev/breaker/F2
+    /dev/breaker/F3
+    /dev/breaker/F4
+    /dev/breaker/F5
+    /dev/breaker/F6
+    /dev/breaker/F7
+    /dev/breaker/F8
+};
+allow midair_lockout_t self:ability {
+    nonroot
+    mem_lock
+    priority:1-54
+    pathspace
+    public_channel
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t,io_sock_t,rpi_gpio_t,midair_linecheck_t
+};
+
+# === samplerd: the only other process on the wire; pulses each feederd
+allow midair_sampler_t self:ability {
+    nonroot
+    mem_lock
+    priority:1-52
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t,io_sock_t,midair_feeder_t
+};
+
+# === feederd: one per feeder; its channel takes samplerd's pulses; trips through /dev/breaker
+allow midair_feeder_t self:ability {
+    nonroot
+    mem_lock
+    priority:1-50
+    pathspace
+    public_channel
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t,midair_lockout_t
+};
+
+# === edged: far-end freshness, shared memory only
+allow midair_edge_t self:ability {
+    nonroot
+    mem_lock
+    priority:1-46
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t
+};
+
+# === linecheck: takes lockoutd's request pulse; asks lockoutd for the probe and sends the result
+allow midair_linecheck_t self:ability {
+    nonroot
+    mem_lock
+    priority:1-40
+    pathspace
+    public_channel
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t,midair_lockout_t
+};
+
+# === recorder: reads the rings and writes COMTRADE records to disk
+allow midair_recorder_t self:ability {
+    nonroot
+    mem_lock
+    priority:1-20
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t
+};
+
+# === crewd: the HMI web server; close requests only (lockoutd checks the role)
+# It needs io-sock for its sockets, so /dev/bpf is kept from it by the ACL below.
+allow midair_crew_t self:ability {
+    nonroot
+    priority:1-12
+    prot_exec
+    map_fixed
+    network/jailroot
+    channel_connect:slogger_t,devb_t,io_sock_t,midair_lockout_t
+};
+
+# === labeller: advice only; no channel to lockoutd, no network
+allow midair_ml_t self:ability {
+    nonroot
+    priority:1-8
+    prot_exec
+    map_fixed
+    channel_connect:slogger_t,devb_t
+};
+
+# === slm: starts and restarts every MIDAIR process with its uid and type
+allow slm_t self:ability {
+    spawn_setuid:2001-2008
+    spawn_setgid:2000
+    settypeid:midair_lockout_t,midair_sampler_t,midair_feeder_t,midair_edge_t,midair_linecheck_t,midair_recorder_t,midair_crew_t,midair_ml_t,io_sock_t
+    channel_connect:midair_lockout_t
+};
+
+# === devices: owner, mode and access list
+# /dev/breaker: lockoutd's; feederd, linecheck and crewd may open it, nobody
+# else. A root process passes the mode bits but has no channel_connect to
+# midair_lockout_t unless one of the types above gives it.
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F1;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F2;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F3;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F4;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F5;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F6;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F7;
+mount_point 2001:2000 { rw------- u:2003:rw u:2005:rw u:2007:rw } /dev/breaker/F8;
+# /dev/bpf: io-sock's (uid 33 on QNX 8.0 images); only lockoutd and samplerd of
+# the MIDAIR users may open it.
+mount_point 33:33 { rw------- u:2001:rw u:2002:rw } /dev/bpf;

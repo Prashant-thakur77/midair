@@ -22,6 +22,7 @@
 #include "feeder.h"
 #include "ipc.h"
 #include "ring.h"
+#include "mlog.h"
 #include "rt.h"
 #include "settings.h"
 #include "shm.h"
@@ -330,6 +331,7 @@ static int selftest(void)
 
 int feederd_main(int argc, char **argv)
 {
+    mlog_init("feederd");
     int feeder = 0;
     const char *conf = NULL, *stats = NULL;
     int print = 0;
@@ -353,7 +355,7 @@ int feederd_main(int argc, char **argv)
         }
     }
     if (feeder < 1 || feeder > MIDAIR_MAX_FEEDERS) {
-        fprintf(stderr, "feederd: --feeder 1..8 is required\n");
+        mlog(MLOG_ERR, "--feeder 1..8 is required");
         return 2;
     }
     struct feederd_ctx *c = calloc(1, sizeof *c);
@@ -371,7 +373,7 @@ int feederd_main(int argc, char **argv)
         text[n] = '\0';
         int rc = f ? md_settings_parse(&c->s, text, feeder) : -1;
         if (rc != 0) {
-            fprintf(stderr, "feederd F%d: settings %s: %s line %d\n", feeder, conf, f ? "bad" : "missing", -rc);
+            mlog(MLOG_ERR, "F%d: settings %s: %s line %d", feeder, conf, f ? "bad" : "missing", -rc);
             return 1;
         }
     }
@@ -397,7 +399,7 @@ int feederd_main(int argc, char **argv)
     snprintf(nm, sizeof nm, "feeder%d", feeder);
     c->srv = ipc_server_open(nm);
     if (!c->srv) {
-        fprintf(stderr, "feederd F%d: cannot open its channel\n", feeder);
+        mlog(MLOG_ERR, "F%d: cannot open its channel", feeder);
         return 1;
     }
     signal(SIGINT, on_sig);
@@ -405,7 +407,7 @@ int feederd_main(int argc, char **argv)
     signal(SIGPIPE, SIG_IGN);
     rt_result rr = rt_setup(RT_PRIO_FEEDERD, RT_CORES_PROTECTION);
     char d[96];
-    fprintf(stderr, "feederd F%d: mode %d, %s\n", feeder, (int)c->s.mode, rt_describe(&rr, d, sizeof d));
+    mlog(MLOG_INFO, "F%d: mode %d, %s", feeder, (int)c->s.mode, rt_describe(&rr, d, sizeof d));
     c->bkr = bkr_open(feeder, MIDAIR_ROLE_FEEDER);   /* lockoutd sees this connection; if it drops, the feeder is blind */
 
     uint64_t t0 = mt_now_ns(), next_pub = t0, next_print = t0 + 1000000000ull;

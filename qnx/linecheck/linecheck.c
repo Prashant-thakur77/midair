@@ -34,6 +34,7 @@
 #include "bkr.h"
 #include "feconf.h"
 #include "ipc.h"
+#include "mlog.h"
 #include "rt.h"
 #include "shm.h"
 #include "tables.h"
@@ -287,6 +288,7 @@ static int selftest(void)
 
 int linecheck_main(int argc, char **argv)
 {
+    mlog_init("linecheck");
     static lc_t C;
     memset(&C, 0, sizeof C);
     const char *conf = NULL;
@@ -304,24 +306,24 @@ int linecheck_main(int argc, char **argv)
         }
     }
     if (!conf) {
-        fprintf(stderr, "linecheck: --conf is required (the far-end nodes, same file as edged)\n");
+        mlog(MLOG_ERR, "--conf is required (the far-end nodes, same file as edged)");
         return 2;
     }
     int bad_line = 0, r = feconf_load(&C.conf, conf, &bad_line);
     if (r != 0) {
         if (r == -1)
-            fprintf(stderr, "linecheck: %s: %s\n", conf, strerror(errno));
+            mlog(MLOG_ERR, "%s: %s", conf, strerror(errno));
         else
-            fprintf(stderr, "linecheck: %s: bad line %d\n", conf, bad_line);
+            mlog(MLOG_ERR, "%s: bad line %d", conf, bad_line);
         return 2;
     }
     C.vp = midair_shm_map("vpres", sizeof(midair_vpres_table), 1);
     C.bk = midair_shm_map("bkr", sizeof(midair_bkr_table), 1);
     if (!C.vp)
-        fprintf(stderr, "linecheck: VPRES table: %s: every request will FAIL\n", strerror(errno));
+        mlog(MLOG_ERR, "VPRES table: %s: every request will FAIL", strerror(errno));
     ipc_server *srv = ipc_server_open("linecheck");
     if (!srv) {
-        fprintf(stderr, "linecheck: cannot register: %s\n", strerror(errno));
+        mlog(MLOG_ERR, "cannot register: %s", strerror(errno));
         return 1;
     }
     signal(SIGINT, on_sig);
@@ -329,7 +331,7 @@ int linecheck_main(int argc, char **argv)
     signal(SIGPIPE, SIG_IGN);
     rt_result rr = rt_setup(RT_PRIO_LINECHECK, RT_CORES_SERVICE);
     char d[96];
-    fprintf(stderr, "linecheck: %u feeders, %s\n", C.conf.n_feeders, rt_describe(&rr, d, sizeof d));
+    mlog(MLOG_INFO, "%u feeders, %s", C.conf.n_feeders, rt_describe(&rr, d, sizeof d));
     uint64_t t0 = mt_now_ns();
     while (!atomic_load(&g_stop)) {
         ipc_event ev;
@@ -346,7 +348,7 @@ int linecheck_main(int argc, char **argv)
     for (int k = 1; k <= MIDAIR_MAX_FEEDERS; k++)
         if (C.pr[k - 1].active)
             finish(&C, k, false, 7, -1, "stopped during the probe");
-    fprintf(stderr, "linecheck: %u runs, %u pass, %u fail\n", C.runs, C.passes, C.fails);
+    mlog(MLOG_INFO, "%u runs, %u pass, %u fail", C.runs, C.passes, C.fails);
     for (int k = 0; k < MIDAIR_MAX_FEEDERS; k++)
         if (C.bkr[k])
             bkr_close(C.bkr[k]);

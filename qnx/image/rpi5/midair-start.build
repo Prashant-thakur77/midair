@@ -1,0 +1,9 @@
+# --- MIDAIR start-up (inserted at the end of the BSP's boot script by scripts/build-rpi5-image.sh) ---
+# By now the BSP has started the watchdog kicker (wdtkick), the GPIO server (as rpi_gpio_t) and
+# mounted /data. io-sock is NOT started by the BSP lines any more: slm starts it after lockoutd,
+# so the network never comes up before every feeder's lock has been read from disk.
+display_msg "MIDAIR: slm: lockoutd (holds every trip line), io-sock, then the relay processes"
+waitfor /data/midair/etc/slm.xml 20
+on -T slm_t /proc/boot/slm -R 20/min /data/midair/etc/slm.xml &
+waitfor /dev/breaker/F1 20
+# --- end of MIDAIR start-up ---

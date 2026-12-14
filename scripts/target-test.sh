@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# On-target tests for a booted MIDAIR image (Pi 5 or QEMU), over ssh.
+#   scripts/target-test.sh HOST [--demo]
+# Checks, writing every answer to evidence/target/<HOST>/:
+#   - every MIDAIR process runs under SLM with its own uid (pidin)
+#   - the security policy is enforced: the four refusals of PLAN 6.10
+#       1. labeller type: no connection to lockoutd, /dev/breaker refused
+#       2. crewd type: TRIP refused, /dev/bpf refused
+#       3. /dev/bpf: refused to every MIDAIR type but lockoutd's and samplerd's
+#       4. root shell with no MIDAIR type: /dev/breaker refused
+#   - kill -9 feederd_F1: lockoutd reports F1 BLIND, SLM restarts feederd, BLIND clears
+#   - kill -9 lockoutd: SLM restarts it with the same lock state
+# --demo also plays nothing itself: it waits 60 s so secpolgenerate (open-policy image) sees
+# every process at work while the host runs svpub against it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+HOST="${1:-}"; [ -n "$HOST" ] || { echo "usage: $0 HOST [--demo]" >&2; exit 2; }
+SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "root@$HOST")
+OUT="evidence/target/$HOST"
+mkdir -p "$OUT"
+B=/data/midair/bin
+pass=0; fail=0
+note() { echo "$*" | tee -a "$OUT/target-test.txt"; }
+: > "$OUT/target-test.txt"
+expect() {   # expect NAME WANT_EXIT COMMAND...
+    local name="$1" want="$2"; shift 2
+    local got=0 outp
+    outp="$("${SSH[@]}" "$*" 2>&1)" || got=$?
+    if [ "$got" = "$want" ]; then pass=$((pass + 1)); note "PASS $name (exit $got)"; else
+        fail=$((fail + 1)); note "FAIL $name (exit $got, wanted $want)"; fi
+    note "     \$ $*"; note "     $outp"
+}
+note "MIDAIR target test on $HOST, $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+"${SSH[@]}" "uname -a; pidin -F '%a %U %N' | grep -E 'slm|lockoutd|samplerd|feederd|edged|linecheck|recorder|crewd|labeller|io-sock'" \
+    > "$OUT/processes.txt" 2>&1 || true
+note "processes: $OUT/processes.txt"
+
+# 1. labeller type
+expect "refusal 1: labeller type cannot reach lockoutd" 2 "on -T midair_ml_t -u 2008:2000 $B/bkrctl status 1"
+expect "refusal 1: labeller type cannot open /dev/breaker/F1" 1 "on -T midair_ml_t -u 2008:2000 $B/tryopen /dev/breaker/F1"
+# 2. crewd type
+expect "refusal 2: crewd type cannot send TRIP" 1 "on -T midair_crew_t -u 2007:2000 $B/bkrctl --role feeder trip 1"
+expect "refusal 2: crewd type cannot open /dev/bpf" 1 "on -T midair_crew_t -u 2007:2000 $B/tryopen /dev/bpf"
+# 3. /dev/bpf only for lockoutd and samplerd
+for t in "midair_feeder_t 2003" "midair_edge_t 2004" "midair_linecheck_t 2005" "midair_recorder_t 2006" "midair_ml_t 2008"; do
+    set -- $t
+    expect "refusal 3: $1 cannot open /dev/bpf" 1 "on -T $1 -u $2:2000 $B/tryopen /dev/bpf"
+done
+expect "refusal 3: lockoutd type may open /dev/bpf" 0 "on -T midair_lockout_t -u 2001:2000 $B/tryopen /dev/bpf"
+expect "refusal 3: samplerd type may open /dev/bpf" 0 "on -T midair_sampler_t -u 2002:2000 $B/tryopen /dev/bpf"
+# 4. root shell
+expect "refusal 4: root shell cannot open /dev/breaker/F1" 1 "$B/tryopen /dev/breaker/F1"
+expect "refusal 4: root shell cannot reach lockoutd" 2 "$B/bkrctl status 1"
+expect "allowed: feederd type opens /dev/breaker/F1" 0 "on -T midair_feeder_t -u 2003:2000 $B/tryopen /dev/breaker/F1"
+
+# crash containment under SLM
+st() { "${SSH[@]}" "on -T midair_crew_t -u 2007:2000 $B/bkrctl status $1" 2>/dev/null || true; }
+note "before: $(st 1)"
+"${SSH[@]}" "slay -9 -f feederd" >/dev/null 2>&1 || true
+sleep 0.5
+after_kill="$(st 1)"; note "feederd killed: $after_kill"
+sleep 3
+after_restart="$(st 1)"; note "after SLM restart: $after_restart"
+if echo "$after_kill" | grep -q '"blind":1' && echo "$after_restart" | grep -q '"blind":0'; then
+    pass=$((pass + 1)); note "PASS kill -9 feederd: BLIND, then restarted by SLM"
+else fail=$((fail + 1)); note "FAIL kill -9 feederd: BLIND, then restarted by SLM"; fi
+before="$(st 1 | sed 's/"since[^,]*,//')"
+"${SSH[@]}" "slay -9 -f lockoutd" >/dev/null 2>&1 || true
+sleep 3
+after="$(st 1 | sed 's/"since[^,]*,//')"
+note "lockoutd before: $before"; note "lockoutd after:  $after"
+if [ -n "$after" ] && [ "$(echo "$before" | grep -o '"state":[0-9]*,"cause":[0-9]*')" = "$(echo "$after" | grep -o '"state":[0-9]*,"cause":[0-9]*')" ]; then
+    pass=$((pass + 1)); note "PASS kill -9 lockoutd: restarted by SLM with the same state and cause"
+else fail=$((fail + 1)); note "FAIL kill -9 lockoutd: restarted by SLM with the same state and cause"; fi
+
+if [ "${2:-}" = "--demo" ]; then
+    note "demo: waiting 60 s while the host plays svpub (open-policy image records the rules)"
+    sleep 60
+fi
+note "$pass passed, $fail failed"
+"${SSH[@]}" "slog2info -b lockoutd 2>/dev/null | tail -n 40" > "$OUT/slog2-lockoutd.txt" 2>&1 || true
+[ "$fail" = 0 ]
