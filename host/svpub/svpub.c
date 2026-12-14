@@ -239,6 +239,10 @@ int main(int argc, char **argv)
     if (rawsock_open(&rs, argv[1], 1) < 0) {
         return 1;
     }
+    /* the station box hears the relay, not copies of what leaves its own port */
+    if (rawsock_ignore_outgoing(&rs) < 0) {
+        fprintf(stderr, "svpub: PACKET_IGNORE_OUTGOING unavailable: own frames are filtered in software\n");
+    }
     signal(SIGINT, on_sig);
     signal(SIGTERM, on_sig);
 

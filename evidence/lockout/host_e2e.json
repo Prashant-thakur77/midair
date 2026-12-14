@@ -1,8 +1,8 @@
 {
  "platform": "host",
  "scenario": "dev-ieee13-fault_main-00006",
- "passed": 27,
- "total": 27,
+ "passed": 29,
+ "total": 29,
  "checks": [
   {
    "check": "boot without lock file: LOCKED, cause boot-unknown",
@@ -197,23 +197,23 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5167,
-      "sample_decision": 5167,
+      "sample_event": 5175,
+      "sample_decision": 5175,
       "path": 16,
       "margin": 0.0,
       "lockoutd": 0,
-      "ack_us": 94.7
+      "ack_us": 317.0
      }
     ],
     "lockoutd": [
      {
-      "t": 110987.48564,
+      "t": 115454.138074,
       "ev": "trip",
       "feeder": 1,
       "cause": 8,
       "phases": 7,
-      "sample_decision": 5167,
-      "persist_us": 14
+      "sample_decision": 5175,
+      "persist_us": 48
      }
     ]
    }
@@ -226,9 +226,9 @@
      {
       "ev": "trip_rx",
       "feeder": 1,
-      "sample": 5050,
-      "t_s": 1.2625,
-      "wall_ns": 1262555989,
+      "sample": 5051,
+      "t_s": 1.26275,
+      "wall_ns": 1262829863,
       "stnum": 3
      }
     ],
@@ -236,9 +236,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 5290,
-      "t_s": 1.3225,
-      "wall_ns": 1322556548
+      "sample": 5291,
+      "t_s": 1.32275,
+      "wall_ns": 1322806471
      }
     ],
     "fault_t_s": 0.5547
@@ -327,7 +327,7 @@
     },
     "boot": [
      {
-      "t": 110988.766912,
+      "t": 115455.418226,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "valid",
@@ -363,7 +363,7 @@
     },
     "boot": [
      {
-      "t": 110988.78773,
+      "t": 115455.455532,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "none_or_invalid",
@@ -421,6 +421,78 @@
      "breaker_close",
      "breaker_open"
     ]
+   }
+  },
+  {
+   "check": "lockoutd down when the wire breaks: feederd decides the trip and cannot deliver it",
+   "pass": true,
+   "seen": {
+    "before": {
+     "feeder": 1,
+     "state": 0,
+     "cause": 0,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 0,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 0,
+     "closes": 1
+    },
+    "trip": [
+     {
+      "event": "trip",
+      "feeder": 1,
+      "cause": "oc51n",
+      "phases": 7,
+      "sample_event": 5127,
+      "sample_decision": 5127,
+      "path": 16,
+      "margin": 0.0,
+      "lockoutd": -1000,
+      "ack_us": 48.1
+     }
+    ]
+   }
+  },
+  {
+   "check": "lockoutd back: the held trip is resent and accepted, the breaker opens, the feeder out of service",
+   "pass": true,
+   "seen": {
+    "resent": [
+     {
+      "event": "trip_resent",
+      "feeder": 1,
+      "lockoutd": 0,
+      "held_ms": 514.0,
+      "evidence_id": 1
+     }
+    ],
+    "breaker_open": [
+     {
+      "ev": "breaker_open",
+      "feeder": 1,
+      "sample": 7346,
+      "t_s": 1.8365,
+      "wall_ns": 1836555987
+     }
+    ],
+    "status": {
+     "feeder": 1,
+     "state": 1,
+     "cause": 8,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 7,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 1,
+     "closes": 1
+    }
    }
   }
  ],

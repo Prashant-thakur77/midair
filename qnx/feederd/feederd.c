@@ -51,6 +51,10 @@ struct feederd_ctx {
     ipc_server *srv;
     bkr_conn *bkr;
     uint64_t next_bkr_try_ns;
+    /* a trip lockoutd did not receive (it was restarting): resent until it answers */
+    bool trip_pending;
+    midair_trip_msg pend;
+    uint64_t pend_since_ns, next_pend_try_ns;
     md_farend fe;
     int32_t last_x[MD_NCH];
     uint64_t samples, lost, deadline_miss, max_lat_ns, blind_resets, trips_sent, trips_refused;
@@ -154,6 +158,46 @@ static void publish(struct feederd_ctx *c)
     mt_seq_end(&st->seq);
 }
 
+#define TRIP_RETRY_NS 5000000ull       /* resend an undelivered trip every 5 ms */
+
+/* One delivery attempt, reconnecting once if the old connection is dead. */
+static int deliver_trip(struct feederd_ctx *c, const midair_trip_msg *m)
+{
+    int rc = IPC_ERR_LINK;
+    for (int attempt = 0; attempt < 2 && rc == IPC_ERR_LINK; attempt++) {
+        if (!c->bkr)
+            c->bkr = bkr_open(c->feeder, MIDAIR_ROLE_FEEDER);
+        if (c->bkr) {
+            midair_reply r;
+            rc = bkr_cmd(c->bkr, BKR_CMD_TRIP, m, sizeof *m, &r, sizeof r);
+            if (rc == IPC_ERR_LINK) {
+                bkr_close(c->bkr);
+                c->bkr = NULL;
+            }
+        }
+    }
+    return rc;
+}
+
+/* Called every loop: an undelivered trip is never dropped. */
+static void resend_trip(struct feederd_ctx *c, uint64_t now)
+{
+    if (!c->trip_pending || now < c->next_pend_try_ns)
+        return;
+    c->next_pend_try_ns = now + TRIP_RETRY_NS;
+    int rc = deliver_trip(c, &c->pend);
+    if (rc == IPC_ERR_LINK)
+        return;
+    c->trip_pending = false;
+    if (rc >= 0)
+        c->trips_sent++;
+    else
+        c->trips_refused++;
+    printf("{\"event\":\"trip_resent\",\"feeder\":%d,\"lockoutd\":%d,\"held_ms\":%.1f,\"evidence_id\":%u}\n", c->feeder,
+           rc, (double)(now - c->pend_since_ns) / 1e6, c->pend.evidence_id);
+    fflush(stdout);
+}
+
 static void send_trip(struct feederd_ctx *c)
 {
     const md_decision *d = &c->eng.trip;
@@ -169,20 +213,13 @@ static void send_trip(struct feederd_ctx *c)
     m.evidence_id = ++c->evidence_seq;
     m.span_hint = -1;
     uint64_t t0 = mt_now_ns();
-    int rc = IPC_ERR_LINK;
-    for (int attempt = 0; attempt < 2 && rc == IPC_ERR_LINK; attempt++) {
-        if (!c->bkr)
-            c->bkr = bkr_open(c->feeder, MIDAIR_ROLE_FEEDER);
-        if (c->bkr) {
-            midair_reply r;
-            rc = bkr_cmd(c->bkr, BKR_CMD_TRIP, &m, sizeof m, &r, sizeof r);
-            if (rc == IPC_ERR_LINK) {
-                bkr_close(c->bkr);
-                c->bkr = NULL;
-            }
-        }
-    }
-    if (rc == 0)
+    int rc = deliver_trip(c, &m);
+    if (rc == IPC_ERR_LINK) {
+        c->trip_pending = true;         /* lockoutd unreachable: hold it, resend from the loop */
+        c->pend = m;
+        c->pend_since_ns = t0;
+        c->next_pend_try_ns = t0 + TRIP_RETRY_NS;
+    } else if (rc >= 0)
         c->trips_sent++;
     else
         c->trips_refused++;
@@ -377,7 +414,7 @@ int feederd_main(int argc, char **argv)
     md_settings_default(&c->s);
     if (conf) {
         FILE *f = fopen(conf, "r");
-        static char text[65536];
+        static MIDAIR_INSTANCE char text[65536];
         size_t n = f ? fread(text, 1, sizeof text - 1, f) : 0;
         if (f)
             fclose(f);
@@ -427,6 +464,7 @@ int feederd_main(int argc, char **argv)
         ipc_server_wait(c->srv, &ev, 2);
         drain(c);
         uint64_t now = mt_now_ns();
+        resend_trip(c, now);
         if (now >= next_pub) {
             check_breaker(c);
             read_farend(c);

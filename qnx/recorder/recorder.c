@@ -13,10 +13,16 @@
  * most 20 ms old). event.json has every time stamp as smpCnt and as the
  * receive clock, the decision path and the settings hash.
  *
- * Priority 20, service core (PLAN 6.1). Buffers are allocated once at start. */
+ * Two threads. The capture thread (priority 20, PLAN 6.1) drains the ring
+ * every 2 ms and, when a record's window is complete, copies it into a job
+ * buffer. The writer thread (priority 19, just below) writes the files. A
+ * stalled disk only delays the writing: samplerd's ring holds about 2 s, and a
+ * capture loop that also did the writing would lose the trip's samples on any
+ * longer stall. Service core. Buffers are allocated once at start. */
 #include "recorder.h"
 
 #include <errno.h>
+#include <pthread.h>
 #include <signal.h>
 #include <stdatomic.h>
 #include <stdbool.h>
@@ -28,6 +34,7 @@
 #include <unistd.h>
 
 #include "comtrade.h"
+#include "fault.h"
 #include "md_types.h"
 #include "ring.h"
 #include "mlog.h"
@@ -41,6 +48,7 @@
 #define VLOG_N 8192u                    /* VPRES messages kept per feeder */
 #define BLOG_N 256u                     /* breaker changes kept per feeder */
 #define MAX_CAP 4
+#define JOBS 4                          /* complete records waiting for the writer */
 #define FS 4000u
 #define VPRES_FRESH_NS 20000000ull
 
@@ -78,10 +86,30 @@ typedef struct {
     bool primed;
     uint32_t seen_trip_seq, seen_events;
     capture cap[MAX_CAP];
-    unsigned records, skipped;
+    atomic_uint records, skipped;       /* skipped: no window, no free job or a failed write */
     uint64_t overrun;
-    char last_dir[512];
+    char last_dir[512];                 /* the writer's */
 } rec_feeder;
+
+/* One complete record, copied out of the history so the writer owns it. */
+typedef struct {
+    int state;                          /* JOB_* under rec_t.mu */
+    uint64_t ticket;                    /* writing order */
+    rec_feeder *F;
+    bool is_trip;
+    uint64_t gen, first, last, trig;    /* ring indices, last exclusive */
+    uint32_t want_pre;
+    midair_status snap;
+    unsigned n_nodes;
+    uint8_t phases[MD_MAX_FAREND];
+    midair_sample *s;                   /* last - first samples, at most pre + post */
+    vp_ev *v;                           /* the VPRES log, oldest first */
+    uint32_t nv;
+    bk_ev b[BLOG_N];
+    uint32_t nb;
+} job;
+
+enum { JOB_FREE, JOB_READY, JOB_BUSY };
 
 typedef struct {
     unsigned n;
@@ -91,6 +119,11 @@ typedef struct {
     midair_farend_table *ft;
     const char *out;
     uint32_t pre, post;                 /* samples */
+    job jobs[JOBS];
+    uint64_t next_ticket;
+    pthread_mutex_t mu;
+    pthread_cond_t cv;
+    bool wstop;                         /* under mu: the writer exits once no job is ready */
 } rec_t;
 
 static atomic_int g_stop;
@@ -190,7 +223,7 @@ static void add_capture(rec_t *R, rec_feeder *F, bool is_trip, uint64_t trig, co
         if (!F->cap[i].used)
             c = &F->cap[i];
     if (!c) {
-        F->skipped++;
+        atomic_fetch_add(&F->skipped, 1u);
         return;
     }
     memset(c, 0, sizeof *c);
@@ -251,14 +284,13 @@ static void watch_status(rec_t *R, rec_feeder *F)
 /* ---- output ---- */
 
 typedef struct {
-    const rec_feeder *F;
-    uint64_t first;
+    const job *J;
     unsigned n_nodes;
     uint8_t phases[MD_MAX_FAREND];
     bool trip_known;
     uint64_t trip_pos;
     /* merge cursors over the logs (samples are visited in order) */
-    uint64_t vi, bi;
+    uint32_t vi, bi;
     uint64_t v_last_t[MD_MAX_FAREND];
     uint8_t v_last[MD_MAX_FAREND];
     int b_last;
@@ -266,9 +298,7 @@ typedef struct {
 
 static void dig_reset(dig_ctx *d)
 {
-    const rec_feeder *F = d->F;
-    d->vi = F->vlog_n > VLOG_N ? F->vlog_n - VLOG_N : 0;
-    d->bi = F->blog_n > BLOG_N ? F->blog_n - BLOG_N : 0;
+    d->vi = d->bi = 0;
     memset(d->v_last_t, 0, sizeof d->v_last_t);
     memset(d->v_last, 0, sizeof d->v_last);
     d->b_last = 0;
@@ -277,23 +307,23 @@ static void dig_reset(dig_ctx *d)
 static void get_sample(void *ctx, uint32_t i, int32_t v[8], uint16_t *dig)
 {
     dig_ctx *d = ctx;
-    const rec_feeder *F = d->F;
+    const job *J = d->J;
     if (i == 0)
         dig_reset(d);
-    uint64_t pos = d->first + i;
-    const midair_sample *s = &F->hist[pos & HIST_MASK];
+    uint64_t pos = J->first + i;
+    const midair_sample *s = &J->s[i];
     memcpy(v, s->v, sizeof s->v);
     uint64_t t = rx_to_ns(s->rx_cycles);
-    while (d->vi < F->vlog_n && F->vlog[d->vi % VLOG_N].t_ns <= t) {
-        const vp_ev *e = &F->vlog[d->vi % VLOG_N];
+    while (d->vi < J->nv && J->v[d->vi].t_ns <= t) {
+        const vp_ev *e = &J->v[d->vi];
         if (e->node < MD_MAX_FAREND) {
             d->v_last_t[e->node] = e->t_ns;
             d->v_last[e->node] = e->present;
         }
         d->vi++;
     }
-    while (d->bi < F->blog_n && F->blog[d->bi % BLOG_N].t_ns <= t)
-        d->b_last = F->blog[d->bi++ % BLOG_N].closed;
+    while (d->bi < J->nb && J->b[d->bi].t_ns <= t)
+        d->b_last = J->b[d->bi++].closed;
     uint16_t bits = 0;
     if (d->trip_known && pos >= d->trip_pos)
         bits |= 1u;
@@ -348,22 +378,76 @@ static void put_decision(FILE *f, const char *key, const md_decision *d)
     fputc('}', f);
 }
 
-static void write_record(rec_t *R, rec_feeder *F, capture *c)
+/* Copy a complete capture out of the history into a free job (capture thread). */
+static void make_job(rec_t *R, rec_feeder *F, const capture *c)
 {
     uint64_t oldest = F->head > HIST_N - 1024u ? F->head - (HIST_N - 1024u) : 0;
     if (oldest < F->valid_from)
         oldest = F->valid_from;
     uint64_t first = c->start < oldest ? oldest : c->start;
     uint64_t last = c->end < F->head ? c->end : F->head;   /* exclusive */
-    if (last <= first || c->trig < first || c->trig >= last) {
-        F->skipped++;
+    if (last <= first || c->trig < first || c->trig >= last || last - first > R->pre + R->post) {
+        atomic_fetch_add(&F->skipped, 1u);
         return;
     }
+    pthread_mutex_lock(&R->mu);
+    job *J = NULL;
+    for (int i = 0; i < JOBS && !J; i++)
+        if (R->jobs[i].state == JOB_FREE)
+            J = &R->jobs[i];
+    if (J)
+        J->state = JOB_BUSY;            /* being filled */
+    pthread_mutex_unlock(&R->mu);
+    if (!J) {
+        atomic_fetch_add(&F->skipped, 1u);
+        mlog(MLOG_ERR, "F%d: %u records already waiting for the disk; this one is dropped", F->feeder, JOBS);
+        return;
+    }
+    J->F = F;
+    J->is_trip = c->is_trip;
+    J->gen = F->gen;
+    J->first = first;
+    J->last = last;
+    J->trig = c->trig;
+    J->want_pre = c->want_pre;
+    J->snap = c->snap;
+    for (uint64_t p = first; p < last; p++)
+        J->s[p - first] = F->hist[p & HIST_MASK];
+    J->nv = 0;
+    for (uint64_t i = F->vlog_n > VLOG_N ? F->vlog_n - VLOG_N : 0; i < F->vlog_n; i++)
+        J->v[J->nv++] = F->vlog[i % VLOG_N];
+    J->nb = 0;
+    for (uint64_t i = F->blog_n > BLOG_N ? F->blog_n - BLOG_N : 0; i < F->blog_n; i++)
+        J->b[J->nb++] = F->blog[i % BLOG_N];
+    J->n_nodes = 0;
+    unsigned k = (unsigned)F->feeder - 1u;
+    if (R->ft && R->ft->magic == MIDAIR_TABLE_MAGIC) {
+        __typeof__(R->ft->f[0]) fe;
+        if (mt_seq_read(&R->ft->f[k].seq, &fe, &R->ft->f[k], sizeof fe)) {
+            J->n_nodes = fe.fe.n_nodes <= MD_MAX_FAREND ? fe.fe.n_nodes : MD_MAX_FAREND;
+            for (unsigned i = 0; i < J->n_nodes; i++)
+                J->phases[i] = fe.fe.node[i].phases;
+        }
+    }
+    pthread_mutex_lock(&R->mu);
+    J->ticket = R->next_ticket++;
+    J->state = JOB_READY;
+    pthread_cond_signal(&R->cv);
+    pthread_mutex_unlock(&R->mu);
+}
+
+/* Write one job's files (writer thread). */
+static void write_job(rec_t *R, job *J)
+{
+    rec_feeder *F = J->F;
+    const capture cc = { .used = true, .is_trip = J->is_trip, .trig = J->trig, .want_pre = J->want_pre, .snap = J->snap };
+    const capture *c = &cc;
+    uint64_t first = J->first, last = J->last;
     uint32_t n = (uint32_t)(last - first);
     const md_decision *dec = c->is_trip ? &c->snap.trip : &c->snap.last_event;
-    const midair_sample *s0 = &F->hist[first & HIST_MASK];
-    const midair_sample *sT = &F->hist[c->trig & HIST_MASK];
-    const midair_sample *sN = &F->hist[(last - 1) & HIST_MASK];
+    const midair_sample *s0 = &J->s[0];
+    const midair_sample *sT = &J->s[c->trig - first];
+    const midair_sample *sN = &J->s[last - 1 - first];
     uint64_t now_rx = rx_now_ns(), now_wall = wall_ns();
     uint64_t t0 = rx_to_ns(s0->rx_cycles);
     uint64_t start_wall = now_wall - (now_rx > t0 ? now_rx - t0 : 0);
@@ -378,23 +462,15 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
              (unsigned)((trig_wall % 1000000000ull) / 1000000ull), c->is_trip ? md_cause_name(dec->cause) : "event");
     if (mkdirs(dir) != 0) {
         mlog(MLOG_ERR, "%s: %s", dir, strerror(errno));
-        F->skipped++;
+        atomic_fetch_add(&F->skipped, 1u);
         return;
     }
 
     dig_ctx d;
     memset(&d, 0, sizeof d);
-    d.F = F;
-    d.first = first;
-    unsigned k = (unsigned)F->feeder - 1u;
-    if (R->ft && R->ft->magic == MIDAIR_TABLE_MAGIC) {
-        __typeof__(R->ft->f[0]) fe;
-        if (mt_seq_read(&R->ft->f[k].seq, &fe, &R->ft->f[k], sizeof fe)) {
-            d.n_nodes = fe.fe.n_nodes <= MD_MAX_FAREND ? fe.fe.n_nodes : MD_MAX_FAREND;
-            for (unsigned i = 0; i < d.n_nodes; i++)
-                d.phases[i] = fe.fe.node[i].phases;
-        }
-    }
+    d.J = J;
+    d.n_nodes = J->n_nodes;
+    memcpy(d.phases, J->phases, sizeof d.phases);
     if (c->snap.trip_seq > 0) {
         d.trip_known = true;
         d.trip_pos = c->snap.trip_ring_pos;
@@ -422,23 +498,23 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
     snprintf(base, sizeof base, "%s/record", dir);
     if (ct_write(base, &m, n, get_sample, &d) != 0) {
         mlog(MLOG_ERR, "%s: write failed", base);
-        F->skipped++;
+        atomic_fetch_add(&F->skipped, 1u);
         return;
     }
     uint64_t lost = 0;
     for (uint64_t p = first; p < last; p++)
-        lost += F->hist[p & HIST_MASK].gap;
+        lost += J->s[p - first].gap;
 
     char path[700];
     snprintf(path, sizeof path, "%s/event.json", dir);
     FILE *f = fopen(path, "w");
     if (!f) {
-        F->skipped++;
+        atomic_fetch_add(&F->skipped, 1u);
         return;
     }
     uint64_t dpos = c->is_trip ? c->snap.trip_ring_pos : c->snap.event_ring_pos;
     bool dpos_in = dpos >= first && dpos < last;
-    const midair_sample *sD = dpos_in ? &F->hist[dpos & HIST_MASK] : NULL;
+    const midair_sample *sD = dpos_in ? &J->s[dpos - first] : NULL;
     fprintf(f, "{\"feeder\":%d,\"kind\":\"%s\",\"platform\":\"%s\",\"record\":\"record.cfg\",\"fs\":%u,", F->feeder,
             c->is_trip ? "trip" : "event",
 #if defined(__QNX__)
@@ -460,7 +536,7 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
             (unsigned long long)(c->trig - first < c->want_pre ? c->want_pre - (c->trig - first) : 0),
             (unsigned long long)lost);
     fprintf(f, "\"ring\":{\"gen\":%llu,\"first\":%llu,\"trigger\":%llu,\"decision\":%llu,\"last\":%llu},",
-            (unsigned long long)F->gen, (unsigned long long)first, (unsigned long long)c->trig,
+            (unsigned long long)J->gen, (unsigned long long)first, (unsigned long long)c->trig,
             (unsigned long long)dpos, (unsigned long long)(last - 1));
     fprintf(f, "\"smpcnt\":{\"first\":%u,\"trigger\":%u,\"decision\":%d,\"last\":%u},", s0->smpcnt, sT->smpcnt,
             sD ? (int)sD->smpcnt : -1, sN->smpcnt);
@@ -481,10 +557,10 @@ static void write_record(rec_t *R, rec_feeder *F, capture *c)
             (unsigned long long)trig_wall);
     int bad = ferror(f);
     if (fclose(f) != 0 || bad) {
-        F->skipped++;
+        atomic_fetch_add(&F->skipped, 1u);
         return;
     }
-    F->records++;
+    atomic_fetch_add(&F->records, 1u);
     snprintf(F->last_dir, sizeof F->last_dir, "%s", dir);
     printf("{\"ev\":\"record\",\"feeder\":%d,\"kind\":\"%s\",\"cause\":\"%s\",\"dir\":\"%s\",\"samples\":%u}\n",
            F->feeder, c->is_trip ? "trip" : "event", md_cause_name(dec->cause), dir, n);
@@ -496,10 +572,83 @@ static void finish_captures(rec_t *R, rec_feeder *F, bool force)
     for (int i = 0; i < MAX_CAP; i++) {
         capture *c = &F->cap[i];
         if (c->used && (F->head >= c->end || force)) {
-            write_record(R, F, c);
+            make_job(R, F, c);
             c->used = false;
         }
     }
+}
+
+/* Write the oldest ready job; false when none is ready. */
+static bool write_one(rec_t *R)
+{
+    pthread_mutex_lock(&R->mu);
+    job *J = NULL;
+    for (int i = 0; i < JOBS; i++)
+        if (R->jobs[i].state == JOB_READY && (!J || R->jobs[i].ticket < J->ticket))
+            J = &R->jobs[i];
+    if (J)
+        J->state = JOB_BUSY;
+    pthread_mutex_unlock(&R->mu);
+    if (!J)
+        return false;
+    write_job(R, J);
+    pthread_mutex_lock(&R->mu);
+    J->state = JOB_FREE;
+    pthread_mutex_unlock(&R->mu);
+    return true;
+}
+
+static void storage_fault(void)
+{
+    if (fault_armed("recorder_stall")) {
+        /* fault campaign only: the disk stops answering for 5 s, as a blocked write or fsync would */
+        mlog(MLOG_ERR, "fault hook: storage stalled for 5 s");
+        struct timespec st = { 5, 0 };
+        while (nanosleep(&st, &st) == -1 && errno == EINTR) {
+        }
+    }
+}
+
+static void *writer(void *arg)
+{
+    rec_t *R = arg;
+    rt_setup(RT_PRIO_RECORDER - 1, RT_CORES_SERVICE);
+    for (;;) {
+        storage_fault();
+        while (write_one(R))
+            storage_fault();
+        pthread_mutex_lock(&R->mu);
+        bool ready = false;
+        for (int i = 0; i < JOBS; i++)
+            ready |= R->jobs[i].state == JOB_READY;
+        if (!ready && R->wstop) {
+            pthread_mutex_unlock(&R->mu);
+            break;
+        }
+        if (!ready) {
+            struct timespec ts;
+            clock_gettime(CLOCK_REALTIME, &ts);
+            mt_ts_add_ns(&ts, 100000000);
+            pthread_cond_timedwait(&R->cv, &R->mu, &ts);
+        }
+        pthread_mutex_unlock(&R->mu);
+    }
+    return NULL;
+}
+
+static int jobs_init(rec_t *R)
+{
+    pthread_mutex_init(&R->mu, NULL);
+    pthread_cond_init(&R->cv, NULL);
+    for (int i = 0; i < JOBS; i++) {
+        job *J = &R->jobs[i];
+        J->state = JOB_FREE;
+        J->s = calloc(R->pre + R->post, sizeof *J->s);
+        J->v = calloc(VLOG_N, sizeof *J->v);
+        if (!J->s || !J->v)
+            return -1;
+    }
+    return 0;
 }
 
 /* ---- selftest: a synthetic feeder through the whole path, no shared memory ---- */
@@ -549,9 +698,15 @@ static int selftest(void)
     ft.f[0].fe.n_nodes = 1;
     ft.f[0].fe.node[0].phases = 7;
     R.ft = &ft;
+    int fails = jobs_init(&R) != 0;
     add_capture(&R, F, true, 50, &st);
     finish_captures(&R, F, false);
-    int fails = F->records != 1;
+    /* the record is copied out when its window is complete: what the ring
+     * writes over afterwards (during a stalled write) does not change it */
+    for (uint64_t p = 0; p < 100; p++)
+        memset(&hist[p], 0x55, sizeof hist[p]);
+    fails += !write_one(&R) || write_one(&R);
+    fails += atomic_load(&F->records) != 1;
     fails += ct_divisor(99999) != 1 || ct_divisor(100000) != 2 || ct_divisor(199998) != 2 || ct_divisor(199999) != 3;
     char line[256] = "", p[700];
     snprintf(p, sizeof p, "%s/record.cfg", F->last_dir);
@@ -561,6 +716,22 @@ static int selftest(void)
     if (f)
         fclose(f);
     fails += strncmp(line, "13,8A,5D", 8) != 0;     /* 8 analog + TRIP, 52a, three VPRES phases */
+    snprintf(p, sizeof p, "%s/record.dat", F->last_dir);
+    f = fopen(p, "r");
+    long a2 = 0;
+    fails += !f || !fgets(line, sizeof line, f) || sscanf(line, "%*[^,],%*[^,],%*[^,],%ld", &a2) != 1;
+    fails += a2 != 1042;                            /* Ib of sample 42, the first in the record */
+    if (f)
+        fclose(f);
+    /* every job taken: the next complete record is dropped and counted, nothing blocks */
+    for (int i = 0; i < JOBS; i++)
+        R.jobs[i].state = JOB_READY;
+    add_capture(&R, F, true, 50, &st);
+    unsigned sk = atomic_load(&F->skipped);
+    finish_captures(&R, F, false);
+    fails += atomic_load(&F->skipped) != sk + 1;
+    for (int i = 0; i < JOBS; i++)
+        R.jobs[i].state = JOB_FREE;
     static const char *const files[] = { "record.cfg", "record.dat", "event.json" };
     for (int i = 0; i < 3; i++) {
         snprintf(p, sizeof p, "%s/%s", F->last_dir, files[i]);
@@ -633,9 +804,18 @@ int recorder_main(int argc, char **argv)
     }
     signal(SIGINT, on_sig);
     signal(SIGTERM, on_sig);
+    if (jobs_init(&R) != 0) {
+        mlog(MLOG_ERR, "job buffers: %s", strerror(errno));
+        return 1;
+    }
     rt_result rr = rt_setup(RT_PRIO_RECORDER, RT_CORES_SERVICE);
     char d[96];
     mlog(MLOG_INFO, "%u feeders -> %s, %s", R.n, R.out, rt_describe(&rr, d, sizeof d));
+    pthread_t wt;
+    if (pthread_create(&wt, NULL, writer, &R) != 0) {
+        mlog(MLOG_ERR, "writer thread: %s", strerror(errno));
+        return 1;
+    }
     struct timespec next;
     clock_gettime(CLOCK_MONOTONIC, &next);
     uint64_t t0 = mt_now_ns();
@@ -655,13 +835,19 @@ int recorder_main(int argc, char **argv)
         struct timespec ts;
         clock_gettime(CLOCK_MONOTONIC, &ts);
         if (mt_ts_diff_ns(&ts, &next) > 10000000)
-            next = ts;      /* fell far behind (a long write): do not try to catch up */
+            next = ts;      /* fell far behind: do not try to catch up */
     }
     for (unsigned k = 0; k < R.n; k++) {
         drain(&R.f[k]);
         finish_captures(&R, &R.f[k], true);     /* stopping: write what we have */
-        mlog(MLOG_INFO, "F%u %u records, %u skipped, %llu samples overrun", k + 1, R.f[k].records,
-                R.f[k].skipped, (unsigned long long)R.f[k].overrun);
     }
+    pthread_mutex_lock(&R.mu);
+    R.wstop = true;
+    pthread_cond_signal(&R.cv);
+    pthread_mutex_unlock(&R.mu);
+    pthread_join(wt, NULL);
+    for (unsigned k = 0; k < R.n; k++)
+        mlog(MLOG_INFO, "F%u %u records, %u skipped, %llu samples overrun", k + 1, atomic_load(&R.f[k].records),
+                atomic_load(&R.f[k].skipped), (unsigned long long)R.f[k].overrun);
     return 0;
 }

@@ -13,6 +13,8 @@ run on the other end. The run walks the life of a lock:
   lockoutd killed (-9), restarted -> still LOCKED with the same cause
   both lock-file copies corrupted -> LOCKED (unknown is locked)
   fire season, relay dies     -> a closed feeder trips and locks
+  lockoutd down when the fault comes -> feederd holds the trip and resends
+                                 it; lockoutd back, the breaker opens
 
 Every check is written to evidence/lockout/host_e2e.json with what was seen.
 Usage: python -m host.eval.lockrun [--out evidence/lockout]
@@ -278,6 +280,43 @@ def walk(R: Run, out_dir: str) -> dict:
     moves = [json.loads(ln)["ev"] for ln in open(sv2) if '"breaker_' in ln]
     R.check("fire season: breaker IED saw close (crew), then open (relay died)",
             moves[:2] == ["breaker_close", "breaker_open"], moves=moves)
+    R.kill("svpub", signal.SIGTERM)
+
+    # 9. lockoutd is down at the moment the wire breaks: feederd must not drop
+    # the trip. It holds it and resends until lockoutd is back.
+    R.kill("feederd")
+    R.kill("lockoutd")
+    os.remove(R.lock)
+    R.lockoutd()
+    n9 = R.n_lockoutd
+    sv3 = os.path.join(tmp, "svpub3.jsonl")
+    R.start("svpub", [f"{BIN_HOST}/svpub", "v0", qmdw, "--loop", "--duration", "20", "--log", sv3], "svpub3.log")
+    R.start("feederd", [f"{BIN_QNX}/feederd", "--feeder", "1", "--conf", conf], "feederd3.log")
+    R.wait_for(lambda: any(e.get("ev") == "feederd_connected" for e in R.log_events(f"lockoutd{n9}.log")), 5, "feederd")
+    R.wait_for(lambda: (R.status() or {}).get("breaker_healthy") == 1, 5, "breaker IED")
+    R.bkr("close", "1", str(CREW[0][0]), CREW[0][1])
+    R.bkr("close", "1", str(CREW[1][0]), CREW[1][1])
+    R.bkr("linecheck", "1", "pass")
+    before = R.status()
+    R.kill("svpub", signal.SIGTERM)
+    R.kill("lockoutd")
+    sv4 = os.path.join(tmp, "svpub4.jsonl")
+    R.start("svpub", [f"{BIN_HOST}/svpub", "v0", mdw, "--start-closed", "--log", sv4], "svpub4.log")
+    R.wait_for(lambda: any(e.get("event") == "trip" for e in R.log_events("feederd3.log")), 5, "trip decided")
+    held = [e for e in R.log_events("feederd3.log") if e.get("event") == "trip"]
+    time.sleep(0.5)                     # lockoutd stays down a while: the trip waits in feederd
+    R.lockoutd()
+    R.wait_for(lambda: any(e.get("event") == "trip_resent" for e in R.log_events("feederd3.log")), 3, "resend")
+    R.wait_for(lambda: os.path.exists(sv4) and any('"breaker_open"' in ln for ln in open(sv4)), 3, "breaker open")
+    resent = [e for e in R.log_events("feederd3.log") if e.get("event") == "trip_resent"]
+    st = R.status()
+    opened = [json.loads(ln) for ln in open(sv4) if '"breaker_open"' in ln] if os.path.exists(sv4) else []
+    R.check("lockoutd down when the wire breaks: feederd decides the trip and cannot deliver it",
+            before["state"] == 0 and bool(held) and held[0]["lockoutd"] == -1000, before=before, trip=held[:1])
+    R.check("lockoutd back: the held trip is resent and accepted, the breaker opens, the feeder out of service",
+            bool(resent) and resent[0]["lockoutd"] >= 0 and resent[0]["held_ms"] >= 400 and bool(opened)
+            and st["state"] in (1, 2) and st["cause"] == cause and st["trips"] == 1,
+            resent=resent[:1], breaker_open=opened[:1], status=st)
     R.kill("svpub", signal.SIGTERM)
 
     res = {"platform": "host", "scenario": SCENARIO,
