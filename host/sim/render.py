@@ -53,7 +53,7 @@ def write_mdw(path: str, results: list[dict]):
         for k, r in enumerate(results):
             for (ts, node, present, rms) in r["vpres"]:
                 if ts * synth.FS < n:
-                    msgs.append((int(ts * 1e9), k + 1, node, present, rms))
+                    msgs.append((int(round(ts * 1e9)), k + 1, node, present, rms))
         msgs.sort()
         fo.write(struct.pack("<I", len(msgs)))
         for ts, fd, node, present, rms in msgs:

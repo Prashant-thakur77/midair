@@ -1,0 +1,34 @@
+{
+ "_note": "Tuned on the dev split only (IEEE 13, 438 scenarios) by host/eval/tune.py with a false-trip budget of 0. Amps parameters ending in _pu are per unit of the feeder's peak load current from the setting study.",
+ "base_46bc": {
+  "bc46_delay_ms": 829,
+  "bc46_i1_min_pu": 0.032550130628428695,
+  "bc46_ratio": 0.3786978700710629
+ },
+ "base_51": {},
+ "common": {
+  "decide_window_ms": 80,
+  "drop_frac": 0.155,
+  "drop_min_pu": 0.015250000000000003,
+  "ev_burst": 15.999999999999998,
+  "ev_di_frac": 0.07999999999999999,
+  "ev_di_min_pu": 0.010250000000000002,
+  "fd_frac": 1.5999999999999999,
+  "fd_min_pu": 0.26,
+  "hif_block_ms": 2100,
+  "hif_confirm_cycles": 16,
+  "hif_i3_min_pu": 0.010250000000000002,
+  "hif_var_min": 0.31,
+  "hif_window_cycles": 19,
+  "settle_ms": 32
+ },
+ "full": {},
+ "single": {
+  "single_w0": 3.7522470326604562,
+  "single_w1": 1.7612942005573071,
+  "single_w2": -0.9974563306757664,
+  "single_w3": -0.1252453327638432,
+  "single_w4": -0.4792206804697381,
+  "single_w5": -1.0820326666062248
+ }
+}

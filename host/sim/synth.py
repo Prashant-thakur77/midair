@@ -234,10 +234,26 @@ def synthesize(sc: dict, solved: dict) -> dict:
             sq = fw[:, j, :] ** 2
             cs = np.vstack([np.zeros((1, 3)), np.cumsum(sq, axis=0)])
             rms = np.sqrt(np.maximum(cs[evals] - cs[evals - HALF_CYCLE], 0.0) / HALF_CYCLE)
+            # A phase is present when its own RMS is above 0.6 pu and its
+            # line-to-line RMS to every other measured phase is above 0.6 pu
+            # of the line-to-line base. The second test catches an open phase
+            # back-fed through a delta load, which keeps full magnitude but
+            # sits in phase with its neighbour.
+            cfg_ph = [p for p in range(3) if mask_cfg >> p & 1]
+            ok = {p: rms[:, p] > PRESENT_PU * fe["v_ln_nom"] for p in cfg_ph}
+            for a in cfg_ph:
+                for b in cfg_ph:
+                    if b <= a:
+                        continue
+                    dsq = (fw[:, j, a] - fw[:, j, b]) ** 2
+                    cd = np.vstack([np.zeros((1,)), np.cumsum(dsq)[:, None]])[:, 0]
+                    ll = np.sqrt(np.maximum(cd[evals] - cd[evals - HALF_CYCLE], 0.0) / HALF_CYCLE)
+                    good = ll > PRESENT_PU * math.sqrt(3) * fe["v_ln_nom"]
+                    ok[a] = ok[a] & good
+                    ok[b] = ok[b] & good
             present = np.zeros(len(evals), int)
-            for p in range(3):
-                if mask_cfg >> p & 1:
-                    present |= ((rms[:, p] > PRESENT_PU * fe["v_ln_nom"]).astype(int) << p)
+            for p in cfg_ph:
+                present |= (ok[p].astype(int) << p)
             # periodic sends plus immediate sends on change
             t_eval = evals / FS
             msgs = []
@@ -257,4 +273,5 @@ def synthesize(sc: dict, solved: dict) -> dict:
                 vpres.append((ts + lat, j, int(present[ei_]), [int(round(x * 1000)) for x in rms[ei_]]))
         vpres.sort(key=lambda x: x[0])
     return {"samples": samples, "vpres": vpres, "truth": truth,
-            "farend_phases": [sum(1 << (p - 1) for p in fe["phases"]) for fe in nodes]}
+            "farend_phases": [sum(1 << (p - 1) for p in fe["phases"]) for fe in nodes],
+            "farend_vthr": [PRESENT_PU * fe["v_ln_nom"] for fe in nodes]}

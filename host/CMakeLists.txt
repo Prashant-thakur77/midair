@@ -9,3 +9,6 @@ target_link_libraries(capture PRIVATE midair_hostlib midair_common)
 
 add_executable(svpub svpub/svpub.c)
 target_link_libraries(svpub PRIVATE midair_hostlib midair_common)
+
+add_executable(replay tools/replay.c)
+target_link_libraries(replay PRIVATE midair_detect)

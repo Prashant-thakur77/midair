@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "breaker_model": {
+   "breaker_s": 0.06,
+   "io_s": 0.005,
+   "rule": "dead before ground iff t_decision + io + breaker < t_land"
+  },
+  "git": "0268bfa",
+  "platform": "host (detection library via ctypes; same object code as feederd)",
+  "scenarios": 438,
+  "split": "dev",
+  "tuned_note": "Tuned on the dev split only (IEEE 13, 438 scenarios) by host/eval/tune.py with a false-trip budget of 0. Amps parameters ending in _pu are per unit of the feeder's peak load current from the setting study.",
+  "tuned_sha256_16": "d20470bb08927f4d"
+ },
+ "summary": {
+  "ieee13/base_46bc": {
+   "air": 19,
+   "air_covered": 19,
+   "air_uncovered": 0,
+   "breaks": 78,
+   "covered_breaks": 66,
+   "dead_before_ground_pct": 24.358974358974358,
+   "decision_ms_max": 874.85,
+   "decision_ms_p50": 856.95,
+   "decision_ms_p99": 874.85,
+   "early_trip": 0,
+   "false_by_kind": {},
+   "false_trips": 0,
+   "ground": 0,
+   "missed": 59,
+   "nonbreak": 342,
+   "nonbreak_by_kind": {
+    "cap_switch": 48,
+    "cold_load": 39,
+    "der_trip": 45,
+    "fuse_blow": 23,
+    "load_step": 129,
+    "motor_start": 58
+   },
+   "oc_events": 18,
+   "oc_trips": 18
+  },
+  "ieee13/base_51": {
+   "air": 0,
+   "air_covered": 0,
+   "air_uncovered": 0,
+   "breaks": 78,
+   "covered_breaks": 66,
+   "dead_before_ground_pct": 0.0,
+   "decision_ms_max": null,
+   "decision_ms_p50": null,
+   "decision_ms_p99": null,
+   "early_trip": 0,
+   "false_by_kind": {},
+   "false_trips": 0,
+   "ground": 0,
+   "missed": 78,
+   "nonbreak": 342,
+   "nonbreak_by_kind": {
+    "cap_switch": 48,
+    "cold_load": 39,
+    "der_trip": 45,
+    "fuse_blow": 23,
+    "load_step": 129,
+    "motor_start": 58
+   },
+   "oc_events": 18,
+   "oc_trips": 18
+  },
+  "ieee13/full": {
+   "air": 66,
+   "air_covered": 66,
+   "air_uncovered": 0,
+   "breaks": 78,
+   "covered_breaks": 66,
+   "dead_before_ground_pct": 84.61538461538461,
+   "decision_ms_max": 37.54999999999997,
+   "decision_ms_p50": 24.75000000000005,
+   "decision_ms_p99": 34.84999999999994,
+   "early_trip": 0,
+   "false_by_kind": {},
+   "false_trips": 0,
+   "ground": 0,
+   "missed": 12,
+   "nonbreak": 342,
+   "nonbreak_by_kind": {
+    "cap_switch": 48,
+    "cold_load": 39,
+    "der_trip": 45,
+    "fuse_blow": 23,
+    "load_step": 129,
+    "motor_start": 58
+   },
+   "oc_events": 18,
+   "oc_trips": 18
+  },
+  "ieee13/single": {
+   "air": 24,
+   "air_covered": 24,
+   "air_uncovered": 0,
+   "breaks": 78,
+   "covered_breaks": 66,
+   "dead_before_ground_pct": 30.76923076923077,
+   "decision_ms_max": 60.84999999999996,
+   "decision_ms_p50": 41.549999999999976,
+   "decision_ms_p99": 60.84999999999996,
+   "early_trip": 0,
+   "false_by_kind": {},
+   "false_trips": 0,
+   "ground": 0,
+   "missed": 54,
+   "nonbreak": 342,
+   "nonbreak_by_kind": {
+    "cap_switch": 48,
+    "cold_load": 39,
+    "der_trip": 45,
+    "fuse_blow": 23,
+    "load_step": 129,
+    "motor_start": 58
+   },
+   "oc_events": 18,
+   "oc_trips": 18
+  }
+ }
+}

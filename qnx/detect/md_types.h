@@ -12,10 +12,13 @@
 #define MD_N              80              /* samples per cycle */
 #define MD_MS_SAMPLES     4               /* protection logic runs every 4 samples (1 ms) */
 #define MD_SMPCNT_WRAP    4000            /* IEC 61850-9-2LE smpCnt range 0..3999 */
+#define MD_MEM_MS         64              /* memory-phasor history, ms */
+#define MD_MEM_BACK_MS    40              /* pre-event reference: two cycles back */
 
 /* Sample slot order in the SV dataset (9-2LE): Ia Ib Ic In Va Vb Vc Vn.
  * Slots In (3) and Vn (7) carry ground truth in physical mode and are never
- * read by the detector: md_feeder_step only accepts the six phase channels. */
+ * read by the detector: md_feeder_step only accepts the six phase channels,
+ * extracted by md_phase_channels(). */
 enum { MD_IA = 0, MD_IB, MD_IC, MD_VA, MD_VB, MD_VC, MD_NCH };
 
 #define MD_PH_A 0x1u
@@ -34,10 +37,12 @@ typedef struct { double re, im; } md_cplx;
 typedef struct {
     uint8_t n_nodes;                  /* configured far-end nodes (0 = single-ended) */
     struct {
+        uint8_t phases;               /* MD_PH_* bits this node measures */
         bool fresh;                   /* last VPRES younger than the freshness limit */
         uint8_t present;              /* MD_PH_* bits present */
         uint32_t age_us;              /* age of the last VPRES */
         float rms_v[3];               /* reported RMS, volts */
+        float v_thr;                  /* the node's presence threshold, volts (0 = unknown) */
     } node[MD_MAX_FAREND];
 } md_farend;
 
@@ -64,9 +69,11 @@ typedef enum {
     MD_MODE_BASE_46BC           /* baseline 2: 51 + 51N + I2/I1 element */
 } md_mode;
 
+#define MD_SINGLE_W 6
+
 typedef struct {
     md_mode mode;
-    bool fire_season;               /* trip blind feeders and undecided events */
+    bool fire_season;               /* trip undecided events at the deadline */
     double nominal_v_ln;            /* volts RMS phase-to-neutral at the relay */
 
     /* 50/51 phase overcurrent (amps RMS) */
@@ -77,25 +84,37 @@ typedef struct {
     double oc51n_pickup_a;
     double oc51n_tms;
     double oc50n_pickup_a;          /* 0 disables */
+    /* fault detector: a sudden rise marks the event as a fault, not a break */
+    double fd_frac;                 /* rise / pre-event current */
+    double fd_min_a;
 
     /* Break detector */
     double ev_di_frac;              /* event start: |dI| / pre-event I on a phase */
     double ev_di_min_a;             /* ...and at least this many amps */
-    double ev_burst_ratio;          /* event start: residual RMS / fundamental RMS */
+    double ev_burst;                /* event start: HF burst ratio */
     double drop_frac;               /* phase counted as dropped: I fell by this fraction */
     double drop_min_a;              /* ...and by at least this many amps */
     double v_healthy_pu;            /* station voltages healthy above this (per unit) */
     uint32_t farend_fresh_us;       /* VPRES older than this is unknown */
-    uint16_t decide_window_ms;      /* decision window after event start */
+    uint16_t settle_ms;             /* wait after the event before judging currents */
+    uint16_t decide_window_ms;      /* far-end method: wait this long for VPRES */
     uint16_t deadline_ms;           /* hard decision deadline */
     uint16_t oc_lookback_ms;        /* overcurrent within this window blocks break trip */
+    uint16_t holdoff_ms;            /* after a no-break verdict, ignore new events this long */
     double single_threshold;        /* single-ended score threshold */
-    double single_w[8];             /* single-ended score weights */
+    double single_w[MD_SINGLE_W];   /* single-ended weights: drop, burst, others, ambiguity, two-phase, bias */
+    bool full_single_fallback;      /* full mode: score uncovered drops single-ended too */
+    double single_full_threshold;   /* ...against this stricter threshold */
+    double single_phase_max_a[3];   /* load model: largest switchable single-phase load per phase */
 
     /* Second layer (on the ground) */
-    double hif_i3_min_a;            /* residual 3rd-harmonic floor */
-    double hif_score_threshold;
-    uint16_t hif_confirm_ms;
+    double hif_i3_min_a;            /* residual 3rd-harmonic rise floor */
+    double hif_var_min;             /* cycle-to-cycle variation floor */
+    double hif_rise_min_a;          /* residual fundamental rise floor */
+    uint16_t hif_window_cycles;     /* sliding window */
+    uint16_t hif_confirm_cycles;    /* cycles in the window that must look like an arc */
+    uint16_t hif_arm_ms;            /* learn the baseline this long before arming */
+    uint16_t hif_block_ms;          /* no ground-arc verdict this long after an overcurrent or fault-like rise */
 
     /* Baseline 2 */
     double bc46_ratio;
@@ -128,6 +147,9 @@ typedef struct {
 #define MD_PATH_DEADLINE      (1u << 10)
 #define MD_PATH_HIF           (1u << 11)
 #define MD_PATH_FAREND_EVENT  (1u << 12)
+#define MD_PATH_V_DIP         (1u << 13)
+#define MD_PATH_THREE_PHASE   (1u << 14)
+#define MD_PATH_NO_DROP       (1u << 15)
 
 const char *md_cause_name(md_cause c);
 void md_settings_default(md_settings *s);

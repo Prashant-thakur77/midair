@@ -79,7 +79,11 @@ class Feeder:
     # ---------------- OpenDSS session ----------------
     def _compile(self):
         dss.Basic.ClearAll()
-        dss.Text.Command(f'compile "{os.path.join(FEEDER_DIR, self.cfg["file"])}"')
+        cwd = os.getcwd()
+        try:
+            dss.Text.Command(f'compile "{os.path.join(FEEDER_DIR, self.cfg["file"])}"')
+        finally:
+            os.chdir(cwd)   # OpenDSS changes directory on compile; relative paths of callers must keep working
         dss.Text.Command("Set Maxcontroliter=100")
         dss.Solution.Solve()
         if not dss.Solution.Converged():

@@ -1,0 +1,24 @@
+tuning on dev only: 438 scenarios, false-trip budget 0, 160 evaluations per stage
+stage 1: MIDAIR full (common parameters)
+  start score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  best air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+stage 2: MIDAIR single-ended weights
+  start score=23.30 air=23 ground=1 missed=54 false=0 early=0 p50=41.349999999999994
+  [157] score=24.00 air=24 ground=0 missed=54 false=0 early=0 p50=41.549999999999976
+  best air=24 ground=0 missed=54 false=0 early=0 p50=41.549999999999976
+stage 3: full-mode single-ended fallback threshold
+  threshold 1.0: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  threshold 1.25: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  threshold 1.5: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  threshold 2.0: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  threshold 2.5: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  threshold 3.0: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  threshold 4.0: score=66.00 air=66 ground=0 missed=12 false=0 early=0 p50=24.75000000000005
+  chosen: no fallback
+stage 4: baseline I2/I1 (46BC)
+  start score=-10970.00 air=30 ground=0 missed=48 false=11 early=0 p50=524.65
+  [2] score=-1970.00 air=30 ground=0 missed=48 false=2 early=0 p50=1023.4499999999999
+  [6] score=-972.00 air=28 ground=0 missed=50 false=1 early=0 p50=857.95
+  [16] score=19.00 air=19 ground=0 missed=59 false=0 early=0 p50=856.95
+  best air=19 ground=0 missed=59 false=0 early=0 p50=856.95
+wrote /home/prashant/qnx-hackathon/midair/host/eval/tuned.json in 237 s

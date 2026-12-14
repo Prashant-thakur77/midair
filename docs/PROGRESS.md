@@ -36,13 +36,13 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 5.6 Real vegetation high-impedance fault recordings converted for held-out ground-stage replay: converter done and tested (`host/sim/vegetation.py`); the data itself is not reachable without an account: the Victorian data site's S3 bucket returns NoSuchBucket (2026-12-14) and the compiled HDF5 is on Kaggle behind a login. Prashant: download `hif_vegetation_dataset.h5` from kaggle.com/dougpsg/highimpedance-vegetation-fault-data-set, set MIDAIR_VEG_H5, then add `recorded:<id>` break scenarios to heldout
 
 ## 6. Detection library
-- [ ] 6.1 `dft.c` recursive one-cycle DFT, `seqcomp.c` symmetrical components, residual energy, memory phasors (tests vs numpy and hand examples)
-- [ ] 6.2 `oc51.c` 50/51 and 50N/51N with IEC standard inverse (table tests)
-- [ ] 6.3 `break_far.c` / `break_single.c` break state machine with deadline and fire-season fallback (table-driven tests)
-- [ ] 6.4 `hif.c` second-layer ground fault detector and `features.c` feature vector
-- [ ] 6.5 Host replay tool and Python ctypes binding (same object code)
-- [ ] 6.6 Baselines: 51+51N relay, published single-ended ratio method, MIDAIR single-ended, MIDAIR full
-- [ ] 6.7 First dev-set results in evidence/dev/
+- [x] 6.1 `dft.c` recursive one-cycle DFT, `seqcomp.c` symmetrical components, residual energy, memory phasors (tests vs numpy and hand examples)
+- [x] 6.2 `oc51.c` 50/51 and 50N/51N with IEC standard inverse (table tests)
+- [x] 6.3 `break_far.c` / `break_single.c` break state machine with deadline and fire-season fallback (table-driven tests)
+- [x] 6.4 `hif.c` second-layer ground fault detector and `features.c` feature vector
+- [x] 6.5 Host replay tool and Python ctypes binding (same object code)
+- [x] 6.6 Baselines: 51+51N relay, published single-ended ratio method, MIDAIR single-ended, MIDAIR full
+- [x] 6.7 First dev-set results in evidence/dev/
 
 ## 7. samplerd and minimal feederd
 - [ ] 7.1 `ring.h` SPSC shared-memory ring with acquire/release atomics (tests incl. a two-process test)
