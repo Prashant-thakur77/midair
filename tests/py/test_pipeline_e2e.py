@@ -15,7 +15,7 @@ from host.eval import pipeline
 def ready():
     need = [os.path.join(ROOT, "build", "host", "svpub")] + [
         os.path.join(ROOT, "build", "qnx", b)
-        for b in ("samplerd", "edged", "feederd", "lockoutd", "linecheck", "bkrctl", "mdstat", "labeller")]
+        for b in ("samplerd", "edged", "feederd", "lockoutd", "linecheck", "bkrctl", "mdstat", "labeller", "crewd")]
     if not all(os.path.exists(p) for p in need) or not shutil.which("unshare"):
         return False
     return subprocess.run(["unshare", "-rn", "true"], capture_output=True).returncode == 0
@@ -26,7 +26,7 @@ def test_break_through_the_pipeline(tmp_path):
     r = pipeline.run(2, str(tmp_path))
     failed = [c for c in r["cases"] for c in c["checks"] if not c["pass"]]
     assert not failed, failed
-    assert r["total"] == 16
+    assert r["total"] == 18
     for c in r["cases"]:
         assert c["pipeline"]["cause"] == c["replay"]["cause"]
         assert all(n["lost"] == 0 for n in c["edged"]["nodes"])

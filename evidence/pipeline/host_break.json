@@ -1,7 +1,7 @@
 {
  "platform": "host",
- "passed": 32,
- "total": 32,
+ "passed": 36,
+ "total": 36,
  "cases": [
   {
    "scenario": "dev-ieee13-brk-00000",
@@ -13,10 +13,10 @@
    },
    "pipeline": {
     "cause": "break_farend",
-    "trip_rx_ms_after_break": 19.2
+    "trip_rx_ms_after_break": 20.2
    },
    "edged": {
-    "ticks": 8017,
+    "ticks": 8095,
     "late_ticks": 0,
     "fresh_ms": 20,
     "nodes": [
@@ -27,39 +27,39 @@
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 265
+      "stale_ms": 336
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 1924,
+      "msgs": 1925,
       "lost": 0,
       "late": 2,
       "stale_events": 3,
-      "stale_ms": 257
+      "stale_ms": 327
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1925,
+      "msgs": 1926,
       "lost": 0,
-      "late": 4,
+      "late": 6,
       "stale_events": 3,
-      "stale_ms": 256
+      "stale_ms": 327
      },
      {
       "feeder": 1,
       "node": 3,
-      "msgs": 1919,
+      "msgs": 1920,
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 262
+      "stale_ms": 331
      }
     ]
    },
    "record": {
-    "dir": "20261214T203430.721_break_farend",
+    "dir": "20261214T204621.146_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -70,8 +70,8 @@
       "trip": true,
       "cause": "break_farend",
       "phases": 1,
-      "sample_event": 2667,
-      "sample_decision": 2735,
+      "sample_event": 2679,
+      "sample_decision": 2751,
       "margin": 0.3186,
       "path": [
        "drop_a",
@@ -88,25 +88,25 @@
      "lost_in_record": 6000,
      "ring": {
       "gen": 1,
-      "first": 4667,
-      "trigger": 12667,
-      "decision": 12735,
-      "last": 24666
+      "first": 4679,
+      "trigger": 12679,
+      "decision": 12751,
+      "last": 24678
      },
      "smpcnt": {
-      "first": 667,
+      "first": 679,
       "trigger": 2425,
-      "decision": 2493,
+      "decision": 2497,
       "last": 2424
      },
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 111710722015769,
-      "trigger": 111712760549514,
-      "decision": 111712777550119,
-      "last": 111715760299641,
-      "trip_decision": 111712777562669
+      "first": 112421156014909,
+      "trigger": 112423185435931,
+      "decision": 112423203431515,
+      "last": 112426185192141,
+      "trip_decision": 112423203487240
      },
      "digital": [
       "TRIP",
@@ -123,11 +123,11 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797280468682734511,
-     "trigger_utc_ns": 1797280470721268256
+     "start_utc_ns": 1797281179116733622,
+     "trigger_utc_ns": 1797281181146154644
     },
     "ia_max_err_a": 0.0010075683593697704,
-    "compared_samples": 2734
+    "compared_samples": 2738
    },
    "label": {
     "label": "break",
@@ -139,6 +139,12 @@
      "670671"
     ],
     "true_span": "650632"
+   },
+   "hmi": {
+    "cause": "break_farend",
+    "lock": "locked",
+    "decision_ms": 18.0,
+    "breaker_open_after_trip_ms": 122.957
    },
    "checks": [
     {
@@ -161,7 +167,7 @@
       },
       "linecheck": [
        {
-        "t": 111709.576222,
+        "t": 112420.011388,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -193,12 +199,12 @@
         "feeder": 1,
         "cause": "break_farend",
         "phases": 1,
-        "sample_event": 2667,
-        "sample_decision": 2735,
+        "sample_event": 2679,
+        "sample_decision": 2751,
         "path": 4137,
         "margin": 0.3186,
         "lockoutd": 0,
-        "ack_us": 115.6
+        "ack_us": 173.9
        }
       ],
       "replay_cause": "break_farend"
@@ -208,7 +214,7 @@
      "check": "dev-ieee13-brk-00000: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
      "pass": true,
      "seen": {
-      "trip_rx_ms_after_break": 19.2,
+      "trip_rx_ms_after_break": 20.2,
       "replay_decision_ms": 18.450000000000077
      }
     },
@@ -241,8 +247,8 @@
       "fs": 4000.0,
       "ia_max_err_a": 0.0010075683593697704,
       "ia_step_a": 0.003,
-      "compared": 2734,
-      "trip_index": 8068,
+      "compared": 2738,
+      "trip_index": 8072,
       "digital": [
        "TRIP",
        "52a",
@@ -280,24 +286,64 @@
      }
     },
     {
+     "check": "dev-ieee13-brk-00000: crewd shows the trip, the lock and 200 ms of live waveforms on the control-room socket",
+     "pass": true,
+     "seen": {
+      "relay_trip": {
+       "trip": true,
+       "cause": "break_farend",
+       "phases": 1,
+       "sample_event": 2679,
+       "sample_decision": 2751,
+       "decision_ms": 18.0,
+       "margin": 0.3186,
+       "path": [
+        "drop_a",
+        "v_healthy",
+        "farend_lost",
+        "farend_event"
+       ]
+      },
+      "lock": {
+       "state": "locked",
+       "blind": false,
+       "breaker_closed": false,
+       "breaker_healthy": true,
+       "tokens": 0,
+       "linecheck_pass": false,
+       "cause": 1,
+       "phases": 1,
+       "fire_season": false,
+       "span_hint": -1,
+       "evidence_id": 1,
+       "since_ms": 1797281181164,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "wave_points": 200,
+      "breaker_open_after_trip_ms": 122.957
+     }
+    },
+    {
      "check": "dev-ieee13-brk-00000: after the break the line check fails, the feeder stays LOCKED, no further trip",
      "pass": true,
      "seen": {
-      "closes": [
+      "closes_via_crewd": [
        {
-        "result": -3,
-        "reason": "tokens",
-        "state": 2
+        "result": "tokens",
+        "state": "locked",
+        "words": "Recorded. A second, different crew member must confirm within 60 seconds."
        },
        {
-        "result": -4,
-        "reason": "linecheck",
-        "state": 3
+        "result": "linecheck",
+        "state": "close_pending_test",
+        "words": "Two crew agree. The line check is running now: the feeder closes only if the far end sees every phase."
        }
       ],
       "lockoutd": [
        {
-        "t": 111717.506673,
+        "t": 112428.00591,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -313,12 +359,12 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 240.8,
+        "ms": 240.4,
         "msgs": [
-         58,
-         58,
-         58,
-         58
+         57,
+         57,
+         57,
+         57
         ],
         "lockoutd": 0
        }
@@ -356,11 +402,11 @@
    },
    "pipeline": {
     "cause": "break_farend",
-    "trip_rx_ms_after_break": 27.0
+    "trip_rx_ms_after_break": 26.75
    },
    "edged": {
-    "ticks": 8187,
-    "late_ticks": 3,
+    "ticks": 8295,
+    "late_ticks": 0,
     "fresh_ms": 20,
     "nodes": [
      {
@@ -370,39 +416,39 @@
       "lost": 0,
       "late": 3,
       "stale_events": 3,
-      "stale_ms": 233
+      "stale_ms": 339
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 1971,
+      "msgs": 1972,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 237
+      "stale_ms": 340
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1975,
+      "msgs": 1976,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 234
+      "stale_ms": 335
      },
      {
       "feeder": 1,
       "node": 3,
-      "msgs": 1976,
+      "msgs": 1977,
       "lost": 0,
       "late": 3,
       "stale_events": 3,
-      "stale_ms": 233
+      "stale_ms": 335
      }
     ]
    },
    "record": {
-    "dir": "20261214T203439.102_break_farend",
+    "dir": "20261214T204629.637_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -413,8 +459,8 @@
       "trip": true,
       "cause": "break_farend",
       "phases": 1,
-      "sample_event": 4323,
-      "sample_decision": 4355,
+      "sample_event": 4359,
+      "sample_decision": 4387,
       "margin": 0.26,
       "path": [
        "drop_a",
@@ -431,25 +477,25 @@
      "lost_in_record": 1600,
      "ring": {
       "gen": 2,
-      "first": 36779,
-      "trigger": 44779,
-      "decision": 44811,
-      "last": 56778
+      "first": 36833,
+      "trigger": 44833,
+      "decision": 44861,
+      "last": 56832
      },
      "smpcnt": {
-      "first": 2723,
-      "trigger": 3783,
-      "decision": 3815,
-      "last": 3782
+      "first": 2759,
+      "trigger": 3786,
+      "decision": 3814,
+      "last": 3785
      },
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 111719109024718,
-      "trigger": 111721142017049,
-      "decision": 111721150019332,
-      "last": 111724141773232,
-      "trip_decision": 111721150030678
+      "first": 112429647086501,
+      "trigger": 112431676749725,
+      "decision": 112431683748882,
+      "last": 112434676495822,
+      "trip_decision": 112431683760930
      },
      "digital": [
       "TRIP",
@@ -466,22 +512,28 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797280477069743477,
-     "trigger_utc_ns": 1797280479102735808
+     "start_utc_ns": 1797281187607805238,
+     "trigger_utc_ns": 1797281189637468462
     },
     "ia_max_err_a": 0.0010075683593697704,
-    "compared_samples": 4056
+    "compared_samples": 4055
    },
    "label": {
     "label": "break",
     "replay_label": "break",
-    "lost_frac": 0.9229,
+    "lost_frac": 0.9076,
     "likely_spans": [
      "632670",
      "670671",
      "650632"
     ],
     "true_span": "632670"
+   },
+   "hmi": {
+    "cause": "break_farend",
+    "lock": "locked",
+    "decision_ms": 7.0,
+    "breaker_open_after_trip_ms": 122.996
    },
    "checks": [
     {
@@ -504,7 +556,7 @@
       },
       "linecheck": [
        {
-        "t": 111717.632883,
+        "t": 112428.161748,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -536,12 +588,12 @@
         "feeder": 1,
         "cause": "break_farend",
         "phases": 1,
-        "sample_event": 4323,
-        "sample_decision": 4355,
+        "sample_event": 4359,
+        "sample_decision": 4387,
         "path": 4137,
         "margin": 0.26,
         "lockoutd": 0,
-        "ack_us": 275.4
+        "ack_us": 170.7
        }
       ],
       "replay_cause": "break_farend"
@@ -551,7 +603,7 @@
      "check": "dev-ieee13-brk-00009: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
      "pass": true,
      "seen": {
-      "trip_rx_ms_after_break": 27.0,
+      "trip_rx_ms_after_break": 26.75,
       "replay_decision_ms": 25.74999999999994
      }
     },
@@ -584,8 +636,8 @@
       "fs": 4000.0,
       "ia_max_err_a": 0.0010075683593697704,
       "ia_step_a": 0.003,
-      "compared": 4056,
-      "trip_index": 8032,
+      "compared": 4055,
+      "trip_index": 8028,
       "digital": [
        "TRIP",
        "52a",
@@ -612,7 +664,7 @@
      "seen": {
       "label": "break",
       "cause": "break_farend",
-      "lost_frac": 0.9229,
+      "lost_frac": 0.9076,
       "likely_spans": [
        "632670",
        "670671",
@@ -623,24 +675,64 @@
      }
     },
     {
+     "check": "dev-ieee13-brk-00009: crewd shows the trip, the lock and 200 ms of live waveforms on the control-room socket",
+     "pass": true,
+     "seen": {
+      "relay_trip": {
+       "trip": true,
+       "cause": "break_farend",
+       "phases": 1,
+       "sample_event": 4359,
+       "sample_decision": 4387,
+       "decision_ms": 7.0,
+       "margin": 0.26,
+       "path": [
+        "drop_a",
+        "v_healthy",
+        "farend_lost",
+        "farend_event"
+       ]
+      },
+      "lock": {
+       "state": "locked",
+       "blind": false,
+       "breaker_closed": false,
+       "breaker_healthy": true,
+       "tokens": 0,
+       "linecheck_pass": false,
+       "cause": 1,
+       "phases": 1,
+       "fire_season": false,
+       "span_hint": -1,
+       "evidence_id": 1,
+       "since_ms": 1797281189644,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "wave_points": 200,
+      "breaker_open_after_trip_ms": 122.996
+     }
+    },
+    {
      "check": "dev-ieee13-brk-00009: after the break the line check fails, the feeder stays LOCKED, no further trip",
      "pass": true,
      "seen": {
-      "closes": [
+      "closes_via_crewd": [
        {
-        "result": -3,
-        "reason": "tokens",
-        "state": 2
+        "result": "tokens",
+        "state": "locked",
+        "words": "Recorded. A second, different crew member must confirm within 60 seconds."
        },
        {
-        "result": -4,
-        "reason": "linecheck",
-        "state": 3
+        "result": "linecheck",
+        "state": "close_pending_test",
+        "words": "Two crew agree. The line check is running now: the feeder closes only if the far end sees every phase."
        }
       ],
       "lockoutd": [
        {
-        "t": 111725.749051,
+        "t": 112436.374627,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -658,10 +750,10 @@
         "why": "far end did not see the probe on every phase",
         "ms": 240.2,
         "msgs": [
-         59,
-         59,
-         59,
-         59
+         58,
+         58,
+         58,
+         58
         ],
         "lockoutd": 0
        }
@@ -698,21 +790,21 @@
    },
    "pipeline": {
     "cause": "break_farend",
-    "trip_rx_ms_after_break": 19.85
+    "trip_rx_ms_after_break": 20.6
    },
    "edged": {
-    "ticks": 8198,
-    "late_ticks": 1,
+    "ticks": 8307,
+    "late_ticks": 0,
     "fresh_ms": 20,
     "nodes": [
      {
       "feeder": 1,
       "node": 0,
-      "msgs": 1967,
+      "msgs": 1966,
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 256
+      "stale_ms": 368
      },
      {
       "feeder": 1,
@@ -721,16 +813,16 @@
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 260
+      "stale_ms": 370
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1964,
+      "msgs": 1965,
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 260
+      "stale_ms": 369
      },
      {
       "feeder": 1,
@@ -739,12 +831,12 @@
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 252
+      "stale_ms": 361
      }
     ]
    },
    "record": {
-    "dir": "20261214T203447.315_break_farend",
+    "dir": "20261214T204637.951_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -755,8 +847,8 @@
       "trip": true,
       "cause": "break_farend",
       "phases": 1,
-      "sample_event": 4751,
-      "sample_decision": 4823,
+      "sample_event": 4759,
+      "sample_decision": 4835,
       "margin": 0.0083,
       "path": [
        "drop_a",
@@ -773,25 +865,25 @@
      "lost_in_record": 2000,
      "ring": {
       "gen": 3,
-      "first": 68239,
-      "trigger": 76239,
-      "decision": 76311,
-      "last": 88238
+      "first": 68286,
+      "trigger": 76286,
+      "decision": 76362,
+      "last": 88285
      },
      "smpcnt": {
-      "first": 2751,
-      "trigger": 3580,
-      "decision": 3652,
-      "last": 3579
+      "first": 2759,
+      "trigger": 3579,
+      "decision": 3655,
+      "last": 3578
      },
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 111727323999414,
-      "trigger": 111729354343333,
-      "decision": 111729372343374,
-      "last": 111732354092857,
-      "trip_decision": 111729372359520
+      "first": 112437937010795,
+      "trigger": 112439991083767,
+      "decision": 112440010066605,
+      "last": 112442990832719,
+      "trip_decision": 112440010075600
      },
      "digital": [
       "TRIP",
@@ -808,22 +900,28 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797280485284718126,
-     "trigger_utc_ns": 1797280487315062045
+     "start_utc_ns": 1797281195897729517,
+     "trigger_utc_ns": 1797281197951802489
     },
     "ia_max_err_a": 0.0010087890624959073,
-    "compared_samples": 3893
+    "compared_samples": 3896
    },
    "label": {
     "label": "break",
     "replay_label": "break",
-    "lost_frac": 0.8119,
+    "lost_frac": 0.8229,
     "likely_spans": [
      "670671",
      "632670",
      "650632"
     ],
     "true_span": "670671"
+   },
+   "hmi": {
+    "cause": "break_farend",
+    "lock": "locked",
+    "decision_ms": 19.0,
+    "breaker_open_after_trip_ms": 122.764
    },
    "checks": [
     {
@@ -846,7 +944,7 @@
       },
       "linecheck": [
        {
-        "t": 111725.890664,
+        "t": 112436.501706,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -878,12 +976,12 @@
         "feeder": 1,
         "cause": "break_farend",
         "phases": 1,
-        "sample_event": 4751,
-        "sample_decision": 4823,
+        "sample_event": 4759,
+        "sample_decision": 4835,
         "path": 4137,
         "margin": 0.0083,
         "lockoutd": 0,
-        "ack_us": 272.0
+        "ack_us": 128.7
        }
       ],
       "replay_cause": "break_farend"
@@ -893,7 +991,7 @@
      "check": "dev-ieee13-brk-00018: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
      "pass": true,
      "seen": {
-      "trip_rx_ms_after_break": 19.85,
+      "trip_rx_ms_after_break": 20.6,
       "replay_decision_ms": 19.34999999999998
      }
     },
@@ -926,8 +1024,8 @@
       "fs": 4000.0,
       "ia_max_err_a": 0.0010087890624959073,
       "ia_step_a": 0.003,
-      "compared": 3893,
-      "trip_index": 8072,
+      "compared": 3896,
+      "trip_index": 8076,
       "digital": [
        "TRIP",
        "52a",
@@ -954,7 +1052,7 @@
      "seen": {
       "label": "break",
       "cause": "break_farend",
-      "lost_frac": 0.8119,
+      "lost_frac": 0.8229,
       "likely_spans": [
        "670671",
        "632670",
@@ -965,24 +1063,64 @@
      }
     },
     {
+     "check": "dev-ieee13-brk-00018: crewd shows the trip, the lock and 200 ms of live waveforms on the control-room socket",
+     "pass": true,
+     "seen": {
+      "relay_trip": {
+       "trip": true,
+       "cause": "break_farend",
+       "phases": 1,
+       "sample_event": 4759,
+       "sample_decision": 4835,
+       "decision_ms": 19.0,
+       "margin": 0.0083,
+       "path": [
+        "drop_a",
+        "v_healthy",
+        "farend_lost",
+        "farend_event"
+       ]
+      },
+      "lock": {
+       "state": "locked",
+       "blind": false,
+       "breaker_closed": false,
+       "breaker_healthy": true,
+       "tokens": 0,
+       "linecheck_pass": false,
+       "cause": 1,
+       "phases": 1,
+       "fire_season": false,
+       "span_hint": -1,
+       "evidence_id": 1,
+       "since_ms": 1797281197970,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "wave_points": 200,
+      "breaker_open_after_trip_ms": 122.764
+     }
+    },
+    {
      "check": "dev-ieee13-brk-00018: after the break the line check fails, the feeder stays LOCKED, no further trip",
      "pass": true,
      "seen": {
-      "closes": [
+      "closes_via_crewd": [
        {
-        "result": -3,
-        "reason": "tokens",
-        "state": 2
+        "result": "tokens",
+        "state": "locked",
+        "words": "Recorded. A second, different crew member must confirm within 60 seconds."
        },
        {
-        "result": -4,
-        "reason": "linecheck",
-        "state": 3
+        "result": "linecheck",
+        "state": "close_pending_test",
+        "words": "Two crew agree. The line check is running now: the feeder closes only if the far end sees every phase."
        }
       ],
       "lockoutd": [
        {
-        "t": 111734.013738,
+        "t": 112444.714363,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -998,12 +1136,12 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 240.0,
+        "ms": 241.1,
         "msgs": [
-         60,
-         60,
-         60,
-         60
+         59,
+         59,
+         59,
+         59
         ],
         "lockoutd": 0
        }
@@ -1043,50 +1181,50 @@
     "trip_rx_ms_after_break": 18.5
    },
    "edged": {
-    "ticks": 8198,
+    "ticks": 8284,
     "late_ticks": 0,
     "fresh_ms": 20,
     "nodes": [
      {
       "feeder": 1,
       "node": 0,
-      "msgs": 1985,
+      "msgs": 1983,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 200
+      "stale_ms": 294
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 1984,
+      "msgs": 1982,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 199
+      "stale_ms": 294
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1979,
+      "msgs": 1977,
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 204
+      "stale_ms": 299
      },
      {
       "feeder": 1,
       "node": 3,
-      "msgs": 1984,
+      "msgs": 1982,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 199
+      "stale_ms": 293
      }
     ]
    },
    "record": {
-    "dir": "20261214T203455.422_break_farend",
+    "dir": "20261214T204646.155_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -1111,16 +1249,16 @@
      "pre_samples": 8000,
      "post_samples": 12000,
      "pre_truncated": 0,
-     "lost_in_record": 3054,
+     "lost_in_record": 4474,
      "ring": {
       "gen": 4,
-      "first": 99293,
-      "trigger": 107293,
-      "decision": 107313,
-      "last": 119292
+      "first": 99310,
+      "trigger": 107310,
+      "decision": 107330,
+      "last": 119309
      },
      "smpcnt": {
-      "first": 5,
+      "first": 2585,
       "trigger": 3059,
       "decision": 3079,
       "last": 3058
@@ -1128,11 +1266,11 @@
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 111735437516464,
-      "trigger": 111737462022121,
-      "decision": 111737467017105,
-      "last": 111740461762114,
-      "trip_decision": 111737467036588
+      "first": 112446168577535,
+      "trigger": 112448194975668,
+      "decision": 112448199975380,
+      "last": 112451194726447,
+      "trip_decision": 112448199995875
      },
      "digital": [
       "TRIP",
@@ -1149,8 +1287,8 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797280493398235140,
-     "trigger_utc_ns": 1797280495422740797
+     "start_utc_ns": 1797281204129296242,
+     "trigger_utc_ns": 1797281206155694375
     },
     "ia_max_err_a": 0.0010075683593697704,
     "compared_samples": 3320
@@ -1165,6 +1303,12 @@
      "671684"
     ],
     "true_span": "671680"
+   },
+   "hmi": {
+    "cause": "break_farend",
+    "lock": "locked",
+    "decision_ms": 5.0,
+    "breaker_open_after_trip_ms": 122.732
    },
    "checks": [
     {
@@ -1187,7 +1331,7 @@
       },
       "linecheck": [
        {
-        "t": 111734.140949,
+        "t": 112444.877516,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -1224,7 +1368,7 @@
         "path": 4136,
         "margin": 0.4029,
         "lockoutd": 0,
-        "ack_us": 189.6
+        "ack_us": 227.5
        }
       ],
       "replay_cause": "break_farend"
@@ -1285,7 +1429,7 @@
        "VPRES_N3C"
       ],
       "settings_crc": "0xc16a516c",
-      "lost_in_record": 3054,
+      "lost_in_record": 4474,
       "t_break": 0.7515
      }
     },
@@ -1306,24 +1450,63 @@
      }
     },
     {
+     "check": "dev-ieee13-brk-00027: crewd shows the trip, the lock and 200 ms of live waveforms on the control-room socket",
+     "pass": true,
+     "seen": {
+      "relay_trip": {
+       "trip": true,
+       "cause": "break_farend",
+       "phases": 1,
+       "sample_event": 3059,
+       "sample_decision": 3079,
+       "decision_ms": 5.0,
+       "margin": 0.4029,
+       "path": [
+        "v_healthy",
+        "farend_lost",
+        "farend_event"
+       ]
+      },
+      "lock": {
+       "state": "locked",
+       "blind": false,
+       "breaker_closed": false,
+       "breaker_healthy": true,
+       "tokens": 0,
+       "linecheck_pass": false,
+       "cause": 1,
+       "phases": 1,
+       "fire_season": false,
+       "span_hint": -1,
+       "evidence_id": 1,
+       "since_ms": 1797281206160,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "wave_points": 200,
+      "breaker_open_after_trip_ms": 122.732
+     }
+    },
+    {
      "check": "dev-ieee13-brk-00027: after the break the line check fails, the feeder stays LOCKED, no further trip",
      "pass": true,
      "seen": {
-      "closes": [
+      "closes_via_crewd": [
        {
-        "result": -3,
-        "reason": "tokens",
-        "state": 2
+        "result": "tokens",
+        "state": "locked",
+        "words": "Recorded. A second, different crew member must confirm within 60 seconds."
        },
        {
-        "result": -4,
-        "reason": "linecheck",
-        "state": 3
+        "result": "linecheck",
+        "state": "close_pending_test",
+        "words": "Two crew agree. The line check is running now: the feeder closes only if the far end sees every phase."
        }
       ],
       "lockoutd": [
        {
-        "t": 111742.260637,
+        "t": 112453.078378,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -1339,7 +1522,7 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 241.0,
+        "ms": 240.1,
         "msgs": [
          59,
          59,

@@ -95,7 +95,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 14.3 `labeller` process (priority 8, core 0, no channel to lockoutd)
 
 ## 15. crewd and HMI
-- [ ] 15.1 `crewd`: static files + WebSocket at 10 Hz, crew tokens, close requests only
+- [x] 15.1 `crewd`: static files + WebSocket at 10 Hz, crew tokens, close requests only
 - [ ] 15.2 HMI shell (React + Vite + TS), live state client, Network screen
 - [ ] 15.3 Fall clock screen
 - [ ] 15.4 Phasors and waveforms screen

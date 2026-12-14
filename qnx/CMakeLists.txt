@@ -82,6 +82,9 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
   target_link_libraries(midair_mlp_shared PUBLIC m)
 endif()
 
+# Control-room HMI server (static files, WebSocket, crew close requests).
+midair_daemon(crewd crewd/crewd.c crewd/cw_proto.c)
+
 # Shell client for lockoutd (crew close, line-check result, status).
 add_executable(bkrctl tools/bkrctl.c)
 target_link_libraries(bkrctl PRIVATE midair_common)

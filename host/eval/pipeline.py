@@ -30,10 +30,12 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 from host.eval import runner, settings
 from host.eval.lockrun import BIN_HOST, BIN_QNX, CREW, ROOT, Run
 from host.sim import render, synth
+from host.wsclient import WS
 
 PERIOD = 200            # samples: 3 cycles at 60 Hz and 4 kHz, so a looped stretch has no seam
 
@@ -100,6 +102,9 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.start("labeller", [f"{BIN_QNX}/labeller", "--feeders", "1", "--out", labels, "--spans",
                          f"1:{os.path.join(ROOT, 'qnx', 'labeller', 'spans', sc['feeder'] + '.txt')}"],
             f"labeller{idx}.log")
+    port = 8080 + idx
+    R.start("crewd", [f"{BIN_QNX}/crewd", "--feeders", "1", "--www", hmi_root(tmp), "--port", str(port), "--events",
+                      events, "--labels", labels], f"crewd{idx}.log")
     flog = f"feederd{idx}.log"
     R.start("feederd", [f"{BIN_QNX}/feederd", "--feeder", "1", "--conf", conf], flog)
     R.wait_for(lambda: any(e.get("ev") == "feederd_connected" for e in R.log_events(lk_log)), 5, "feederd")
@@ -142,6 +147,7 @@ def case(R: Run, path: str, idx: int) -> dict:
     trips_at_lock = st.get("trips")
     rec = check_record(R, sid, wave, events, f"recorder{idx}.log", trips[0] if trips else None, sv, rr)
     lab = check_label(R, sid, sc, wave, labels, trips[0] if trips else None)
+    hmi = check_crewd(R, sid, port, trips[0] if trips else None)
 
     # after the break: a close must be stopped by the line check (the broken phase never reaches the far end)
     sv2 = os.path.join(tmp, f"{sid}-after.jsonl")
@@ -149,8 +155,13 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.start("svpub", [f"{BIN_HOST}/svpub", "v0", mdw, "--loop", "--duration", "30", "--log", sv2, "--broken"],
             f"svpuba{idx}.log")
     R.wait_for(lambda: (R.status() or {}).get("breaker_healthy") == 1, 5, "breaker IED")
-    a = R.bkr("close", "1", str(CREW[0][0]), CREW[0][1])
-    b = R.bkr("close", "1", str(CREW[1][0]), CREW[1][1])
+    # the two crew confirm from the control-room screen: crewd forwards, lockoutd decides
+    ws = WS("127.0.0.1", port)
+    ws.send_json({"type": "close", "feeder": 1, "crew": CREW[0][0], "pin": CREW[0][1]})
+    a = ws.recv_json("close_result")
+    ws.send_json({"type": "close", "feeder": 1, "crew": CREW[1][0], "pin": CREW[1][1]})
+    b = ws.recv_json("close_result")
+    ws.close()
     def failed():
         return [e for e in R.log_events(lk_log) if e.get("ev") == "linecheck_result" and e.get("pass") == 0]
     R.wait_for(lambda: bool(failed()), 3, "line check fail")
@@ -161,17 +172,58 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.check(f"{sid}: after the break the line check fails, the feeder stays LOCKED, no further trip",
             bool(fail) and st.get("state") == 2 and st.get("trips") == trips_at_lock and bool(lcd)
             and lcd[0]["span_hint"] == (want[0] if want else -1)
-            and lcd[0]["missing"] == 1 << (wave["truth"]["phase"] - 1), closes=[a, b], lockoutd=fail[:1], linecheck=lcd[:1], status=st,
-            nodes_beyond_break=want)
+            and lcd[0]["missing"] == 1 << (wave["truth"]["phase"] - 1)
+            and [a["result"], b["result"]] == ["tokens", "linecheck"] and b["state"] == "close_pending_test",
+            closes_via_crewd=[{k: x.get(k) for k in ("result", "state", "words")} for x in (a, b)],
+            lockoutd=fail[:1], linecheck=lcd[:1], status=st, nodes_beyond_break=want)
     R.kill("svpub", signal.SIGTERM)
-    for name in ("labeller", "recorder", "feederd", "linecheck", "edged", "samplerd", "lockoutd"):
+    for name in ("crewd", "labeller", "recorder", "feederd", "linecheck", "edged", "samplerd", "lockoutd"):
         R.kill(name, signal.SIGTERM)
     stats = json.load(open(os.path.join(tmp, f"edged{idx}.json")))
     return {"scenario": sid, "span": wave["truth"]["span"], "phase": wave["truth"]["phase"],
             "replay": {"cause": rr.get("cause"), "decision_ms": rr.get("decision_ms")},
             "pipeline": {"cause": trips[0]["cause"] if trips else None,
                          "trip_rx_ms_after_break": rx[0].get("ms_after_break") if rx else None},
-            "edged": stats, "record": rec, "label": lab, "checks": R.checks[n0:]}
+            "edged": stats, "record": rec, "label": lab, "hmi": hmi, "checks": R.checks[n0:]}
+
+
+def hmi_root(tmp: str) -> str:
+    """The HMI build if there is one, else a stand-in page (crewd's checks here do not need the app)."""
+    dist = os.path.join(ROOT, "hmi", "dist")
+    if os.path.exists(os.path.join(dist, "index.html")):
+        return dist
+    d = os.path.join(tmp, "www")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w") as fh:
+        fh.write("<!doctype html><title>MIDAIR</title>\n")
+    return d
+
+
+def check_crewd(R: Run, sid: str, port: int, trip: dict | None) -> dict:
+    """What the control-room screen receives: the trip, the lock, and live waveforms."""
+    ws = WS("127.0.0.1", port)
+    ws.send_json({"type": "watch", "feeder": 1})
+    seen = {"state": None, "wave": None}
+    end = time.time() + 3
+    while time.time() < end and not (seen["state"] and seen["wave"]):
+        m = ws.recv_json()
+        if m["type"] == "state":
+            f = m["feeders"][0]
+            if f["relay"] and f["relay"]["trip"]["trip"] and f["lock"] and f["lock"]["state"] == "locked":
+                seen["state"] = f
+        elif m["type"] == "wave":
+            seen["wave"] = m
+    ws.close()
+    f, w = seen["state"] or {}, seen["wave"] or {}
+    ok = (bool(f) and trip is not None and f["relay"]["trip"]["cause"] == trip.get("cause")
+          and f["lock"]["trips"] == 1 and bool(w) and len(w["ch"]["ia"]) == 200 and w["fs"] == 1000)
+    R.check(f"{sid}: crewd shows the trip, the lock and 200 ms of live waveforms on the control-room socket", ok,
+            relay_trip=f.get("relay", {}).get("trip") if f else None, lock=f.get("lock") if f else None,
+            wave_points=len(w["ch"]["ia"]) if w else 0,
+            breaker_open_after_trip_ms=f.get("timing", {}).get("breaker_open_after_trip_ms") if f else None)
+    return {"cause": f["relay"]["trip"]["cause"] if f else None, "lock": f["lock"]["state"] if f else None,
+            "decision_ms": f["relay"]["trip"]["decision_ms"] if f else None,
+            "breaker_open_after_trip_ms": f.get("timing", {}).get("breaker_open_after_trip_ms") if f else None}
 
 
 def check_label(R: Run, sid: str, sc: dict, wave: dict, labels: str, trip: dict | None) -> dict:
@@ -257,7 +309,7 @@ def farend_view(R: Run) -> list[bool] | None:
 
 
 def inner(n: int, out_dir: str) -> dict:
-    subprocess.run("ip link add v0 type veth peer name v1 && ip link set v0 up && ip link set v1 up",
+    subprocess.run("ip link set lo up && ip link add v0 type veth peer name v1 && ip link set v0 up && ip link set v1 up",
                    shell=True, check=True)
     tmp = tempfile.mkdtemp(prefix="midair-pipeline-")
     R = Run(tmp)
