@@ -1,0 +1,24 @@
+# 2026-12-14T17:51:42Z libiec61850 sv_publisher -> MIDAIR capture (our SV decoder)
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=1 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=1 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=2 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=2 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=3 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=3 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=4 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=4 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=5 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=5 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=6 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=6 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=7 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=7 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=8 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=8 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=9 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=9 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=10 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=10 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=11 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=11 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=12 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=12 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=13 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=13 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=14 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=14 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=15 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=15 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=16 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=16 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=17 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=17 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=18 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=18 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=19 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=19 confRev=1 smpSynch=0 seqData=16B]
+SV appid=0x4000 noASDU=2 [svID=svpub1 smpCnt=20 confRev=1 smpSynch=0 seqData=16B] [svID=svpub2 smpCnt=20 confRev=1 smpSynch=0 seqData=16B]
+summary: sv=20 goose=0 rejected=0 other=0
+result: 20 frames decoded (2 ASDUs each), 0 rejected
+PASS

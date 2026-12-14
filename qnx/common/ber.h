@@ -45,5 +45,7 @@ int ber_r_tlv(ber_reader *r, uint8_t *tag, size_t *vpos, size_t *vlen);
 int ber_dec_uint(const uint8_t *p, size_t n, uint32_t *out);
 int ber_dec_int(const uint8_t *p, size_t n, int32_t *out);
 int ber_dec_fixed_u(const uint8_t *p, size_t n, uint32_t *out);
+/* VisibleString: every byte printable ASCII (0x20..0x7E). Returns 0 or -1. */
+int ber_check_visible(const uint8_t *p, size_t n);
 
 #endif

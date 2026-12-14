@@ -1,0 +1,53 @@
+# 2026-12-14T17:51:39Z MIDAIR inject (our SV encoder) -> libiec61850 sv_subscriber on a veth pair
+sent 8 SV frames appid=0x4000 svID=MIDAIR_F0
+Set interface id: v1
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 0
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 1
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 2
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 3
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 4
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 5
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 6
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+svUpdateListener called
+  svID=(MIDAIR_F0)
+  smpCnt: 7
+  confRev: 1
+   DATA[0]: 0.000000
+   DATA[1]: 0.000000
+result: 8 of 8 frames decoded by sv_subscriber
+PASS

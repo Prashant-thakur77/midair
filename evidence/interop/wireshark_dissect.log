@@ -1,0 +1,107 @@
+# 2026-12-14T17:51:54Z Wireshark dissectors on evidence/interop/midair_frames.pcap
+TShark (Wireshark) 4.6.4.
+    1   0.000000 fe80::acd8:76ff:fe6d:dfc0 → ff02::2      ICMPv6 70 Router Solicitation from ae:d8:76:6d:df:c0
+    2   0.262098 ae:d8:76:6d:df:c0 → IecTc57_04:00:01 IEC61850 Sampled Values 121 
+    3   0.262369 ae:d8:76:6d:df:c0 → IecTc57_04:00:01 IEC61850 Sampled Values 121 
+    4   0.262540 ae:d8:76:6d:df:c0 → IecTc57_04:00:01 IEC61850 Sampled Values 121 
+    5   0.262789 ae:d8:76:6d:df:c0 → IecTc57_04:00:01 IEC61850 Sampled Values 121 
+    6   0.295116 ae:d8:76:6d:df:c0 → IecTc57_01:00:01 GOOSE 124 
+    7   0.315236 ae:d8:76:6d:df:c0 → IecTc57_01:00:01 GOOSE 124 
+    8   0.335336 ae:d8:76:6d:df:c0 → IecTc57_01:00:01 GOOSE 124 
+    9   0.371074 ae:d8:76:6d:df:c0 → IecTc57_01:00:01 GOOSE 145 
+   10   0.416051 ae:d8:76:6d:df:c0 → IecTc57_01:00:01 GOOSE 124 
+    APPID: 0x4001
+        noASDU: 1
+                svID: MIDAIR_F1
+                smpCnt: 0
+                confRev: 1
+    APPID: 0x4001
+        noASDU: 1
+                svID: MIDAIR_F1
+                smpCnt: 1
+                confRev: 1
+    APPID: 0x4001
+        noASDU: 1
+                svID: MIDAIR_F1
+                smpCnt: 2
+                confRev: 1
+    APPID: 0x4001
+        noASDU: 1
+                svID: MIDAIR_F1
+                smpCnt: 3
+                confRev: 1
+    APPID: 0x0001 (1)
+        gocbRef: MIDAIRRelay/LLN0$GO$gcbTrip
+        timeAllowedtoLive: 2010
+        datSet: MIDAIRRelay/LLN0$TRIP
+        goID: TRIP
+        stNum: 1
+        sqNum: 0
+        confRev: 1
+        numDatSetEntries: 2
+            Data: bit-string (4)
+                bit-string: 80
+            Data: bit-string (4)
+                bit-string: 00
+    APPID: 0x0001 (1)
+        gocbRef: MIDAIRRelay/LLN0$GO$gcbTrip
+        timeAllowedtoLive: 2010
+        datSet: MIDAIRRelay/LLN0$TRIP
+        goID: TRIP
+        stNum: 1
+        sqNum: 1
+        confRev: 1
+        numDatSetEntries: 2
+            Data: bit-string (4)
+                bit-string: 80
+            Data: bit-string (4)
+                bit-string: 00
+    APPID: 0x0001 (1)
+        gocbRef: MIDAIRRelay/LLN0$GO$gcbTrip
+        timeAllowedtoLive: 2010
+        datSet: MIDAIRRelay/LLN0$TRIP
+        goID: TRIP
+        stNum: 1
+        sqNum: 2
+        confRev: 1
+        numDatSetEntries: 2
+            Data: bit-string (4)
+                bit-string: 80
+            Data: bit-string (4)
+                bit-string: 00
+    APPID: 0x1010 (4112)
+        gocbRef: MIDAIRFarEnd/LLN0$GO$gcbVpres
+        timeAllowedtoLive: 2010
+        datSet: MIDAIRFarEnd/LLN0$VPRES
+        goID: VPRES
+        stNum: 1
+        sqNum: 0
+        confRev: 1
+        numDatSetEntries: 6
+            Data: boolean (3)
+                boolean: True
+            Data: boolean (3)
+                boolean: False
+            Data: boolean (3)
+                boolean: True
+            Data: integer (5)
+                integer: 230000
+            Data: integer (5)
+                integer: 230000
+            Data: integer (5)
+                integer: 230000
+    APPID: 0x0002 (2)
+        gocbRef: MIDAIRBreaker/LLN0$GO$gcbBkr
+        timeAllowedtoLive: 2010
+        datSet: MIDAIRBreaker/LLN0$BKR
+        goID: BKR
+        stNum: 1
+        sqNum: 0
+        confRev: 1
+        numDatSetEntries: 2
+            Data: bit-string (4)
+                bit-string: 7f
+            Data: boolean (3)
+                boolean: True
+result: 9 SV/GOOSE frames dissected, 0 malformed or warning
+PASS

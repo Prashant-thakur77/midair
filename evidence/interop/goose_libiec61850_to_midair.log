@@ -1,0 +1,12 @@
+# 2026-12-14T17:51:47Z libiec61850 goose_publisher -> MIDAIR capture (our GOOSE decoder)
+GOOSE appid=0x03e8 gocbRef=simpleIOGenericIO/LLN0$GO$gcbAnalogValues datSet=simpleIOGenericIO/LLN0$AnalogValues goID=simpleIOGenericIO/LLN0$GO$gcbAnalogValues stNum=1 sqNum=0 TAL=500 confRev=1 entries=3
+  allData: int(1234) raw(tag=0x8c,len=6) int(5678)
+GOOSE appid=0x03e8 gocbRef=simpleIOGenericIO/LLN0$GO$gcbAnalogValues datSet=simpleIOGenericIO/LLN0$AnalogValues goID=simpleIOGenericIO/LLN0$GO$gcbAnalogValues stNum=1 sqNum=1 TAL=500 confRev=1 entries=3
+  allData: int(1234) raw(tag=0x8c,len=6) int(5678)
+GOOSE appid=0x03e8 gocbRef=simpleIOGenericIO/LLN0$GO$gcbAnalogValues datSet=simpleIOGenericIO/LLN0$AnalogValues goID=simpleIOGenericIO/LLN0$GO$gcbAnalogValues stNum=1 sqNum=2 TAL=500 confRev=1 entries=3
+  allData: int(1234) raw(tag=0x8c,len=6) int(5678)
+GOOSE appid=0x03e8 gocbRef=simpleIOGenericIO/LLN0$GO$gcbAnalogValues datSet=simpleIOGenericIO/LLN0$AnalogValues goID=simpleIOGenericIO/LLN0$GO$gcbAnalogValues stNum=1 sqNum=3 TAL=500 confRev=1 entries=4
+  allData: int(1234) raw(tag=0x8c,len=6) int(5678) bool(1)
+summary: sv=0 goose=4 rejected=0 other=0
+result: 4 frames decoded
+PASS

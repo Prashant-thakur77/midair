@@ -19,7 +19,8 @@
 #define GOOSE_APPID_PROBE  0x0003u
 #define GOOSE_APPID_VPRES(feeder, node) ((uint16_t)(0x1000u + ((unsigned)(feeder) << 4) + (unsigned)(node)))
 
-typedef enum { GD_BOOL = 0, GD_BITS, GD_INT, GD_UINT } goose_dtype;
+typedef enum { GD_BOOL = 0, GD_BITS, GD_INT, GD_UINT, GD_RAW } goose_dtype;
+#define GOOSE_RAW_MAX 16
 
 typedef struct {
     goose_dtype type;
@@ -29,6 +30,11 @@ typedef struct {
         uint32_t bits;      /* GD_BITS: bit i (0 = first transmitted bit) */
         int32_t i;
         uint32_t u;
+        struct {
+            uint8_t tag;        /* GD_RAW: any other primitive Data element, kept as bytes */
+            uint8_t len;
+            uint8_t bytes[GOOSE_RAW_MAX];
+        } raw;
     } v;
 } goose_data;
 

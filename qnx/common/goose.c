@@ -49,6 +49,8 @@ static size_t data_value_len(const goose_data *d)
         return ber_int_size(d->v.i);
     case GD_UINT:
         return ber_uint_size(d->v.u);
+    case GD_RAW:
+        return d->v.raw.len;
     }
     return 0;
 }
@@ -81,6 +83,10 @@ static void write_data(ber_writer *w, const goose_data *d)
     case GD_UINT:
         ber_w_uint(w, 0x86, d->v.u);
         break;
+    case GD_RAW:
+        ber_w_tl(w, d->v.raw.tag, d->v.raw.len);
+        ber_w_bytes(w, d->v.raw.bytes, d->v.raw.len);
+        break;
     }
 }
 
@@ -91,6 +97,9 @@ int goose_encode(const goose_frame *f, uint8_t *buf, size_t cap)
     }
     for (int i = 0; i < f->n_data; i++) {
         if (f->data[i].type == GD_BITS && (f->data[i].nbits < 1 || f->data[i].nbits > 32)) {
+            return GOOSE_ERR_FIELD;
+        }
+        if (f->data[i].type == GD_RAW && (f->data[i].v.raw.len > GOOSE_RAW_MAX || (f->data[i].v.raw.tag & 0x20))) {
             return GOOSE_ERR_FIELD;
         }
     }
@@ -138,7 +147,7 @@ int goose_encode(const goose_frame *f, uint8_t *buf, size_t cap)
 
 static int read_str(const uint8_t *buf, size_t vp, size_t vl, char *out)
 {
-    if (vl > GOOSE_STR_MAX) {
+    if (vl > GOOSE_STR_MAX || ber_check_visible(buf + vp, vl) < 0) {
         return GOOSE_ERR_FIELD;
     }
     memcpy(out, buf + vp, vl);
@@ -212,7 +221,17 @@ static int read_data(const uint8_t *buf, size_t off, size_t len, goose_frame *f)
             }
             break;
         default:
-            return GOOSE_ERR_TAG; /* MIDAIR datasets use only these types */
+            /* Other primitive Data types (float, octet/visible string,
+             * binary time, UTC time ...) are kept as raw bytes. Constructed
+             * types (array, structure) are not used by MIDAIR and rejected. */
+            if ((tag & 0x20) || vl > GOOSE_RAW_MAX) {
+                return GOOSE_ERR_TAG;
+            }
+            d->type = GD_RAW;
+            d->v.raw.tag = tag;
+            d->v.raw.len = (uint8_t)vl;
+            memcpy(d->v.raw.bytes, buf + vp, vl);
+            break;
         }
         f->n_data++;
     }
@@ -242,7 +261,6 @@ int goose_decode(const uint8_t *buf, size_t len, goose_frame *f)
         return GOOSE_ERR_TAG;
     }
     ber_reader p = { buf, vp, vp + vl };
-    unsigned seen = 0;
     uint32_t n_entries = 0;
     /* Fields must appear in order 0x80..0x8A, 0xAB (8-1 Annex A). */
     static const uint8_t order[] = { 0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8A, 0xAB };
@@ -287,7 +305,6 @@ int goose_decode(const uint8_t *buf, size_t len, goose_frame *f)
         if (rc < 0) {
             return rc;
         }
-        seen++;
     }
     if (next != sizeof order) {
         return GOOSE_ERR_FIELD;
@@ -295,7 +312,6 @@ int goose_decode(const uint8_t *buf, size_t len, goose_frame *f)
     if (n_entries != f->n_data) {
         return GOOSE_ERR_COUNT;
     }
-    (void)seen;
     return GOOSE_OK;
 }
 

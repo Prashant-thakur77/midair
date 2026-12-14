@@ -128,6 +128,9 @@ static void test_sv_rejects(void)
     memcpy(bad, buf, (size_t)len);
     bad[23] = 0x84; /* long-form length with 4 bytes */
     CHECK(sv_decode(bad, (size_t)len, &d) < 0);
+    memcpy(bad, buf, (size_t)len);
+    bad[33] = 0x00; /* NUL inside svID (VisibleString) */
+    CHECK(sv_decode(bad, (size_t)len, &d) == SV_ERR_FIELD);
     CHECK(sv_encode(&f, buf, 50) == SV_ERR_SPACE);
 }
 
@@ -204,6 +207,21 @@ static void test_goose_datasets(void)
     len = goose_encode(&g, buf, sizeof buf);
     ds_probe pr2;
     CHECK(goose_decode(buf, (size_t)len, &d) == GOOSE_OK && ds_probe_get(&d, &pr2) == GOOSE_OK && pr2.probe == 2);
+
+    /* other primitive types pass through as raw bytes (e.g. BinaryTime 0x8C) */
+    g.n_data = 2;
+    g.data[0].type = GD_INT;
+    g.data[0].v.i = 1234;
+    g.data[1].type = GD_RAW;
+    g.data[1].v.raw.tag = 0x8C;
+    g.data[1].v.raw.len = 6;
+    memcpy(g.data[1].v.raw.bytes, "\x01\x02\x03\x04\x05\x06", 6);
+    len = goose_encode(&g, buf, sizeof buf);
+    CHECK(goose_decode(buf, (size_t)len, &d) == GOOSE_OK && d.data[1].type == GD_RAW && d.data[1].v.raw.tag == 0x8C &&
+          d.data[1].v.raw.len == 6 && d.data[1].v.raw.bytes[5] == 6);
+    g.data[1].v.raw.tag = 0xA2; /* constructed: rejected */
+    CHECK(goose_encode(&g, buf, sizeof buf) == GOOSE_ERR_FIELD);
+    g.data[1].v.raw.tag = 0x8C;
 
     /* uint edge values round-trip */
     g.stnum = 0xFFFFFFFFu;

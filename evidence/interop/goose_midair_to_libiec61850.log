@@ -1,0 +1,31 @@
+# 2026-12-14T17:51:44Z MIDAIR inject (our GOOSE encoder, TRIP dataset) -> libiec61850 goose_subscriber
+sent 3 GOOSE frame(s) appid=0x03e8 gocbRef=simpleIOGenericIO/LLN0$GO$gcbAnalogValues
+Set interface id: v1
+GOOSE event:
+  stNum: 1 sqNum: 0
+  timeToLive: 2010
+  timestamp: 1797270705.78
+  message is valid
+  allData: {10100000,00000000}
+GOOSE event:
+  stNum: 1 sqNum: 0
+  timeToLive: 2010
+  timestamp: 1797270705.78
+  message is INVALID
+  allData: {10100000,00000000}
+GOOSE event:
+  stNum: 1 sqNum: 1
+  timeToLive: 2010
+  timestamp: 1797270705.78
+  message is valid
+  allData: {10100000,00000000}
+GOOSE event:
+  stNum: 1 sqNum: 2
+  timeToLive: 2010
+  timestamp: 1797270705.78
+  message is valid
+  allData: {10100000,00000000}
+frames on the wire (MIDAIR capture on the same interface): 3
+goose_subscriber events: 4 (its receiver can report a frame twice; a repeated sqNum is marked INVALID by its own duplicate check)
+result: 3 of 3 distinct frames (sqNum 0,1,2) decoded and reported valid by goose_subscriber
+PASS

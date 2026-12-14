@@ -212,3 +212,13 @@ int ber_dec_fixed_u(const uint8_t *p, size_t n, uint32_t *out)
     *out = v;
     return 0;
 }
+
+int ber_check_visible(const uint8_t *p, size_t n)
+{
+    for (size_t i = 0; i < n; i++) {
+        if (p[i] < 0x20 || p[i] > 0x7E) {
+            return -1;
+        }
+    }
+    return 0;
+}

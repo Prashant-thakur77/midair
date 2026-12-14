@@ -25,7 +25,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 4.2 `qnx/common/goose.[ch]`: GOOSE encode/decode for TRIP, BKR, VPRES; retransmission schedule; golden frames
 - [x] 4.3 `crc32.[ch]`, `timeutil.h`, `msgs.h`
 - [ ] 4.4 Fuzz harnesses for both decoders, 10 minutes each with sanitizers, logs in evidence/fuzz/
-- [ ] 4.5 Interop: our frames decoded by an independent IEC 61850 implementation and theirs by ours, logs in evidence/interop/
+- [x] 4.5 Interop: our frames decoded by an independent IEC 61850 implementation and theirs by ours, logs in evidence/interop/
 
 ## 5. Simulator and svpub
 - [ ] 5.1 IEEE 13/34/123 feeder models loaded with OpenDSS; pre/post phasors at the relay and far ends

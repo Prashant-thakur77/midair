@@ -185,7 +185,7 @@ static int decode_asdu(const uint8_t *buf, size_t off, size_t len, sv_asdu *a)
         uint32_t u;
         switch (tag) {
         case 0x80: /* svID */
-            if (vl == 0 || vl > SV_SVID_MAX) {
+            if (vl == 0 || vl > SV_SVID_MAX || ber_check_visible(buf + vp, vl) < 0) {
                 return SV_ERR_FIELD;
             }
             memcpy(a->svid, buf + vp, vl);
