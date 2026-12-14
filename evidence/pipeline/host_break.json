@@ -1,0 +1,860 @@
+{
+ "platform": "host",
+ "passed": 24,
+ "total": 24,
+ "cases": [
+  {
+   "scenario": "dev-ieee13-brk-00000",
+   "span": "650632",
+   "phase": 1,
+   "replay": {
+    "cause": "break_farend",
+    "decision_ms": 18.450000000000077
+   },
+   "pipeline": {
+    "cause": "break_farend",
+    "trip_rx_ms_after_break": 19.45
+   },
+   "edged": {
+    "ticks": 5735,
+    "late_ticks": 0,
+    "fresh_ms": 20,
+    "nodes": [
+     {
+      "feeder": 1,
+      "node": 0,
+      "msgs": 1388,
+      "lost": 0,
+      "late": 2,
+      "stale_events": 3,
+      "stale_ms": 141
+     },
+     {
+      "feeder": 1,
+      "node": 1,
+      "msgs": 1390,
+      "lost": 0,
+      "late": 2,
+      "stale_events": 3,
+      "stale_ms": 130
+     },
+     {
+      "feeder": 1,
+      "node": 2,
+      "msgs": 1392,
+      "lost": 0,
+      "late": 2,
+      "stale_events": 3,
+      "stale_ms": 130
+     },
+     {
+      "feeder": 1,
+      "node": 3,
+      "msgs": 1389,
+      "lost": 0,
+      "late": 2,
+      "stale_events": 3,
+      "stale_ms": 138
+     }
+    ]
+   },
+   "checks": [
+    {
+     "check": "dev-ieee13-brk-00000: two crew, line check probes the far end and passes, feeder CLOSED",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 0,
+       "cause": 0,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 0,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 0,
+       "closes": 1
+      },
+      "linecheck": [
+       {
+        "t": 107783.248591,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 1,
+        "missing": 0,
+        "result": 0
+       }
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00000: edged sees every far-end node fresh on the healthy feeder",
+     "pass": true,
+     "seen": {
+      "fresh": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00000: feederd trips with the replay tool's cause",
+     "pass": true,
+     "seen": {
+      "feederd": [
+       {
+        "event": "trip",
+        "feeder": 1,
+        "cause": "break_farend",
+        "phases": 1,
+        "sample_event": 4083,
+        "sample_decision": 4151,
+        "path": 4137,
+        "margin": -0.7085,
+        "lockoutd": 0,
+        "ack_us": 175.4
+       }
+      ],
+      "replay_cause": "break_farend"
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00000: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
+     "pass": true,
+     "seen": {
+      "trip_rx_ms_after_break": 19.45,
+      "replay_decision_ms": 18.450000000000077
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00000: a break locks the feeder",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 1,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      }
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00000: after the break the line check fails, the feeder stays LOCKED, no further trip",
+     "pass": true,
+     "seen": {
+      "closes": [
+       {
+        "result": -3,
+        "reason": "tokens",
+        "state": 2
+       },
+       {
+        "result": -4,
+        "reason": "linecheck",
+        "state": 3
+       }
+      ],
+      "lockoutd": [
+       {
+        "t": 107788.827534,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 0,
+        "missing": 1,
+        "result": 0
+       }
+      ],
+      "linecheck": [
+       {
+        "ev": "linecheck",
+        "feeder": 1,
+        "result": "fail",
+        "missing": 1,
+        "span_hint": 0,
+        "why": "far end did not see the probe on every phase",
+        "ms": 240.6,
+        "msgs": [
+         57,
+         57,
+         57,
+         57
+        ],
+        "lockoutd": 0
+       }
+      ],
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 102,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "nodes_beyond_break": [
+       0,
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "dev-ieee13-brk-00009",
+   "span": "632670",
+   "phase": 1,
+   "replay": {
+    "cause": "break_farend",
+    "decision_ms": 25.74999999999994
+   },
+   "pipeline": {
+    "cause": "break_farend",
+    "trip_rx_ms_after_break": 26.5
+   },
+   "edged": {
+    "ticks": 5963,
+    "late_ticks": 0,
+    "fresh_ms": 20,
+    "nodes": [
+     {
+      "feeder": 1,
+      "node": 0,
+      "msgs": 1447,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 138
+     },
+     {
+      "feeder": 1,
+      "node": 1,
+      "msgs": 1446,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 140
+     },
+     {
+      "feeder": 1,
+      "node": 2,
+      "msgs": 1445,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 137
+     },
+     {
+      "feeder": 1,
+      "node": 3,
+      "msgs": 1447,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 137
+     }
+    ]
+   },
+   "checks": [
+    {
+     "check": "dev-ieee13-brk-00009: two crew, line check probes the far end and passes, feeder CLOSED",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 0,
+       "cause": 0,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 0,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 0,
+       "closes": 1
+      },
+      "linecheck": [
+       {
+        "t": 107789.052917,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 1,
+        "missing": 0,
+        "result": 0
+       }
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00009: edged sees every far-end node fresh on the healthy feeder",
+     "pass": true,
+     "seen": {
+      "fresh": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00009: feederd trips with the replay tool's cause",
+     "pass": true,
+     "seen": {
+      "feederd": [
+       {
+        "event": "trip",
+        "feeder": 1,
+        "cause": "break_farend",
+        "phases": 1,
+        "sample_event": 5487,
+        "sample_decision": 5515,
+        "path": 4137,
+        "margin": 0.26,
+        "lockoutd": 0,
+        "ack_us": 281.7
+       }
+      ],
+      "replay_cause": "break_farend"
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00009: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
+     "pass": true,
+     "seen": {
+      "trip_rx_ms_after_break": 26.5,
+      "replay_decision_ms": 25.74999999999994
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00009: a break locks the feeder",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 1,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      }
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00009: after the break the line check fails, the feeder stays LOCKED, no further trip",
+     "pass": true,
+     "seen": {
+      "closes": [
+       {
+        "result": -3,
+        "reason": "tokens",
+        "state": 2
+       },
+       {
+        "result": -4,
+        "reason": "linecheck",
+        "state": 3
+       }
+      ],
+      "lockoutd": [
+       {
+        "t": 107794.823847,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 0,
+        "missing": 1,
+        "result": 0
+       }
+      ],
+      "linecheck": [
+       {
+        "ev": "linecheck",
+        "feeder": 1,
+        "result": "fail",
+        "missing": 1,
+        "span_hint": 0,
+        "why": "far end did not see the probe on every phase",
+        "ms": 240.2,
+        "msgs": [
+         57,
+         57,
+         57,
+         57
+        ],
+        "lockoutd": 0
+       }
+      ],
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 102,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "nodes_beyond_break": [
+       0,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "dev-ieee13-brk-00018",
+   "span": "670671",
+   "phase": 1,
+   "replay": {
+    "cause": "break_farend",
+    "decision_ms": 19.34999999999998
+   },
+   "pipeline": {
+    "cause": "break_farend",
+    "trip_rx_ms_after_break": 20.6
+   },
+   "edged": {
+    "ticks": 5929,
+    "late_ticks": 0,
+    "fresh_ms": 20,
+    "nodes": [
+     {
+      "feeder": 1,
+      "node": 0,
+      "msgs": 1444,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 113
+     },
+     {
+      "feeder": 1,
+      "node": 1,
+      "msgs": 1441,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 119
+     },
+     {
+      "feeder": 1,
+      "node": 2,
+      "msgs": 1443,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 120
+     },
+     {
+      "feeder": 1,
+      "node": 3,
+      "msgs": 1447,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 102
+     }
+    ]
+   },
+   "checks": [
+    {
+     "check": "dev-ieee13-brk-00018: two crew, line check probes the far end and passes, feeder CLOSED",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 0,
+       "cause": 0,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 0,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 0,
+       "closes": 1
+      },
+      "linecheck": [
+       {
+        "t": 107795.106159,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 1,
+        "missing": 0,
+        "result": 0
+       }
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00018: edged sees every far-end node fresh on the healthy feeder",
+     "pass": true,
+     "seen": {
+      "fresh": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00018: feederd trips with the replay tool's cause",
+     "pass": true,
+     "seen": {
+      "feederd": [
+       {
+        "event": "trip",
+        "feeder": 1,
+        "cause": "break_farend",
+        "phases": 1,
+        "sample_event": 5311,
+        "sample_decision": 5387,
+        "path": 4137,
+        "margin": 0.0083,
+        "lockoutd": 0,
+        "ack_us": 202.7
+       }
+      ],
+      "replay_cause": "break_farend"
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00018: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
+     "pass": true,
+     "seen": {
+      "trip_rx_ms_after_break": 20.6,
+      "replay_decision_ms": 19.34999999999998
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00018: a break locks the feeder",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 1,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      }
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00018: after the break the line check fails, the feeder stays LOCKED, no further trip",
+     "pass": true,
+     "seen": {
+      "closes": [
+       {
+        "result": -3,
+        "reason": "tokens",
+        "state": 2
+       },
+       {
+        "result": -4,
+        "reason": "linecheck",
+        "state": 3
+       }
+      ],
+      "lockoutd": [
+       {
+        "t": 107800.837583,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 0,
+        "missing": 1,
+        "result": 0
+       }
+      ],
+      "linecheck": [
+       {
+        "ev": "linecheck",
+        "feeder": 1,
+        "result": "fail",
+        "missing": 1,
+        "span_hint": 0,
+        "why": "far end did not see the probe on every phase",
+        "ms": 240.6,
+        "msgs": [
+         59,
+         59,
+         59,
+         59
+        ],
+        "lockoutd": 0
+       }
+      ],
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 102,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "nodes_beyond_break": [
+       0,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "dev-ieee13-brk-00027",
+   "span": "671680",
+   "phase": 1,
+   "replay": {
+    "cause": "break_farend",
+    "decision_ms": 17.2500000000001
+   },
+   "pipeline": {
+    "cause": "break_farend",
+    "trip_rx_ms_after_break": 18.0
+   },
+   "edged": {
+    "ticks": 6006,
+    "late_ticks": 0,
+    "fresh_ms": 20,
+    "nodes": [
+     {
+      "feeder": 1,
+      "node": 0,
+      "msgs": 1458,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 135
+     },
+     {
+      "feeder": 1,
+      "node": 1,
+      "msgs": 1457,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 135
+     },
+     {
+      "feeder": 1,
+      "node": 2,
+      "msgs": 1455,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 144
+     },
+     {
+      "feeder": 1,
+      "node": 3,
+      "msgs": 1457,
+      "lost": 0,
+      "late": 3,
+      "stale_events": 3,
+      "stale_ms": 133
+     }
+    ]
+   },
+   "checks": [
+    {
+     "check": "dev-ieee13-brk-00027: two crew, line check probes the far end and passes, feeder CLOSED",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 0,
+       "cause": 0,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 0,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 0,
+       "closes": 1
+      },
+      "linecheck": [
+       {
+        "t": 107801.120391,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 1,
+        "missing": 0,
+        "result": 0
+       }
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00027: edged sees every far-end node fresh on the healthy feeder",
+     "pass": true,
+     "seen": {
+      "fresh": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00027: feederd trips with the replay tool's cause",
+     "pass": true,
+     "seen": {
+      "feederd": [
+       {
+        "event": "trip",
+        "feeder": 1,
+        "cause": "break_farend",
+        "phases": 1,
+        "sample_event": 4759,
+        "sample_decision": 4779,
+        "path": 4136,
+        "margin": 0.4029,
+        "lockoutd": 0,
+        "ack_us": 116.2
+       }
+      ],
+      "replay_cause": "break_farend"
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00027: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
+     "pass": true,
+     "seen": {
+      "trip_rx_ms_after_break": 18.0,
+      "replay_decision_ms": 17.2500000000001
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00027: a break locks the feeder",
+     "pass": true,
+     "seen": {
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 1,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      }
+     }
+    },
+    {
+     "check": "dev-ieee13-brk-00027: after the break the line check fails, the feeder stays LOCKED, no further trip",
+     "pass": true,
+     "seen": {
+      "closes": [
+       {
+        "result": -3,
+        "reason": "tokens",
+        "state": 2
+       },
+       {
+        "result": -4,
+        "reason": "linecheck",
+        "state": 3
+       }
+      ],
+      "lockoutd": [
+       {
+        "t": 107806.94851,
+        "ev": "linecheck_result",
+        "feeder": 1,
+        "pass": 0,
+        "missing": 1,
+        "result": 0
+       }
+      ],
+      "linecheck": [
+       {
+        "ev": "linecheck",
+        "feeder": 1,
+        "result": "fail",
+        "missing": 1,
+        "span_hint": 0,
+        "why": "far end did not see the probe on every phase",
+        "ms": 240.8,
+        "msgs": [
+         59,
+         59,
+         59,
+         59
+        ],
+        "lockoutd": 0
+       }
+      ],
+      "status": {
+       "feeder": 1,
+       "state": 2,
+       "cause": 102,
+       "blind": 0,
+       "breaker_healthy": 1,
+       "tokens": 0,
+       "linecheck_pass": 0,
+       "phases": 1,
+       "fire_season": 0,
+       "blind_ms_total": 0,
+       "trips": 1,
+       "closes": 1
+      },
+      "nodes_beyond_break": [
+       0
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "note": "Functional run of real processes on a Linux development host in a network namespace. Milliseconds here are host wall-clock effects, not a timing claim."
+}

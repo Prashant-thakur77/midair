@@ -176,23 +176,23 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5395,
-      "sample_decision": 5395,
+      "sample_event": 5407,
+      "sample_decision": 5407,
       "path": 16,
       "margin": 0.0,
       "lockoutd": 0,
-      "ack_us": 115.4
+      "ack_us": 173.4
      }
     ],
     "lockoutd": [
      {
-      "t": 105938.909184,
+      "t": 107764.351506,
       "ev": "trip",
       "feeder": 1,
       "cause": 8,
       "phases": 7,
-      "sample_decision": 5395,
-      "persist_us": 19
+      "sample_decision": 5407,
+      "persist_us": 34
      }
     ]
    }
@@ -205,9 +205,9 @@
      {
       "ev": "trip_rx",
       "feeder": 1,
-      "sample": 5048,
-      "t_s": 1.262,
-      "wall_ns": 1262055561,
+      "sample": 5049,
+      "t_s": 1.26225,
+      "wall_ns": 1262337757,
       "stnum": 3
      }
     ],
@@ -215,9 +215,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 5288,
-      "t_s": 1.322,
-      "wall_ns": 1322056724
+      "sample": 5289,
+      "t_s": 1.32225,
+      "wall_ns": 1322305763
      }
     ],
     "fault_t_s": 0.5547
@@ -306,7 +306,7 @@
     },
     "boot": [
      {
-      "t": 105940.186491,
+      "t": 107765.676019,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "valid",
@@ -342,7 +342,7 @@
     },
     "boot": [
      {
-      "t": 105940.206258,
+      "t": 107765.71358,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "none_or_invalid",

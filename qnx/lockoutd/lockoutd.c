@@ -127,7 +127,7 @@ static void ask_linecheck(lockoutd_t *L, int feeder)
         L->lc_coid = ipc_connect("linecheck");
         L->lc_next_ns = now + 100000000ull;
     }
-    if (L->lc_coid >= 0 && ipc_pulse(L->lc_coid, MIDAIR_PULSE_TICK + 10, feeder) != 0) {
+    if (L->lc_coid >= 0 && ipc_pulse(L->lc_coid, MIDAIR_PULSE_LINECHECK, feeder) != 0) {
         ipc_close(L->lc_coid);
         L->lc_coid = -1;
     }
@@ -324,12 +324,11 @@ static void tick(lockoutd_t *L)
         send_goose(L);
     if (L->bk && L->bk->magic == MIDAIR_TABLE_MAGIC)
         for (unsigned k = 0; k < L->core.n_feeders; k++) {
-            uint8_t b[24];
-            if (!mt_seq_read(&L->bk->b[k].seq, b, &L->bk->b[k].closed, 16))
+            __typeof__(L->bk->b[0]) b;
+            if (!mt_seq_read(&L->bk->b[k].seq, &b, &L->bk->b[k], sizeof b))
                 continue;
-            uint8_t healthy = b[1], valid = b[2];
-            uint64_t rx;
-            memcpy(&rx, b + 8, 8);
+            uint8_t healthy = b.healthy, valid = b.valid;
+            uint64_t rx = b.rx_ns;
             uint64_t age = now > rx ? now - rx : 0;   /* samplerd may stamp after our clock read */
             bool ok = valid && healthy && age < BKR_STALE_NS;
             if (ok != L->core.breaker_healthy[k])

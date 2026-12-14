@@ -17,7 +17,8 @@ typedef enum {
     MD_ST_NORMAL,
     MD_ST_EVENT,
     MD_ST_HOLDOFF,
-    MD_ST_TRIPPED
+    MD_ST_TRIPPED,
+    MD_ST_OPEN          /* breaker reported open: nothing to protect, detection held off */
 } md_state;
 
 #define MD_NFEAT 40
@@ -73,8 +74,11 @@ void md_feeder_init(md_feeder *f, const md_settings *s);
  * fe is the far-end state now (may be NULL). Returns true exactly once, on
  * the sample where a trip is decided; f->trip then holds the decision. */
 bool md_feeder_sample(md_feeder *f, const int32_t x[MD_NCH], const md_farend *fe);
-/* Clear a latched trip (after the breaker is closed again). */
+/* Clear a latched trip or the open hold (after the breaker is closed again). */
 void md_feeder_rearm(md_feeder *f);
+/* The breaker is open: hold detection off until md_feeder_rearm(). A latched
+ * trip stays latched. */
+void md_feeder_disarm(md_feeder *f);
 /* Copy the six phase channels out of a 9-2LE sample row (never In or Vn). */
 void md_phase_channels(const int32_t row8[8], int32_t x[MD_NCH]);
 /* Feature vector for the labeller, from the engine's state now. */

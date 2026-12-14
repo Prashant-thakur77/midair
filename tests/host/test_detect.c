@@ -311,6 +311,7 @@ typedef struct {
     double fe_delay_s;
     bool fe_silent_after;           /* node stops sending at the event */
     double hif_a;                   /* random clipped arc on phase A after t_event, A RMS approx */
+    double open_at, close_at;       /* breaker reported open / closed again (s), 0 = never */
 } scen;
 
 static const double VLN = 2400.0;
@@ -377,6 +378,10 @@ static int run_scen(const md_settings *s, const scen *sc, md_decision *out, md_f
         }
         for (int k = 0; k < sc->fe_nodes; k++)
             fe.node[k].fresh = (t - last_msg) * 1e6 <= s->farend_fresh_us;
+        if (sc->open_at > 0 && t >= sc->open_at && !(sc->close_at > 0 && t >= sc->close_at))
+            md_feeder_disarm(&f);
+        if (sc->close_at > 0 && n == (uint64_t)(sc->close_at * MD_FS_HZ))
+            md_feeder_rearm(&f);
         if (md_feeder_sample(&f, x, sc->fe_nodes ? &fe : NULL)) {
             *out = f.trip;
             if (fo)
@@ -451,6 +456,21 @@ static void test_engine(void)
     sc.fe_delay_s = 0.0;
     CHECK(run_scen(&s, &sc, &d, NULL) == 1 && d.cause == MD_CAUSE_BREAK_FAREND && d.phases == MD_PH_B);
     CHECK((d.path & MD_PATH_FAREND_EVENT) != 0);
+
+    /* breaker reported open before the far end changes: held off, no trip */
+    sc.open_at = 0.3;
+    CHECK(run_scen(&s, &sc, &d, &fo) == 0 && fo.state == MD_ST_OPEN);
+    /* closed again: re-armed, and the same change after the hold-off trips */
+    sc.close_at = 0.35;
+    sc.t_event = 1.0;
+    sc.t_end = 1.5;
+    CHECK(run_scen(&s, &sc, &d, NULL) == 1 && d.cause == MD_CAUSE_BREAK_FAREND);
+    /* a latched trip stays latched when the breaker opens */
+    md_feeder lt;
+    md_feeder_init(&lt, &s);
+    lt.state = MD_ST_TRIPPED;
+    md_feeder_disarm(&lt);
+    CHECK(lt.state == MD_ST_TRIPPED);
 
     /* a fault: current x5, far end sags on A; 51 trips, the break detector does not */
     sc = base_scen();

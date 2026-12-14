@@ -13,6 +13,7 @@
 #define MIDAIR_PULSE_SAMPLES   1   /* samplerd -> feederd: new samples in the ring */
 #define MIDAIR_PULSE_BKR       2   /* samplerd -> lockoutd: BKR dataset changed */
 #define MIDAIR_PULSE_TICK      3   /* timer tick */
+#define MIDAIR_PULSE_LINECHECK 13  /* lockoutd -> linecheck: run the pre-close test, value = feeder */
 
 /* Who is talking to lockoutd. On QNX the security type is checked as well;
  * the role here only selects which commands the connection may send. */

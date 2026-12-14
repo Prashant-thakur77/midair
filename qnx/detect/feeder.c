@@ -55,6 +55,12 @@ void md_feeder_rearm(md_feeder *f)
     f->holdoff_until_ms = f->ms + WARMUP_MS;
 }
 
+void md_feeder_disarm(md_feeder *f)
+{
+    if (f->state != MD_ST_TRIPPED)
+        f->state = MD_ST_OPEN;
+}
+
 static bool midair_mode(const md_feeder *f)
 {
     return f->s.mode == MD_MODE_FULL || f->s.mode == MD_MODE_SINGLE;
@@ -231,7 +237,7 @@ static bool ms_tick(md_feeder *f, const md_farend *fe)
     }
     memcpy(f->mem[f->ms % MD_MEM_MS], f->ph, sizeof f->ph);
 
-    if (f->state == MD_ST_TRIPPED)
+    if (f->state == MD_ST_TRIPPED || f->state == MD_ST_OPEN)
         return false;
     if (f->ms < 20u)
         return false;   /* the DFT window is not full yet */

@@ -11,7 +11,12 @@
  * file's own sample clock, independently of the relay.
  *
  * Usage: svpub <iface> <file.mdw> [--breaker-ms N] [--log file.jsonl] [--loop]
- *              [--duration s] [--stats file.json]
+ *              [--duration s] [--stats file.json] [--start-open] [--broken]
+ *   --start-open  every breaker starts open (a breaker IED restarting reports
+ *                 where the breaker is; it does not close it)
+ *   --broken      the wire is already broken: probes answer as after t_break
+ *                 from the first sample. Once a lap passes t_break the break
+ *                 stays, on every later lap too.
  */
 #include <errno.h>
 #include <signal.h>
@@ -123,6 +128,7 @@ typedef struct {
     int64_t open_at;         /* sample index when contacts part, -1 none */
     int64_t probe_until;     /* sample index, -1 none */
     uint8_t vpres_last[4];
+    bool broken;             /* the wire has broken (latched) */
 } bkr_state;
 
 static rawsock rs;
@@ -197,11 +203,12 @@ static void send_bkr(goose_retx *rx, uint8_t closed_bits, uint64_t now)
 int main(int argc, char **argv)
 {
     if (argc < 3) {
-        fprintf(stderr, "usage: svpub <iface> <file.mdw> [--breaker-ms N] [--log f] [--loop] [--duration s] [--stats f]\n");
+        fprintf(stderr, "usage: svpub <iface> <file.mdw> [--breaker-ms N] [--log f] [--loop] [--duration s] [--stats f]"
+                        " [--start-open] [--broken]\n");
         return 2;
     }
     double breaker_ms = 60.0, duration = 0;
-    bool loop = false;
+    bool loop = false, start_open = false, broken = false;
     const char *stats_path = NULL;
     for (int i = 3; i < argc; i++) {
         if (!strcmp(argv[i], "--breaker-ms") && i + 1 < argc) {
@@ -214,6 +221,13 @@ int main(int argc, char **argv)
             duration = atof(argv[++i]);
         } else if (!strcmp(argv[i], "--stats") && i + 1 < argc) {
             stats_path = argv[++i];
+        } else if (!strcmp(argv[i], "--start-open")) {
+            start_open = true;
+        } else if (!strcmp(argv[i], "--broken")) {
+            broken = true;
+        } else {
+            fprintf(stderr, "svpub: unknown option %s\n", argv[i]);
+            return 2;
         }
     }
     mdw m;
@@ -230,7 +244,8 @@ int main(int argc, char **argv)
     bkr_state bk[MAXF];
     for (int k = 0; k < MAXF; k++) {
         memset(&bk[k], 0, sizeof bk[k]);
-        bk[k].closed = true;
+        bk[k].closed = !start_open;
+        bk[k].broken = broken;
         bk[k].open_at = -1;
         bk[k].probe_until = -1;
     }
@@ -272,6 +287,8 @@ int main(int argc, char **argv)
         uint8_t closed_bits = 0;
         for (uint32_t k = 0; k < m.n_feeders; k++) {
             bkr_state *b = &bk[k];
+            if (m.feeder[k].t_break >= 0 && (double)s / m.fs >= m.feeder[k].t_break)
+                b->broken = true;
             if (b->open_at >= 0 && s + (int64_t)lap * m.n_samples >= b->open_at && b->closed) {
                 b->closed = false;
                 b->open_at = -1;
@@ -304,9 +321,8 @@ int main(int argc, char **argv)
                 for (int nd = 0; nd < m.feeder[k].n_nodes; nd++) {
                     uint8_t pres = 0;
                     if (probing) {
-                        bool after_break = m.feeder[k].t_break >= 0 && (double)s / m.fs >= m.feeder[k].t_break;
                         pres = m.feeder[k].node_phases[nd];
-                        if (after_break && m.feeder[k].probe_missing[nd] && m.feeder[k].break_phase) {
+                        if (b->broken && m.feeder[k].probe_missing[nd] && m.feeder[k].break_phase) {
                             /* only the broken phase fails to reach this node */
                             pres &= (uint8_t)~(1u << (m.feeder[k].break_phase - 1));
                         }

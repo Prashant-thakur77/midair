@@ -30,6 +30,7 @@
 #define BATCH 256
 #define EDGED_STALE_NS 50000000ull      /* edged silent for 50 ms: treat every node as stale */
 #define DEADLINE_NS 1000000ull          /* a sample processed more than 1 ms after arrival is late */
+#define BKR_FRESH_NS 3000000000ull      /* breaker IED report older than 3 s: unknown, stay armed */
 #define HOLD_MAX_GAP 8u                 /* bridge gaps up to 8 samples by holding the last values */
 
 struct feederd_ctx {
@@ -96,7 +97,8 @@ static void read_farend(struct feederd_ctx *c)
     if (!mt_seq_read(&c->fe_tab->f[c->feeder - 1].seq, &tmp, &c->fe_tab->f[c->feeder - 1].fe, sizeof tmp))
         return;
     c->fe = tmp;
-    if (mt_now_ns() - hb > EDGED_STALE_NS)
+    uint64_t now = mt_now_ns();
+    if (now > hb && now - hb > EDGED_STALE_NS)      /* edged may publish after our clock read */
         for (unsigned i = 0; i < MD_MAX_FAREND; i++)
             c->fe.node[i].fresh = false;
 }
@@ -187,21 +189,26 @@ static void step_sample(struct feederd_ctx *c, const int32_t row8[8])
         send_trip(c);
 }
 
+/* The breaker IED's last report. Open and fresh: hold detection off (a dead
+ * feeder has nothing to protect, and the pre-close probe must not look like a
+ * break). Closed again: re-arm. Stale or never heard: stay armed. */
 static void check_breaker(struct feederd_ctx *c)
 {
     if (!c->bk_tab || c->bk_tab->magic != MIDAIR_TABLE_MAGIC)
         return;
-    uint8_t b[16];
-    if (!mt_seq_read(&c->bk_tab->b[c->feeder - 1].seq, b, &c->bk_tab->b[c->feeder - 1].closed, 3))
+    __typeof__(c->bk_tab->b[0]) b;
+    if (!mt_seq_read(&c->bk_tab->b[c->feeder - 1].seq, &b, &c->bk_tab->b[c->feeder - 1], sizeof b) || !b.valid)
         return;
-    int closed = b[0], valid = b[2];
-    if (!valid)
-        return;
-    if (!closed)
+    uint64_t now = mt_now_ns();
+    bool fresh = !(now > b.rx_ns && now - b.rx_ns > BKR_FRESH_NS);
+    if (!b.closed && fresh) {
         c->was_open = 1;
-    else if (c->was_open && c->eng.state == MD_ST_TRIPPED) {
-        md_feeder_rearm(&c->eng);   /* the breaker closed again after a trip */
+        md_feeder_disarm(&c->eng);
+    } else if (b.closed && c->was_open && (c->eng.state == MD_ST_TRIPPED || c->eng.state == MD_ST_OPEN)) {
+        md_feeder_rearm(&c->eng);   /* the breaker closed again */
         c->was_open = 0;
+    } else if (!fresh && c->eng.state == MD_ST_OPEN) {
+        md_feeder_rearm(&c->eng);   /* lost the breaker IED: protect as if closed */
     }
 }
 

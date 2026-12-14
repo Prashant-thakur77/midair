@@ -2,7 +2,7 @@
 # built on the host; daemons pick a QNX or POSIX transport at compile time.
 add_library(midair_common STATIC
   common/ber.c common/sv.c common/goose.c common/crc32.c common/ipc.c common/shm.c common/rt.c common/bkr.c
-  common/ethio.c common/gpio.c)
+  common/ethio.c common/gpio.c common/feconf.c)
 target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
 
 # Detection library: one set of object files for feederd (static), the host
@@ -10,7 +10,7 @@ target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/comm
 # same objects go into both.
 add_library(midair_detect_obj OBJECT
   detect/dsp.c detect/oc.c detect/hif.c detect/break_far.c detect/break_single.c
-  detect/feeder.c detect/features.c detect/settings.c detect/replay.c)
+  detect/feeder.c detect/features.c detect/settings.c detect/replay.c detect/farend.c)
 set_target_properties(midair_detect_obj PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(midair_detect_obj PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/detect)
 add_library(midair_detect STATIC $<TARGET_OBJECTS:midair_detect_obj>)
@@ -56,6 +56,8 @@ endfunction()
 
 midair_daemon(samplerd samplerd/samplerd.c)
 midair_daemon(feederd feederd/feederd.c)
+midair_daemon(edged edged/edged.c)
+midair_daemon(linecheck linecheck/linecheck.c)
 add_library(midair_lockcore STATIC lockoutd/lock_core.c lockoutd/lockfile.c)
 target_include_directories(midair_lockcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lockoutd)
 target_link_libraries(midair_lockcore PUBLIC midair_common)
@@ -68,3 +70,7 @@ endif()
 # Shell client for lockoutd (crew close, line-check result, status).
 add_executable(bkrctl tools/bkrctl.c)
 target_link_libraries(bkrctl PRIVATE midair_common)
+
+# Live status of one feeder from feederd's shared block.
+add_executable(mdstat tools/mdstat.c)
+target_link_libraries(mdstat PRIVATE midair_detect midair_common)

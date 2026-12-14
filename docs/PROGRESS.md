@@ -70,8 +70,8 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 10.2 Build the table-top line and run first live drops (sim + physical together) (needs hardware: the parts in hardware/BOM.md, wired per hardware/WIRING.md)
 
 ## 11. edged, linecheck, recorder
-- [ ] 11.1 `edged`: VPRES freshness per feeder, lost/late counters, shared block
-- [ ] 11.2 `linecheck`: pre-close probe sequence, PASS/FAIL with missing phase and likely span; sim answers
+- [x] 11.1 `edged`: VPRES freshness per feeder, lost/late counters, shared block
+- [x] 11.2 `linecheck`: pre-close probe sequence, PASS/FAIL with missing phase and likely span; sim answers
 - [ ] 11.3 `recorder`: rolling 2 s pre / 3 s post, COMTRADE .cfg/.dat + event.json, checked with a COMTRADE reader
 
 ## 12. Security, supervision, image
