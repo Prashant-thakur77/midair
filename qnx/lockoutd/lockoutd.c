@@ -444,13 +444,14 @@ static void tick(lockoutd_t *L)
             __typeof__(L->bk->b[0]) b;
             if (!mt_seq_read(&L->bk->b[k].seq, &b, &L->bk->b[k], sizeof b))
                 continue;
-            uint8_t healthy = b.healthy, valid = b.valid;
+            uint8_t healthy = b.healthy, valid = b.valid, closed = b.closed;
             uint64_t rx = b.rx_ns;
             uint64_t age = now > rx ? now - rx : 0;   /* samplerd may stamp after our clock read */
             bool ok = valid && healthy && age < BKR_STALE_NS;
             if (ok != L->core.breaker_healthy[k])
                 logj("breaker_health", (int)k + 1, "\"healthy\":%s", ok ? "true" : "false");
             lk_breaker_health(&L->core, (int)k + 1, ok);
+            lk_breaker_position(&L->core, (int)k + 1, ok && closed);
         }
 }
 

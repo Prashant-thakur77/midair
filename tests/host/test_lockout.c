@@ -121,6 +121,16 @@ static void test_core(void)
     CHECK(st.state == BKR_ST_LOCKED && st.cause == LK_CAUSE_LINECHECK_FAIL && st.phases == MD_PH_B);
     CHECK(st.span_hint == 3 && st.tokens == 0 && (a & LK_ACT_PERSIST));
 
+    /* the breaker position is the IED's 52a, reported as heard and never decided on */
+    CHECK(!st.breaker_closed);
+    lk_breaker_position(&c, 1, true);
+    lk_status(&c, 1, t + 2 * S, &st);
+    CHECK(st.breaker_closed && st.state == BKR_ST_LOCKED);
+    lk_breaker_position(&c, 1, false);
+    lk_breaker_position(&c, 12, true);                              /* no such feeder: ignored */
+    lk_status(&c, 1, t + 2 * S, &st);
+    CHECK(!st.breaker_closed);
+
     /* the full procedure: close */
     t += 3 * S;
     close_it(&c, &t);
