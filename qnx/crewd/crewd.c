@@ -22,6 +22,7 @@
 
 #include "bkr.h"
 #include "cw_proto.h"
+#include "fault.h"
 #include "farend.h"
 #include "feeder.h"
 #include "ipc.h"
@@ -838,6 +839,12 @@ static void handle_http(crewd_t *D, client *c, uint64_t now)
             c->events_sent = D->events_version;
         (void)now;
         return;
+    }
+    if (!strcmp(target, "/fault/null") && fault_enabled()) {
+        /* fault campaign only (MIDAIR_FAULT_HOOKS builds): a handler bug that dereferences NULL */
+        mlog(MLOG_ERR, "fault hook: null dereference in an HTTP handler");
+        volatile int *volatile p = NULL;
+        *p = 1;
     }
     if (!strcmp(target, "/api/state")) {
         static char st[STATE_CAP];

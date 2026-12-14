@@ -6,7 +6,14 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(MIDAIR_MONOLITH "Build every MIDAIR process into one binary (comparison build)" OFF)
+option(MIDAIR_MONOLITH "Also build midair_mono: every module as a thread of one process (isolation A/B)" ON)
+# Fault-injection hooks for the fault campaign: on for host builds, off for
+# QNX images unless asked for (-DMIDAIR_FAULT_HOOKS=ON builds an evaluation image).
+if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
+  option(MIDAIR_FAULT_HOOKS "Compile the fault campaign's injection hooks" OFF)
+else()
+  option(MIDAIR_FAULT_HOOKS "Compile the fault campaign's injection hooks" ON)
+endif()
 option(MIDAIR_SANITIZE "Build host code with AddressSanitizer and UBSan" OFF)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "QNX")

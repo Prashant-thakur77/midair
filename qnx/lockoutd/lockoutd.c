@@ -186,14 +186,28 @@ static void ask_linecheck(lockoutd_t *L, int feeder)
 }
 
 /* Carry out what the core asked for, in the order that keeps the lock safe:
- * persist first (fsync), then the breaker command, then the wire. */
-static void apply(lockoutd_t *L, unsigned act, int feeder)
+ * persist first (fsync), then the breaker command, then the wire.
+ *
+ * When the lock file cannot be written: a change toward closing (closing =
+ * true) stops here and returns false, and the caller puts the state back and
+ * refuses (MIDAIR_REFUSE_STORAGE): nothing changed. Any other change (a trip, a
+ * lock, a blind feeder) goes ahead, because the breaker must open whatever the
+ * disk does, and the lock file is invalidated so the next boot locks every
+ * feeder instead of believing an older copy. */
+static bool apply_ex(lockoutd_t *L, unsigned act, int feeder, bool closing)
 {
     if (act & LK_ACT_PERSIST) {
         uint64_t t0 = mt_now_ns();
         if (lockfile_write(L->lock_path, &L->core) != 0) {
+            int e = errno;
             L->storage_errors++;
-            logj("storage_error", feeder, "\"errno\":%d", errno);
+            if (closing) {
+                logj("storage_error", feeder, "\"errno\":%d,\"refused\":true", e);
+                return false;
+            }
+            int inv = lockfile_invalidate(L->lock_path);
+            logj("storage_error", feeder, "\"errno\":%d,\"refused\":false,\"lock_file_invalidated\":%s", e,
+                 inv == 0 ? "true" : "false");
         }
         L->last_persist_us = (mt_now_ns() - t0) / 1000u;
         if (L->last_persist_us > L->max_persist_us)
@@ -213,6 +227,28 @@ static void apply(lockoutd_t *L, unsigned act, int feeder)
         lk_status(&L->core, feeder, mt_now_ns(), &st);
         logj("alarm", feeder, "\"blind\":%s,\"state\":%u,\"cause\":%u", st.blind ? "true" : "false", st.state, st.cause);
     }
+    return true;
+}
+
+static void apply(lockoutd_t *L, unsigned act, int feeder)
+{
+    (void)apply_ex(L, act, feeder, false);
+}
+
+/* After a crew or line-check command: a feeder that has just become CLOSED
+ * must be on disk before anything moves. If it cannot be written, the state
+ * before the command comes back and the command is refused. */
+static lk_core g_before;
+
+static int apply_cmd(lockoutd_t *L, unsigned act, int feeder, int rc)
+{
+    bool closing = L->core.f[feeder - 1].p.state == BKR_ST_CLOSED_OK &&
+                   g_before.f[feeder - 1].p.state != BKR_ST_CLOSED_OK;
+    if (!apply_ex(L, act, feeder, closing)) {
+        L->core = g_before;
+        return MIDAIR_REFUSE_STORAGE;
+    }
+    return rc;
 }
 
 static conn_t *conn_get(lockoutd_t *L, int client)
@@ -323,8 +359,9 @@ static int handle(lockoutd_t *L, conn_t *c, int path_feeder, int code, const uin
         else if (m.feeder != path_feeder)
             rc = MIDAIR_REFUSE_FEEDER;
         else {
+            g_before = L->core;
             rc = lk_close_request(&L->core, m.feeder, m.crew_id, m.pin_hash, now, wall_ns(), &act);
-            apply(L, act, m.feeder);
+            rc = apply_cmd(L, act, m.feeder, rc);
             logj(rc == 0 ? "close" : "close_refused", m.feeder, "\"crew\":%u,\"result\":%d", m.crew_id, rc);
         }
         break;
@@ -339,8 +376,9 @@ static int handle(lockoutd_t *L, conn_t *c, int path_feeder, int code, const uin
         else if (m.feeder != path_feeder)
             rc = MIDAIR_REFUSE_FEEDER;
         else {
+            g_before = L->core;
             rc = lk_linecheck(&L->core, &m, now, wall_ns(), &act);
-            apply(L, act, m.feeder);
+            rc = apply_cmd(L, act, m.feeder, rc);
             logj("linecheck_result", m.feeder, "\"pass\":%u,\"missing\":%u,\"result\":%d", m.pass, m.missing, rc);
         }
         break;
@@ -406,13 +444,14 @@ static void tick(lockoutd_t *L)
             __typeof__(L->bk->b[0]) b;
             if (!mt_seq_read(&L->bk->b[k].seq, &b, &L->bk->b[k], sizeof b))
                 continue;
-            uint8_t healthy = b.healthy, valid = b.valid;
+            uint8_t healthy = b.healthy, valid = b.valid, closed = b.closed;
             uint64_t rx = b.rx_ns;
             uint64_t age = now > rx ? now - rx : 0;   /* samplerd may stamp after our clock read */
             bool ok = valid && healthy && age < BKR_STALE_NS;
             if (ok != L->core.breaker_healthy[k])
                 logj("breaker_health", (int)k + 1, "\"healthy\":%s", ok ? "true" : "false");
             lk_breaker_health(&L->core, (int)k + 1, ok);
+            lk_breaker_position(&L->core, (int)k + 1, ok && closed);
         }
 }
 
@@ -493,6 +532,42 @@ static int selftest(void)
     midair_close_msg cm = { 1, { 0, 0, 0 }, 1, 1 };
     fails += handle(&L, &c, 1, BKR_CMD_CLOSE_REQUEST, (uint8_t *)&cm, sizeof cm, rep, &rl) != MIDAIR_REFUSE_ROLE;
     unlink(path);
+
+    /* the lock file cannot be written: a close is refused with the state put
+     * back; a trip still goes ahead (the breaker must open) */
+    static lockoutd_t B;
+    memset(&B, 0, sizeof B);
+    B.lock_path = "/nonexistent-midair-dir/lock.bin";
+    B.lc_coid = -1;
+    for (int r = 0; r < 5; r++)
+        B.role_uid[r] = (uid_t)-1;
+    lk_init(&B.core, 1, false, NULL, 0, wall_ns());
+    fails += lk_add_crew(&B.core, 11, 1111) != 0 || lk_add_crew(&B.core, 22, 2222) != 0;
+    lk_breaker_health(&B.core, 1, true);
+    conn_t fc = { 1, 1, 0, 0, 0, 0 }, cc = { 1, 2, 0, 0, 0, 0 }, lc = { 1, 3, 0, 0, 0, 0 };
+    midair_hello_msg hf = { MIDAIR_ROLE_FEEDER, 1, { 0, 0 } }, hc = { MIDAIR_ROLE_CREW, 1, { 0, 0 } },
+                     hl = { MIDAIR_ROLE_LINECHECK, 1, { 0, 0 } };
+    fails += handle(&B, &fc, 1, BKR_CMD_HELLO, (uint8_t *)&hf, sizeof hf, rep, &rl) != 0;
+    fails += handle(&B, &cc, 1, BKR_CMD_HELLO, (uint8_t *)&hc, sizeof hc, rep, &rl) != 0;
+    fails += handle(&B, &lc, 1, BKR_CMD_HELLO, (uint8_t *)&hl, sizeof hl, rep, &rl) != 0;
+    midair_close_msg c1 = { 1, { 0, 0, 0 }, 11, 1111 }, c2 = { 1, { 0, 0, 0 }, 22, 2222 };
+    fails += handle(&B, &cc, 1, BKR_CMD_CLOSE_REQUEST, (uint8_t *)&c1, sizeof c1, rep, &rl) != MIDAIR_REFUSE_TOKENS;
+    /* two crew: waiting for the line check is not a close, it goes ahead */
+    fails += handle(&B, &cc, 1, BKR_CMD_CLOSE_REQUEST, (uint8_t *)&c2, sizeof c2, rep, &rl) != MIDAIR_REFUSE_LINECHECK;
+    fails += B.core.f[0].p.state != BKR_ST_CLOSE_PENDING_TEST;
+    midair_linecheck_msg pass = { 1, 1, 0, 0, -1, 0 };
+    uint64_t se = B.storage_errors;
+    fails += handle(&B, &lc, 1, BKR_CMD_LINECHECK, (uint8_t *)&pass, sizeof pass, rep, &rl) != MIDAIR_REFUSE_STORAGE;
+    uint8_t tb = 0, cp = 0;
+    lk_goose_bits(&B.core, &tb, &cp);
+    fails += B.core.f[0].p.state != BKR_ST_CLOSE_PENDING_TEST || cp != 0 || tb != 1u || B.storage_errors != se + 1;
+    midair_trip_msg bt;
+    memset(&bt, 0, sizeof bt);
+    bt.feeder = 1;
+    bt.cause = 1;
+    fails += handle(&B, &fc, 1, BKR_CMD_TRIP, (uint8_t *)&bt, sizeof bt, rep, &rl) != 0;
+    fails += B.core.f[0].p.state == BKR_ST_CLOSED_OK || B.core.f[0].p.state == BKR_ST_CLOSE_PENDING_TEST ||
+             B.storage_errors != se + 2;
     printf("lockoutd selftest: %s\n", fails ? "FAIL" : "pass");
     return fails ? 1 : 0;
 }

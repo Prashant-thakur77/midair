@@ -15,10 +15,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 
 from host.eval import runner
+from host.eval.lockrun import drop_shm
 from host.sim import render
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -79,6 +81,9 @@ wait
     with open(os.path.join(out_dir, f"host_{n}f.json"), "w") as fh:
         json.dump(res, fh, indent=1)
         fh.write("\n")
+    drop_shm(env["MIDAIR_SHM"])
+    if res["total_lost"] == 0 and not res.get("samplerd_rejected"):
+        shutil.rmtree(tmp, ignore_errors=True)       # keep the logs only when something was lost
     return res
 
 

@@ -31,4 +31,14 @@ const char *rt_describe(const rt_result *r, char *buf, unsigned n);
 #define RT_CORES_PROTECTION 0xEu    /* cores 1-3 */
 #define RT_CORES_SERVICE 0x1u       /* core 0 */
 
+/* Scratch state a module keeps for one instance of itself. The monolith build
+ * (MIDAIR_MONOLITH) runs one feederd thread per feeder in a single process, so
+ * there it is per thread; in the normal build it is plain file or function
+ * scope. */
+#ifdef MIDAIR_MONOLITH
+#define MIDAIR_INSTANCE _Thread_local
+#else
+#define MIDAIR_INSTANCE
+#endif
+
 #endif

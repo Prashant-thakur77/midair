@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -37,7 +38,8 @@ from host.eval.lockrun import BIN_HOST, BIN_QNX, CREW, ROOT, Run
 from host.sim import render, synth
 from host.wsclient import WS
 
-PERIOD = 200            # samples: 3 cycles at 60 Hz and 4 kHz, so a looped stretch has no seam
+PERIOD = 400            # samples: 5 cycles at 50 Hz (6 at 60 Hz) at 4 kHz
+SEAM_SEARCH = 400       # samples searched below the whole-period cut for the smoothest loop seam
 
 
 def pick(n: int) -> list[str]:
@@ -55,9 +57,24 @@ def pick(n: int) -> list[str]:
     return out
 
 
+def loop_len(x, n0: int) -> int:
+    """The cut near n0 whose loop seam is smoothest: sample n is the one that would follow
+    n-1, so the best cut is where x[n], x[n+1] match x[0], x[1]. The scenario frequency is
+    near but not exactly nominal, so a whole number of nominal periods alone leaves a step."""
+    x = x.astype("int64")
+    best, best_n = None, n0
+    for n in range(max(PERIOD, n0 - SEAM_SEARCH), n0 + 1):
+        if n + 1 >= len(x):
+            continue
+        err = int(abs(x[n] - x[0]).sum() + abs(x[n + 1] - x[1]).sum())
+        if best is None or err < best:
+            best, best_n = err, n
+    return best_n
+
+
 def quiet_part(wave: dict, t_break: float) -> dict:
     """The stretch before the break, cut to whole periods, with the recorded VPRES of that stretch."""
-    n = int((t_break - 0.1) * synth.FS) // PERIOD * PERIOD
+    n = loop_len(wave["samples"], int((t_break - 0.1) * synth.FS) // PERIOD * PERIOD)
     return {"samples": wave["samples"][:n], "vpres": [v for v in wave["vpres"] if v[0] * synth.FS < n],
             "farend_phases": wave["farend_phases"], "truth": {}}
 
@@ -338,6 +355,8 @@ def inner(n: int, out_dir: str, screens: str | None = None) -> dict:
     with open(os.path.join(out_dir, "host_break.json"), "w") as fh:
         json.dump(res, fh, indent=1)
         fh.write("\n")
+    if res["passed"] == res["total"]:      # keep waves, logs and records only when something failed
+        shutil.rmtree(tmp, ignore_errors=True)
     return res
 
 

@@ -14,6 +14,8 @@
 
 /* Name the process (prefix of every line). Safe to call more than once. */
 void mlog_init(const char *name);
+/* The monolith build: one shared logger for every module, under one name. */
+void mlog_fix_name(const char *name);
 void mlog(int severity, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 /* A JSON event line already written to stdout, mirrored to slog2 on QNX. */
 void mlog_event(const char *json_line);

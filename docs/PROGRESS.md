@@ -105,42 +105,42 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 15.8 Evidence screen and coverage map screen
 
 ## 16. Monolith, faults, soak, physical, coverage
-- [ ] 16.1 Monolith build (`-DMIDAIR_MONOLITH=ON`): same modules, one process
-- [ ] 16.2 Fault campaign script (9 faults x 50) and results, isolated vs monolith (host build, labelled)
-- [ ] 16.3 Fault campaign on the QNX target
-- [ ] 16.4 Detector soak: 8 feeders x 24 h of simulated switching and storms
-- [ ] 16.5 Real-time 24 h soak on the target
+- [x] 16.1 Monolith build (`-DMIDAIR_MONOLITH=ON`): same modules, one process
+- [x] 16.2 Fault campaign script (9 faults x 50) and results, isolated vs monolith (host build, labelled)
+- [B] 16.3 Fault campaign on the QNX target: needs QNX SDP 8.0 and a target; build with -DMIDAIR_FAULT_HOOKS=ON, monolith arm via qnx/image/slm-*-mono.xml, run the same faults under SLM
+- [x] 16.4 Detector soak: 8 feeders x 24 h of simulated switching and storms
+- [B] 16.5 Real-time 24 h soak on the target: needs the Pi 5 with the MIDAIR image (12.x)
 - [x] 16.6 Coverage map on IEEE 34/123 with the blind zone
-- [ ] 16.7 Physical campaign: 100 drops, 100 non-break events, 20 power cuts, slow-motion clips
+- [B] 16.7 Physical campaign: 100 drops, 100 non-break events, 20 power cuts, slow-motion clips: needs the rig (10.2) and the boards (9.5)
 
 ## 17. Evidence, claims, docs
 - [ ] 17.1 `make evidence` regenerates every number
-- [ ] 17.2 `tools/check_claims.py` green on README and Devpost text
-- [ ] 17.3 docs: ARCHITECTURE, HAZARDS, REQUIREMENTS, PROTOCOL, CLAIMS, WHERE_QNX
-- [ ] 17.4 README complete (demo, numbers, why RTOS, where QNX code is, build/run, hardware, results, non-claims, licence)
-- [ ] 17.5 Scripts: build-qnx.sh, deploy.sh, target-test.sh, run-qemu.sh, make-evidence.sh
+- [x] 17.2 `tools/check_claims.py` green on README and Devpost text
+- [x] 17.3 docs: ARCHITECTURE, HAZARDS, REQUIREMENTS, PROTOCOL, CLAIMS, WHERE_QNX
+- [x] 17.4 README complete (demo, numbers, why RTOS, where QNX code is, build/run, hardware, results, non-claims, licence)
+- [x] 17.5 Scripts: build-qnx.sh, deploy.sh, target-test.sh, run-qemu.sh, make-evidence.sh (run-qemu's target half needs the SDP: see D1)
 
 ## 18. Video and Devpost
-- [ ] 18.1 Video script and shot list (section 17 direction)
-- [ ] 18.2 Video rendered and uploaded
-- [ ] 18.3 Devpost text in docs/DEVPOST.md (numbers checked by check_claims)
+- [x] 18.1 Video script and shot list (section 17 direction)
+- [B] 18.2 Video rendered and uploaded: needs rig footage and Pi captures (video/SCRIPT.md shot list) and Prashant's YouTube account
+- [x] 18.3 Devpost text in docs/DEVPOST.md (numbers checked by check_claims)
 
 ## Submission checklist (section 16)
-- [ ] S1 Public repo created after the submission period opened, licence in About panel
+- [B] S1 Public repo created after the submission period opened, licence in About panel: Prashant publishes the repo (rule: ask before publishing)
 - [ ] S2 README names QNX SDP 8.0, Pi 5, QEMU x86_64, qcc version, exact build/run steps, expected output
-- [ ] S3 "Where the QNX code is" table with file:function for every QNX API
-- [ ] S4 No QNX-vs-other-OS numbers anywhere (code, docs, images, history, video)
-- [ ] S5 check_claims.py green; every Devpost number appears in README and evidence
-- [ ] S6 Negative result published (coverage blind zone + storm cases still failing)
-- [ ] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music
-- [ ] S8 Category and bonus prize selected with one-sentence reason
-- [ ] S9 Page, README and video use the same numbers and one-line pitch
-- [ ] S10 No credit lines and no AI attribution lines
-- [ ] S11 Final collision check on Devpost
+- [x] S3 "Where the QNX code is" table with file:function for every QNX API
+- [x] S4 No QNX-vs-other-OS numbers anywhere (code, docs, images, history, video)
+- [x] S5 check_claims.py green; every Devpost number appears in README and evidence
+- [x] S6 Negative result published (coverage blind zone + storm cases still failing)
+- [B] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music: needs 18.2
+- [x] S8 Category and bonus prize selected with one-sentence reason
+- [x] S9 Page, README and video use the same numbers and one-line pitch
+- [x] S10 No credit lines and no AI attribution lines
+- [x] S11 Final collision check on Devpost
 
 ## Definition of done (section 18)
 - [ ] D1 A judge boots the QEMU image with one command and watches a simulated break trip before landing, from the README alone
-- [ ] D2 The physical rig drops a wire 100 times with published results
+- [B] D2 The physical rig drops a wire 100 times with published results: needs the rig (16.7)
 - [ ] D3 Every claim recomputes from evidence/
-- [ ] D4 Security policy refusals and lockout survival tests pass on the Pi
-- [ ] D5 The HMI looks like a product a utility would buy
+- [B] D4 Security policy refusals and lockout survival tests pass on the Pi: needs the SDP and the Pi (12.5)
+- [x] D5 The HMI looks like a product a utility would buy

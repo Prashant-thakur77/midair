@@ -41,3 +41,22 @@ def test_repository_claims_are_green():
     r = subprocess.run([sys.executable, os.path.join(TOOLS, "check_claims.py")], cwd=ROOT,
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_write_fills_values(tmp_path, monkeypatch):
+    ev = tmp_path / "evidence"
+    ev.mkdir()
+    (ev / "t.json").write_text(json.dumps({"rate": 0.125}))
+    monkeypatch.setattr(check_claims, "ROOT", str(tmp_path))
+    monkeypatch.setitem(claims_registry.REGISTRY, "test.rate",
+                        lambda root: claims_registry.pct(claims_registry.load_json(root, "t.json")["rate"]))
+    doc = tmp_path / "doc.md"
+    doc.write_text("rate <!--claim:test.rate-->?<!--/claim--> and <!--claim:nope-->x<!--/claim-->")
+    assert check_claims.main(["x", "--write", str(doc)]) == 1          # the unknown key still fails
+    assert "<!--claim:test.rate-->12.5%<!--/claim-->" in doc.read_text()
+    assert "<!--claim:nope-->x<!--/claim-->" in doc.read_text()
+
+
+def test_pct_never_rounds_up():
+    assert claims_registry.pct(0.99996) == "99.9%"
+    assert claims_registry.pct(120 / 241) == "49.7%"

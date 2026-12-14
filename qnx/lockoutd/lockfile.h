@@ -17,5 +17,10 @@ int lockfile_read(const char *path, lk_image *img);
  * generation selects, fsync, and on success store the new generation in c.
  * Returns 0 or -1 (c->generation unchanged). */
 int lockfile_write(const char *path, lk_core *c);
+/* After a failed write: make sure no copy survives (zero both, or remove the
+ * file), so the next boot finds no valid copy and locks every feeder. An older
+ * copy that says CLOSED must never outlive a trip that could not be written.
+ * Returns 0 when no valid copy is left, -1 when even that failed. */
+int lockfile_invalidate(const char *path);
 
 #endif

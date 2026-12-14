@@ -41,7 +41,7 @@ export function Network() {
     ? { color: "var(--accent)", width: 4 }
     : { color: "#33404f", width: 4, dash: energised === false ? "2 6" : undefined };
   const markers = notClosed && label
-    ? (label.likely_spans ?? []).map((s, i) => ({ span: s.span, text: `${i + 1}. ${s.span} ${s.phase} (advice)`,
+    ? (label.likely_spans ?? []).map((s, i) => ({ span: s.span, text: `${i + 1}. span ${s.span}, phase ${s.phase} (advice)`,
       color: i === 0 ? "var(--warn)" : "#c99a3a" }))
     : [];
   return (

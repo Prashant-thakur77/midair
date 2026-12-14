@@ -1,0 +1,110 @@
+{
+ "feeders": 8,
+ "hours_per_feeder": 24.0,
+ "feeder_hours": 192.0,
+ "samples": 2764800000,
+ "clips_played": 20430,
+ "restorations": 1135,
+ "events": 41682,
+ "trips": 1001,
+ "trips_by_cause": {
+  "oc51": 449,
+  "oc51n": 552
+ },
+ "overload_trips": 1001,
+ "overload_clips": [
+  "dev-ieee13-load_step-00142",
+  "dev-ieee13-load_step-00180",
+  "dev-ieee13-load_step-00186",
+  "storm-big_motor_sags_far_end-1c8487fb64",
+  "storm-single_phase_lateral_load_off-77821b54e6"
+ ],
+ "false_trips": 0,
+ "false_trips_by_cause": {},
+ "false_trips_break_detector": 0,
+ "false_trips_near_seam": 0,
+ "false_trips_in_quiet": 0,
+ "rss_growth_kb_max": 0,
+ "engine_ns_per_sample_mean": 86.4,
+ "engine_worst_ms_per_signal_second": 1.521,
+ "by_kind": {
+  "cap_switch": {
+   "played": 2628,
+   "no_trip_verdicts": 5239,
+   "closest_margin": -0.0634,
+   "trips": 0
+  },
+  "cold_load": {
+   "played": 781,
+   "no_trip_verdicts": 1562,
+   "closest_margin": -0.598,
+   "trips": 0
+  },
+  "der_trip": {
+   "played": 2442,
+   "no_trip_verdicts": 4830,
+   "closest_margin": -0.6102,
+   "trips": 0
+  },
+  "fuse_blow": {
+   "played": 1242,
+   "no_trip_verdicts": 2785,
+   "closest_margin": -0.6062,
+   "trips": 0
+  },
+  "load_step": {
+   "played": 6895,
+   "no_trip_verdicts": 12881,
+   "closest_margin": -0.0311,
+   "trips": 302
+  },
+  "motor_start": {
+   "played": 3141,
+   "no_trip_verdicts": 6754,
+   "closest_margin": -0.5468,
+   "trips": 0
+  },
+  "storm:big_motor_sags_far_end": {
+   "played": 541,
+   "no_trip_verdicts": 1473,
+   "closest_margin": -0.0515,
+   "trips": 554
+  },
+  "storm:capacitor_off_light_load": {
+   "played": 576,
+   "no_trip_verdicts": 1104,
+   "closest_margin": -0.6456,
+   "trips": 0
+  },
+  "storm:der_trip_then_load_off": {
+   "played": 535,
+   "no_trip_verdicts": 1270,
+   "closest_margin": -0.6118,
+   "trips": 0
+  },
+  "storm:high_impedance_fuse_blow": {
+   "played": 550,
+   "no_trip_verdicts": 2004,
+   "closest_margin": -0.6365,
+   "trips": 0
+  },
+  "storm:motors_stall_after_load_off": {
+   "played": 550,
+   "no_trip_verdicts": 1022,
+   "closest_margin": -0.6608,
+   "trips": 0
+  },
+  "storm:single_phase_lateral_load_off": {
+   "played": 549,
+   "no_trip_verdicts": 758,
+   "closest_margin": -0.5905,
+   "trips": 145
+  }
+ },
+ "platform": "host",
+ "gap_s": 30.0,
+ "seed": 11,
+ "library_sha256_16": "6c08208681a10b5b",
+ "n_clips": 402,
+ "note": "Detector engine only, on a Linux development host. No clip is a break or a fault. A 51/51N trip on a clip whose steady load is at or above that element's pickup is counted as an overload trip; every other trip is false. Engine time is a host measurement, not a real-time claim."
+}

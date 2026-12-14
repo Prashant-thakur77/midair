@@ -12,3 +12,6 @@ target_link_libraries(svpub PRIVATE midair_hostlib midair_common)
 
 add_executable(replay tools/replay.c)
 target_link_libraries(replay PRIVATE midair_detect)
+
+add_executable(soak tools/soak.c)
+target_link_libraries(soak PRIVATE midair_detect m)

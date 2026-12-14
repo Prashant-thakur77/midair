@@ -298,6 +298,12 @@ void lk_breaker_health(lk_core *c, int feeder, bool healthy)
         c->breaker_healthy[feeder - 1] = healthy;
 }
 
+void lk_breaker_position(lk_core *c, int feeder, bool closed)
+{
+    if (feeder_ok(c, feeder))
+        c->breaker_closed[feeder - 1] = closed;
+}
+
 void lk_goose_bits(const lk_core *c, uint8_t *trip, uint8_t *close_permit)
 {
     *trip = 0;
@@ -320,6 +326,7 @@ void lk_status(const lk_core *c, int feeder, uint64_t mono_ns, midair_bkr_status
     out->state = f->p.state;
     out->blind = f->blind;
     out->breaker_healthy = c->breaker_healthy[feeder - 1];
+    out->breaker_closed = c->breaker_closed[feeder - 1];
     int n = 0;
     for (int i = 0; i < f->n_tok; i++)
         n += mono_ns - f->tok[i].t_ns <= LK_TOKEN_WINDOW_NS;

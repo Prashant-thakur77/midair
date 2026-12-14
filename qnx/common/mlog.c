@@ -11,10 +11,18 @@ static int g_slog2;
 #endif
 
 static char g_name[32] = "midair";
+static int g_name_fixed;
+
+void mlog_fix_name(const char *name)
+{
+    snprintf(g_name, sizeof g_name, "%s", name);
+    g_name_fixed = 1;
+}
 
 void mlog_init(const char *name)
 {
-    snprintf(g_name, sizeof g_name, "%s", name);
+    if (!g_name_fixed)
+        snprintf(g_name, sizeof g_name, "%s", name);
 #if defined(__QNX__)
     if (g_slog2)
         return;

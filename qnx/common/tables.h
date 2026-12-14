@@ -15,16 +15,23 @@
 #define MIDAIR_TABLE_MAGIC 0x4D445442u     /* "MDTB" */
 
 /* seqlock helpers */
+/* Every block has exactly one writer. A writer killed between begin and end
+ * leaves the counter odd, and shared memory outlives it: if the restarted
+ * writer simply added 1 it would invert the parity, and every reader would
+ * fail from then on. So begin always makes the counter odd (and different),
+ * and end always makes it even, whatever the last writer left. */
 static inline void mt_seq_begin(_Atomic uint32_t *s)
 {
-    atomic_fetch_add_explicit(s, 1u, memory_order_relaxed);
+    uint32_t v = atomic_load_explicit(s, memory_order_relaxed);
+    atomic_store_explicit(s, (v + 1u) | 1u, memory_order_relaxed);
     atomic_thread_fence(memory_order_release);
 }
 
 static inline void mt_seq_end(_Atomic uint32_t *s)
 {
     atomic_thread_fence(memory_order_release);
-    atomic_fetch_add_explicit(s, 1u, memory_order_relaxed);
+    uint32_t v = atomic_load_explicit(s, memory_order_relaxed);
+    atomic_store_explicit(s, (v | 1u) + 1u, memory_order_relaxed);
 }
 
 /* Copy n bytes from src guarded by seq; retries while a write is in progress.

@@ -83,6 +83,7 @@ typedef struct {
     lk_crew crew[LK_MAX_CREW];
     unsigned n_crew;
     bool breaker_healthy[MIDAIR_MAX_FEEDERS];
+    bool breaker_closed[MIDAIR_MAX_FEEDERS];   /* 52a from the breaker IED (false until heard) */
 } lk_core;
 
 /* Start-up. persisted is the image read from the lock file, or NULL when no
@@ -99,6 +100,8 @@ int lk_linecheck(lk_core *c, const midair_linecheck_msg *m, uint64_t mono_ns, ui
 void lk_feederd_connected(lk_core *c, int feeder, uint64_t mono_ns, unsigned *act);
 void lk_feederd_disconnected(lk_core *c, int feeder, uint64_t mono_ns, uint64_t wall_ns, unsigned *act);
 void lk_breaker_health(lk_core *c, int feeder, bool healthy);
+/* The breaker IED's 52a bit, for status only: no decision reads it. */
+void lk_breaker_position(lk_core *c, int feeder, bool closed);
 /* linecheck asks to energise (on) or release (off) the probe contact. Only
  * while the feeder waits for the line check that lockoutd asked for, and only
  * through a healthy breaker IED. Sets LK_ACT_PROBE when the PROBE bits change. */

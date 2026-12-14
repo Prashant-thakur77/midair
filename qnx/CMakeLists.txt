@@ -2,8 +2,11 @@
 # built on the host; daemons pick a QNX or POSIX transport at compile time.
 add_library(midair_common STATIC
   common/ber.c common/sv.c common/goose.c common/crc32.c common/ipc.c common/shm.c common/rt.c common/bkr.c
-  common/ethio.c common/gpio.c common/feconf.c common/mlog.c)
+  common/ethio.c common/gpio.c common/feconf.c common/mlog.c common/fault.c)
 target_include_directories(midair_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
+if(MIDAIR_FAULT_HOOKS)
+  target_compile_definitions(midair_common PUBLIC MIDAIR_FAULT_HOOKS)
+endif()
 
 # Detection library: one set of object files for feederd (static), the host
 # replay tool and the Python binding (shared). Position-independent so the
@@ -47,6 +50,8 @@ endif()
 
 # Daemons: each is a library (for the monolith build) plus a small main.
 function(midair_daemon name)
+  set_property(GLOBAL APPEND PROPERTY MIDAIR_MODULE_SOURCES ${ARGN})
+  set_property(GLOBAL APPEND PROPERTY MIDAIR_MODULE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/${name})
   add_library(${name}_lib STATIC ${ARGN})
   target_include_directories(${name}_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/${name})
   target_link_libraries(${name}_lib PUBLIC midair_detect midair_common)
@@ -86,6 +91,21 @@ endif()
 midair_daemon(crewd crewd/crewd.c crewd/cw_proto.c)
 
 # Shell client for lockoutd (crew close, line-check result, status).
+# The monolith build (PLAN 9): the same module sources compiled into one
+# process, one thread per module instance, for the isolation A/B. It is built
+# beside the isolated daemons so both come from the same tree and settings.
+if(MIDAIR_MONOLITH)
+  get_property(mono_src GLOBAL PROPERTY MIDAIR_MODULE_SOURCES)
+  get_property(mono_dirs GLOBAL PROPERTY MIDAIR_MODULE_DIRS)
+  add_executable(midair_mono monolith/monolith.c ${mono_src})
+  target_compile_definitions(midair_mono PRIVATE MIDAIR_MONOLITH)
+  target_include_directories(midair_mono PRIVATE ${mono_dirs})
+  target_link_libraries(midair_mono PRIVATE midair_lockcore midair_detect midair_common m)
+  if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
+    target_link_libraries(midair_mono PRIVATE secpol)
+  endif()
+endif()
+
 add_executable(bkrctl tools/bkrctl.c)
 target_link_libraries(bkrctl PRIVATE midair_common)
 

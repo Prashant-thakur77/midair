@@ -53,6 +53,17 @@ int rawsock_open(rawsock *s, const char *ifname, int promisc)
     return 0;
 }
 
+int rawsock_ignore_outgoing(rawsock *s)
+{
+#ifdef PACKET_IGNORE_OUTGOING
+    int one = 1;
+    return setsockopt(s->fd, SOL_PACKET, PACKET_IGNORE_OUTGOING, &one, sizeof one);
+#else
+    (void)s;
+    return -1;
+#endif
+}
+
 int rawsock_send(rawsock *s, const uint8_t *frame, size_t len)
 {
     uint8_t pad[60];
