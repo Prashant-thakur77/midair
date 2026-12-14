@@ -105,3 +105,13 @@ def test_replay_tool_agrees_with_binding(tmp_path):
         assert lines[k]["trip"]["trip"] == b["trip"]["trip"]
         assert lines[k]["trip"]["cause"] == b["trip"]["cause"]
         assert lines[k]["trip"]["sample_decision"] == b["trip"]["sample_decision"]
+
+
+def test_path_bit_names_match_c():
+    """event.json (C) and the evaluation rows (Python) name decision-path bits the same way."""
+    import ctypes as C
+    L = mdetect.lib()
+    L.md_path_name.restype = C.c_char_p
+    L.md_path_name.argtypes = [C.c_uint]
+    assert [L.md_path_name(b).decode() for b in range(16)] == mdetect.PATH_BITS
+    assert L.md_path_name(16) is None

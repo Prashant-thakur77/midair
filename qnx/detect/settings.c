@@ -20,6 +20,16 @@ const char *md_cause_name(md_cause c)
     return cause_names[c];
 }
 
+static const char *const path_names[16] = {
+    "drop_a", "drop_b", "drop_c", "v_healthy", "oc_recent", "farend_lost", "farend_present", "farend_stale",
+    "single_ended", "burst", "deadline", "hif", "farend_event", "v_dip", "three_phase", "no_drop"
+};
+
+const char *md_path_name(unsigned bit)
+{
+    return bit < 16u ? path_names[bit] : NULL;
+}
+
 void md_settings_default(md_settings *s)
 {
     memset(s, 0, sizeof *s);

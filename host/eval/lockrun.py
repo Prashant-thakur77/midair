@@ -173,7 +173,6 @@ def walk(R: Run, out_dir: str) -> dict:
     sv1 = os.path.join(tmp, "svpub1.jsonl")
     R.start("svpub", [f"{BIN_HOST}/svpub", "v0", qmdw, "--loop", "--duration", "30", "--log", sv1], "svpub1.log")
     R.wait_for(lambda: (R.status() or {}).get("breaker_healthy") == 1, 5, "breaker IED")
-    R.wait_for(lambda: os.path.exists(sv1) and any('"breaker_open"' in ln for ln in open(sv1)), 3, "boot lock")
     b = R.bkr("close", "1", str(CREW[1][0]), CREW[1][1])
     R.check("close: two crew, breaker IED healthy, no line check yet -> waits for the test",
             b["reason"] == "linecheck" and b["state"] == 3, reply=b)
@@ -183,8 +182,8 @@ def walk(R: Run, out_dir: str) -> dict:
     R.check("closed: hardwired trip line released", R.gpio() == 0, gpio=R.gpio())
     R.wait_for(lambda: any('"breaker_close"' in ln for ln in open(sv1)), 3, "breaker close")
     moves = [json.loads(ln)["ev"] for ln in open(sv1) if '"breaker_' in ln]
-    R.check("breaker IED: opened by the boot lock, closed by the crew close", moves[:2] == ["breaker_open",
-            "breaker_close"], moves=moves)
+    R.check("breaker IED: powers up open, stays open while locked, closed by the crew close",
+            moves[:1] == ["breaker_close"], moves=moves)
 
     # 3. refusals by role
     r1 = R.bkr("--role", "crew", "trip", "1")
@@ -199,7 +198,7 @@ def walk(R: Run, out_dir: str) -> dict:
     # 4. the fault: feederd trips, lockoutd persists and publishes, the breaker opens
     R.kill("svpub", signal.SIGTERM)
     svlog = os.path.join(tmp, "svpub.jsonl")
-    subprocess.run([f"{BIN_HOST}/svpub", "v0", mdw, "--log", svlog, "--stats", os.path.join(tmp, "svpub.json")],
+    subprocess.run([f"{BIN_HOST}/svpub", "v0", mdw, "--start-closed", "--log", svlog, "--stats", os.path.join(tmp, "svpub.json")],
                    check=True, timeout=60, env=R.env, stdout=subprocess.DEVNULL)
     R.wait_for(lambda: any(e.get("event") == "trip" for e in R.log_events("feederd.log")), 3, "trip")
     ftrip = [e for e in R.log_events("feederd.log") if e.get("event") == "trip"]
@@ -259,7 +258,6 @@ def walk(R: Run, out_dir: str) -> dict:
     R.start("feederd", [f"{BIN_QNX}/feederd", "--feeder", "1", "--conf", conf], "feederd2.log")
     R.wait_for(lambda: any(e.get("ev") == "feederd_connected" for e in R.log_events("lockoutd4.log")), 5, "feederd")
     R.wait_for(lambda: (R.status() or {}).get("breaker_healthy") == 1, 5, "breaker IED")
-    R.wait_for(lambda: os.path.exists(sv2) and any('"breaker_open"' in ln for ln in open(sv2)), 3, "boot lock")
     R.bkr("close", "1", str(CREW[0][0]), CREW[0][1])
     R.bkr("close", "1", str(CREW[1][0]), CREW[1][1])
     R.bkr("linecheck", "1", "pass")
@@ -271,10 +269,10 @@ def walk(R: Run, out_dir: str) -> dict:
     R.check("fire season: relay dies on a closed feeder -> LOCKED, cause blind",
             before["state"] == 0 and st["state"] == 2 and st["cause"] == 101, before=before, after=st)
     R.check("fire season: hardwired trip line asserted", R.gpio() == 1, gpio=R.gpio())
-    R.wait_for(lambda: sum('"breaker_open"' in ln for ln in open(sv2)) >= 2, 3, "breaker reopen")
+    R.wait_for(lambda: any('"breaker_open"' in ln for ln in open(sv2)), 3, "breaker reopen")
     moves = [json.loads(ln)["ev"] for ln in open(sv2) if '"breaker_' in ln]
-    R.check("fire season: breaker IED saw open (boot lock), close (crew), open (relay died)",
-            moves[:3] == ["breaker_open", "breaker_close", "breaker_open"], moves=moves)
+    R.check("fire season: breaker IED saw close (crew), then open (relay died)",
+            moves[:2] == ["breaker_close", "breaker_open"], moves=moves)
     R.kill("svpub", signal.SIGTERM)
 
     res = {"platform": "host", "scenario": SCENARIO,

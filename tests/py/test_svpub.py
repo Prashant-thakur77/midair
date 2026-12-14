@@ -34,7 +34,7 @@ set -e
 ip link add v0 type veth peer name v1; ip link set v0 up; ip link set v1 up
 {BIN}/capture v1 2.2 0 > {cap} &
 sleep 0.3
-{BIN}/svpub v0 {mdw} --log {log} --stats {stats} &
+{BIN}/svpub v0 {mdw} --start-closed --log {log} --stats {stats} &
 sleep 1.0
 {BIN}/inject v1 trip 0x01 > /dev/null
 wait

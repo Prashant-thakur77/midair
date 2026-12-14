@@ -26,7 +26,7 @@ def test_break_through_the_pipeline(tmp_path):
     r = pipeline.run(2, str(tmp_path))
     failed = [c for c in r["cases"] for c in c["checks"] if not c["pass"]]
     assert not failed, failed
-    assert r["total"] == 12
+    assert r["total"] == 14
     for c in r["cases"]:
         assert c["pipeline"]["cause"] == c["replay"]["cause"]
         assert all(n["lost"] == 0 for n in c["edged"]["nodes"])

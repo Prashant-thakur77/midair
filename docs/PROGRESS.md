@@ -72,7 +72,7 @@ Order follows the build order. Sections 16 and 18 come last.
 ## 11. edged, linecheck, recorder
 - [x] 11.1 `edged`: VPRES freshness per feeder, lost/late counters, shared block
 - [x] 11.2 `linecheck`: pre-close probe sequence, PASS/FAIL with missing phase and likely span; sim answers
-- [ ] 11.3 `recorder`: rolling 2 s pre / 3 s post, COMTRADE .cfg/.dat + event.json, checked with a COMTRADE reader
+- [x] 11.3 `recorder`: rolling 2 s pre / 3 s post, COMTRADE .cfg/.dat + event.json, checked with a COMTRADE reader
 
 ## 12. Security, supervision, image
 - [ ] 12.1 Security policy file with all MIDAIR types and the four required refusals

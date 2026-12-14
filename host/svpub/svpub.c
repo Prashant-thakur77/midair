@@ -11,9 +11,10 @@
  * file's own sample clock, independently of the relay.
  *
  * Usage: svpub <iface> <file.mdw> [--breaker-ms N] [--log file.jsonl] [--loop]
- *              [--duration s] [--stats file.json] [--start-open] [--broken]
- *   --start-open  every breaker starts open (a breaker IED restarting reports
- *                 where the breaker is; it does not close it)
+ *              [--duration s] [--stats file.json] [--start-closed] [--broken]
+ *   Every breaker starts open, as the station box firmware powers up, and
+ *   closes only on a close permit with no trip bit.
+ *   --start-closed  the feeder is already in service: play a fault onto it
  *   --broken      the wire is already broken: probes answer as after t_break
  *                 from the first sample. Once a lap passes t_break the break
  *                 stays, on every later lap too.
@@ -204,11 +205,11 @@ int main(int argc, char **argv)
 {
     if (argc < 3) {
         fprintf(stderr, "usage: svpub <iface> <file.mdw> [--breaker-ms N] [--log f] [--loop] [--duration s] [--stats f]"
-                        " [--start-open] [--broken]\n");
+                        " [--start-closed] [--broken]\n");
         return 2;
     }
     double breaker_ms = 60.0, duration = 0;
-    bool loop = false, start_open = false, broken = false;
+    bool loop = false, start_closed = false, broken = false;
     const char *stats_path = NULL;
     for (int i = 3; i < argc; i++) {
         if (!strcmp(argv[i], "--breaker-ms") && i + 1 < argc) {
@@ -221,8 +222,8 @@ int main(int argc, char **argv)
             duration = atof(argv[++i]);
         } else if (!strcmp(argv[i], "--stats") && i + 1 < argc) {
             stats_path = argv[++i];
-        } else if (!strcmp(argv[i], "--start-open")) {
-            start_open = true;
+        } else if (!strcmp(argv[i], "--start-closed")) {
+            start_closed = true;
         } else if (!strcmp(argv[i], "--broken")) {
             broken = true;
         } else {
@@ -244,7 +245,7 @@ int main(int argc, char **argv)
     bkr_state bk[MAXF];
     for (int k = 0; k < MAXF; k++) {
         memset(&bk[k], 0, sizeof bk[k]);
-        bk[k].closed = !start_open;
+        bk[k].closed = start_closed;
         bk[k].broken = broken;
         bk[k].open_at = -1;
         bk[k].probe_until = -1;

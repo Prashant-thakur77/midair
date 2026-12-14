@@ -106,6 +106,15 @@ typedef struct {
     md_decision trip;
     uint32_t evidence_id;
     float features[40];         /* at the last event's verdict */
+    /* For the recorder: ring index (midair_ring head count) of the sample at
+     * which the last trip / last event verdict was reached, and a hash of the
+     * settings in force. */
+    uint32_t trip_seq;          /* trips decided since feederd started */
+    uint32_t settings_crc;      /* CRC-32 of "name=value" lines of every setting */
+    uint64_t trip_ring_pos;
+    uint64_t trip_cycles;       /* ClockCycles (host: monotonic ns) at the trip decision */
+    uint64_t event_ring_pos;
+    uint64_t ring_gen;          /* ring writer generation these positions belong to */
 } midair_status;
 
 #endif

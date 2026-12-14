@@ -152,6 +152,8 @@ typedef struct {
 #define MD_PATH_NO_DROP       (1u << 15)
 
 const char *md_cause_name(md_cause c);
+/* Name of MD_PATH_* bit number bit (0..15), or NULL. */
+const char *md_path_name(unsigned bit);
 void md_settings_default(md_settings *s);
 
 #endif

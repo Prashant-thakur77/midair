@@ -113,11 +113,10 @@
    }
   },
   {
-   "check": "breaker IED: opened by the boot lock, closed by the crew close",
+   "check": "breaker IED: powers up open, stays open while locked, closed by the crew close",
    "pass": true,
    "seen": {
     "moves": [
-     "breaker_open",
      "breaker_close"
     ]
    }
@@ -176,23 +175,23 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5407,
-      "sample_decision": 5407,
+      "sample_event": 5159,
+      "sample_decision": 5159,
       "path": 16,
       "margin": 0.0,
       "lockoutd": 0,
-      "ack_us": 173.4
+      "ack_us": 418.0
      }
     ],
     "lockoutd": [
      {
-      "t": 107764.351506,
+      "t": 108417.985968,
       "ev": "trip",
       "feeder": 1,
       "cause": 8,
       "phases": 7,
-      "sample_decision": 5407,
-      "persist_us": 34
+      "sample_decision": 5159,
+      "persist_us": 48
      }
     ]
    }
@@ -205,9 +204,9 @@
      {
       "ev": "trip_rx",
       "feeder": 1,
-      "sample": 5049,
-      "t_s": 1.26225,
-      "wall_ns": 1262337757,
+      "sample": 5051,
+      "t_s": 1.26275,
+      "wall_ns": 1262820920,
       "stnum": 3
      }
     ],
@@ -215,9 +214,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 5289,
-      "t_s": 1.32225,
-      "wall_ns": 1322305763
+      "sample": 5291,
+      "t_s": 1.32275,
+      "wall_ns": 1322807978
      }
     ],
     "fault_t_s": 0.5547
@@ -306,7 +305,7 @@
     },
     "boot": [
      {
-      "t": 107765.676019,
+      "t": 108419.321613,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "valid",
@@ -342,7 +341,7 @@
     },
     "boot": [
      {
-      "t": 107765.71358,
+      "t": 108419.333675,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "none_or_invalid",
@@ -393,11 +392,10 @@
    }
   },
   {
-   "check": "fire season: breaker IED saw open (boot lock), close (crew), open (relay died)",
+   "check": "fire season: breaker IED saw close (crew), then open (relay died)",
    "pass": true,
    "seen": {
     "moves": [
-     "breaker_open",
      "breaker_close",
      "breaker_open"
     ]

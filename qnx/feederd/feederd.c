@@ -18,6 +18,7 @@
 #include <unistd.h>
 
 #include "bkr.h"
+#include "crc32.h"
 #include "feeder.h"
 #include "ipc.h"
 #include "ring.h"
@@ -50,6 +51,9 @@ struct feederd_ctx {
     int32_t last_x[MD_NCH];
     uint64_t samples, lost, deadline_miss, max_lat_ns, blind_resets, trips_sent, trips_refused;
     uint32_t evidence_seq;
+    uint64_t cur_ring_pos;          /* ring index of the sample being processed */
+    uint64_t trip_ring_pos, trip_cycles, event_ring_pos;
+    uint32_t trip_seq, settings_crc, seen_events;
     int print_phasors;
     int was_open;
     atomic_int *stop;
@@ -135,6 +139,12 @@ static void publish(struct feederd_ctx *c)
     st->evidence_id = c->evidence_seq;
     if (f->n_events)
         md_features(f, st->features);
+    st->trip_seq = c->trip_seq;
+    st->settings_crc = c->settings_crc;
+    st->trip_ring_pos = c->trip_ring_pos;
+    st->trip_cycles = c->trip_cycles;
+    st->event_ring_pos = c->event_ring_pos;
+    st->ring_gen = c->ring_gen;
     mt_seq_end(&st->seq);
 }
 
@@ -178,6 +188,23 @@ static void send_trip(struct feederd_ctx *c)
     fflush(stdout);
 }
 
+/* Hash of the settings in force: CRC-32 over "name=value\n" for every field,
+ * so the same settings give the same hash however the file was written. */
+static uint32_t settings_crc(const md_settings *s)
+{
+    uint32_t crc = 0;
+    const char *name;
+    for (unsigned i = 0; (name = md_settings_name(i)) != NULL; i++) {
+        double v = 0;
+        char line[96];
+        md_settings_get(s, name, &v);
+        int n = snprintf(line, sizeof line, "%s=%.9g\n", name, v);
+        if (n > 0)
+            crc = crc32_update(crc, line, (size_t)n < sizeof line ? (size_t)n : sizeof line - 1);
+    }
+    return crc;
+}
+
 static void step_sample(struct feederd_ctx *c, const int32_t row8[8])
 {
     int32_t x[MD_NCH];
@@ -185,8 +212,16 @@ static void step_sample(struct feederd_ctx *c, const int32_t row8[8])
     memcpy(c->last_x, x, sizeof x);
     if ((c->eng.n & 3u) == 3u)
         read_farend(c);     /* once per millisecond, just before the protection tick */
-    if (md_feeder_sample(&c->eng, x, c->fe.n_nodes ? &c->fe : NULL))
+    if (md_feeder_sample(&c->eng, x, c->fe.n_nodes ? &c->fe : NULL)) {
+        c->trip_ring_pos = c->cur_ring_pos;
+        c->trip_cycles = mt_cycles();
+        c->trip_seq++;
         send_trip(c);
+    }
+    if (c->eng.n_events != c->seen_events) {
+        c->seen_events = c->eng.n_events;
+        c->event_ring_pos = c->cur_ring_pos;
+    }
 }
 
 /* The breaker IED's last report. Open and fresh: hold detection off (a dead
@@ -225,6 +260,7 @@ static void drain(struct feederd_ctx *c)
             break;
         for (unsigned i = 0; i < n; i++) {
             const midair_sample *s = &c->buf[i];
+            c->cur_ring_pos = c->rd.tail - n + i;
             if (s->gap) {
                 c->lost += s->gap;
                 if (s->gap <= HOLD_MAX_GAP) {
@@ -340,6 +376,7 @@ int feederd_main(int argc, char **argv)
         }
     }
     md_feeder_init(&c->eng, &c->s);
+    c->settings_crc = settings_crc(&c->s);
     char nm[32];
     snprintf(nm, sizeof nm, "ring_F%d", feeder);
     c->ring = midair_shm_map(nm, sizeof(midair_ring), 1);

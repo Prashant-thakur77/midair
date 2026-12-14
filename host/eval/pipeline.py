@@ -94,6 +94,8 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.start("edged", [f"{BIN_QNX}/edged", "--conf", econf, "--stats", os.path.join(tmp, f"edged{idx}.json")],
             f"edged{idx}.log")
     R.start("linecheck", [f"{BIN_QNX}/linecheck", "--if", "v1", "--conf", econf], f"linecheck{idx}.log")
+    events = os.path.join(tmp, f"events{idx}")
+    R.start("recorder", [f"{BIN_QNX}/recorder", "--feeders", "1", "--out", events], f"recorder{idx}.log")
     flog = f"feederd{idx}.log"
     R.start("feederd", [f"{BIN_QNX}/feederd", "--feeder", "1", "--conf", conf], flog)
     R.wait_for(lambda: any(e.get("ev") == "feederd_connected" for e in R.log_events(lk_log)), 5, "feederd")
@@ -101,7 +103,6 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.start("svpub", [f"{BIN_HOST}/svpub", "v0", qmdw, "--loop", "--duration", "30", "--log", sv1],
             f"svpubq{idx}.log")
     R.wait_for(lambda: (R.status() or {}).get("breaker_healthy") == 1, 5, "breaker IED")
-    R.wait_for(lambda: os.path.exists(sv1) and any('"breaker_open"' in ln for ln in open(sv1)), 3, "boot lock")
     R.bkr("close", "1", str(CREW[0][0]), CREW[0][1])
     R.bkr("close", "1", str(CREW[1][0]), CREW[1][1])
     R.wait_for(lambda: (R.status() or {}).get("state") == 0, 3, "line check")
@@ -110,14 +111,14 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.check(f"{sid}: two crew, line check probes the far end and passes, feeder CLOSED",
             st.get("state") == 0, status=st, linecheck=lc[:1])
     R.wait_for(lambda: any('"breaker_close"' in ln for ln in open(sv1)), 3, "breaker close")
-    R.wait_for(lambda: False, 0.3, "far end settles")
+    R.wait_for(lambda: False, 2.5, "healthy feeder runs long enough for the record's 2 s before the event")
     fe = farend_view(R)
     R.check(f"{sid}: edged sees every far-end node fresh on the healthy feeder",
             fe is not None and all(fe), fresh=fe)
     R.kill("svpub", signal.SIGTERM)
 
     svlog = os.path.join(tmp, f"{sid}.jsonl")
-    subprocess.run([f"{BIN_HOST}/svpub", "v0", mdw, "--log", svlog], check=True, timeout=60, env=R.env,
+    subprocess.run([f"{BIN_HOST}/svpub", "v0", mdw, "--start-closed", "--log", svlog], check=True, timeout=60, env=R.env,
                    stdout=subprocess.DEVNULL)
     R.wait_for(lambda: any(e.get("event") == "trip" for e in R.log_events(flog)), 3, "trip")
     trips = [e for e in R.log_events(flog) if e.get("event") == "trip"]
@@ -132,14 +133,16 @@ def case(R: Run, path: str, idx: int) -> dict:
             replay_decision_ms=rr.get("decision_ms"))
     R.wait_for(lambda: (R.status() or {}).get("state") == 2, 3, "locked")
     st = R.status() or {}
-    R.check(f"{sid}: a break locks the feeder", st.get("state") == 2, status=st)
+    R.check(f"{sid}: a break locks the feeder, with exactly one trip", st.get("state") == 2 and st.get("trips") == 1,
+            status=st)
     trips_at_lock = st.get("trips")
+    rec = check_record(R, sid, wave, events, f"recorder{idx}.log", trips[0] if trips else None, sv, rr)
 
     # after the break: a close must be stopped by the line check (the broken phase never reaches the far end)
     sv2 = os.path.join(tmp, f"{sid}-after.jsonl")
     # the breaker IED comes back reporting the breaker open, and the wire stays broken
-    R.start("svpub", [f"{BIN_HOST}/svpub", "v0", mdw, "--loop", "--duration", "30", "--log", sv2,
-                      "--start-open", "--broken"], f"svpuba{idx}.log")
+    R.start("svpub", [f"{BIN_HOST}/svpub", "v0", mdw, "--loop", "--duration", "30", "--log", sv2, "--broken"],
+            f"svpuba{idx}.log")
     R.wait_for(lambda: (R.status() or {}).get("breaker_healthy") == 1, 5, "breaker IED")
     a = R.bkr("close", "1", str(CREW[0][0]), CREW[0][1])
     b = R.bkr("close", "1", str(CREW[1][0]), CREW[1][1])
@@ -156,14 +159,64 @@ def case(R: Run, path: str, idx: int) -> dict:
             and lcd[0]["missing"] == 1 << (wave["truth"]["phase"] - 1), closes=[a, b], lockoutd=fail[:1], linecheck=lcd[:1], status=st,
             nodes_beyond_break=want)
     R.kill("svpub", signal.SIGTERM)
-    for name in ("feederd", "linecheck", "edged", "samplerd", "lockoutd"):
+    for name in ("recorder", "feederd", "linecheck", "edged", "samplerd", "lockoutd"):
         R.kill(name, signal.SIGTERM)
     stats = json.load(open(os.path.join(tmp, f"edged{idx}.json")))
     return {"scenario": sid, "span": wave["truth"]["span"], "phase": wave["truth"]["phase"],
             "replay": {"cause": rr.get("cause"), "decision_ms": rr.get("decision_ms")},
             "pipeline": {"cause": trips[0]["cause"] if trips else None,
                          "trip_rx_ms_after_break": rx[0].get("ms_after_break") if rx else None},
-            "edged": stats, "checks": R.checks[n0:]}
+            "edged": stats, "record": rec, "checks": R.checks[n0:]}
+
+
+def check_record(R: Run, sid: str, wave: dict, events: str, log: str, trip: dict | None, sv: list,
+                 rr: dict) -> dict:
+    """The recorder's COMTRADE record of the trip, read back with an independent COMTRADE reader."""
+    import comtrade
+
+    def recs():
+        return [e for e in R.log_events(log) if e.get("ev") == "record" and e.get("kind") == "trip"]
+    R.wait_for(lambda: bool(recs()), 8, "record")
+    found = recs()
+    if not found:
+        R.check(f"{sid}: recorder writes a COMTRADE record of the trip", False, log=R.log_events(log)[-3:])
+        return {}
+    d = found[0]["dir"]
+    ev = json.load(open(os.path.join(d, "event.json")))
+    c = comtrade.Comtrade()
+    c.load(os.path.join(d, "record.cfg"), os.path.join(d, "record.dat"))
+    fs = synth.FS
+    n = c.total_samples
+    ti = ev["pre_samples"]
+    # the wave sample at the record's trigger: svpub restarted at wave sample 0 for this run
+    # smpCnt wraps every second: take the lap that puts the trigger nearest the break
+    tb = wave["truth"]["t_break"]
+    s_trig = min((ev["smpcnt"]["trigger"] + 4000 * k for k in range(8)), key=lambda x: abs(x - tb * fs))
+    opened = [e["sample"] for e in sv if e["ev"] == "breaker_open"]
+    upto = (opened[0] - s_trig) if opened else 0
+    ia = c.analog[0]
+    ref = wave["samples"][:, 0] * 0.001
+    step = float(c.cfg.analog_channels[0].a)
+    # from the start of this svpub run (wave sample 0) to the breaker opening
+    lo = -min(s_trig, ti)
+    err = max(abs(ia[ti + j] - ref[s_trig + j]) for j in range(lo, max(1, upto)))
+    dig = {name: c.status[k] for k, name in enumerate(c.status_channel_ids)}
+    trip_idx = ti + (ev["ring"]["decision"] - ev["ring"]["trigger"])
+    ph = "ABC"[wave["truth"]["phase"] - 1]
+    lost_nodes = [i for i, m in enumerate(wave["truth"].get("probe_missing", [])) if m]
+    vp = f"VPRES_N{lost_nodes[0]}{ph}" if lost_nodes else None
+    ok = (n == 5 * fs and ev["pre_samples"] == 2 * fs and abs(c.frequency - 60.0) < 1e-9
+          and c.cfg.sample_rates[0][0] == fs and c.analog_count == 8 and err <= step / 2 + 1e-9
+          and dig["TRIP"][trip_idx] == 1 and dig["TRIP"][trip_idx - 1] == 0
+          and dig["52a"][ti] == 1 and dig["52a"][-1] == 0
+          and (vp is None or (dig[vp][ti - 200] == 1 and dig[vp][-1] == 0))
+          and ev["decision"]["cause"] == rr.get("cause"))
+    R.check(f"{sid}: COMTRADE record (2 s before, 3 s after) reads back with an independent reader: Ia equals the "
+            "wave, TRIP, 52a and the broken phase's far-end bit change where they should",
+            ok, samples=n, pre=ev["pre_samples"], fs=c.cfg.sample_rates[0][0], ia_max_err_a=err, ia_step_a=step,
+            compared=upto - lo, trip_index=trip_idx, digital=list(dig), settings_crc=ev["settings_crc"],
+            lost_in_record=ev["lost_in_record"], t_break=tb)
+    return {"dir": os.path.basename(d), "event": ev, "ia_max_err_a": err, "compared_samples": upto - lo}
 
 
 def farend_view(R: Run) -> list[bool] | None:

@@ -48,7 +48,7 @@ SPID=$!
 FP=""
 {feeders}
 sleep 0.5
-{BIN_HOST}/svpub v0 {mdw} --loop --duration {seconds} --stats {tmp}/svpub.json > /dev/null
+{BIN_HOST}/svpub v0 {mdw} --start-closed --loop --duration {seconds} --stats {tmp}/svpub.json > /dev/null
 sleep 0.3
 kill -TERM $FP $SPID || true
 wait
