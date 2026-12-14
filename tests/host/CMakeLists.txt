@@ -7,4 +7,5 @@ function(midair_test name)
 endfunction()
 
 midair_test(test_timeutil midair_common)
+midair_test(test_codec midair_common)
 add_test(NAME qnx_apicheck COMMAND ${CMAKE_SOURCE_DIR}/scripts/qnx-apicheck.sh)
