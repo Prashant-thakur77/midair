@@ -111,7 +111,7 @@
   <SLM:component name="labeller">
     <SLM:depend>lockoutd</SLM:depend>
     <SLM:command>/data/midair/bin/labeller</SLM:command>
-    <SLM:args>--feeders 3 --out /data/midair/run/labels.json</SLM:args>
+    <SLM:args>--feeders 3 --out /data/midair/run/labels.json --spans 1:/data/midair/etc/spans_F1.txt --spans 2:/data/midair/etc/spans_F2.txt --spans 3:/data/midair/etc/spans_F3.txt</SLM:args>
     <SLM:user>2008:2000</SLM:user>
     <SLM:type>midair_ml_t</SLM:type>
     <SLM:stdout iomode="a">/data/midair/log/labeller.log</SLM:stdout>

@@ -1,0 +1,197 @@
+{
+ "split": "heldout",
+ "scenarios": 1081,
+ "model": "048c9512",
+ "classes": [
+  "break",
+  "load_change",
+  "fuse",
+  "motor_start",
+  "capacitor",
+  "der_trip",
+  "other"
+ ],
+ "inference": "C (build/qnx/libmlabel.so, the labeller's own object file)",
+ "feeders": {
+  "ieee123": {
+   "samples": 451,
+   "accuracy": 0.306,
+   "confusion": [
+    [
+     5,
+     141,
+     1,
+     6,
+     0,
+     24,
+     0
+    ],
+    [
+     0,
+     67,
+     0,
+     6,
+     0,
+     8,
+     3
+    ],
+    [
+     0,
+     6,
+     12,
+     0,
+     0,
+     0,
+     8
+    ],
+    [
+     0,
+     25,
+     0,
+     17,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     12,
+     0,
+     10,
+     9,
+     3,
+     6
+    ],
+    [
+     0,
+     13,
+     0,
+     0,
+     0,
+     8,
+     10
+    ],
+    [
+     0,
+     25,
+     0,
+     2,
+     0,
+     4,
+     20
+    ]
+   ],
+   "recall": {
+    "break": 0.0282,
+    "load_change": 0.7976,
+    "fuse": 0.4615,
+    "motor_start": 0.4048,
+    "capacitor": 0.225,
+    "der_trip": 0.2581,
+    "other": 0.3922
+   },
+   "break_precision": 1.0,
+   "lost_frac_mae_breaks": 0.599,
+   "span_ranking": {
+    "breaks_labelled_break": 5,
+    "true_span_first": 0,
+    "true_span_in_top3": 0,
+    "true_span_in_top10": 1,
+    "true_span_not_in_table": 0,
+    "median_rank": 79.0,
+    "median_candidates_on_phase": 85.0
+   }
+  },
+  "ieee34": {
+   "samples": 493,
+   "accuracy": 0.5903,
+   "confusion": [
+    [
+     187,
+     5,
+     6,
+     0,
+     11,
+     5,
+     14
+    ],
+    [
+     5,
+     12,
+     3,
+     0,
+     22,
+     7,
+     33
+    ],
+    [
+     1,
+     0,
+     28,
+     0,
+     0,
+     0,
+     3
+    ],
+    [
+     1,
+     0,
+     2,
+     0,
+     32,
+     0,
+     12
+    ],
+    [
+     0,
+     6,
+     3,
+     0,
+     27,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     8,
+     14,
+     5
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     7,
+     4,
+     23
+    ]
+   ],
+   "recall": {
+    "break": 0.8202,
+    "load_change": 0.1463,
+    "fuse": 0.875,
+    "motor_start": 0.0,
+    "capacitor": 0.675,
+    "der_trip": 0.5185,
+    "other": 0.6216
+   },
+   "break_precision": 0.9639,
+   "lost_frac_mae_breaks": 0.3997,
+   "span_ranking": {
+    "breaks_labelled_break": 187,
+    "true_span_first": 11,
+    "true_span_in_top3": 32,
+    "true_span_in_top10": 95,
+    "true_span_not_in_table": 0,
+    "median_rank": 10.0,
+    "median_candidates_on_phase": 28.0
+   }
+  }
+ },
+ "samples": 944,
+ "scenarios_without_event": 137
+}

@@ -2,6 +2,7 @@
 
 Writes, for the demo feeder set (three dev scenarios on feeders F1..F3):
   feeders.conf   relay settings (md_settings text), one set for every feeder
+  spans_F<k>.txt the labeller's span table for feeder k (from the network model)
   farend.conf    far-end nodes for edged and linecheck
   crew.txt       the demo crew: ids and PIN hashes (the PINs are in demo.json)
   demo.mdw       the waves svpub plays toward the target, one feeder slot each
@@ -18,9 +19,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 
 from host.eval import runner, settings
 from host.sim import render
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 DEMO = [("break", "dev-ieee13-brk-00000"), ("fault", "dev-ieee13-fault_main-00006"),
         ("quiet", "dev-ieee13-load_step-")]
@@ -75,6 +79,9 @@ def write(out_dir: str) -> dict:
         for cid, pin in CREW:
             fh.write(f"{cid} {pin_hash(cid, pin)}\n")
     render.write_mdw(os.path.join(out_dir, "demo.mdw"), waves)
+    span_table = os.path.join(ROOT, "qnx", "labeller", "spans", f"{model}.txt")
+    for s in slots:             # the labeller's span table for each feeder (host/ml/spans.py)
+        shutil.copyfile(span_table, os.path.join(out_dir, f"spans_F{s['feeder']}.txt"))
     meta = {"slots": slots, "crew": [{"id": c, "pin": p} for c, p in CREW], "model": model}
     with open(os.path.join(out_dir, "demo.json"), "w") as fh:
         json.dump(meta, fh, indent=1)

@@ -26,7 +26,7 @@ typedef struct {
     md_decision first_event;    /* verdict of the first break-detector event */
     uint32_t n_events;
     bool feat_valid;
-    float feat[MD_NFEAT];       /* features at the first event's verdict */
+    float feat[MD_NFEAT];       /* features at the trip, else at the first event's verdict */
     uint64_t samples;           /* samples processed */
     md_decision closest;        /* non-trip verdict with the highest margin (nearest to a trip) */
     uint32_t n_closed;          /* non-trip verdicts seen */

@@ -36,7 +36,7 @@ SLM_BIN="$(find "$QNX_TARGET/x86_64" -type f -name slm -perm -u+x | head -n 1)"
       [ -x "$BIN/$opt" ] && echo "[uid=0 gid=0 perms=555] midair/bin/$opt=$BIN/$opt"
   done
   echo "[uid=0 gid=0 perms=555] midair/bin/slm=$SLM_BIN"
-  for f in feeders.conf farend.conf slm.xml; do
+  for f in feeders.conf farend.conf slm.xml spans_F1.txt spans_F2.txt spans_F3.txt; do
       echo "[uid=0 gid=2000 perms=440] midair/etc/$f=$OUT/etc/$f"
   done
   echo "[uid=2001 gid=2000 perms=400] midair/etc/crew.txt=$OUT/etc/crew.txt"

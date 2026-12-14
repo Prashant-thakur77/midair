@@ -68,6 +68,20 @@ if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
   target_link_libraries(lockoutd_lib PUBLIC secpol)
 endif()
 
+# Labeller inference: one object for the process and the host binding,
+# compiled without fused multiply-add so every CPU gives the same bits.
+add_library(midair_mlp_obj OBJECT labeller/mlp.c)
+set_target_properties(midair_mlp_obj PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_options(midair_mlp_obj PRIVATE -ffp-contract=off)
+target_include_directories(midair_mlp_obj PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/labeller)
+midair_daemon(labeller labeller/labeller.c $<TARGET_OBJECTS:midair_mlp_obj>)
+target_link_libraries(labeller_lib PUBLIC m)
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
+  add_library(midair_mlp_shared SHARED $<TARGET_OBJECTS:midair_mlp_obj>)
+  set_target_properties(midair_mlp_shared PROPERTIES OUTPUT_NAME mlabel)
+  target_link_libraries(midair_mlp_shared PUBLIC m)
+endif()
+
 # Shell client for lockoutd (crew close, line-check result, status).
 add_executable(bkrctl tools/bkrctl.c)
 target_link_libraries(bkrctl PRIVATE midair_common)

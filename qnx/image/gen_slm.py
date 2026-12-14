@@ -102,7 +102,8 @@ def render(target: str) -> str:
                            user=user("recorder"), typ=TYPE["recorder"], depends=("samplerd",), log="recorder"))
     parts.append(component("crewd", f"{BIN}/crewd", f"--feeders {n} --www /data/midair/www --port 8080",
                            user=user("crewd"), typ=TYPE["crewd"], depends=net_dep, log="crewd"))
-    parts.append(component("labeller", f"{BIN}/labeller", f"--feeders {n} --out {DATA}/run/labels.json",
+    spans = "".join(f" --spans {k}:{ETC}/spans_F{k}.txt" for k in range(1, n + 1))
+    parts.append(component("labeller", f"{BIN}/labeller", f"--feeders {n} --out {DATA}/run/labels.json{spans}",
                            user=user("labeller"), typ=TYPE["labeller"], depends=("lockoutd",), log="labeller"))
     parts.append("</SLM:system>")
     return "\n".join(parts) + "\n"

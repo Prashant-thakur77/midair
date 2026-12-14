@@ -96,6 +96,10 @@ def case(R: Run, path: str, idx: int) -> dict:
     R.start("linecheck", [f"{BIN_QNX}/linecheck", "--conf", econf], f"linecheck{idx}.log")
     events = os.path.join(tmp, f"events{idx}")
     R.start("recorder", [f"{BIN_QNX}/recorder", "--feeders", "1", "--out", events], f"recorder{idx}.log")
+    labels = os.path.join(tmp, f"labels{idx}.json")
+    R.start("labeller", [f"{BIN_QNX}/labeller", "--feeders", "1", "--out", labels, "--spans",
+                         f"1:{os.path.join(ROOT, 'qnx', 'labeller', 'spans', sc['feeder'] + '.txt')}"],
+            f"labeller{idx}.log")
     flog = f"feederd{idx}.log"
     R.start("feederd", [f"{BIN_QNX}/feederd", "--feeder", "1", "--conf", conf], flog)
     R.wait_for(lambda: any(e.get("ev") == "feederd_connected" for e in R.log_events(lk_log)), 5, "feederd")
@@ -137,6 +141,7 @@ def case(R: Run, path: str, idx: int) -> dict:
             status=st)
     trips_at_lock = st.get("trips")
     rec = check_record(R, sid, wave, events, f"recorder{idx}.log", trips[0] if trips else None, sv, rr)
+    lab = check_label(R, sid, sc, wave, labels, trips[0] if trips else None)
 
     # after the break: a close must be stopped by the line check (the broken phase never reaches the far end)
     sv2 = os.path.join(tmp, f"{sid}-after.jsonl")
@@ -159,14 +164,37 @@ def case(R: Run, path: str, idx: int) -> dict:
             and lcd[0]["missing"] == 1 << (wave["truth"]["phase"] - 1), closes=[a, b], lockoutd=fail[:1], linecheck=lcd[:1], status=st,
             nodes_beyond_break=want)
     R.kill("svpub", signal.SIGTERM)
-    for name in ("recorder", "feederd", "linecheck", "edged", "samplerd", "lockoutd"):
+    for name in ("labeller", "recorder", "feederd", "linecheck", "edged", "samplerd", "lockoutd"):
         R.kill(name, signal.SIGTERM)
     stats = json.load(open(os.path.join(tmp, f"edged{idx}.json")))
     return {"scenario": sid, "span": wave["truth"]["span"], "phase": wave["truth"]["phase"],
             "replay": {"cause": rr.get("cause"), "decision_ms": rr.get("decision_ms")},
             "pipeline": {"cause": trips[0]["cause"] if trips else None,
                          "trip_rx_ms_after_break": rx[0].get("ms_after_break") if rx else None},
-            "edged": stats, "record": rec, "checks": R.checks[n0:]}
+            "edged": stats, "record": rec, "label": lab, "checks": R.checks[n0:]}
+
+
+def check_label(R: Run, sid: str, sc: dict, wave: dict, labels: str, trip: dict | None) -> dict:
+    """The labeller names the trip from feederd's status block (advice only)."""
+    from host.ml import data as mldata, mlabel
+
+    def lab():
+        try:
+            f = json.load(open(labels))["feeders"][0]
+        except (OSError, ValueError, KeyError, IndexError):
+            return None
+        return f if f.get("labelled") and f.get("tripped") else None
+    R.wait_for(lambda: lab() is not None, 3, "label")
+    L = lab() or {}
+    ref = mldata.sample(sc, wave)
+    want = mlabel.classes()[mlabel.infer(ref["x"])["cls"]] if ref else None
+    ok = (bool(L) and trip is not None and L.get("cause") == trip.get("cause") and L.get("label") in mlabel.classes()
+          and 0.0 <= L.get("lost_frac", -1) <= 1.0 and (L.get("label") != "break" or len(L.get("likely_spans", [])) > 0))
+    R.check(f"{sid}: the labeller names the trip from feederd's status (cause, class, lost fraction, spans)", ok,
+            label=L.get("label"), cause=L.get("cause"), lost_frac=L.get("lost_frac"),
+            likely_spans=[x["span"] for x in L.get("likely_spans", [])], replay_label=want, true_span=wave["truth"]["span"])
+    return {"label": L.get("label"), "replay_label": want, "lost_frac": L.get("lost_frac"),
+            "likely_spans": [x["span"] for x in L.get("likely_spans", [])], "true_span": wave["truth"]["span"]}
 
 
 def check_record(R: Run, sid: str, wave: dict, events: str, log: str, trip: dict | None, sv: list,

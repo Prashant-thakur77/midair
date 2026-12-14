@@ -1,6 +1,8 @@
 /* Feature vector for the labeller. Computed from the engine's state at the
  * verdict of an event. The labeller only names events for the crew ticket;
- * it has no path to a trip. */
+ * it has no path to a trip. Every feature is a ratio, a per-unit value, a
+ * flag or a time: nothing depends on the feeder's size, so a model trained on
+ * one feeder can be used on another. */
 #include "feeder.h"
 
 #include <math.h>
@@ -48,19 +50,23 @@ void md_features(const md_feeder *f, float out[MD_NFEAT])
     out[k++] = (float)nd;                                          /* 22 */
     out[k++] = c->oc_recent ? 1.0f : 0.0f;                         /* 23 */
     out[k++] = (c->trigger & MD_TRIG_FAREND) ? 1.0f : 0.0f;        /* 24 */
-    unsigned lost = 0, pres = 0;
+    /* Far-end picture as fractions, so a feeder with more nodes or phases
+     * gives the same numbers for the same kind of event. */
+    unsigned lost = 0, had = 0, fresh = 0;
     if (c->farend)
         for (unsigned i = 0; i < c->farend->n_nodes && i < MD_MAX_FAREND; i++) {
             if (!c->farend->node[i].fresh)
                 continue;
-            uint8_t l = (uint8_t)(c->fe_pre[i] & (uint8_t)~c->farend->node[i].present & c->farend->node[i].phases);
+            fresh = 1;
+            uint8_t pre = (uint8_t)(c->fe_pre[i] & c->farend->node[i].phases);
+            uint8_t l = (uint8_t)(pre & (uint8_t)~c->farend->node[i].present);
             for (unsigned p = 0; p < 3; p++) {
                 lost += (l >> p) & 1u;
-                pres += (c->farend->node[i].present >> p) & 1u;
+                had += (pre >> p) & 1u;
             }
         }
-    out[k++] = (float)lost;                                        /* 25 */
-    out[k++] = (float)pres;                                        /* 26 */
+    out[k++] = ratio(lost, had);                                   /* 25: share of live far-end phases lost */
+    out[k++] = (float)fresh;                                       /* 26: far-end data present */
     out[k++] = (float)c->ms_since_event / 100.0f;                  /* 27 */
     out[k++] = (c->trigger & MD_TRIG_BURST) ? 1.0f : 0.0f;         /* 28 */
     for (unsigned p = 0; p < 3; p++) {                             /* 29-31: cos of the angle change */
@@ -68,7 +74,7 @@ void md_features(const md_feeder *f, float out[MD_NFEAT])
         double ma = md_abs(a), mb = md_abs(b);
         out[k++] = (float)(ma > 1e-6 && mb > 1e-6 ? (a.re * b.re + a.im * b.im) / (ma * mb) : 0.0);
     }
-    out[k++] = (float)f->hif.last_rise;                            /* 32 */
+    out[k++] = ratio(f->hif.last_rise, iref);                      /* 32: 3rd-harmonic rise per unit */
     out[k++] = (float)f->hif.n_flagged;                            /* 33 */
     for (unsigned p = 0; p < 3; p++)
         out[k++] = ratio(f->delta_peak[p], iref);                  /* 34-36 */
@@ -77,6 +83,6 @@ void md_features(const md_feeder *f, float out[MD_NFEAT])
         if (f->oc51[p].acc > acc)
             acc = f->oc51[p].acc;
     out[k++] = (float)acc;                                         /* 37 */
-    out[k++] = (float)log10(iref);                                 /* 38 */
+    out[k++] = ratio(iref, f->s.oc51_pickup_a);                    /* 38: load per unit of the 51 pickup */
     out[k++] = ratio(md_abs(f->ires), iref);                       /* 39 */
 }

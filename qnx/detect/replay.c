@@ -41,6 +41,8 @@ int md_replay(const md_settings *s, const md_farend_cfg *cfg, const int32_t *row
         r->samples = i + 1;
         if (tripped) {
             r->trip = f.trip;
+            md_features(&f, f.feat);     /* the labeller names the event that tripped */
+            f.feat_valid = true;
             break;
         }
     }

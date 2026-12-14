@@ -89,9 +89,10 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 13.5 Storm loop on dev only, detector fixes, report.json with held-out before/after; heldout guard test
 
 ## 14. Labeller
-- [ ] 14.1 Training on dev + regressions, held-out confusion matrix
-- [ ] 14.2 C inference + `labeller_weights.h` export, host-vs-C equivalence on 1,000 vectors
-- [ ] 14.3 `labeller` process (priority 8, core 0, no channel to lockoutd)
+- [x] 14.1 Training on dev + regressions, held-out confusion matrix
+- [x] 14.2 C inference + `labeller_weights.h` export, host-vs-C equivalence on 1,000 vectors
+- [B] 14.2b needs QNX SDP 8.0 and a target: run `labeller --vectors vectors.bin` on QEMU/Pi 5 and save the line in `evidence/labeller/`
+- [x] 14.3 `labeller` process (priority 8, core 0, no channel to lockoutd)
 
 ## 15. crewd and HMI
 - [ ] 15.1 `crewd`: static files + WebSocket at 10 Hz, crew tokens, close requests only

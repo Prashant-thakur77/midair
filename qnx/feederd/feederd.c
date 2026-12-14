@@ -29,6 +29,9 @@
 #include "tables.h"
 #include "timeutil.h"
 
+_Static_assert(sizeof(((midair_status *)0)->features) == sizeof(float) * MD_NFEAT,
+               "status features and the engine's feature vector differ in length");
+
 #define BATCH 256
 #define EDGED_STALE_NS 50000000ull      /* edged silent for 50 ms: treat every node as stale */
 #define DEADLINE_NS 1000000ull          /* a sample processed more than 1 ms after arrival is late */
@@ -55,6 +58,8 @@ struct feederd_ctx {
     uint64_t cur_ring_pos;          /* ring index of the sample being processed */
     uint64_t trip_ring_pos, trip_cycles, event_ring_pos;
     uint32_t trip_seq, settings_crc, seen_events;
+    float feat_verdict[MD_NFEAT];   /* features at the last verdict (event close or trip), for the labeller */
+    bool feat_valid;
     int print_phasors;
     int was_open;
     atomic_int *stop;
@@ -138,8 +143,8 @@ static void publish(struct feederd_ctx *c)
     st->last_event = f->last_event;
     st->trip = f->trip;
     st->evidence_id = c->evidence_seq;
-    if (f->n_events)
-        md_features(f, st->features);
+    if (c->feat_valid)
+        memcpy(st->features, c->feat_verdict, sizeof st->features);
     st->trip_seq = c->trip_seq;
     st->settings_crc = c->settings_crc;
     st->trip_ring_pos = c->trip_ring_pos;
@@ -218,10 +223,16 @@ static void step_sample(struct feederd_ctx *c, const int32_t row8[8])
         c->trip_cycles = mt_cycles();
         c->trip_seq++;
         send_trip(c);
+        md_features(&c->eng, c->feat_verdict);
+        c->feat_valid = true;
     }
     if (c->eng.n_events != c->seen_events) {
         c->seen_events = c->eng.n_events;
         c->event_ring_pos = c->cur_ring_pos;
+        if (!c->eng.trip.trip) {
+            md_features(&c->eng, c->feat_verdict);
+            c->feat_valid = true;
+        }
     }
 }
 
