@@ -12,6 +12,7 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "fault.h"
 #include "mlog.h"
 #include "rt.h"
 #include "shm.h"
@@ -493,6 +494,12 @@ int labeller_main(int argc, char **argv)
     clock_gettime(CLOCK_MONOTONIC, &next);
     uint64_t t0 = mt_now_ns(), last_map_try = 0;
     while (!atomic_load(&g_stop)) {
+        if (fault_armed("labeller_spin")) {
+            /* fault campaign only: a bug that never returns, burning its CPU at its own priority */
+            mlog(MLOG_ERR, "fault hook: infinite loop");
+            for (volatile unsigned long spin = 0;; spin++) {
+            }
+        }
         bool changed = false;
         uint64_t now = mt_now_ns();
         for (unsigned k = 0; k < feeders; k++) {

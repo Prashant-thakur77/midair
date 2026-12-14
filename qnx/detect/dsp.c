@@ -2,6 +2,7 @@
 #include "dsp.h"
 
 #include <math.h>
+#include <stdatomic.h>
 #include <string.h>
 
 #define TWO_PI 6.283185307179586476925
@@ -10,18 +11,18 @@
  * the rounding of every entry is fixed by the C library's cos/sin at
  * double precision, then the table is integer and shared everywhere). */
 static int32_t s_cos[MD_N], s_sin[MD_N];
-static int s_ready;
+static atomic_int s_ready;
 
 static void tables(void)
 {
-    if (s_ready)
+    if (atomic_load_explicit(&s_ready, memory_order_acquire))
         return;
     for (int k = 0; k < MD_N; k++) {
         double a = TWO_PI * k / MD_N;
         s_cos[k] = (int32_t)lround(cos(a) * (double)(1 << MD_DFT_Q));
         s_sin[k] = (int32_t)lround(sin(a) * (double)(1 << MD_DFT_Q));
     }
-    s_ready = 1;
+    atomic_store_explicit(&s_ready, 1, memory_order_release);
 }
 
 void md_dft_init(md_dft *d)
