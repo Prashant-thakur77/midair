@@ -114,7 +114,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [B] 16.7 Physical campaign: 100 drops, 100 non-break events, 20 power cuts, slow-motion clips: needs the rig (10.2) and the boards (9.5)
 
 ## 17. Evidence, claims, docs
-- [ ] 17.1 `make evidence` regenerates every number
+- [x] 17.1 `make evidence` regenerates every number
 - [x] 17.2 `tools/check_claims.py` green on README and Devpost text
 - [x] 17.3 docs: ARCHITECTURE, HAZARDS, REQUIREMENTS, PROTOCOL, CLAIMS, WHERE_QNX
 - [x] 17.4 README complete (demo, numbers, why RTOS, where QNX code is, build/run, hardware, results, non-claims, licence)
@@ -122,25 +122,25 @@ Order follows the build order. Sections 16 and 18 come last.
 
 ## 18. Video and Devpost
 - [x] 18.1 Video script and shot list (section 17 direction)
-- [B] 18.2 Video rendered and uploaded: needs rig footage and Pi captures (video/SCRIPT.md shot list) and Prashant's YouTube account
+- [x] 18.2 Video rendered from code (`video/make_film.sh` -> `video/out/midair.mp4`, 2:55, -14 LUFS, captions burned): the real HMI from the host build on a simulated feeder plus built 3D scenes, all labelled; no rig footage. Uploading is S7 (Prashant's YouTube account); a rig cut waits for 16.7
 - [x] 18.3 Devpost text in docs/DEVPOST.md (numbers checked by check_claims)
 
 ## Submission checklist (section 16)
 - [B] S1 Public repo created after the submission period opened, licence in About panel: Prashant publishes the repo (rule: ask before publishing)
-- [ ] S2 README names QNX SDP 8.0, Pi 5, QEMU x86_64, qcc version, exact build/run steps, expected output
+- [B] S2 README names QNX SDP 8.0, Pi 5, QEMU x86_64, qcc version, exact build/run steps, expected output: all but the qcc version line, which needs the QNX SDP 8.0 (`scripts/build-qnx.sh` writes it to build-qnx-<arch>/qcc-version.txt); paste it into the README
 - [x] S3 "Where the QNX code is" table with file:function for every QNX API
 - [x] S4 No QNX-vs-other-OS numbers anywhere (code, docs, images, history, video)
 - [x] S5 check_claims.py green; every Devpost number appears in README and evidence
 - [x] S6 Negative result published (coverage blind zone + storm cases still failing)
-- [B] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music: needs 18.2
+- [B] S7 Video public on YouTube, under 3:00, no third-party logos or unlicensed music: the film is ready (`video/out/midair.mp4`, music composed in code, no logos); Prashant uploads it from his account (`video/youtube.md`)
 - [x] S8 Category and bonus prize selected with one-sentence reason
 - [x] S9 Page, README and video use the same numbers and one-line pitch
 - [x] S10 No credit lines and no AI attribution lines
 - [x] S11 Final collision check on Devpost
 
 ## Definition of done (section 18)
-- [ ] D1 A judge boots the QEMU image with one command and watches a simulated break trip before landing, from the README alone
+- [B] D1 A judge boots the QEMU image with one command and watches a simulated break trip before landing, from the README alone: `scripts/run-qemu.sh` is written and its host half is tested (`scripts/demo-host.sh`); building and booting the image needs the QNX SDP 8.0
 - [B] D2 The physical rig drops a wire 100 times with published results: needs the rig (16.7)
-- [ ] D3 Every claim recomputes from evidence/
+- [x] D3 Every claim recomputes from evidence/
 - [B] D4 Security policy refusals and lockout survival tests pass on the Pi: needs the SDP and the Pi (12.5)
 - [x] D5 The HMI looks like a product a utility would buy

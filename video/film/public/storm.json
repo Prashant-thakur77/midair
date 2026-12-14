@@ -1,0 +1,100 @@
+[
+ {
+  "id": "R001",
+  "family": "break inside motor inrush",
+  "found": "missed",
+  "now": "air",
+  "fixed": true
+ },
+ {
+  "id": "R002",
+  "family": "break inside motor inrush",
+  "found": "missed",
+  "now": "air",
+  "fixed": true
+ },
+ {
+  "id": "R003",
+  "family": "break during cold load",
+  "found": "ground",
+  "now": "air",
+  "fixed": true
+ },
+ {
+  "id": "R004",
+  "family": "break during cold load",
+  "found": "ground",
+  "now": "air",
+  "fixed": true
+ },
+ {
+  "id": "R005",
+  "family": "high impedance fuse blow",
+  "found": "false trip",
+  "now": "ok",
+  "fixed": true
+ },
+ {
+  "id": "R006",
+  "family": "high impedance fuse blow",
+  "found": "false trip",
+  "now": "ok",
+  "fixed": true
+ },
+ {
+  "id": "R007",
+  "family": "break masked by upstream load pickup",
+  "found": "missed",
+  "now": "missed",
+  "fixed": false
+ },
+ {
+  "id": "R008",
+  "family": "break masked by upstream load pickup",
+  "found": "missed",
+  "now": "air",
+  "fixed": true
+ },
+ {
+  "id": "R009",
+  "family": "intermittent single phase load dropout",
+  "found": "false trip",
+  "now": "false trip",
+  "fixed": false
+ },
+ {
+  "id": "R010",
+  "family": "intermittent single phase load dropout",
+  "found": "false trip",
+  "now": "false trip",
+  "fixed": false
+ },
+ {
+  "id": "R011",
+  "family": "big motor sags far end",
+  "found": "false trip",
+  "now": "false trip",
+  "fixed": false
+ },
+ {
+  "id": "R012",
+  "family": "big motor sags far end",
+  "found": "false trip",
+  "now": "false trip",
+  "fixed": false
+ },
+ {
+  "id": "R013",
+  "family": "break masked by upstream load pickup",
+  "found": "missed",
+  "now": "missed",
+  "fixed": false
+ },
+ {
+  "id": "R014",
+  "family": "break masked by upstream load pickup",
+  "found": "missed",
+  "now": "missed",
+  "fixed": false
+ }
+]

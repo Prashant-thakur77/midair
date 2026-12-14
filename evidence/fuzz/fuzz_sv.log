@@ -1,14 +1,7 @@
 target: sv decoder (qnx/common/sv.c); sanitizers: address, undefined; coverage: gcc trace-pc edges
 compiler: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
-seconds: 600
-date: 2026-12-14T17:52:05Z
-t=60s execs=919552 corpus=44 edges=274
-t=120s execs=1873920 corpus=44 edges=274
-t=180s execs=2818048 corpus=44 edges=274
-t=240s execs=3761152 corpus=44 edges=274
-t=300s execs=4714496 corpus=44 edges=274
-t=360s execs=5667840 corpus=44 edges=274
-t=420s execs=6619136 corpus=44 edges=274
-t=480s execs=7569408 corpus=44 edges=274
-t=540s execs=8503296 corpus=44 edges=274
+seconds: 60
+date: 2026-12-14T22:58:57Z
+t=60s execs=960512 corpus=44 edges=276
+done: 60 s, 960512 executions, corpus 44, edges 276, crashes 0
 result: pass

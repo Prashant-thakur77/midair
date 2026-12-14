@@ -56,17 +56,19 @@ def pick() -> list[tuple[str, str]]:
 NAMES = ["Riverside", "Hill Road", "Orchard", "Mill Lane", "Quarry", "Station Road", "Ridge", "Harbour"]
 
 
-def site(slots: list[dict]) -> dict:
+def site(slots: list[dict], rig: bool = False) -> dict:
     """The HMI's site description (crewd --site): names, drawings, and the
-    conductor height used by the fall clock's landing model."""
+    conductor height used by the fall clock's landing model. F1 is called the
+    physical rig feeder only when the table-top rig is wired to it (rig=True);
+    otherwise every feeder is shown as simulated."""
     feeders = []
     for s in slots:
         feeders.append({"feeder": s["feeder"], "name": NAMES[s["feeder"] - 1], "model": s["model"],
-                        "physical": s["feeder"] == 1, "height_m": round(s.get("height_m") or 9.0, 2)})
+                        "physical": rig and s["feeder"] == 1, "height_m": round(s.get("height_m") or 9.0, 2)})
     return {"substation": "MIDAIR demo substation", "feeders": feeders}
 
 
-def write(out_dir: str) -> dict:
+def write(out_dir: str, rig: bool = False) -> dict:
     os.makedirs(out_dir, exist_ok=True)
     chosen = pick()
     waves, slots, fe_lines = [], [], []
@@ -98,7 +100,7 @@ def write(out_dir: str) -> dict:
     for s in slots:             # the labeller's span table for each feeder (host/ml/spans.py)
         shutil.copyfile(span_table, os.path.join(out_dir, f"spans_F{s['feeder']}.txt"))
     with open(os.path.join(out_dir, "site.json"), "w") as fh:
-        json.dump(site(slots), fh, indent=1)
+        json.dump(site(slots, rig), fh, indent=1)
         fh.write("\n")
     meta = {"slots": slots, "crew": [{"id": c, "pin": p} for c, p in CREW], "model": model}
     with open(os.path.join(out_dir, "demo.json"), "w") as fh:
@@ -110,8 +112,9 @@ def write(out_dir: str) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--rig", action="store_true", help="F1 is wired to the table-top rig (the Pi 5 with the rig)")
     a = ap.parse_args(argv)
-    meta = write(a.out)
+    meta = write(a.out, a.rig)
     for s in meta["slots"]:
         print(f"F{s['feeder']}: {s['kind']:5s} {s['scenario']}")
     return 0

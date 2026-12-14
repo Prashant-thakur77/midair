@@ -197,23 +197,23 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5163,
-      "sample_decision": 5163,
+      "sample_event": 5171,
+      "sample_decision": 5171,
       "path": 16,
       "margin": 0.0,
       "lockoutd": 0,
-      "ack_us": 121.2
+      "ack_us": 98.0
      }
     ],
     "lockoutd": [
      {
-      "t": 117634.355661,
+      "t": 120185.633894,
       "ev": "trip",
       "feeder": 1,
       "cause": 8,
       "phases": 7,
-      "sample_decision": 5163,
-      "persist_us": 22
+      "sample_decision": 5171,
+      "persist_us": 14
      }
     ]
    }
@@ -226,9 +226,9 @@
      {
       "ev": "trip_rx",
       "feeder": 1,
-      "sample": 5050,
-      "t_s": 1.2625,
-      "wall_ns": 1262571392,
+      "sample": 5051,
+      "t_s": 1.26275,
+      "wall_ns": 1262770980,
       "stnum": 3
      }
     ],
@@ -236,9 +236,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 5290,
-      "t_s": 1.3225,
-      "wall_ns": 1322555907
+      "sample": 5291,
+      "t_s": 1.32275,
+      "wall_ns": 1322760919
      }
     ],
     "fault_t_s": 0.5547
@@ -285,7 +285,7 @@
      "linecheck_pass": 0,
      "phases": 7,
      "fire_season": 0,
-     "blind_ms_total": 4,
+     "blind_ms_total": 2,
      "trips": 1,
      "closes": 1
     }
@@ -327,7 +327,7 @@
     },
     "boot": [
      {
-      "t": 117635.69965,
+      "t": 120186.90753,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "valid",
@@ -363,7 +363,7 @@
     },
     "boot": [
      {
-      "t": 117635.737464,
+      "t": 120186.925378,
       "ev": "boot",
       "feeder": 0,
       "lock_file": "none_or_invalid",
@@ -400,7 +400,7 @@
      "linecheck_pass": 0,
      "phases": 7,
      "fire_season": 1,
-     "blind_ms_total": 4,
+     "blind_ms_total": 2,
      "trips": 1,
      "closes": 1
     }
@@ -447,12 +447,12 @@
       "feeder": 1,
       "cause": "oc51n",
       "phases": 7,
-      "sample_event": 5131,
-      "sample_decision": 5131,
+      "sample_event": 5091,
+      "sample_decision": 5091,
       "path": 16,
       "margin": 0.0,
       "lockoutd": -1000,
-      "ack_us": 74.4
+      "ack_us": 39.4
      }
     ]
    }
@@ -466,7 +466,7 @@
       "event": "trip_resent",
       "feeder": 1,
       "lockoutd": 0,
-      "held_ms": 505.0,
+      "held_ms": 506.4,
       "evidence_id": 1
      }
     ],
@@ -474,9 +474,9 @@
      {
       "ev": "breaker_open",
       "feeder": 1,
-      "sample": 7311,
-      "t_s": 1.82775,
-      "wall_ns": 1827763347
+      "sample": 7314,
+      "t_s": 1.8285,
+      "wall_ns": 1828555468
      }
     ],
     "status": {
