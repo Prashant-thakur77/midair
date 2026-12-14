@@ -1,0 +1,19 @@
+{
+ "duration_s": 5.348,
+ "events": [
+  {
+   "fall": "free",
+   "height_m": 9.969,
+   "kind": "break",
+   "phase": 2,
+   "span": "l21",
+   "surface": "dry_concrete",
+   "t": 0.9227
+  }
+ ],
+ "f_hz": 50.0252,
+ "feeder": "ieee123",
+ "id": "heldout-ieee123-brk-00033",
+ "load_scale": 1.0,
+ "seed": 2145394017
+}

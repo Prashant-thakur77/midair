@@ -1,0 +1,18 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "clear_cycles": 1.39,
+   "kind": "fuse_blow",
+   "phase": 1,
+   "r_ohm": 0.155,
+   "span": "l17",
+   "t": 0.7174
+  }
+ ],
+ "f_hz": 49.9522,
+ "feeder": "ieee34",
+ "id": "heldout-ieee34-fuse_blow-00208",
+ "load_scale": 0.571,
+ "seed": 2043872965
+}

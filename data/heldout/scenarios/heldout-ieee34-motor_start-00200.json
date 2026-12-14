@@ -1,0 +1,24 @@
+{
+ "duration_s": 2.976,
+ "events": [
+  {
+   "accel_s": 0.703,
+   "bus": "890",
+   "hp": 455.5,
+   "kind": "motor_start",
+   "lr_mult": 6.54,
+   "pf_lr": 0.205,
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "t": 0.7725
+  }
+ ],
+ "f_hz": 50.0413,
+ "feeder": "ieee34",
+ "id": "heldout-ieee34-motor_start-00200",
+ "load_scale": 0.478,
+ "seed": 2081882603
+}

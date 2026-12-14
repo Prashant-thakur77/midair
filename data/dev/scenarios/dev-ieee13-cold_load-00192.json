@@ -1,0 +1,17 @@
+{
+ "duration_s": 8.24,
+ "events": [
+  {
+   "decay_s": 4.009,
+   "kind": "cold_load",
+   "mult": 2.687,
+   "span": "692675",
+   "t": 0.7266
+  }
+ ],
+ "f_hz": 50.0156,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-cold_load-00192",
+ "load_scale": 0.737,
+ "seed": 296627625
+}

@@ -1,0 +1,20 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "bus": "818",
+   "kind": "cap_switch",
+   "kvar": 193.0,
+   "on": true,
+   "phases": [
+    1
+   ],
+   "t": 0.6542
+  }
+ ],
+ "f_hz": 49.9904,
+ "feeder": "ieee34",
+ "id": "heldout-ieee34-cap_switch-00118",
+ "load_scale": 0.954,
+ "seed": 764209091
+}

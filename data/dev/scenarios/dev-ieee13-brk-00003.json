@@ -1,0 +1,19 @@
+{
+ "duration_s": 5.248,
+ "events": [
+  {
+   "fall": "free",
+   "height_m": 11.545,
+   "kind": "break",
+   "phase": 2,
+   "span": "650632",
+   "surface": "dry_sand",
+   "t": 0.7143
+  }
+ ],
+ "f_hz": 50.0153,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-brk-00003",
+ "load_scale": 0.35,
+ "seed": 440120858
+}

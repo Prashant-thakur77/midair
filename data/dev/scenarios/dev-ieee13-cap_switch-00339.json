@@ -1,0 +1,20 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "bus": "652",
+   "kind": "cap_switch",
+   "kvar": 131.3,
+   "on": true,
+   "phases": [
+    1
+   ],
+   "t": 0.6405
+  }
+ ],
+ "f_hz": 50.0389,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-cap_switch-00339",
+ "load_scale": 0.319,
+ "seed": 176267519
+}

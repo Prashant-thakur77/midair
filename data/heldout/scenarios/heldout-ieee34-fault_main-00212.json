@@ -1,0 +1,19 @@
+{
+ "duration_s": 2.5,
+ "events": [
+  {
+   "bus": "848",
+   "kind": "fault_main",
+   "phases": [
+    3
+   ],
+   "r_ohm": 1.181,
+   "t": 0.8201
+  }
+ ],
+ "f_hz": 49.9721,
+ "feeder": "ieee34",
+ "id": "heldout-ieee34-fault_main-00212",
+ "load_scale": 1.045,
+ "seed": 1736873049
+}

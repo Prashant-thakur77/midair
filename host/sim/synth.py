@@ -226,7 +226,7 @@ def synthesize(sc: dict, solved: dict) -> dict:
             evals = np.arange(node_off[j] + HALF_CYCLE, n, HALF_CYCLE)
             sq = fw[:, j, :] ** 2
             cs = np.vstack([np.zeros((1, 3)), np.cumsum(sq, axis=0)])
-            rms = np.sqrt((cs[evals] - cs[evals - HALF_CYCLE]) / HALF_CYCLE)
+            rms = np.sqrt(np.maximum(cs[evals] - cs[evals - HALF_CYCLE], 0.0) / HALF_CYCLE)
             present = np.zeros(len(evals), int)
             for p in range(3):
                 if mask_cfg >> p & 1:

@@ -1,0 +1,21 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "bus": "652",
+   "kind": "load_step",
+   "kw_frac": 0.1751,
+   "on": true,
+   "pf": 0.943,
+   "phases": [
+    1
+   ],
+   "t": 0.7848
+  }
+ ],
+ "f_hz": 49.9822,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-load_step-00232",
+ "load_scale": 0.595,
+ "seed": 1806024110
+}

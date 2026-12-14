@@ -1,0 +1,17 @@
+{
+ "duration_s": 7.066,
+ "events": [
+  {
+   "decay_s": 3.233,
+   "kind": "cold_load",
+   "mult": 2.534,
+   "span": "l34",
+   "t": 0.7163
+  }
+ ],
+ "f_hz": 49.9506,
+ "feeder": "ieee123",
+ "id": "heldout-ieee123-cold_load-00209",
+ "load_scale": 0.581,
+ "seed": 60588262
+}

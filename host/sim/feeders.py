@@ -260,7 +260,7 @@ class Feeder:
         if not dss.Solution.Converged():
             raise RuntimeError(f"{self.name}: solve did not converge")
         dss.Circuit.SetActiveElement(self.relay_line)
-        c = np.array(dss.CktElement.Currents())
+        c = np.nan_to_num(np.array(dss.CktElement.Currents()), nan=0.0)
         nodes = _nodes(dss.CktElement.BusNames()[0], dss.CktElement.NumPhases())
         i_relay = np.zeros(3, complex)
         for k, n in enumerate(nodes):
@@ -272,7 +272,7 @@ class Feeder:
 
     def _bus_v(self, bus: str) -> np.ndarray:
         dss.Circuit.SetActiveBus(bus)
-        v = np.array(dss.Bus.Voltages())
+        v = np.nan_to_num(np.array(dss.Bus.Voltages()), nan=0.0)  # an isolated node solves to NaN: it is dead
         out = np.zeros(3, complex)
         for k, n in enumerate(dss.Bus.Nodes()):
             if n in (1, 2, 3):

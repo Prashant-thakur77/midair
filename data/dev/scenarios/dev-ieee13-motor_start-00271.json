@@ -1,0 +1,22 @@
+{
+ "duration_s": 4.153,
+ "events": [
+  {
+   "accel_s": 1.953,
+   "bus": "634",
+   "hp": 42.7,
+   "kind": "motor_start",
+   "lr_mult": 5.4,
+   "pf_lr": 0.247,
+   "phases": [
+    1
+   ],
+   "t": 0.7
+  }
+ ],
+ "f_hz": 49.9554,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-motor_start-00271",
+ "load_scale": 0.63,
+ "seed": 2130959265
+}

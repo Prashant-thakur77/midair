@@ -1,0 +1,21 @@
+{
+ "duration_s": 2.5,
+ "events": [
+  {
+   "bus": "680",
+   "kind": "fault_main",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "r_ohm": 0.853,
+   "t": 0.8408
+  }
+ ],
+ "f_hz": 49.981,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-fault_main-00044",
+ "load_scale": 0.632,
+ "seed": 2134994803
+}

@@ -1,0 +1,7 @@
+target: goose decoder (qnx/common/goose.c); sanitizers: address, undefined; coverage: gcc trace-pc edges
+compiler: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+seconds: 600
+date: 2026-12-14T18:02:05Z
+t=60s execs=920576 corpus=47 edges=361
+t=120s execs=1784832 corpus=48 edges=362
+t=180s execs=2673664 corpus=48 edges=362

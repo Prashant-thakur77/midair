@@ -1,0 +1,21 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "bus": "675",
+   "kind": "der_trip",
+   "kw_frac": 0.0452,
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "t": 0.5074
+  }
+ ],
+ "f_hz": 50.0282,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-der_trip-00343",
+ "load_scale": 0.533,
+ "seed": 1697841100
+}

@@ -1,0 +1,18 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "clear_cycles": 1.04,
+   "kind": "fuse_blow",
+   "phase": 3,
+   "r_ohm": 4.823,
+   "span": "632633",
+   "t": 0.6177
+  }
+ ],
+ "f_hz": 50.0452,
+ "feeder": "ieee13",
+ "id": "dev-ieee13-fuse_blow-00203",
+ "load_scale": 0.4,
+ "seed": 2012492664
+}

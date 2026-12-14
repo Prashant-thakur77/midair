@@ -1,0 +1,19 @@
+{
+ "duration_s": 4.798,
+ "events": [
+  {
+   "fall": "free",
+   "height_m": 6.258,
+   "kind": "break",
+   "phase": 1,
+   "span": "l29",
+   "surface": "wet_sod",
+   "t": 0.668
+  }
+ ],
+ "f_hz": 50.0436,
+ "feeder": "ieee34",
+ "id": "heldout-ieee34-brk-00210",
+ "load_scale": 0.35,
+ "seed": 1178138550
+}

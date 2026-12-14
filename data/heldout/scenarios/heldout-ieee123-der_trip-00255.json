@@ -1,0 +1,19 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "bus": "22",
+   "kind": "der_trip",
+   "kw_frac": 0.0582,
+   "phases": [
+    2
+   ],
+   "t": 0.5606
+  }
+ ],
+ "f_hz": 50.0059,
+ "feeder": "ieee123",
+ "id": "heldout-ieee123-der_trip-00255",
+ "load_scale": 0.623,
+ "seed": 335370670
+}

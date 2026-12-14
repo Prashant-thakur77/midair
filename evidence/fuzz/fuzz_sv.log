@@ -11,3 +11,4 @@ t=360s execs=5667840 corpus=44 edges=274
 t=420s execs=6619136 corpus=44 edges=274
 t=480s execs=7569408 corpus=44 edges=274
 t=540s execs=8503296 corpus=44 edges=274
+result: pass

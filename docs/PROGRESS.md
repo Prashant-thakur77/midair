@@ -32,7 +32,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] 5.2 Scenario JSON schema with seeds, all event types (break, load step, motor start, capacitor, DER trip, fuse, cold-load pickup)
 - [x] 5.3 Waveform synthesis at 4 kHz (harmonics, noise, CT/VT error, arc burst, fall timing, Emanuel ground arc)
 - [x] 5.4 `host/svpub` (C): multi-feeder SV publisher with absolute-time pacing, VPRES GOOSE, linecheck probe answers
-- [ ] 5.5 Dataset generation: dev (IEEE 13) and heldout (IEEE 34/123), heldout hashed in evidence/HELDOUT.sha256, tuning guard
+- [x] 5.5 Dataset generation: dev (IEEE 13) and heldout (IEEE 34/123), heldout hashed in evidence/HELDOUT.sha256, tuning guard
 - [ ] 5.6 Real vegetation high-impedance fault recordings converted for held-out ground-stage replay
 
 ## 6. Detection library

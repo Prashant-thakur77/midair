@@ -1,0 +1,23 @@
+{
+ "duration_s": 3.5,
+ "events": [
+  {
+   "bus": "836",
+   "kind": "load_step",
+   "kw_frac": 0.1279,
+   "on": true,
+   "pf": 0.834,
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "t": 0.9741
+  }
+ ],
+ "f_hz": 50.0437,
+ "feeder": "ieee34",
+ "id": "heldout-ieee34-load_step-00266",
+ "load_scale": 0.354,
+ "seed": 394617509
+}
