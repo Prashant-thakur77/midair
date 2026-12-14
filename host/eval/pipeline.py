@@ -70,7 +70,7 @@ def replay_row(sid: str) -> dict:
     return {}
 
 
-def case(R: Run, path: str, idx: int) -> dict:
+def case(R: Run, path: str, idx: int, screens: str | None = None) -> dict:
     sc, wave = runner.load_wave(path)
     sid = os.path.basename(path)[:-5]
     rr = replay_row(sid)
@@ -104,7 +104,7 @@ def case(R: Run, path: str, idx: int) -> dict:
             f"labeller{idx}.log")
     port = 8080 + idx
     R.start("crewd", [f"{BIN_QNX}/crewd", "--feeders", "1", "--www", hmi_root(tmp), "--port", str(port), "--events",
-                      events, "--labels", labels], f"crewd{idx}.log")
+                      events, "--labels", labels, "--evidence", os.path.join(ROOT, "evidence")], f"crewd{idx}.log")
     flog = f"feederd{idx}.log"
     R.start("feederd", [f"{BIN_QNX}/feederd", "--feeder", "1", "--conf", conf], flog)
     R.wait_for(lambda: any(e.get("ev") == "feederd_connected" for e in R.log_events(lk_log)), 5, "feederd")
@@ -176,6 +176,13 @@ def case(R: Run, path: str, idx: int) -> dict:
             and [a["result"], b["result"]] == ["tokens", "linecheck"] and b["state"] == "close_pending_test",
             closes_via_crewd=[{k: x.get(k) for k in ("result", "state", "words")} for x in (a, b)],
             lockoutd=fail[:1], linecheck=lcd[:1], status=st, nodes_beyond_break=want)
+    shots = None
+    if screens and idx == 0:
+        from host.eval.screens import shoot
+        shots = shoot(f"http://127.0.0.1:{port}", screens)
+        R.check(f"{sid}: every HMI screen renders against the live processes without a page error",
+                all(not s["errors"] for s in shots) and len(shots) == 9,
+                screens=[{"screen": s["screen"], "errors": s["errors"]} for s in shots])
     R.kill("svpub", signal.SIGTERM)
     for name in ("crewd", "labeller", "recorder", "feederd", "linecheck", "edged", "samplerd", "lockoutd"):
         R.kill(name, signal.SIGTERM)
@@ -308,7 +315,7 @@ def farend_view(R: Run) -> list[bool] | None:
         return None
 
 
-def inner(n: int, out_dir: str) -> dict:
+def inner(n: int, out_dir: str, screens: str | None = None) -> dict:
     subprocess.run("ip link set lo up && ip link add v0 type veth peer name v1 && ip link set v0 up && ip link set v1 up",
                    shell=True, check=True)
     tmp = tempfile.mkdtemp(prefix="midair-pipeline-")
@@ -320,7 +327,7 @@ def inner(n: int, out_dir: str) -> dict:
     cases = []
     try:
         for i, p in enumerate(pick(n)):
-            cases.append(case(R, p, i))
+            cases.append(case(R, p, i, screens))
     finally:
         R.stop_all()
     res = {"platform": "host", "passed": sum(c["pass"] for c in R.checks), "total": len(R.checks),
@@ -334,9 +341,10 @@ def inner(n: int, out_dir: str) -> dict:
     return res
 
 
-def run(n: int, out_dir: str) -> dict:
+def run(n: int, out_dir: str, screens: str | None = None) -> dict:
     subprocess.run(["unshare", "-rn", sys.executable, "-m", "host.eval.pipeline", "--inner", "--n", str(n),
-                    "--out", out_dir], check=True, timeout=120 + 60 * n, cwd=ROOT)
+                    "--out", out_dir] + (["--screens", screens] if screens else []), check=True,
+                   timeout=120 + 60 * n + (90 if screens else 0), cwd=ROOT)
     return json.load(open(os.path.join(out_dir, "host_break.json")))
 
 
@@ -345,8 +353,11 @@ def main(argv=None) -> int:
     ap.add_argument("--n", type=int, default=4)
     ap.add_argument("--out", default=os.path.join(ROOT, "evidence", "pipeline"))
     ap.add_argument("--inner", action="store_true")
+    ap.add_argument("--screens", default=None, help="also screenshot every HMI screen into this directory")
     a = ap.parse_args(argv)
-    r = inner(a.n, a.out) if a.inner else run(a.n, a.out)
+    if a.screens:
+        a.screens = os.path.abspath(a.screens)
+    r = inner(a.n, a.out, a.screens) if a.inner else run(a.n, a.out, a.screens)
     for c in r["cases"]:
         for k in c["checks"]:
             print(("PASS " if k["pass"] else "FAIL ") + k["check"])

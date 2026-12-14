@@ -100,7 +100,8 @@ def render(target: str) -> str:
                            typ=TYPE["linecheck"], depends=("lockoutd", "samplerd"), log="linecheck"))
     parts.append(component("recorder", f"{BIN}/recorder", f"--feeders {n} --out {DATA}/events",
                            user=user("recorder"), typ=TYPE["recorder"], depends=("samplerd",), log="recorder"))
-    parts.append(component("crewd", f"{BIN}/crewd", f"--feeders {n} --www /data/midair/www --port 8080",
+    parts.append(component("crewd", f"{BIN}/crewd", f"--feeders {n} --www {DATA}/www --port 8080 --events {DATA}/events "
+                           f"--labels {DATA}/run/labels.json --site {ETC}/site.json --evidence {DATA}/evidence",
                            user=user("crewd"), typ=TYPE["crewd"], depends=net_dep, log="crewd"))
     spans = "".join(f" --spans {k}:{ETC}/spans_F{k}.txt" for k in range(1, n + 1))
     parts.append(component("labeller", f"{BIN}/labeller", f"--feeders {n} --out {DATA}/run/labels.json{spans}",

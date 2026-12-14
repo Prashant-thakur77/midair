@@ -96,13 +96,13 @@ Order follows the build order. Sections 16 and 18 come last.
 
 ## 15. crewd and HMI
 - [x] 15.1 `crewd`: static files + WebSocket at 10 Hz, crew tokens, close requests only
-- [ ] 15.2 HMI shell (React + Vite + TS), live state client, Network screen
-- [ ] 15.3 Fall clock screen
-- [ ] 15.4 Phasors and waveforms screen
-- [ ] 15.5 Events screen with decision path in words and COMTRADE download
-- [ ] 15.6 Lockout panel with two-person release and refusal reasons
-- [ ] 15.7 Crew ticket (phone, printable)
-- [ ] 15.8 Evidence screen and coverage map screen
+- [x] 15.2 HMI shell (React + Vite + TS), live state client, Network screen
+- [x] 15.3 Fall clock screen
+- [x] 15.4 Phasors and waveforms screen
+- [x] 15.5 Events screen with decision path in words and COMTRADE download
+- [x] 15.6 Lockout panel with two-person release and refusal reasons
+- [x] 15.7 Crew ticket (phone, printable)
+- [x] 15.8 Evidence screen and coverage map screen
 
 ## 16. Monolith, faults, soak, physical, coverage
 - [ ] 16.1 Monolith build (`-DMIDAIR_MONOLITH=ON`): same modules, one process

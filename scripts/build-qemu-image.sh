@@ -16,6 +16,7 @@ BIN="$REPO/build-qnx-x86_64/qnx"
 python3 -m host.eval.target_conf --out "$OUT/etc"
 python3 qnx/image/gen_slm.py --check
 cp qnx/image/slm-qemu.xml "$OUT/etc/slm.xml"
+python3 -m host.hmi.stage --out "$OUT"           # the HMI (hmi/dist) and the evidence it links to
 SLM_BIN="$(find "$QNX_TARGET/x86_64" -type f -name slm -perm -u+x | head -n 1)"
 [ -n "$SLM_BIN" ] || { echo "build-qemu-image: slm not found under \$QNX_TARGET/x86_64" >&2; exit 2; }
 # /data/midair: binaries and settings read-only; lock file, logs, records and run state
@@ -36,10 +37,19 @@ SLM_BIN="$(find "$QNX_TARGET/x86_64" -type f -name slm -perm -u+x | head -n 1)"
       [ -x "$BIN/$opt" ] && echo "[uid=0 gid=0 perms=555] midair/bin/$opt=$BIN/$opt"
   done
   echo "[uid=0 gid=0 perms=555] midair/bin/slm=$SLM_BIN"
-  for f in feeders.conf farend.conf slm.xml spans_F1.txt spans_F2.txt spans_F3.txt; do
+  for f in feeders.conf farend.conf slm.xml site.json spans_F1.txt spans_F2.txt spans_F3.txt; do
       echo "[uid=0 gid=2000 perms=440] midair/etc/$f=$OUT/etc/$f"
   done
   echo "[uid=2001 gid=2000 perms=400] midair/etc/crew.txt=$OUT/etc/crew.txt"
+  # the HMI and its evidence files: read-only, served by crewd
+  for top in www evidence; do
+      (cd "$OUT" && find "$top" -type d | sort) | while read -r d; do
+          echo "[uid=0 gid=0 dperms=555 type=dir] midair/$d"
+      done
+      (cd "$OUT" && find "$top" -type f | sort) | while read -r f; do
+          echo "[uid=0 gid=0 perms=444] midair/$f=$OUT/$f"
+      done
+  done
 } > "$VM/local/snippets/data_files.custom"
 cp qnx/image/qemu/post_start.custom "$VM/local/snippets/post_start.custom"
 printf '# slm needs libexpat at boot (scripts/build-qemu-image.sh)\nlibexpat.so.2=usr/lib/libexpat.so.2\n' \

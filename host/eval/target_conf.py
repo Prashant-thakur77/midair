@@ -3,6 +3,7 @@
 Writes, for the demo feeder set (three dev scenarios on feeders F1..F3):
   feeders.conf   relay settings (md_settings text), one set for every feeder
   spans_F<k>.txt the labeller's span table for feeder k (from the network model)
+  site.json      the HMI's site description (crewd --site)
   farend.conf    far-end nodes for edged and linecheck
   crew.txt       the demo crew: ids and PIN hashes (the PINs are in demo.json)
   demo.mdw       the waves svpub plays toward the target, one feeder slot each
@@ -52,6 +53,19 @@ def pick() -> list[tuple[str, str]]:
     return out
 
 
+NAMES = ["Riverside", "Hill Road", "Orchard", "Mill Lane", "Quarry", "Station Road", "Ridge", "Harbour"]
+
+
+def site(slots: list[dict]) -> dict:
+    """The HMI's site description (crewd --site): names, drawings, and the
+    conductor height used by the fall clock's landing model."""
+    feeders = []
+    for s in slots:
+        feeders.append({"feeder": s["feeder"], "name": NAMES[s["feeder"] - 1], "model": s["model"],
+                        "physical": s["feeder"] == 1, "height_m": round(s.get("height_m") or 9.0, 2)})
+    return {"substation": "MIDAIR demo substation", "feeders": feeders}
+
+
 def write(out_dir: str) -> dict:
     os.makedirs(out_dir, exist_ok=True)
     chosen = pick()
@@ -62,7 +76,8 @@ def write(out_dir: str) -> dict:
         waves.append(wave)
         feeder_names.add(sc["feeder"])
         slots.append({"feeder": k, "kind": kind, "scenario": os.path.basename(path)[:-5],
-                      "model": sc["feeder"], "t_break": wave["truth"].get("t_break")})
+                      "model": sc["feeder"], "t_break": wave["truth"].get("t_break"),
+                      "height_m": wave["truth"].get("height_m")})
         for i, (ph, vt) in enumerate(zip(wave["farend_phases"], wave["farend_vthr"])):
             fe_lines.append(f"F{k} node {i} phases {ph} vthr {vt:.3f}")
     if len(feeder_names) != 1:
@@ -82,6 +97,9 @@ def write(out_dir: str) -> dict:
     span_table = os.path.join(ROOT, "qnx", "labeller", "spans", f"{model}.txt")
     for s in slots:             # the labeller's span table for each feeder (host/ml/spans.py)
         shutil.copyfile(span_table, os.path.join(out_dir, f"spans_F{s['feeder']}.txt"))
+    with open(os.path.join(out_dir, "site.json"), "w") as fh:
+        json.dump(site(slots), fh, indent=1)
+        fh.write("\n")
     meta = {"slots": slots, "crew": [{"id": c, "pin": p} for c, p in CREW], "model": model}
     with open(os.path.join(out_dir, "demo.json"), "w") as fh:
         json.dump(meta, fh, indent=1)

@@ -101,7 +101,7 @@
     <SLM:depend>lockoutd</SLM:depend>
     <SLM:depend>io-sock</SLM:depend>
     <SLM:command>/data/midair/bin/crewd</SLM:command>
-    <SLM:args>--feeders 3 --www /data/midair/www --port 8080</SLM:args>
+    <SLM:args>--feeders 3 --www /data/midair/www --port 8080 --events /data/midair/events --labels /data/midair/run/labels.json --site /data/midair/etc/site.json --evidence /data/midair/evidence</SLM:args>
     <SLM:user>2007:2000</SLM:user>
     <SLM:type>midair_crew_t</SLM:type>
     <SLM:stdout iomode="a">/data/midair/log/crewd.log</SLM:stdout>

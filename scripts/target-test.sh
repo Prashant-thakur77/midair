@@ -10,6 +10,7 @@
 #       4. root shell with no MIDAIR type: /dev/breaker refused
 #   - kill -9 feederd_F1: lockoutd reports F1 BLIND, SLM restarts feederd, BLIND clears
 #   - kill -9 lockoutd: SLM restarts it with the same lock state
+#   - crewd serves the HMI, the live state, site.json and the evidence files on port 8080
 # --demo also plays nothing itself: it waits 60 s so secpolgenerate (open-policy image) sees
 # every process at work while the host runs svpub against it.
 set -euo pipefail
@@ -72,6 +73,20 @@ note "lockoutd before: $before"; note "lockoutd after:  $after"
 if [ -n "$after" ] && [ "$(echo "$before" | grep -o '"state":[0-9]*,"cause":[0-9]*')" = "$(echo "$after" | grep -o '"state":[0-9]*,"cause":[0-9]*')" ]; then
     pass=$((pass + 1)); note "PASS kill -9 lockoutd: restarted by SLM with the same state and cause"
 else fail=$((fail + 1)); note "FAIL kill -9 lockoutd: restarted by SLM with the same state and cause"; fi
+
+# the control-room HMI, served by crewd from the image (fetched from the host side)
+hmi_ok=1
+page="$(curl -s -m 5 "http://$HOST:8080/" || true)"
+echo "$page" | grep -q '<div id="root">' || hmi_ok=0
+state="$(curl -s -m 5 "http://$HOST:8080/api/state" || true)"
+echo "$state" | grep -q '"feeders":\[' || hmi_ok=0
+site="$(curl -s -m 5 "http://$HOST:8080/site.json" || true)"
+echo "$site" | grep -q '"substation"' || hmi_ok=0
+cov="$(curl -s -o /dev/null -w '%{http_code}' -m 5 "http://$HOST:8080/evidence/coverage/coverage.json" || true)"
+[ "$cov" = 200 ] || hmi_ok=0
+echo "$state" > "$OUT/hmi-state.json"
+if [ "$hmi_ok" = 1 ]; then pass=$((pass + 1)); note "PASS crewd serves the HMI, live state, site and evidence"
+else fail=$((fail + 1)); note "FAIL crewd serves the HMI, live state, site and evidence (coverage.json: $cov)"; fi
 
 if [ "${2:-}" = "--demo" ]; then
     note "demo: waiting 60 s while the host plays svpub (open-policy image records the rules)"

@@ -1,0 +1,48 @@
+{
+  "_note": "Evidence files the HMI links to; host/hmi/stage.py copies these (and coverage/coverage.json) onto the unit.",
+  "files": [
+    {
+      "path": "heldout/RESULTS.md",
+      "what": "Held-out feeders (IEEE 34, IEEE 123): MIDAIR against the baselines"
+    },
+    {
+      "path": "dev/RESULTS.md",
+      "what": "Dev feeder (IEEE 13), where the settings were tuned"
+    },
+    {
+      "path": "coverage/COVERAGE.md",
+      "what": "Coverage map and the blind zone"
+    },
+    {
+      "path": "storm/REPORT.md",
+      "what": "Storm-maker: cases found, fixed and still failing"
+    },
+    {
+      "path": "labeller/heldout.md",
+      "what": "Labeller on the held-out feeders (advice only)"
+    },
+    {
+      "path": "labeller/equivalence.json",
+      "what": "Labeller C inference against the reference, bit for bit"
+    },
+    {
+      "path": "pipeline/host_break.json",
+      "what": "A falling wire through every process (host run)"
+    },
+    {
+      "path": "lockout/host_e2e.json",
+      "what": "Lockout walk: crash, restart, power cut, refusals (host run)"
+    },
+    {
+      "path": "lost/host_8f.json",
+      "what": "Sample loss and deadline accounting with 8 feeders (host run)"
+    },
+    {
+      "path": "policy/static_check.json",
+      "what": "Security policy static check"
+    }
+  ],
+  "also": [
+    "coverage/coverage.json"
+  ]
+}
