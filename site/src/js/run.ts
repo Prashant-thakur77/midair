@@ -52,7 +52,8 @@ el('text', { x: 262, y: 138, class: 'q' }, svg, 'latch');
   el('rect', { x: (x as number) + 8, y: 130, width: 56, height: 36, class: 'ink fill' }, svg);
   el('text', { x: (x as number) + 14, y: 152 }, svg, 'NODE');
 });
-el('text', { x: poles[2] - 44, y: 190, class: 'q' }, svg, 'RP2040 + W5500');
+el('text', { x: poles[1] + 8, y: 186, class: 'q' }, svg, 'far-end nodes');
+el('text', { x: poles[1] + 8, y: 202, class: 'q' }, svg, 'RP2040 + W5500');
 
 let down = false;
 const btn = document.querySelector<HTMLButtonElement>('[data-latch]')!;
@@ -63,10 +64,12 @@ btn.addEventListener('click', () => {
     gsap.to(left, { attr: { x2: 262, y2: G - 6 }, duration: d, ease: 'power2.in' });
     gsap.to(right, { attr: { x1: 318, y1: G - 6 }, duration: d, ease: 'power2.in' });
     btn.textContent = 'Repair the span';
+    left.classList.add('down'); right.classList.add('down');
   } else {
     gsap.to(left, { attr: { x2: 290, y2: 116 }, duration: reduced ? 0 : 0.26, ease: 'expo.out' });
     gsap.to(right, { attr: { x1: 290, y1: 116 }, duration: reduced ? 0 : 0.26, ease: 'expo.out' });
     btn.textContent = 'Release the latch';
+    left.classList.remove('down'); right.classList.remove('down');
   }
   down = !down;
 });

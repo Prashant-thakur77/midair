@@ -1,6 +1,6 @@
 import { boot, gsap, ScrollTrigger, reduced } from './shell';
 import { mountFall } from './fall';
-import { drawLadder, fillCases, fillDots } from './parts';
+import { drawCoverage, drawLadder, fillCases, fillDots } from './parts';
 
 boot();
 selftest();
@@ -23,6 +23,7 @@ if (hero) mountFall(hero);
 document.querySelectorAll<HTMLElement>('[data-pairs]').forEach((el) => fillDots(el));
 const cases = document.querySelector<HTMLElement>('[data-cases]');
 if (cases) fillCases(cases);
+document.querySelectorAll<SVGSVGElement>('[data-cov]').forEach((s) => drawCoverage(s, s.dataset.cov as 'ieee34' | 'ieee123'));
 const ladder = document.querySelector<SVGSVGElement>('[data-ladder]');
 if (ladder) drawLadder(ladder);
 

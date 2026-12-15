@@ -12,7 +12,7 @@
 <main id="main">
 <div class="sheet">
   <header class="ph">
-    <div class="ph-strip"><span><b>§ 01</b> How it works</span><span>Sheet 2 of 7</span><span>Feeder F1 · phase C</span><span>Unit HIW-1</span></div>
+    <div class="ph-strip"><span><b>§ 01</b> How it works</span><span>Sheet 2 of 11</span><span>Feeder F1 · phase C</span><span>Unit HIW-1</span></div>
     <div class="cols">
       <h1 class="span-3" data-rise><span class="mask"><span>Follow one</span></span><span class="mask"><span>broken wire.</span></span></h1>
     </div>
@@ -33,8 +33,8 @@
       <li data-step="2"><span class="t">every 250 µs</span><span class="who">samplerd · priority 52</span><h3>The station samples every phase.</h3><p>The station box sends sampled values for each feeder 4,000 times a second over the process bus. <code>samplerd</code> receives them from raw Ethernet, stamps each with the CPU's cycle counter, writes them to the feeder's ring and wakes that feeder's relay process.</p></li>
       <li data-step="3"><span class="t">on change</span><span class="who">far-end node · edged · priority 46</span><h3>The far end says: phase C is gone.</h3><p>A small node at the far end of the feeder reports which phases it still sees. Beyond the break, phase C has vanished. <code>edged</code> keeps that far-end picture fresh for every feeder.</p></li>
       <li data-step="4"><span class="t">median {{claim:heldout.ieee34.full.p50_ms}} on held-out feeders</span><span class="who">feederd · priority 50, one per feeder</span><h3>A missing phase that is still fed: a break.</h3><p>The feeder's relay process sees phase C missing at the far end while the station still feeds it, and no fault current that a fuse would explain. That is a parted conductor, not a fault or a load step. It decides to trip.</p></li>
-      <li data-step="5"><span class="t">T+20 ms in the host run</span><span class="who">lockoutd · priority 54</span><h3>One gate to the breaker.</h3><p><code>feederd</code> cannot move a breaker. It asks <code>lockoutd</code> through <code>/dev/breaker/F1</code>. <code>lockoutd</code> writes and syncs the lock first, then sends the trip to the breaker over the station bus (repeated), and drives a hardwired trip line too.</p></li>
-      <li data-step="6"><span class="t">T+80 ms in the host run · lands at T+1316 ms</span><span class="who">the breaker</span><h3>Open. The wire is dead in the air.</h3><p>The breaker opens on whichever trip arrives first. Both halves of the conductor are still falling, and neither is live any more. In the committed host run the wire lands {{claim:demo.host.dead_before_ground}} later.</p></li>
+      <li data-step="5"><span class="t">T+{{claim:demo.host.trip_ms}} in the host run</span><span class="who">lockoutd · priority 54</span><h3>One gate to the breaker.</h3><p><code>feederd</code> cannot move a breaker. It asks <code>lockoutd</code> through <code>/dev/breaker/F1</code>. <code>lockoutd</code> writes and syncs the lock first, then sends the trip to the breaker over the station bus (repeated), and drives a hardwired trip line too.</p></li>
+      <li data-step="6"><span class="t">T+{{claim:demo.host.open_ms}} in the host run · lands at T+{{claim:demo.host.land_ms}}</span><span class="who">the breaker</span><h3>Open. The wire is dead in the air.</h3><p>The breaker opens on whichever trip arrives first. Both halves of the conductor are still falling, and neither is live any more. In the committed host run the wire lands {{claim:demo.host.dead_before_ground}} later.</p></li>
       <li data-step="7"><span class="t">after the trip</span><span class="who">recorder 20 · labeller 8 · crewd 12</span><h3>A record, and a ticket for the crew.</h3><p>The recorder writes the waveforms as COMTRADE. The labeller, a small model running on the device, suggests the likely span for the crew ticket. It is advice only: it has no connection to <code>lockoutd</code> and its security type may not open <code>/dev/breaker</code>.</p></li>
       <li data-step="8"><span class="t">whenever someone tries</span><span class="who">crewd · linecheck 40 · lockoutd</span><h3>The close is refused until the line is whole.</h3><p>A close needs two different crew members within 60 s, a healthy breaker, and a line check that proves every phase reaches the far end. Until then, every close is refused, from the screen, from a script, after a crash, after a reboot.</p></li>
     </ol>
@@ -44,7 +44,7 @@
     <div class="sec-head"><span class="label">Control room</span><span class="label">Captured from the host build</span></div>
     <div class="cols">
       <h2 id="cr" class="span-2" data-rise><span class="mask"><span>What the crew sees.</span></span></h2>
-      <p class="lead span-2">The same break, on the control-room screens. These are captures of the real interface running against the simulator, not mock-ups.</p>
+      <div class="span-2"><p class="lead">The same kind of break, on the control-room screens. These are captures of the real interface running against the simulator, not mock-ups.</p><p class="src">These screens come from their own host capture run, so their milliseconds and drop height differ a little from the demo run on this page. Host milliseconds are functional, not a timing claim.</p></div>
     </div>
     <div class="cols" style="row-gap:var(--s6);margin-top:var(--s6)">
       <figure class="figure span-4"><img src="/hmi/fall-clock.webp" width="1280" height="720" loading="lazy" alt="The fall clock screen: break, decision, breaker open and the landing the relay beat, on one time axis."><figcaption><span>The fall clock: break, decision, open, and the landing it beat</span><span>evidence/hmi/fall-clock.png</span></figcaption></figure>

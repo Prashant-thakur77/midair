@@ -22,16 +22,16 @@ if (svg) {
   el('text', { x: 30, y: 168, class: 'q' }, g, 'STATION · RELAY (QNX 8.0)');
   const procs: [string, number, number, string][] = [
     ['samplerd 52', 40, 190, '2'], ['edged 46', 180, 190, '3'], ['feederd 50', 40, 260, '4'], ['lockoutd 54', 180, 260, '5,6,8'],
-    ['recorder 20', 40, 380, '7'], ['labeller 8', 130, 380, '7'], ['crewd 12', 220, 380, '7,8'], ['linecheck 40', 40, 320, '8'],
+    ['recorder 20', 26, 380, '7'], ['labeller 8', 123, 380, '7'], ['crewd 12', 220, 380, '7,8'], ['linecheck 40', 40, 320, '8'],
   ];
   for (const [name, x, y, s] of procs) {
-    const w = name.startsWith('recorder') || name.startsWith('labeller') || name.startsWith('crewd') ? 84 : 124;
+    const w = name.startsWith('recorder') || name.startsWith('labeller') || name.startsWith('crewd') ? 94 : 124;
     const b = el('g', { 'data-s': s }, g);
     el('rect', { x, y, width: w, height: 36, class: 'ink fill box' }, b);
     el('text', { x: x + 8, y: y + 22 }, b, name);
   }
   el('line', { x1: 20, y1: 362, x2: 320, y2: 362, class: 'hair', 'stroke-dasharray': '4 3' }, g);
-  el('text', { x: 30, y: 440, class: 'q' }, g, 'cores 1-3 above the line · core 0 below');
+  el('text', { x: 30, y: 440, class: 'q' }, g, 'cores 1-3 above · core 0 below');
   // breaker and bus
   el('line', { x1: 380, y1: 60, x2: 380, y2: 150, class: 'ink' }, g);
   el('rect', { x: 340, y: 20, width: 80, height: 10, class: 'ink', fill: 'currentColor' }, g);
@@ -50,11 +50,11 @@ if (svg) {
   const fe = el('g', { 'data-s': '3' }, g);
   el('circle', { cx: 690, cy: 200, r: 18, class: 'ink fill' }, fe);
   el('line', { x1: 690, y1: 95, x2: 690, y2: 182, class: 'hair' }, fe);
-  el('text', { x: 640, y: 240 }, fe, 'far-end node');
-  el('text', { x: 640, y: 256, class: 'q' }, fe, 'sees A B –');
+  el('text', { x: 708, y: 240, 'text-anchor': 'end' }, fe, 'far-end node');
+  el('text', { x: 708, y: 256, 'text-anchor': 'end', class: 'q' }, fe, 'sees A B –');
   el('path', { d: 'M672,205 C560,240 400,210 304,206', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '3' }, g);
   // samples arrow from the station box
-  el('path', { d: 'M380,140 C330,150 140,150 102,190', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '2' }, g);
+  el('path', { d: 'M380,140 C380,182 160,170 102,188', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '2' }, g);
   // crew screen
   const crew = el('g', { 'data-s': '7,8' }, g);
   el('rect', { x: 420, y: 340, width: 270, height: 150, class: 'ink fill' }, crew);
@@ -65,17 +65,37 @@ if (svg) {
   el('path', { d: 'M304,398 L420,410', class: 'hair', 'data-s': '7,8' }, g);
 
   const parts = svg.querySelectorAll<SVGElement>('[data-s]');
+  // On a phone the drawing is shown at true size and the view moves to the part each step is about.
+  const full = { x: 0, y: 0, w: 720, h: 520 };
+  const vb = { ...full };
+  const applyVb = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const focus = (n: number) => {
+    const cw = svg.clientWidth, ch = svg.clientHeight;
+    let to = full;
+    if (cw && cw < 600) {
+      const lit = Array.from(parts).filter((p) => (p.dataset.s || '').split(',').includes(String(n)));
+      if (n === 1 || n === 6) lit.push(brk as unknown as SVGElement, bkr as unknown as SVGElement);
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      lit.forEach((p) => { const b = (p as unknown as SVGGraphicsElement).getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+      const k = Math.min(1, Math.max(0.85, Math.min(cw / (x1 - x0 + 40), ch / (y1 - y0 + 40))));
+      const w = cw / k, h = ch / k;
+      const cx = Math.min(Math.max((x0 + x1) / 2, w / 2), 720 - w / 2), cy = Math.min(Math.max((y0 + y1) / 2, h / 2), 520 - h / 2);
+      to = { x: cx - w / 2, y: cy - h / 2, w, h };
+    }
+    if (reduced) { Object.assign(vb, to); applyVb(); } else gsap.to(vb, { ...to, duration: 0.6, ease: 'power2.inOut', onUpdate: applyVb });
+  };
   const set = (n: number) => {
     if (label) label.textContent = `Step ${n} of 8`;
     parts.forEach((p) => {
       const on = (p.dataset.s || '').split(',').includes(String(n));
-      p.style.opacity = on ? '1' : '0.28';
-      p.querySelectorAll('rect.box').forEach((r) => r.classList.toggle('hl', on));
+      p.style.opacity = on ? '1' : '0.42';
+      if (p.querySelector('rect.box')) p.classList.toggle('on', on);
       if (p.tagName === 'path') p.classList.toggle('hl', on);
     });
     brk.setAttribute('opacity', n >= 1 ? '1' : '0.25');
     bkr.setAttribute('class', `ink ${n >= 6 && n < 9 ? 'bkr-open' : 'bkr-closed'}`);
     svg.querySelector('[data-feeder]')?.setAttribute('class', n >= 6 ? 'hair' : 'ink');
+    focus(n);
     if (n === 5 && !reduced) {
       gsap.killTweensOf(pkt);
       const path = svg.querySelector<SVGPathElement>('path[d="M318,278 L365,100"]')!;

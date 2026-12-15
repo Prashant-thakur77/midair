@@ -183,6 +183,18 @@ def _demo(root: str) -> str:
     return f"{s['dead_before_ground_s']:.3f} s"
 
 
+def _demo_ms(field: str):
+    def f(root: str) -> str:
+        s = next(x for x in load_json(root, "demo/host.json")["slots"] if x["kind"] == "break")
+        return f"{round((s[field] - s['t_break_s']) * 1000)} ms"
+    return f
+
+
+claim("demo.host.trip_ms")(_demo_ms("trip_rx_s"))
+claim("demo.host.open_ms")(_demo_ms("open_s"))
+claim("demo.host.land_ms")(_demo_ms("t_land_s"))
+
+
 @claim("labeller.equivalence")
 def _eq(root: str) -> str:
     d = load_json(root, "labeller/equivalence.json")["host_c_vs_numpy_reference"]

@@ -13,37 +13,45 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, a: Record<string, stri
 const CHECK = (s: string) => site.lockout.checks.find((c) => c.check.startsWith(s))?.check;
 
 // ---- the gate ----
-type Req = { who: string; ask: string; row: number; pass: 'breaker' | 'lockoutd' | 'gate' | 'policy'; say: string; check?: string };
+const POLICY = (s: string) => site.policy.checks.find((c) => c.check.startsWith(s))?.check;
+type Req = { who: string; ask: string; row: number; pass: 'breaker' | 'lockoutd' | 'gate' | 'policy'; say: string; check?: string; static?: boolean };
 const REQS: Req[] = [
   { who: 'feederd', ask: 'TRIP', row: 0, pass: 'breaker', check: CHECK('fault: feederd trips'), say: `Accepted. The lock is synced to disk, the trip message goes out and the hardwired line drops.` },
   { who: 'crewd · crew', ask: 'TRIP', row: 1, pass: 'gate', check: CHECK('refuse: trip from a crew'), say: `Refused at the gate. A screen can ask to close; it can never trip or force anything.` },
   { who: 'crewd · crew', ask: 'CLOSE', row: 1, pass: 'lockoutd', check: CHECK('close: two crew but no breaker IED'), say: 'Held by lockoutd. A close needs two different crew members, a relay that is not blind, a healthy breaker IED, then a line check that passes.' },
   { who: 'crewd · observer', ask: 'CLOSE', row: 2, pass: 'gate', check: CHECK('refuse: close from an observer'), say: `Refused at the gate. The role is read from the kernel, not from the request.` },
   { who: 'linecheck', ask: 'PROBE', row: 3, pass: 'gate', check: CHECK('refuse: probe energise from linecheck'), say: `Refused at the gate. The line check may only energise when lockoutd asked for a test.` },
-  { who: 'labeller', ask: 'OPEN', row: 4, pass: 'policy', say: 'Refused before it starts. The labeller\'s security type may not open /dev/breaker at all, and it has no connection to lockoutd.' },
+  { who: 'labeller', ask: 'OPEN', row: 4, pass: 'policy', static: true, check: POLICY('refusal 1: labeller'), say: 'Refused before it starts. The labeller\'s security type may not open /dev/breaker at all, and it has no connection to lockoutd.' },
 ];
 const callers = ['feederd', 'crewd · crew', 'crewd · observer', 'linecheck', 'labeller'];
 const art = document.querySelector<SVGSVGElement>('[data-gate-art]')!;
 const out = document.querySelector<HTMLElement>('[data-gate-out]')!;
 const acts = document.querySelector<HTMLElement>('.gate-acts')!;
-const W = 760, H = 300, rowY = (i: number) => 40 + i * 52, GX = 330, LX = 470, BX = 640;
+// Two drawings of the same gate: wide, and a compact one for phones drawn at true size (one unit = one pixel).
+const compact = (art.parentElement?.clientWidth || 760) < 600;
+// The compact drawing takes the width it is given (at least 300) and spreads any extra between the parts.
+const W = compact ? Math.max(300, Math.floor(art.getBoundingClientRect().width)) : 760, H = 300, rowY = (i: number) => 40 + i * 52;
+const extra = compact ? W - 300 : 0;
+const CW = compact ? 124 : 170, GW = compact ? 18 : 34, LW = compact ? 76 : 110, BW = compact ? 38 : 64;
+const GX = compact ? 148 + extra * 0.5 : 330, LX = compact ? GX + GW + 8 + extra * 0.25 : 470, BX = compact ? LX + LW + 8 + extra * 0.25 : 640;
+art.classList.toggle('compact', compact);
 art.setAttribute('viewBox', `0 0 ${W} ${H}`);
 callers.forEach((c, i) => {
   const y = rowY(i);
-  el('rect', { x: 10, y: y - 16, width: 170, height: 32, class: 'box' }, art);
-  el('text', { x: 22, y: y + 5 }, art, c);
-  el('line', { x1: 180, y1: y, x2: GX, y2: 150, class: i === 4 ? 'wire cut' : 'wire' }, art);
+  el('rect', { x: 4, y: y - 16, width: CW, height: 32, class: 'box' }, art);
+  el('text', { x: 12, y: y + 5 }, art, c);
+  el('line', { x1: CW + 4, y1: y, x2: GX, y2: 150, class: i === 4 ? 'wire cut' : 'wire' }, art);
 });
-el('rect', { x: GX, y: 30, width: 34, height: 240, class: 'gate-door' }, art);
-el('text', { x: GX + 17, y: 22, 'text-anchor': 'middle', class: 'q' }, art, '/dev/breaker/F1');
-el('text', { x: GX + 17, y: 290, 'text-anchor': 'middle', class: 'q' }, art, 'secpol + role');
-el('line', { x1: GX + 34, y1: 150, x2: LX, y2: 150, class: 'wire' }, art);
-el('rect', { x: LX, y: 120, width: 110, height: 60, class: 'box strong' }, art);
-el('text', { x: LX + 55, y: 146, 'text-anchor': 'middle' }, art, 'lockoutd');
-el('text', { x: LX + 55, y: 166, 'text-anchor': 'middle', class: 'q' }, art, 'lock file');
-el('line', { x1: LX + 110, y1: 150, x2: BX, y2: 150, class: 'wire' }, art);
-el('rect', { x: BX, y: 118, width: 64, height: 64, class: 'box' }, art);
-el('text', { x: BX + 32, y: 156, 'text-anchor': 'middle', class: 'big' }, art, '52');
+el('rect', { x: GX, y: 30, width: GW, height: 240, class: 'gate-door' }, art);
+el('text', { x: compact ? GX : GX + GW / 2, y: 20, 'text-anchor': compact ? 'start' : 'middle', class: 'q' }, art, '/dev/breaker/F1');
+el('text', { x: compact ? GX : GX + GW / 2, y: 290, 'text-anchor': compact ? 'start' : 'middle', class: 'q' }, art, 'secpol + role');
+el('line', { x1: GX + GW, y1: 150, x2: LX, y2: 150, class: 'wire' }, art);
+el('rect', { x: LX, y: 120, width: LW, height: 60, class: 'box strong' }, art);
+el('text', { x: LX + LW / 2, y: 146, 'text-anchor': 'middle' }, art, 'lockoutd');
+el('text', { x: LX + LW / 2, y: 166, 'text-anchor': 'middle', class: 'q' }, art, 'lock file');
+el('line', { x1: LX + LW, y1: 150, x2: BX, y2: 150, class: 'wire' }, art);
+el('rect', { x: BX, y: 118, width: BW, height: 64, class: 'box' }, art);
+el('text', { x: BX + BW / 2, y: 158, 'text-anchor': 'middle', class: 'big' }, art, '52');
 const pkt = el('rect', { x: -6, y: -6, width: 12, height: 12, class: 'pkt', opacity: 0 }, art);
 const stop = el('g', { opacity: 0, class: 'stop' }, art);
 el('path', { d: 'M-9 -9 L9 9 M9 -9 L-9 9' }, stop);
@@ -51,12 +59,12 @@ el('path', { d: 'M-9 -9 L9 9 M9 -9 L-9 9' }, stop);
 let tl: gsap.core.Timeline | null = null;
 function send(r: Req, btn: HTMLButtonElement) {
   acts.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-  out.innerHTML = `${r.say}${r.check ? `<span class="chk">✓ check: ${r.check}</span>` : ''}`;
+  out.innerHTML = `${r.say}${r.check ? `<span class="chk">✓ ${r.static ? 'static check of the policy file' : 'check'}: ${r.check}</span>` : ''}`;
   out.className = `gate-out ${r.pass === 'breaker' ? 'ok' : r.pass === 'lockoutd' ? 'hold' : 'no'}`;
   tl?.kill();
   const y0 = rowY(r.row);
   pkt.setAttribute('class', `pkt ${r.pass === 'breaker' ? 'ok' : r.pass === 'lockoutd' ? 'hold' : 'no'}`);
-  const end = r.pass === 'policy' ? { x: 180, y: y0 } : r.pass === 'gate' ? { x: GX, y: 150 } : r.pass === 'lockoutd' ? { x: LX + 55, y: 150 } : { x: BX + 32, y: 150 };
+  const end = r.pass === 'policy' ? { x: CW + 4, y: y0 } : r.pass === 'gate' ? { x: GX, y: 150 } : r.pass === 'lockoutd' ? { x: LX + LW / 2, y: 150 } : { x: BX + BW / 2, y: 150 };
   if (reduced) {
     gsap.set(pkt, { attr: { x: end.x - 6, y: end.y - 6 }, opacity: 1 });
     gsap.set(stop, { attr: { transform: `translate(${end.x - 14},${end.y})` }, opacity: r.pass === 'gate' || r.pass === 'policy' ? 1 : 0 });
@@ -64,10 +72,10 @@ function send(r: Req, btn: HTMLButtonElement) {
   }
   tl = gsap.timeline();
   gsap.set(stop, { opacity: 0 });
-  tl.set(pkt, { attr: { x: 174, y: y0 - 6 }, opacity: 1 });
+  tl.set(pkt, { attr: { x: CW - 2, y: y0 - 6 }, opacity: 1 });
   if (r.pass !== 'policy') tl.to(pkt, { attr: { x: GX - 6, y: 144 }, duration: 0.32, ease: 'power1.in' });
-  if (r.pass === 'lockoutd' || r.pass === 'breaker') tl.to(pkt, { attr: { x: LX + 49 }, duration: 0.18, ease: 'none' });
-  if (r.pass === 'breaker') tl.to(pkt, { attr: { x: BX + 26 }, duration: 0.14, ease: 'none' });
+  if (r.pass === 'lockoutd' || r.pass === 'breaker') tl.to(pkt, { attr: { x: LX + LW / 2 - 6 }, duration: 0.18, ease: 'none' });
+  if (r.pass === 'breaker') tl.to(pkt, { attr: { x: BX + BW / 2 - 6 }, duration: 0.14, ease: 'none' });
   if (r.pass === 'gate' || r.pass === 'policy')
     tl.set(stop, { attr: { transform: `translate(${end.x - 14},${end.y})` }, opacity: 1 }).to(pkt, { opacity: 0, duration: 0.09 });
 }

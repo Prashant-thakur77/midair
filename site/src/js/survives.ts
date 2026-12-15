@@ -72,15 +72,17 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, a: Record<string, stri
 const svg = document.querySelector<SVGSVGElement>('[data-tp]')!;
 const logBox = document.querySelector<HTMLElement>('[data-log]')!;
 const CHECK = (s: string) => site.lockout.checks.find((c) => c.check.startsWith(s))?.check ?? s;
+const LOCK_PRIO = site.processes.find((p) => p.name === 'lockoutd')?.prio;
+const PROC_LABEL = `lockoutd · priority ${LOCK_PRIO}`;
 
 // breaker cabinet
 const cab = el('g', {}, svg);
 el('rect', { x: 40, y: 40, width: 220, height: 340, class: 'ink fill' }, cab);
-el('rect', { x: 56, y: 56, width: 188, height: 96, class: 'hair' }, cab);
+el('rect', { x: 56, y: 56, width: 188, height: 112, class: 'hair' }, cab);
 el('text', { x: 66, y: 80 }, cab, 'BREAKER 52 · F1');
 const bkState = el('text', { x: 66, y: 112, class: 'tt', style: 'fill:var(--ink)' }, cab, 'OPEN');
-const lockTxt = el('text', { x: 66, y: 138, style: 'fill:var(--enamel)' }, cab, 'LOCKED');
-const cause = el('text', { x: 130, y: 138 }, cab, 'cause: break');
+const lockTxt = el('text', { x: 66, y: 136, style: 'fill:var(--enamel)' }, cab, 'LOCKED');
+const cause = el('text', { x: 66, y: 156 }, cab, 'cause: break');
 el('circle', { cx: 150, cy: 222, r: 36, class: 'ink fill' }, cab);
 el('text', { x: 96, y: 228, 'text-anchor': 'middle' }, cab, 'O');
 el('text', { x: 204, y: 228, 'text-anchor': 'middle' }, cab, 'I');
@@ -90,18 +92,18 @@ el('rect', { x: 145, y: 176, width: 10, height: 50, style: 'fill:var(--ink)' }, 
 // the tag, hanging from the handle hub
 const tag = el('g', {}, svg);
 el('path', { d: 'M150 222 V 262', class: 'hair' }, tag);
-el('path', { d: 'M108 262 h 84 v 140 h -84 z', class: 'ink fill' }, tag);
+el('path', { d: 'M96 262 h 108 v 140 h -108 z', class: 'ink fill' }, tag);
 el('circle', { cx: 150, cy: 274, r: 5, class: 'hair' }, tag);
-el('rect', { x: 108, y: 286, width: 84, height: 34, class: 'band' }, tag);
-el('text', { x: 150, y: 310, class: 'tt', style: 'font-size:22px', 'text-anchor': 'middle' }, tag, 'DANGER');
-el('text', { x: 116, y: 340 }, tag, 'DO NOT');
-el('text', { x: 116, y: 356 }, tag, 'CLOSE');
-el('text', { x: 116, y: 388 }, tag, 'F1 · LOCKED');
+el('rect', { x: 96, y: 286, width: 108, height: 34, class: 'band' }, tag);
+el('text', { x: 150, y: 312, class: 'tt', style: 'font-size:24px', 'text-anchor': 'middle' }, tag, 'DANGER');
+el('text', { x: 106, y: 342 }, tag, 'DO NOT');
+el('text', { x: 106, y: 358 }, tag, 'CLOSE');
+el('text', { x: 106, y: 388 }, tag, 'F1 LOCKED');
 
 // lockoutd + the two-copy lock file
 const proc = el('g', { class: 'proc' }, svg);
-el('rect', { x: 320, y: 70, width: 160, height: 48 }, proc);
-const procT = el('text', { x: 334, y: 99 }, proc, 'lockoutd · prio 60');
+el('rect', { x: 320, y: 70, width: 180, height: 48 }, proc);
+const procT = el('text', { x: 334, y: 99 }, proc, PROC_LABEL);
 el('line', { x1: 260, y1: 94, x2: 320, y2: 94, class: 'hair', 'stroke-dasharray': '3 3' }, svg);
 const fileA = el('g', { class: 'proc' }, svg);
 el('rect', { x: 320, y: 160, width: 74, height: 40 }, fileA);
@@ -154,7 +156,7 @@ const acts: Record<string, () => Promise<void>> = {
     await wait(700);
     proc.classList.remove('dead'); procT.textContent = 'lockoutd · restarted';
     log(CHECK('lockoutd killed -9 and restarted'));
-    await wait(900); procT.textContent = 'lockoutd · prio 60';
+    await wait(900); procT.textContent = PROC_LABEL;
   },
   async corrupt() {
     fileA.classList.add('dead'); fileB.classList.add('dead');
@@ -193,9 +195,9 @@ const acts: Record<string, () => Promise<void>> = {
     else await wait(100);
     probe.setAttribute('opacity', '0.35');
     log(CHECK('line check PASS closes'));
+    setLocked(false);
     if (!reduced) await gsap.to(tag, { y: 300, opacity: 0, duration: 0.42, ease: 'power2.in' });
     else tag.style.opacity = '0';
-    setLocked(false);
     repairBtn.firstElementChild!.textContent = 'Break the line again';
     repairBtn.lastElementChild!.textContent = 'relay trips';
   },

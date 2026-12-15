@@ -9,13 +9,16 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, a: Record<string, stri
   return e;
 }
 const svg = document.querySelector<SVGSVGElement>('[data-nf]')!;
-svg.setAttribute('viewBox', '0 0 900 260');
-const G = 240, L = 120, R = 780;
-el('line', { x1: 0, y1: G, x2: 900, y2: G, class: 'ink' }, svg);
+// laid out in screen pixels on a phone, so the A, B, C labels keep their size
+const cw = svg.parentElement?.clientWidth || 900;
+const W = cw < 700 ? Math.max(320, Math.round(cw)) : 900;
+svg.setAttribute('viewBox', `0 0 ${W} 260`);
+const G = 240, L = W < 900 ? 40 : 120, R = W < 900 ? W - 80 : 780;
+el('line', { x1: 0, y1: G, x2: W, y2: G, class: 'ink' }, svg);
 for (const x of [L, R]) { el('line', { x1: x, y1: 40, x2: x, y2: G, class: 'ink' }, svg); el('line', { x1: x - 50, y1: 52, x2: x + 50, y2: 52, class: 'ink' }, svg); }
 const ys = [58, 72];
 const labels = ['A', 'B', 'C'];
-ys.forEach((y, i) => { el('path', { d: `M${L} ${y} Q 450 ${y + 26} ${R} ${y}`, class: 'ink' }, svg); el('text', { x: R + 58, y: y + 4 }, svg, labels[i]); });
+ys.forEach((y, i) => { el('path', { d: `M${L} ${y} Q ${(L + R) / 2} ${y + 26} ${R} ${y}`, class: 'ink' }, svg); el('text', { x: R + 58, y: y + 4 }, svg, labels[i]); });
 // phase C parted: each half hangs from its insulator
 el('path', { d: `M${L} 86 Q ${L + 30} 160 ${L + 70} ${G - 4}`, class: 'ink red' }, svg);
 el('path', { d: `M${R} 86 Q ${R - 40} 170 ${R - 110} ${G - 4}`, class: 'ink red dead' }, svg);

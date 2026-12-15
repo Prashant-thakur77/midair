@@ -36,7 +36,7 @@ export function fillCases(box: HTMLElement, href = '/storm-maker/') {
 
 export function drawLadder(svg: SVGSVGElement) {
   const ps = site.processes;
-  const W = Math.round(Math.max(360, Math.min(640, svg.clientWidth || 640))), row = 34, top = 18, left = 96, max = 60;
+  const W = Math.round(Math.max(300, Math.min(640, svg.clientWidth || 640))), row = 34, top = 18, left = 96, max = 60;
   svg.setAttribute('viewBox', `0 0 ${W} ${top + ps.length * row + 30}`);
   svg.innerHTML = '';
   ps.forEach((p, i) => {
