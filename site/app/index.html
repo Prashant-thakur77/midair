@@ -56,7 +56,7 @@
           </video>
           <ol class="real-ch" data-real-ch aria-label="Moments in the recording"></ol>
         </div>
-        <p class="src">Screen recording of the real control-room screens (the HMI served by crewd) while every MIDAIR process runs, host build, on a simulated feeder (dev scenarios). Made by video/capture/hmi_take.py. The fall clock&rsquo;s <i>slow &times;4</i> replay is a button on that screen. Development host, not real time: the milliseconds are functional, not a timing claim.</p>
+        <p class="src">Screen recording of the real control-room screens (the HMI served by crewd) while every MIDAIR process runs, host build, on a simulated feeder (dev scenarios). Made by video/capture/hmi_take.py. The fall clock&rsquo;s <i>slow &times;4</i> replay is a button on that screen. It is a separate run from the terminal recordings below, so its milliseconds differ a little from theirs. Development host, not real time: the milliseconds are functional, not a timing claim.</p>
 
         <div class="real-runs">
           <div class="real-tabs" role="tablist" aria-label="Recorded runs" data-real-tabs></div>
@@ -185,14 +185,14 @@
     <section class="ws-tool" data-tool="crash" aria-labelledby="t-crash" hidden>
       <header class="ws-head"><p class="ws-k">Try to break it</p><h1 id="t-crash">Crash a process</h1>
         <p class="ws-what">Break one part of the system in the worst second, as the wire falls. Compare MIDAIR&rsquo;s separate processes with the same code built as one process.</p>
-        <p class="ws-how"><b>How:</b> pick a fault. Each dot is one trial: filled means the wire was dead before it landed.</p></header>
+        <p class="ws-how"><b>How:</b> pick a fault. Each dot is one trial: filled means the wire was dead before it landed. <a class="link" href="?run=faults#real">Watch a recorded run of these trials</a></p></header>
       <!-- @tool-crash -->
     </section>
 
     <section class="ws-tool" data-tool="close" aria-labelledby="t-close" hidden>
       <header class="ws-head"><p class="ws-k">Try to break it</p><h1 id="t-close">Try to close it</h1>
         <p class="ws-what">The feeder is locked after a break. Try to get the breaker closed again.</p>
-        <p class="ws-how"><b>How:</b> press any action. Every refusal is one of the lockout&rsquo;s tested rules; only a passing line check and two crew members get it closed.</p></header>
+        <p class="ws-how"><b>How:</b> press any action. Every refusal is one of the lockout&rsquo;s tested rules; only a passing line check and two crew members get it closed. <a class="link" href="?run=lockout#real">Watch the real processes refuse</a></p></header>
       <!-- @tool-close -->
     </section>
 
