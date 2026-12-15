@@ -1,4 +1,5 @@
 import { boot } from './shell';
+import { mountMotif } from './motif';
 import site from '../data/site.json';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -92,3 +93,4 @@ for (const key of ['ieee34/full', 'ieee34/single', 'ieee34/base_46bc', 'ieee34/b
 }
 
 boot();
+mountMotif();

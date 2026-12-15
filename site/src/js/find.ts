@@ -87,9 +87,9 @@ function make() {
   el.className = 'find';
   el.hidden = true;
   el.innerHTML = `<div class="find-card" role="dialog" aria-modal="true" aria-label="Search the site">
-    <div class="find-in"><label class="label" for="find-q">Search</label><input id="find-q" type="search" autocomplete="off" spellcheck="false" placeholder="breaker, lock file, GOOSE, R007, false trips…" aria-controls="find-list"><button class="btn ghost" type="button" data-find-close>Esc</button></div>
+    <div class="find-in"><label class="label" for="find-q">Search</label><input id="find-q" type="search" autocomplete="off" spellcheck="false" placeholder="breaker, lock file, GOOSE, R007, false trips…" aria-controls="find-list"><button class="btn ghost" type="button" data-find-close><span class="kb-only">Esc</span><span class="touch-only">Close</span></button></div>
     <ul class="find-list" id="find-list" role="list"></ul>
-    <div class="find-foot"><span data-find-n></span><span>↑ ↓ to move · Enter to open · Esc to close</span></div></div>`;
+    <div class="find-foot"><span data-find-n></span><span class="kb-only">↑ ↓ to move · Enter to open · Esc to close</span></div></div>`;
   document.body.appendChild(el);
   const input = el.querySelector('input')!;
   input.addEventListener('input', () => render(input.value.trim()));

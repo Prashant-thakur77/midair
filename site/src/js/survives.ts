@@ -1,4 +1,5 @@
 import { boot, gsap, reduced, setStatus, EASE_TRIP } from './shell';
+import { mountMotif } from './motif';
 import { fillDots } from './parts';
 import site from '../data/site.json';
 import claims from '../data/claims.json';
@@ -124,7 +125,7 @@ let busy = false;
 function log(text: string, ok = true) {
   const p = document.createElement('p');
   p.className = ok ? '' : 'no';
-  p.textContent = (ok ? '✓ ' : '✓ refused · ') + text;
+  p.textContent = (ok ? '✓ ' : '✕ refused · ') + text;
   logBox.prepend(p);
   while (logBox.children.length > 5) logBox.lastElementChild!.remove();
 }
@@ -209,3 +210,4 @@ document.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) =>
     try { await acts[b.dataset.act!](); } finally { busy = false; }
   }),
 );
+mountMotif();

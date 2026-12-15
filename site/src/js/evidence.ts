@@ -1,4 +1,5 @@
 import { boot } from './shell';
+import { mountMotif } from './motif';
 import { drawCoverage } from './parts';
 import claims from '../data/claims.json';
 
@@ -45,3 +46,4 @@ document.querySelectorAll<SVGSVGElement>('[data-cov]').forEach((s) => drawCovera
   hit();
   window.addEventListener('hashchange', hit);
 }
+mountMotif();

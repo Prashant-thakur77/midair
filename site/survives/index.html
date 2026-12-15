@@ -13,6 +13,7 @@
 <div class="sheet">
   <header class="ph">
     <div class="ph-strip"><span><b>§ 03</b> Survives</span><span>Sheet 4 of 11</span><span>{{claim:faults.per_fault}} trials per fault, per build</span><span>Unit SV-1</span></div>
+    <div class="ph-motif" data-motif="trials" aria-hidden="true"><p class="src">Every fault trial, one row per fault. Red: the wire landed live.</p></div>
     <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>The screen crashed.</span></span><span class="mask"><span>The relay didn't.</span></span></h1></div>
     <div class="cols">
       <p class="lead span-2">We break our own system on purpose: crash a process, kill it, stall its disk, flood its network, pull its power. Each fault runs at a random moment in the two seconds before a wire parts, once against MIDAIR's separate processes and once against our own build of the same code as one process.</p>
@@ -36,6 +37,7 @@
           <div><dt>Longest blind time, one process</dt><dd class="mono" data-f-bm></dd></div>
           <div><dt>Wrong closes, both builds</dt><dd class="mono" data-f-wc></dd></div>
         </dl>
+        <p class="src">Blind time is how long a 20 ms poll of the relay's status found no working trip path. A poll is one sample wide, so 20 to 40 ms is the method's own floor: the control, with nothing broken, reads {{claim:faults.none.isolated.blind_max_ms}} and {{claim:faults.none.monolith.blind_max_ms}}. From host/eval/faults.py.</p>
       </div>
       <div class="span-2 pairs" data-pairs>
         <div class="pair"><div class="pair-h"><span class="label">MIDAIR, separate processes</span><span class="num ours" data-f-a></span></div><div class="dots" data-dots="a" aria-hidden="true"></div></div>

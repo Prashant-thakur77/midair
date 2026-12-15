@@ -40,7 +40,8 @@
 .ol .pkt { fill: var(--enamel); }
 @media (max-width: 900px) {
   .walk { grid-template-columns: 1fr; }
-  .walk-art { position: sticky; top: var(--header-h); height: 38svh; grid-column: 1; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--rule); }
+  /* pinned from the very top with the header's height as paper, so nothing shows through when the header slides away */
+  .walk-art { position: sticky; top: 0; height: calc(36svh + var(--header-h)); padding-top: var(--header-h); grid-column: 1; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--rule-strong); box-sizing: border-box; }
   .walk-steps { grid-column: 1; padding-bottom: 10vh; }
   .walk-steps li { min-height: 48vh; }
 }
@@ -56,7 +57,8 @@
 /* survives: fault picker and the tag */
 .picker { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s5) 0; }
 .picker button { min-height: 40px; padding: 0 12px; border: 1px solid var(--rule-strong); background: var(--paper-raised); font-family: var(--f-mono); font-size: 12px; cursor: pointer; transition: background var(--dur-snap); }
-.picker button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.picker button[aria-pressed='true'] { background: var(--paper); border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .picker button { min-height: 44px; text-align: left; padding: 6px 10px; } }
 .picker button:hover { border-color: var(--ink); }
 .tagplay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); border: 1px solid var(--rule-strong); background: var(--paper-raised); padding: var(--s5); }
 .tagplay svg { width: 100%; height: auto; max-height: 420px; }
@@ -181,10 +183,10 @@
 .nf svg text { font: 500 13px var(--f-mono); fill: var(--ink-quiet); }
 .nf svg .probe { fill: var(--paper); stroke: var(--ink); } .nf svg .probe.ok { fill: var(--blueprint); stroke: var(--blueprint); } .nf svg .probe.no { fill: var(--enamel); stroke: var(--enamel); }
 .nf-acts { display: flex; flex-wrap: wrap; gap: 10px; align-content: start; }
-.nf-feeders { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); }
+.nf-feeders { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1px solid var(--rule-strong); }
 .nf-feeders a { display: flex; gap: 14px; padding: var(--s3) 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 18px; }
 .nf-feeders a:hover { color: var(--blueprint); }
-@media (max-width: 700px) { .nf-feeders { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .nf-feeders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- 07 Tools ---------- */
 .tool-nav { display: flex; flex-direction: column; border-top: 1px solid var(--rule-strong); align-self: end; }
@@ -374,3 +376,26 @@
   a.link { text-decoration: none; }
   .dusk { background: #fff !important; color: #000 !important; }
 }
+
+/* first-screen motif: the page's own subject in the empty fourth column, wide screens only */
+.ph { position: relative; }
+.ph-motif { display: none; }
+@media (min-width: 1200px) {
+  .ph-motif { display: block; position: absolute; right: 0; top: 96px; width: calc((100% - 3 * var(--gutter)) / 4); }
+  .ph-motif .src { margin-top: 10px; max-width: none; }
+  .ph:has(.ph-motif) .cols > .src { grid-column: span 1; }
+}
+.motif { display: block; overflow: visible; }
+.motif text { font-family: var(--f-mono); font-size: 12px; fill: var(--ink); }
+.motif .cap { font-size: 12px; } .motif .q { fill: var(--ink-quiet); }
+.motif .cv { stroke-width: 2; stroke-linecap: round; }
+.motif .cv.air { stroke: var(--blueprint); } .motif .cv.blind { stroke: var(--ink-quiet); stroke-dasharray: 3 3; } .motif .cv.untested { stroke: var(--rule-strong); stroke-width: 1; }
+.motif .node { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; } .motif .stn { fill: var(--ink); }
+.motif .sq { fill: var(--ink); } .motif .sq.live { fill: var(--enamel); }
+.motif .tile { fill: none; stroke: var(--ink); } .motif .tile.fixed { fill: var(--blueprint); stroke: var(--blueprint); } .motif .tile.open { stroke: var(--enamel); stroke-dasharray: 4 3; }
+.motif .tt { font-weight: 600; } .motif .tt.on, .motif .ts.on { fill: var(--paper); } .motif .ts { fill: var(--enamel); }
+.motif .pbox { fill: var(--paper-raised); stroke: var(--rule-strong); } .motif .pbox.on { fill: var(--ink); stroke: var(--ink); } .motif .pt.on { fill: var(--paper); }
+.motif .wire { stroke: var(--enamel); stroke-width: 2; fill: none; } .motif .wire.thin { stroke: var(--ink); stroke-width: 1.2; } .motif .wire.dash { stroke-dasharray: 4 4; }
+.motif .bkr { fill: var(--enamel); } .motif .scr { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+/* where the right column is a contents list, the lead reads straight on from the headline */
+.ph .cols:has(.tool-nav) { align-items: start; }

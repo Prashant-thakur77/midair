@@ -1,4 +1,5 @@
 import { boot, gsap, reduced } from './shell';
+import { mountMotif } from './motif';
 
 // copy buttons on command blocks
 document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
@@ -75,3 +76,4 @@ btn.addEventListener('click', () => {
 });
 
 boot();
+mountMotif();

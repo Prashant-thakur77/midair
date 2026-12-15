@@ -77,9 +77,11 @@ if (svg) {
       if (n === 1 || n === 6) lit.push(brk as unknown as SVGElement, bkr as unknown as SVGElement);
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       lit.forEach((p) => { const b = (p as unknown as SVGGraphicsElement).getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
-      const k = Math.min(1, Math.max(0.85, Math.min(cw / (x1 - x0 + 40), ch / (y1 - y0 + 40))));
+      // never shrink text below 12px (13px drawn at 0.93); when the lit parts are wider than the view, show their start whole
+      const k = Math.min(1, Math.max(0.93, Math.min(cw / (x1 - x0 + 40), ch / (y1 - y0 + 40))));
       const w = cw / k, h = ch / k;
-      const cx = Math.min(Math.max((x0 + x1) / 2, w / 2), 720 - w / 2), cy = Math.min(Math.max((y0 + y1) / 2, h / 2), 520 - h / 2);
+      const mx = x1 - x0 + 40 <= w ? (x0 + x1) / 2 : x0 - 20 + w / 2, my = y1 - y0 + 40 <= h ? (y0 + y1) / 2 : y0 - 20 + h / 2;
+      const cx = Math.min(Math.max(mx, w / 2), 720 - w / 2), cy = Math.min(Math.max(my, h / 2), 520 - h / 2);
       to = { x: cx - w / 2, y: cy - h / 2, w, h };
     }
     if (reduced) { Object.assign(vb, to); applyVb(); } else gsap.to(vb, { ...to, duration: 0.6, ease: 'power2.inOut', onUpdate: applyVb });
@@ -111,7 +113,8 @@ if (svg) {
       steps.forEach((s) => s.classList.toggle('on', s === e.target));
       set(Number((e.target as HTMLElement).dataset.step));
     });
-  }, { rootMargin: '-45% 0px -45% 0px' });
+  // on a phone the diagram is pinned over the top of the screen, so the step being read is the one just below it
+  }, { rootMargin: matchMedia('(max-width: 900px)').matches ? '-58% 0px -36% 0px' : '-45% 0px -45% 0px' });
   steps.forEach((s) => io.observe(s));
   steps[0]?.classList.add('on');
 }

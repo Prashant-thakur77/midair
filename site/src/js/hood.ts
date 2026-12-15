@@ -1,4 +1,5 @@
 import { boot, gsap, reduced } from './shell';
+import { mountMotif } from './motif';
 import { drawLadder } from './parts';
 import site from '../data/site.json';
 
@@ -129,3 +130,4 @@ for (const g of site.where_qnx) {
 }
 
 boot();
+mountMotif();

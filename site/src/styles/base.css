@@ -105,7 +105,8 @@ em.hot, .hot { font-style: normal; color: var(--enamel); }
 .sheet::before { content: ''; position: absolute; inset: 0 var(--gutter); pointer-events: none; z-index: var(--z-grid);
   background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
   background-size: calc((100% - 1px) / 4) 100%; background-repeat: repeat-x; opacity: .55; }
-@media (max-width: 760px) { .sheet::before { background-size: calc((100% - 1px) / 2) 100%; } }
+/* on a phone the column is one wide, so only the sheet's two edges are ruled and no line runs through the text */
+@media (max-width: 760px) { .sheet::before { background-size: calc(100% - 1px) 100%; } }
 .sheet > * { position: relative; z-index: var(--z-content); }
 
 /* section head: § number — title, with the rule */
@@ -188,10 +189,10 @@ em.hot, .hot { font-style: normal; color: var(--enamel); }
 .menu li .t { font-family: var(--f-display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(28px, min(5.4vh, 9vw), 64px); line-height: .95; transition: font-stretch var(--dur-ui) var(--ease-trip), color var(--dur-snap); }
 .menu li .d { font-family: var(--f-mono); font-size: 12px; color: var(--dusk-quiet); max-width: 28ch; text-align: right; }
 .menu li a:hover .t, .menu li a:focus-visible .t { font-stretch: 90%; }
-.menu li a[aria-current='page'] .n::after { content: ' ·  here'; color: var(--dusk-ink); }
+.menu li a[aria-current='page'] .n::after { content: '\A· here'; white-space: pre; color: var(--dusk-ink); }
 .menu li a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--dusk-ink); padding-left: 14px; }
 .menu-foot { display: flex; flex-wrap: wrap; gap: var(--s5); padding: var(--s4) var(--gutter); border-top: 1px solid var(--dusk-rule); font-family: var(--f-mono); font-size: 12px; color: var(--dusk-quiet); }
-@media (max-width: 640px) { .menu li .d { display: none; } .menu li a { grid-template-columns: 36px 1fr; padding: 7px 0; } .menu li a[aria-current='page'] .n::after { content: ''; } }
+@media (max-width: 640px) { .menu li .d { display: none; } .menu li a { grid-template-columns: 36px 1fr; padding: 7px 0; } .menu li a[aria-current='page'] .n::after { content: '\Ahere'; } }
 
 /* ---------- footer: dusk again, the wordmark, the line proven whole ---------- */
 .ftr { background: var(--dusk); color: var(--dusk-ink); position: relative; overflow: hidden; }
@@ -262,9 +263,11 @@ code { font-size: .9em; background: var(--paper-inset); padding: 1px 5px; }
 .wm .ib-top { top: .016em; height: .274em; background: currentColor; }
 .wm .ib-drop { top: .33em; height: .371em; background: var(--enamel); transform: rotate(9deg); transform-origin: 50% 0; }
 .wm .iw i { top: .016em; height: .685em; background: currentColor; }
-.wm-xl { font-size: clamp(96px, 26.5vw, 430px); color: var(--dusk-ink); }
+.wordmark { container-type: inline-size; }
+/* the wordmark is 2.9 em wide: set it to run the full width of the sheet */
+.wm-xl { font-size: calc(100cqw / 2.92); color: var(--dusk-ink); }
 .wm-xl .ib-drop { background: var(--dusk-enamel); }
-.wm-xl.whole .ib-drop { background: var(--dusk-ink); }
+.wm-xl.whole .ib-drop.ib-drop { background: var(--dusk-ink); }
 .dusk .wm, .dusk-scope .wm { color: var(--dusk-ink); }
 .dusk .wm .ib-drop { background: var(--dusk-enamel); }
 .btn[hidden] { display: none; }
@@ -398,9 +401,9 @@ kbd { font: 12px var(--f-mono); border: 1px solid currentColor; padding: 0 5px; 
 /* the search dialog: an index card pulled over the sheet */
 .find { position: fixed; inset: 0; z-index: var(--z-menu); background: rgb(20 26 18 / .45); display: grid; justify-items: center; align-items: start; padding: 10vh var(--gutter) var(--gutter); }
 .find[hidden] { display: none; }
-.find-card { width: min(720px, 100%); max-height: 76vh; display: grid; grid-template-rows: auto 1fr auto; background: var(--paper); border: 1px solid var(--ink); box-shadow: 0 24px 60px rgb(20 26 18 / .3); }
+.find-card { min-width: 0; grid-template-columns: minmax(0, 1fr); width: min(720px, calc(100vw - 2 * var(--gutter))); max-height: 76vh; display: grid; grid-template-rows: auto 1fr auto; background: var(--paper); border: 1px solid var(--ink); box-shadow: 0 24px 60px rgb(20 26 18 / .3); }
 .find-in { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--rule-strong); padding: 0 16px; }
-.find-in input { flex: 1; min-height: 56px; border: 0; background: none; font: 18px var(--f-text); color: var(--ink); outline: none; }
+.find-in input { flex: 1; min-width: 0; min-height: 56px; border: 0; background: none; font: 18px var(--f-text); color: var(--ink); outline: none; }
 .find-in .label { white-space: nowrap; }
 .find-list { list-style: none; margin: 0; padding: 6px 0; overflow: auto; }
 .find-list a { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 16px; text-decoration: none; align-items: baseline; }
@@ -410,3 +413,8 @@ kbd { font: 12px var(--f-mono); border: 1px solid currentColor; padding: 0 5px; 
 .find-list mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; }
 .find-empty { padding: 16px; font-size: 15px; color: var(--ink-quiet); }
 .find-foot { display: flex; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--rule); padding: 8px 16px; font: 12px var(--f-mono); color: var(--ink-quiet); }
+
+/* keyboard hints only where there is a keyboard; touch gets plain words */
+.touch-only { display: none; }
+@media (pointer: coarse) { .kb-only { display: none; } .touch-only { display: inline; } }
+@media (max-width: 560px) { .find { padding-top: 12px; } .find-in { padding: 0 8px 0 12px; } .find-in .label { display: none; } .find-list a { grid-template-columns: 1fr; gap: 2px; } }

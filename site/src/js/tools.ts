@@ -218,6 +218,12 @@ const C = claims as Record<string, string>;
     draw();
     const dot = [...svg.querySelectorAll<SVGGElement>('.spot.on')].find((g) => { const c = g.querySelector('circle')!; return key(Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))) === best; });
     if (dot && !reduced) gsap.fromTo(dot, { scale: 2.2, transformOrigin: 'center' }, { scale: 1, duration: 0.42, ease: 'expo.out' });
+    // on a phone the map scrolls sideways: bring the new node into view
+    const fig = svg.closest<HTMLElement>('.dwg.scroll');
+    if (dot && fig && fig.scrollWidth > fig.clientWidth) {
+      const d = dot.getBoundingClientRect(), f = fig.getBoundingClientRect();
+      fig.scrollTo({ left: fig.scrollLeft + (d.left + d.width / 2) - (f.left + f.width / 2), behavior: reduced ? 'auto' : 'smooth' });
+    }
   }
   root.querySelectorAll<HTMLButtonElement>('[data-feeder]').forEach((b) => b.addEventListener('click', () => {
     feeder = b.dataset.feeder as 'ieee34' | 'ieee123';
@@ -256,6 +262,16 @@ const C = claims as Record<string, string>;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = '';
     const X = (i: number) => L + (i / (n - 1)) * (W - L - R);
+    // the broken phase is drawn like the others until the wire parts, and in enamel after it
+    const X0 = L + ((0 - r.t0_ms) / (((n - 1) * 1000) / r.fs_shown)) * (W - L - R);
+    const defs = el('defs', {}, svg);
+    el('rect', { x: 0, y: 0, width: X0, height: 4000 }, el('clipPath', { id: 'rec-pre' }, defs));
+    el('rect', { x: X0, y: 0, width: W, height: 4000 }, el('clipPath', { id: 'rec-post' }, defs));
+    const split = (d: string, cls: string, broken: boolean) => {
+      if (!broken) { el('path', { d, class: cls }, svg); return; }
+      el('path', { d, class: cls, 'clip-path': 'url(#rec-pre)' }, svg);
+      el('path', { d, class: `${cls} broken`, 'clip-path': 'url(#rec-post)' }, svg);
+    };
     const panel = (y0: number, h: number, data: number[][], unit: string, title: string) => {
       const m = Math.max(...data.flat().map(Math.abs)) * 1.08 || 1;
       const Y = (v: number) => y0 + h / 2 - (v / m) * (h / 2);
@@ -267,7 +283,7 @@ const C = claims as Record<string, string>;
       data.forEach((s, p) => {
         let d = '';
         s.forEach((v, i) => { d += `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; });
-        el('path', { d, class: `wave p${p}${p === brokenPh ? ' broken' : ''}` }, svg);
+        split(d, `wave p${p}`, p === brokenPh);
       });
       el('text', { x: W - R, y: y0 - 8, 'text-anchor': 'end', class: 'q' }, svg, unit);
     };
@@ -287,7 +303,7 @@ const C = claims as Record<string, string>;
       let d = `M${L},${y + (msgs[0][1] ? 2 : 11)}`;
       msgs.forEach(([t, v]) => { const x = Math.max(L, Math.min(W - R, XT(t))); d += `H${x.toFixed(1)}V${y + (v ? 2 : 11)}`; });
       d += `H${W - R}`;
-      el('path', { d, class: `lane${p === brokenPh ? ' broken' : ''}` }, svg);
+      split(d, 'lane', p === brokenPh);
     });
     // event markers
     const mk = (t: number, label: string, cls: string, left: boolean) => {
