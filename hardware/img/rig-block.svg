@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#000">
+  <title>MIDAIR table-top rig: block diagram</title>
+  <desc>Power path from the 24 V DC bench supply through the fuse, DRV8313, LC filters, main and probe contacts and shunts to the table-top line; signal path to and from the NUCLEO-H743ZI2 station box; the process bus switch joining the Pi 5 relay, the station box, the far-end node and the laptop; the opto-coupled hardwired trip line from Pi 5 GPIO17 to Nucleo PF14. Matches hardware/WIRING.md.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="920" fill="#fff"/>
+
+  <!-- title -->
+  <text x="20" y="38" font-size="22" font-weight="bold">MIDAIR table-top rig</text>
+  <text x="295" y="37" font-size="15">Low voltage only: a fused, current-limited 24 V DC supply is the only source; the line peaks at about 12 V.</text>
+
+  <g fill="none" stroke="#000" stroke-width="2">
+    <!-- column A: power chain -->
+    <rect x="20" y="60" width="280" height="70"/>
+    <rect x="20" y="155" width="280" height="50"/>
+    <rect x="20" y="230" width="280" height="70"/>
+    <rect x="20" y="325" width="280" height="90"/>
+    <rect x="20" y="440" width="280" height="100"/>
+    <rect x="20" y="565" width="280" height="70"/>
+    <!-- station box -->
+    <rect x="360" y="60" width="280" height="485" stroke-width="3"/>
+    <!-- column C boxes -->
+    <rect x="680" y="60" width="230" height="80"/>
+    <rect x="930" y="60" width="255" height="80"/>
+    <rect x="760" y="500" width="215" height="100"/>
+    <rect x="990" y="520" width="200" height="80"/>
+    <rect x="990" y="630" width="200" height="105"/>
+    <!-- bottom row -->
+    <rect x="20" y="650" width="280" height="95"/>
+    <rect x="380" y="635" width="180" height="65"/>
+    <rect x="380" y="770" width="320" height="110"/>
+    <rect x="740" y="830" width="230" height="60"/>
+    <!-- legend -->
+    <rect x="990" y="755" width="195" height="155" stroke-width="1"/>
+  </g>
+
+  <!-- column A text -->
+  <g text-anchor="middle">
+    <text x="160" y="90" font-weight="bold">24 V DC bench supply</text>
+    <text x="160" y="112">current limit set first</text>
+    <text x="160" y="185">3 A fuse on the output</text>
+    <text x="160" y="260" font-weight="bold">DRV8313 (VM = 24 V)</text>
+    <text x="160" y="282">OUT1-3: SPWM, 20 kHz</text>
+    <text x="160" y="352" font-weight="bold">LC filter x 3</text>
+    <text x="160" y="374">1 mH series, 10 uF to neutral</text>
+    <text x="160" y="396">cut-off about 1.6 kHz</text>
+    <text x="160" y="468">Main contacts x 3 (relay ch 1)</text>
+    <text x="160" y="491">Probe contacts x 3 (relay ch 2)</text>
+    <text x="160" y="514">with 100 ohm per phase</text>
+    <text x="160" y="594">50 mOhm shunt + INA240A2 x 3</text>
+    <text x="160" y="616">Ia, Ib, Ic</text>
+  </g>
+
+  <!-- station box text -->
+  <text x="500" y="88" text-anchor="middle" font-size="17" font-weight="bold">NUCLEO-H743ZI2</text>
+  <text x="500" y="110" text-anchor="middle" font-size="15">station box</text>
+  <g>
+    <text x="375" y="140">PF3 / PF5 / PF10: Va, Vb, Vc</text>
+    <text x="375" y="180">PF15: break wire (pull-up)</text>
+    <text x="375" y="270">PE9 / PE11 / PE13: IN1-3</text>
+    <text x="375" y="292">PF13: EN1-3   PF12: nSLEEP</text>
+    <text x="375" y="345">RJ45: process bus (SV, GOOSE)</text>
+    <text x="375" y="370">USB ST-LINK: serial, 115200</text>
+    <text x="375" y="420">PF14: hardwired line (pull-up)</text>
+    <text x="375" y="445">PA6: I_plate</text>
+    <text x="375" y="485">PD14: main contact (ch 1)</text>
+    <text x="375" y="507">PD15: probe contact (ch 2)</text>
+    <text x="375" y="532">PA3 / PC0 / PB1: Ia, Ib, Ic</text>
+  </g>
+
+  <!-- column C text -->
+  <g text-anchor="middle">
+    <text x="795" y="92">Station dividers 1:12</text>
+    <text x="795" y="114">+ MCP6002, bias 1.65 V</text>
+    <text x="1057" y="92">Latch: 12 V solenoid or SG90</text>
+    <text x="1057" y="114">span clamp + break-wire loop</text>
+    <text x="867" y="522" font-weight="bold">Ground plate on a tile</text>
+    <text x="867" y="544">47 ohm to neutral</text>
+    <text x="867" y="566">shunt 50 mOhm + INA240A2</text>
+    <text x="867" y="588">red LED strip driver</text>
+    <text x="1090" y="546" font-weight="bold">Branch loads</text>
+    <text x="1090" y="568">bulbs, motor, capacitor</text>
+    <text x="1090" y="588">bank, fused branch</text>
+    <text x="1090" y="655" font-weight="bold">W5500-EVB-Pico</text>
+    <text x="1090" y="676">far-end node</text>
+    <text x="1090" y="698">GP26/27/28: Va, Vb, Vc</text>
+    <text x="1090" y="720">1:12 + MCP6002</text>
+    <text x="880" y="282">breakable span</text>
+    <text x="715" y="490">P1</text>
+    <text x="835" y="490">P2</text>
+    <text x="955" y="490">P3</text>
+    <text x="1075" y="490">P4</text>
+  </g>
+  <text x="725" y="250">The line: 4 poles, 3 spans</text>
+
+  <!-- bottom row text -->
+  <g text-anchor="middle">
+    <text x="160" y="678" font-weight="bold">Raspberry Pi 5 relay</text>
+    <text x="160" y="700">QNX 8.0, MIDAIR processes</text>
+    <text x="160" y="722">eth0: process bus</text>
+    <text x="470" y="662">PC817 opto</text>
+    <text x="470" y="684">+ 1 kOhm, isolated</text>
+    <text x="540" y="800" font-weight="bold">Process-bus switch</text>
+    <text x="540" y="824">5-port gigabit, unmanaged</text>
+    <text x="540" y="848">SV and GOOSE as plain</text>
+    <text x="540" y="868">Ethernet frames, no IP</text>
+    <text x="855" y="857">Laptop: capture,</text>
+    <text x="855" y="877">serial consoles</text>
+  </g>
+  <text x="308" y="663">GPIO17</text>
+  <text x="552" y="595">PF14</text>
+  <text x="335" y="604">3 phases + neutral</text>
+
+  <!-- POWER PATH: thick solid -->
+  <g fill="none" stroke="#000" stroke-width="4">
+    <line x1="160" y1="130" x2="160" y2="152" marker-end="url(#arr)"/>
+    <line x1="160" y1="205" x2="160" y2="227" marker-end="url(#arr)"/>
+    <line x1="160" y1="300" x2="160" y2="322" marker-end="url(#arr)"/>
+    <line x1="160" y1="415" x2="160" y2="437" marker-end="url(#arr)"/>
+    <line x1="160" y1="540" x2="160" y2="562" marker-end="url(#arr)"/>
+    <polyline points="300,612 670,612 670,300 715,300"/>
+    <line x1="715" y1="300" x2="835" y2="300"/>
+    <line x1="835" y1="300" x2="945" y2="300"/>
+    <line x1="955" y1="300" x2="1075" y2="300"/>
+    <polyline points="1075,300 1160,300 1160,517" marker-end="url(#arr)"/>
+    <line x1="895" y1="467" x2="895" y2="500"/>
+  </g>
+  <!-- span clamp at P3 -->
+  <rect x="942" y="292" width="16" height="16" fill="#fff" stroke="#000" stroke-width="2"/>
+  <!-- poles, crossarms, table surface, ground plate -->
+  <g stroke="#000" fill="none">
+    <line x1="715" y1="290" x2="715" y2="470" stroke-width="3"/>
+    <line x1="835" y1="290" x2="835" y2="470" stroke-width="3"/>
+    <line x1="955" y1="308" x2="955" y2="470" stroke-width="3"/>
+    <line x1="1075" y1="290" x2="1075" y2="470" stroke-width="3"/>
+    <line x1="693" y1="290" x2="737" y2="290" stroke-width="3"/>
+    <line x1="813" y1="290" x2="857" y2="290" stroke-width="3"/>
+    <line x1="933" y1="290" x2="977" y2="290" stroke-width="3"/>
+    <line x1="1053" y1="290" x2="1097" y2="290" stroke-width="3"/>
+    <line x1="690" y1="470" x2="1100" y2="470" stroke-width="1"/>
+    <rect x="855" y="455" width="80" height="12" stroke-width="2" fill="#fff"/>
+  </g>
+  <!-- the fall path of the released span -->
+  <path d="M835,300 Q850,420 885,452" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+
+  <!-- SIGNAL PATH: thin solid with arrows -->
+  <g fill="none" stroke="#000" stroke-width="1.5">
+    <line x1="360" y1="270" x2="303" y2="270" marker-end="url(#arr)"/>
+    <line x1="360" y1="292" x2="303" y2="292" marker-end="url(#arr)"/>
+    <line x1="360" y1="490" x2="303" y2="490" marker-end="url(#arr)"/>
+    <polyline points="300,580 330,580 330,525 357,525" marker-end="url(#arr)"/>
+    <line x1="715" y1="296" x2="715" y2="143" marker-end="url(#arr)"/>
+    <line x1="680" y1="135" x2="643" y2="135" marker-end="url(#arr)"/>
+    <polyline points="950,292 950,175 643,175" marker-end="url(#arr)"/>
+    <polyline points="760,550 690,550 690,440 643,440" marker-end="url(#arr)"/>
+    <line x1="1160" y1="600" x2="1160" y2="627" marker-end="url(#arr)"/>
+    <!-- latch to clamp: mechanical release -->
+    <line x1="975" y1="140" x2="958" y2="292"/>
+  </g>
+
+  <!-- PROCESS BUS: thick dashed -->
+  <g fill="none" stroke="#000" stroke-width="3" stroke-dasharray="10 5">
+    <polyline points="160,745 160,825 380,825"/>
+    <line x1="610" y1="545" x2="610" y2="770"/>
+    <polyline points="990,700 720,700 720,810 700,810"/>
+    <line x1="740" y1="860" x2="700" y2="860"/>
+  </g>
+
+  <!-- HARDWIRED TRIP LINE: dash-dot -->
+  <g fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="12 4 3 4">
+    <line x1="300" y1="672" x2="377" y2="672" marker-end="url(#arr)"/>
+    <line x1="545" y1="635" x2="545" y2="548" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- legend -->
+  <text x="1000" y="777" font-weight="bold">Lines</text>
+  <g fill="none" stroke="#000">
+    <line x1="1000" y1="799" x2="1045" y2="799" stroke-width="4"/>
+    <line x1="1000" y1="825" x2="1045" y2="825" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="1000" y1="851" x2="1045" y2="851" stroke-width="3" stroke-dasharray="10 5"/>
+    <line x1="1000" y1="877" x2="1045" y2="877" stroke-width="2.5" stroke-dasharray="12 4 3 4"/>
+    <line x1="1000" y1="900" x2="1045" y2="900" stroke-width="2" stroke-dasharray="3 4"/>
+  </g>
+  <text x="1055" y="804">power path</text>
+  <text x="1055" y="830">signal</text>
+  <text x="1055" y="856">process bus</text>
+  <text x="1055" y="882">hardwired line</text>
+  <text x="1055" y="905">span fall</text>
+</svg>

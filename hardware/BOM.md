@@ -26,3 +26,17 @@ from a 24 V DC supply and peaks at about 12 V. See `SAFETY.md`.
 | 12 V 5 W bulbs (3 per branch), small 12 V DC motor behind a bridge rectifier, 220 uF switched capacitor bank, polyfuse / fast fuse branch | - | events that must not trip | line |
 | Push buttons, 2 key switches (two-person release), buzzer | - | crew panel | HMI / crewd |
 | Phone with 240 fps slow motion, tripod, LED panel | - | filming the drops | - |
+
+## Printed parts
+
+OpenSCAD sources in `cad/`; print settings and parameters are in each file's
+header and in `cad/README.md`.
+
+| Part | File | Qty to fit | Qty to print | Material |
+|---|---|---|---|---|
+| Crossarm (sockets A, B, C, N) | `cad/crossarm.scad` | 4 | 4 | PLA or PETG |
+| Pin insulator | `cad/insulator.scad` | 15 | 18 | PLA or PETG |
+| Span clamp fork (at P3, in the dropped phase's socket) | `cad/span_clamp.scad`, `part="fork"` | 1 | 2 | PETG |
+| Span clamp tongue (free end of the breakable span) | `cad/span_clamp.scad`, `part="tongue"` | 1 | 4 | PETG |
+| Latch mount (solenoid or SG90) | `cad/latch_mount.scad` | 1 | 1 | PETG |
+| Standoff for a 5 W resistor (3 x 100 ohm probe, 1 x 47 ohm plate) | `cad/resistor_standoff.scad` | 4 | 4 | PETG or ASA |
