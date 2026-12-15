@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Under the hood · MIDAIR</title>
+<meta name="description" content="Eight QNX processes, each with its own security type and priority. Only one may move a breaker, and it keeps the lock on disk.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="under-the-hood">
+<!-- @header -->
+<main id="main">
+<div class="sheet">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 05</b> Under the hood</span><span>Sheet 6 of 7</span><span>QNX 8.0 · Raspberry Pi 5 or QEMU</span><span>Unit UH-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>Eight processes.</span></span><span class="mask"><span>One gate to the breaker.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">The process that decides is never the process that can be talked into closing. Nothing that draws a screen, writes a file or runs a model shares an address space with protection.</p>
+      <p class="span-2 src">docs/ARCHITECTURE.md · docs/WHERE_QNX.md · qnx/</p>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="gt" style="padding-top:var(--s6)">
+    <div class="sec-head"><span class="label">§ 05.1 — Knock on the gate</span><span class="label">/dev/breaker/F1</span></div>
+    <div class="cols">
+      <h2 id="gt" class="span-2" data-rise><span class="mask"><span>Only one door</span></span><span class="mask"><span>opens a breaker.</span></span></h2>
+      <p class="span-2">Every request to move a breaker goes through one resource manager, owned by <code>lockoutd</code>. The security policy decides who may open the door at all; the caller's role, read from the kernel, decides what it may ask for. Pick a caller and a request.</p>
+    </div>
+    <div class="gate" data-gate>
+      <div class="gate-acts" role="group" aria-label="Caller and request"></div>
+      <svg class="gate-art" data-gate-art role="img" aria-label="Callers, the /dev/breaker gate, lockoutd and breaker 52"></svg>
+      <p class="gate-out" data-gate-out aria-live="polite">Pick a request.</p>
+    </div>
+    <p class="src">Each answer is a lockout check (evidence/lockout/, {{claim:lockout.checks}}) or a policy check (evidence/policy/static_check.json, {{claim:policy.checks}}).</p>
+  </section>
+
+  <section class="sec" aria-labelledby="pr">
+    <div class="sec-head"><span class="label">§ 05.2 — Who runs first</span><span class="label">SCHED_FIFO · qnx/common/rt.h</span></div>
+    <div class="cols">
+      <h2 id="pr" class="span-2" data-rise><span class="mask"><span>Protection</span></span><span class="mask"><span>outranks everything.</span></span></h2>
+      <p class="span-2">Fixed priorities, memory locked at start-up, no heap after it. The four protection processes run on cores 1 to 3; the screen, the recorder, the labeller and the line check share core 0 and can never take a protection core's time.</p>
+    </div>
+    <div class="cols" style="margin-top:var(--s6)">
+      <svg class="ladder span-2" data-ladder role="img" aria-label="Process priorities"></svg>
+      <div class="cores span-2" data-cores aria-label="Cores and the processes pinned to them"></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="dd">
+    <div class="sec-head"><span class="label">§ 05.3 — If it dies</span><span class="label">Supervised by SLM, restarted on exit</span></div>
+    <div class="cols"><h2 id="dd" class="span-3" data-rise><span class="mask"><span>Every process</span></span><span class="mask"><span>has a way to fail.</span></span></h2></div>
+    <div class="tbl-wrap" style="margin-top:var(--s6)"><table class="tbl procs"><thead><tr><th scope="col">Process</th><th scope="col">Priority</th><th scope="col">Does</th><th scope="col">If it dies</th></tr></thead><tbody data-procs></tbody></table></div>
+  </section>
+
+  <section class="sec" aria-labelledby="ps">
+    <div class="sec-head"><span class="label">§ 05.4 — The path of one sample</span><span class="label">Process bus to breaker</span></div>
+    <div class="cols">
+      <h2 id="ps" class="span-2" data-rise><span class="mask"><span>Six hops,</span></span><span class="mask"><span>no screen in the way.</span></span></h2>
+      <ol class="steps-run span-2">
+        <li><p>The station box sends a sampled-values frame for the feeder on the process bus.</p></li>
+        <li><p><code>samplerd</code> takes it off raw Ethernet, decodes it, stamps it with <code>ClockCycles()</code>, writes it to the feeder's ring and pulses <code>feederd</code>.</p></li>
+        <li><p><code>feederd</code> updates the phasors and, once a millisecond, runs protection with the newest far-end picture.</p></li>
+        <li><p>When it decides, <code>feederd</code> sends a trip over <code>/dev/breaker/F1</code>.</p></li>
+        <li><p><code>lockoutd</code> writes and syncs the lock file, publishes the trip message, drives the hardwired trip line, then replies.</p></li>
+        <li><p>The breaker opens on whichever arrives first and reports its position back.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="wq">
+    <div class="sec-head"><span class="label">§ 05.5 — Where QNX does the work</span><span class="label">Every call, with file and line</span></div>
+    <div class="cols"><h2 id="wq" class="span-3" data-rise><span class="mask"><span>The platform,</span></span><span class="mask"><span>call by call.</span></span></h2></div>
+    <div class="api-wrap" data-api></div>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/hood.ts"></script>
+</body>
+</html>

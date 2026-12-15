@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Survives · MIDAIR</title>
+<meta name="description" content="Ten faults, fifty trials each, against our own one-process build. A crashed screen cannot stop the trip, and the lockout outlives a crash, a reboot and a power cut.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="survives">
+<!-- @header -->
+<main id="main">
+<div class="sheet">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 03</b> Survives</span><span>Sheet 4 of 7</span><span>{{claim:faults.per_fault}} trials per fault, per build</span><span>Unit SV-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>The screen crashed.</span></span><span class="mask"><span>The relay didn't.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">We break our own system on purpose: crash a process, kill it, stall its disk, flood its network, pull its power. Each fault runs at a random moment in the two seconds before a wire parts, once against MIDAIR's separate processes and once against our own build of the same code as one process.</p>
+      <p class="span-2 src">host/eval/faults.py · evidence/faults/RESULTS.md · every trial in trials.jsonl</p>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="fp" style="padding-top:var(--s6)">
+    <div class="sec-head"><span class="label">§ 03.1 — Pick a fault</span><span class="label">Same scenarios, same moments, both builds</span></div>
+    <div class="cols">
+      <h2 id="fp" class="span-2" data-rise><span class="mask"><span>Ten ways</span></span><span class="mask"><span>to break it.</span></span></h2>
+      <p class="span-2">Each square is one trial: filled when the line was dead before the wire reached the ground, hatched red when it landed live. Wrong closes count the times a breaker closed when it should not have.</p>
+    </div>
+    <div class="picker" role="group" aria-label="Fault" data-picker></div>
+    <div class="cols fault-panel" data-panel aria-live="polite">
+      <div class="span-2">
+        <p class="label" data-f-name></p>
+        <p class="fault-what" data-f-what></p>
+        <dl class="fault-dl">
+          <div><dt>Longest blind time, separate</dt><dd class="mono" data-f-bi></dd></div>
+          <div><dt>Longest blind time, one process</dt><dd class="mono" data-f-bm></dd></div>
+          <div><dt>Wrong closes, both builds</dt><dd class="mono" data-f-wc></dd></div>
+        </dl>
+      </div>
+      <div class="span-2 pairs" data-pairs>
+        <div class="pair"><div class="pair-h"><span class="label">MIDAIR, separate processes</span><span class="num ours" data-f-a></span></div><div class="dots" data-dots="a" aria-hidden="true"></div></div>
+        <div class="pair"><div class="pair-h"><span class="label">Our monolith build, one process</span><span class="num" data-f-b></span></div><div class="dots" data-dots="b" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <p class="src" style="margin-top:var(--s5)">Development host, not real time: a functional test of process isolation, not a timing claim. Blind time is how long no process was deciding.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="tg">
+    <div class="sec-head"><span class="label">§ 03.2 — Hang the tag</span><span class="label">Try to get the breaker closed</span></div>
+    <div class="cols">
+      <h2 id="tg" class="span-2" data-rise><span class="mask"><span>A tag that</span></span><span class="mask"><span>won't come off.</span></span></h2>
+      <p class="span-2">After a break, MIDAIR locks the feeder open and hangs a tag on it. Try to get it closed. Each button replays one of the lockout checks listed below; the line under the tag names it.</p>
+    </div>
+    <div class="tagplay" data-tagplay>
+      <svg class="tp" viewBox="0 0 520 420" role="img" aria-label="Breaker F1 with a danger tag and the lockoutd process" data-tp></svg>
+      <div>
+        <div class="acts">
+          <button class="btn ghost" type="button" data-act="kill"><span>Kill lockoutd</span><span class="mono">kill -9</span></button>
+          <button class="btn ghost" type="button" data-act="corrupt"><span>Corrupt the lock file</span><span class="mono">both copies</span></button>
+          <button class="btn ghost" type="button" data-act="power"><span>Pull the power</span><span class="mono">reboot</span></button>
+          <button class="btn ghost" type="button" data-act="close"><span>Try to close F1</span><span class="mono">one crew</span></button>
+          <button class="btn" type="button" data-act="repair"><span>Two crew + line check</span><span class="mono">the only way</span></button>
+        </div>
+        <div class="log" data-log aria-live="polite"><p class="q">Feeder F1 is locked after a break. Press anything.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="pc">
+    <div class="sec-head"><span class="label">§ 03.3 — Power cut</span><span class="label">Lock state on disk, two copies</span></div>
+    <div class="cols">
+      <h2 id="pc" class="span-2" data-rise><span class="mask"><span>Pull the plug.</span></span><span class="mask"><span>Still locked.</span></span></h2>
+      <div class="span-2">
+        <div class="stats">
+          <div><span class="num ours">{{claim:faults.power_cut.isolated.lock_held}}</span><span class="label">lock held after power returned and two crew confirmed</span></div>
+          <div><span class="num">{{claim:faults.power_cut.monolith.lock_held}}</span><span class="label">our monolith build, same trials</span></div>
+        </div>
+        <p>The lock is written to a two-copy lock file and synced to disk before the breaker command goes out. A box that boots with no lock file, or with both copies corrupt, starts locked with the cause "boot unknown" and asserts the hardwired trip line. Losing the record never closes a breaker.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ck">
+    <div class="sec-head"><span class="label">§ 03.4 — Lockout checks</span><span class="label">{{claim:lockout.checks}} pass · evidence/lockout/</span></div>
+    <div class="cols"><h2 id="ck" class="span-3" data-rise><span class="mask"><span>Every refusal</span></span><span class="mask"><span>has a test.</span></span></h2></div>
+    <ul class="checks" data-checks style="margin-top:var(--s6)"></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="gp">
+    <div class="sec-head"><span class="label">§ 03.5 — What still gets through</span><span class="label">Misses in the same table</span></div>
+    <div class="cols">
+      <h2 id="gp" class="span-2" data-rise><span class="mask"><span>The known</span></span><span class="mask"><span>gaps.</span></span></h2>
+      <div class="span-2">
+        <p><strong>A process killed just before the break.</strong> In one feederd trial and one samplerd trial the separate build missed: the process was restarted after the wire had already parted, and a restarted relay does not decide on a phase that was missing when it came back. The one-process build missed more of the same trials, and there is no trial where it caught a break the separate build missed.</p>
+        <p><strong>A far-end node unplugged.</strong> {{claim:faults.farend_unplug.isolated.dead}} in both builds. This is a coverage limit, not an isolation one: a silent node is never read as a break, because a lost radio link must not trip a feeder. The relay falls back to the other nodes and the station measurements, and they catch fewer breaks.</p>
+        <p class="src">evidence/faults/RESULTS.md · paired view</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/survives.ts"></script>
+</body>
+</html>

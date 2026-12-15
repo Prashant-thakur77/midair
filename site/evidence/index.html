@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Evidence · MIDAIR</title>
+<meta name="description" content="Every MIDAIR result with its baseline, its misses and the blind zone. Held-out feeders that were never used for tuning.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="evidence">
+<!-- @header -->
+<main id="main">
+<div class="sheet">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 02</b> Evidence</span><span>Sheet 3 of 7</span><span>IEEE 34 · IEEE 123 · held out</span><span>Unit EV-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>Every number,</span></span><span class="mask"><span>with its baseline.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">Each figure on this site is recomputed by a script from a file under <code>evidence/</code>. The check fails if any published number drifts from its source. Misses are shown in the same table as wins.</p>
+      <p class="span-2 src">tools/check_claims.py · make evidence · evidence/heldout/RESULTS.md</p>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="h1t" style="padding-top:var(--s6)">
+    <div class="sec-head"><span class="label">§ 02.1 — Held-out feeders</span><span class="label">Settings tuned on IEEE 13 only</span></div>
+    <div class="cols">
+      <h2 id="h1t" class="span-2" data-rise><span class="mask"><span>Dead before</span></span><span class="mask"><span>ground.</span></span></h2>
+      <div class="span-2"><p>Each break is a simulated conductor falling from its pole. It counts as dead before ground when the decision, 5 ms to the trip coil and 60 ms of breaker opening all fit inside the fall. Two IEEE test feeders the settings never saw; the held-out set is hashed so it cannot change after the fact.</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:var(--s6)">
+      <table class="tbl">
+        <thead><tr><th scope="col">Breaks dead before ground</th><th scope="col">IEEE 34</th><th scope="col">IEEE 123</th></tr></thead>
+        <tbody>
+          <tr><td>Breaks</td><td class="n">{{claim:heldout.ieee34.full.breaks}}</td><td class="n">{{claim:heldout.ieee123.full.breaks}}</td></tr>
+          <tr class="us"><td>MIDAIR with far-end nodes</td><td class="n">{{claim:heldout.ieee34.full.air}}</td><td class="n">{{claim:heldout.ieee123.full.air}}</td></tr>
+          <tr><td>of those, breaks with a far-end node beyond them</td><td class="n">{{claim:heldout.ieee34.full.air_covered}} <small class="mono">of {{claim:heldout.ieee34.full.covered_breaks}}</small></td><td class="n">{{claim:heldout.ieee123.full.air_covered}} <small class="mono">of {{claim:heldout.ieee123.full.covered_breaks}}</small></td></tr>
+          <tr><td>MIDAIR single-ended (station measurements only)</td><td class="n">{{claim:heldout.ieee34.single.air}}</td><td class="n">{{claim:heldout.ieee123.single.air}}</td></tr>
+          <tr><td>Baseline: our I2/I1 broken-conductor element</td><td class="n">{{claim:heldout.ieee34.base_46bc.air}}</td><td class="n">{{claim:heldout.ieee123.base_46bc.air}}</td></tr>
+          <tr><td>Baseline: our 51/51N overcurrent relay</td><td class="n">{{claim:heldout.ieee34.base_51.air}}</td><td class="n">{{claim:heldout.ieee123.base_51.air}}</td></tr>
+          <tr><td>Non-break events (load steps, motors, capacitors, fuses, cold load, DER trips)</td><td class="n">{{claim:heldout.ieee34.full.nonbreak}}</td><td class="n">{{claim:heldout.ieee123.full.nonbreak}}</td></tr>
+          <tr><td>MIDAIR false trips</td><td class="n">{{claim:heldout.ieee34.full.false_trips}}</td><td class="n">{{claim:heldout.ieee123.full.false_trips}}</td></tr>
+          <tr><td>MIDAIR decision time, median / max</td><td class="n">{{claim:heldout.ieee34.full.p50_ms}} <small class="mono">/ {{claim:heldout.ieee34.full.max_ms}}</small></td><td class="n">{{claim:heldout.ieee123.full.p50_ms}} <small class="mono">/ {{claim:heldout.ieee123.full.max_ms}}</small></td></tr>
+        </tbody>
+        <caption class="src">evidence/heldout/RESULTS.md · python -m host.eval.report heldout · decision times from the detector library on recorded waves, not from a target</caption>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="bz">
+    <div class="sec-head"><span class="label">§ 02.2 — The blind zone</span><span class="label">Part of the result</span></div>
+    <div class="cols">
+      <h2 id="bz" class="span-2" data-rise><span class="mask"><span>Where it</span></span><span class="mask"><span>cannot see.</span></span></h2>
+      <div class="span-2">
+        <p class="lead">A break with no far-end node beyond it on that phase is invisible to the far-end method, and the station measurements alone did not save those wires.</p>
+        <p>Of <strong>{{claim:coverage.ieee34.blind_breaks}}</strong> such breaks on IEEE 34 and <strong>{{claim:coverage.ieee123.blind_breaks}}</strong> on IEEE 123, <strong>{{claim:coverage.ieee34.blind_air}}</strong> and <strong>{{claim:coverage.ieee123.blind_air}}</strong> were dead before ground. The maps show which spans are covered and where a node is needed.</p>
+      </div>
+    </div>
+    <div class="maps">
+      <figure class="map figure"><svg data-cov="ieee34" role="img" aria-label="IEEE 34 feeder coverage map"></svg><figcaption><span>IEEE 34</span><span>evidence/coverage/ieee34.svg</span></figcaption></figure>
+      <figure class="map figure"><svg data-cov="ieee123" role="img" aria-label="IEEE 123 feeder coverage map"></svg><figcaption><span>IEEE 123</span><span>evidence/coverage/ieee123.svg</span></figcaption></figure>
+    </div>
+    <div class="legend"><span><i></i>dead before ground in at least 90% of tested breaks</span><span><i class="some"></i>sometimes</span><span><i class="blind"></i>blind zone: no far-end node sees this phase</span><span><i class="untested"></i>no test break on this span</span><span><i class="node"></i>far-end node</span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="am">
+    <div class="sec-head"><span class="label">§ 02.3 — Also measured</span><span class="label">Host build, functional</span></div>
+    <div class="cols"><h2 id="am" class="span-3" data-rise><span class="mask"><span>Quiet when it</span></span><span class="mask"><span>should be quiet.</span></span></h2></div>
+    <div class="facts" style="margin-top:var(--s6)">
+      <div><span class="num ours">{{claim:soak.false_trips_break_detector}}</span><div><p>break-detector false trips in <strong>{{claim:soak.feeder_hours}}</strong> simulated feeder-hours of load steps, capacitor switching, motor starts, cold load, DER trips and fuse operations ({{claim:soak.clips_played}} events, none a break).</p><p class="src">evidence/soak/RESULTS.md</p></div></div>
+      <div><span class="num">{{claim:soak.overload_trips}}</span><div><p>trips by the 51/51N overcurrent element on the {{claim:soak.overload_clips}} of {{claim:soak.n_clips}} clips whose steady load is above its pickup. The soak holds that load for tens of seconds, which is an overload; timing out is what the element is set to do. Listed apart.</p><p class="src">evidence/soak/RESULTS.md</p></div></div>
+      <div><span class="num ours">{{claim:lost.8f.lost}}</span><div><p>samples lost of <strong>{{claim:lost.8f.sent}}</strong> at 8 feeders over 60 s, sample publisher to relay process through real sockets.</p><p class="src">evidence/lost/</p></div></div>
+      <div><span class="num">{{claim:labeller.equivalence}}</span><div><p>vectors where the labeller's C inference matches an independent reference bit for bit. It is advice for the crew only, and carries over poorly to new feeders, so the ticket shows the relay's cause first.</p><p class="src">evidence/labeller/heldout.md</p></div></div>
+      <div><span class="num">{{claim:pipeline.checks}}</span><div><p>checks on the full pipeline: samples in, trip out, breaker opens, the record read back by an independent reader, the labeller's advice, the screen, a refused close afterwards.</p><p class="src">evidence/pipeline/host_break.json</p></div></div>
+      <div><span class="num">{{claim:policy.checks}}</span><div><p>static checks of the security policy and the supervision configuration.</p><p class="src">evidence/policy/static_check.json</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="me">
+    <div class="sec-head"><span class="label">§ 02.4 — Method</span><span class="label">How a number gets on this page</span></div>
+    <div class="cols">
+      <h2 id="me" class="span-2" data-rise><span class="mask"><span>No number</span></span><span class="mask"><span>typed by hand.</span></span></h2>
+      <ol class="steps-run span-2">
+        <li><p><strong>Tune on one feeder only.</strong> Every setting comes from the IEEE 13 development feeder. The held-out feeders are hashed and the storm-maker is never allowed to read them.</p></li>
+        <li><p><strong>Regenerate everything with one command.</strong> <code>make evidence</code> rebuilds every file under <code>evidence/</code>.</p></li>
+        <li><p><strong>Recompute every published figure.</strong> <code>tools/check_claims.py</code> recomputes each number in the README, the write-up and the film from its source file, and fails on any difference.</p></li>
+        <li><p><strong>This site does the same.</strong> It is built from those same recompute functions; a number with no source stops the build.</p></li>
+      </ol>
+    </div>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/evidence.ts"></script>
+</body>
+</html>

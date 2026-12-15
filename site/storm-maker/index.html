@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Storm-maker · MIDAIR</title>
+<meta name="description" content="A search built to fool the relay. It found 14 cases; 7 are fixed and 7 still fail, each published with the reason it is hard.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="storm-maker">
+<!-- @header -->
+<main id="main">
+<div class="sheet">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 04</b> Storm-maker</span><span>Sheet 5 of 7</span><span>Dev feeder only · never on the trip path</span><span>Unit SM-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>It found</span></span><span class="mask"><span>{{claim:storm.cases_found}} ways in.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">Before anyone else tries to fool the relay, we try. The storm-maker writes grid events built to make MIDAIR give the wrong answer, searches them until it does, and keeps every success as a test that runs forever after.</p>
+      <p class="span-2 src">host/storm/ · evidence/storm/REPORT.md · tests in host/storm/regressions/</p>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="lp" style="padding-top:var(--s6)">
+    <div class="sec-head"><span class="label">§ 04.1 — The loop</span><span class="label">{{claim:storm.evaluations}} evaluations</span></div>
+    <div class="cols">
+      <h2 id="lp" class="span-2" data-rise><span class="mask"><span>Propose, search,</span></span><span class="mask"><span>shrink, keep.</span></span></h2>
+      <p class="span-2">It only ever runs on the development feeder. It never reads the held-out feeders, and nothing it writes is consulted when the relay decides to trip.</p>
+    </div>
+    <svg class="loop" data-loop role="img" aria-label="The storm-maker loop: propose, validate, search, shrink, keep as a regression"></svg>
+    <ol class="loop-steps">
+      <li><span class="label">01 Propose</span><p>A language model and a set of hand-written families describe hard events: a break inside a motor start, a fuse blowing on a weak line, a load switching on as the wire parts. A family is data, not code.</p></li>
+      <li><span class="label">02 Validate</span><p>Every family goes through the simulator's physics checks. One that breaks physics is logged with the reason and never run.</p></li>
+      <li><span class="label">03 Search</span><p>An evolution strategy moves each family's parameters to shrink the relay's margin until it gives the wrong answer: a missed break, a late one, or a trip on no break.</p></li>
+      <li><span class="label">04 Shrink and keep</span><p>Each success is cut down to the smallest event that still fools the relay, then added to the regression suite with an ID.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cs">
+    <div class="sec-head"><span class="label">§ 04.2 — Every case</span><span class="label">{{claim:storm.fixed}} fixed · {{claim:storm.still_failing}} still fail</span></div>
+    <div class="cols">
+      <h2 id="cs" class="span-2" data-rise><span class="mask"><span>Half of them</span></span><span class="mask"><span>still win.</span></span></h2>
+      <p class="span-2">We fixed the detector where the fix was honest. The rest are published with the reason each is hard, rather than tuned away until the table looks clean.</p>
+    </div>
+    <div class="case-list" data-case-list></div>
+  </section>
+
+  <section class="sec" aria-labelledby="ch">
+    <div class="sec-head"><span class="label">§ 04.3 — What changed</span><span class="label">Each change names the cases it answers</span></div>
+    <div class="cols"><h2 id="ch" class="span-3" data-rise><span class="mask"><span>The fixes.</span></span></h2></div>
+    <div class="tbl-wrap" style="margin-top:var(--s6)"><table class="tbl chg"><thead><tr><th scope="col">Where</th><th scope="col">What changed</th><th scope="col">Cases</th></tr></thead><tbody data-changes></tbody></table></div>
+  </section>
+
+  <section class="sec" aria-labelledby="ho">
+    <div class="sec-head"><span class="label">§ 04.4 — Did it help on unseen feeders?</span><span class="label">Held-out, before and after the fixes</span></div>
+    <div class="cols">
+      <h2 id="ho" class="span-2" data-rise><span class="mask"><span>No harm done</span></span><span class="mask"><span>elsewhere.</span></span></h2>
+      <p class="span-2">The fixes were made on the development feeder. The held-out feeders were scored once before and once after, to check the changes did not buy the regressions with new misses there.</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:var(--s6)"><table class="tbl"><thead><tr><th scope="col">Feeder · build</th><th scope="col">Dead before ground, before</th><th scope="col">after</th><th scope="col">False trips, before</th><th scope="col">after</th></tr></thead><tbody data-ho></tbody>
+      <caption class="src">evidence/storm/report.json · heldout_before_after</caption></table></div>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/storm.ts"></script>
+</body>
+</html>

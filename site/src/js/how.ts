@@ -1,0 +1,97 @@
+// How it works: a one-line diagram whose parts light up as the steps scroll past.
+import { boot, gsap, reduced } from './shell';
+
+boot();
+
+const NS = 'http://www.w3.org/2000/svg';
+function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent: Element, text?: string) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+  if (text) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+
+const svg = document.querySelector<SVGSVGElement>('[data-ol]');
+const label = document.querySelector<HTMLElement>('[data-step-label]');
+if (svg) {
+  // station (left), feeder along the top, far-end node (right), crew screen (bottom)
+  const g = el('g', {}, svg);
+  // process bus box and relay processes
+  el('rect', { x: 20, y: 150, width: 300, height: 300, class: 'ink fill' }, g);
+  el('text', { x: 30, y: 168, class: 'q' }, g, 'STATION · RELAY (QNX 8.0)');
+  const procs: [string, number, number, string][] = [
+    ['samplerd 52', 40, 190, '2'], ['edged 46', 180, 190, '3'], ['feederd 50', 40, 260, '4'], ['lockoutd 54', 180, 260, '5,6,8'],
+    ['recorder 20', 40, 380, '7'], ['labeller 8', 130, 380, '7'], ['crewd 12', 220, 380, '7,8'], ['linecheck 40', 40, 320, '8'],
+  ];
+  for (const [name, x, y, s] of procs) {
+    const w = name.startsWith('recorder') || name.startsWith('labeller') || name.startsWith('crewd') ? 84 : 124;
+    const b = el('g', { 'data-s': s }, g);
+    el('rect', { x, y, width: w, height: 36, class: 'ink fill box' }, b);
+    el('text', { x: x + 8, y: y + 22 }, b, name);
+  }
+  el('line', { x1: 20, y1: 362, x2: 320, y2: 362, class: 'hair', 'stroke-dasharray': '4 3' }, g);
+  el('text', { x: 30, y: 440, class: 'q' }, g, 'cores 1-3 above the line · core 0 below');
+  // breaker and bus
+  el('line', { x1: 380, y1: 60, x2: 380, y2: 150, class: 'ink' }, g);
+  el('rect', { x: 340, y: 20, width: 80, height: 10, class: 'ink', fill: 'currentColor' }, g);
+  el('text', { x: 430, y: 30, class: 'q' }, g, 'station bus');
+  const bkr = el('rect', { x: 365, y: 80, width: 30, height: 30, class: 'ink bkr-closed', 'data-bkr': '1' }, g);
+  el('text', { x: 358, y: 78, 'text-anchor': 'end' }, g, '52 · F1');
+  el('path', { d: 'M318,278 L365,100', class: 'hair', 'data-s': '5,6' }, g);
+  const pkt = el('rect', { x: 0, y: 0, width: 10, height: 6, class: 'pkt', opacity: 0 }, g);
+  // feeder: from the breaker out along the top to the far end, with poles and the break
+  el('path', { d: 'M395,95 L700,95', class: 'ink', 'data-feeder': '1' }, g);
+  for (const x of [450, 520, 590, 660]) el('line', { x1: x, y1: 95, x2: x, y2: 135, class: 'hair' }, g);
+  el('text', { x: 548, y: 155, class: 'q' }, g, 'span 12');
+  const brk = el('g', { 'data-s': '1,6', opacity: 0.25 }, g);
+  el('path', { d: 'M548,85 l12,20 M560,85 l-12,20', class: 'ink hl' }, brk);
+  // far-end node beyond the break
+  const fe = el('g', { 'data-s': '3' }, g);
+  el('circle', { cx: 690, cy: 200, r: 18, class: 'ink fill' }, fe);
+  el('line', { x1: 690, y1: 95, x2: 690, y2: 182, class: 'hair' }, fe);
+  el('text', { x: 640, y: 240 }, fe, 'far-end node');
+  el('text', { x: 640, y: 256, class: 'q' }, fe, 'sees A B –');
+  el('path', { d: 'M672,205 C560,240 400,210 304,206', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '3' }, g);
+  // samples arrow from the station box
+  el('path', { d: 'M380,140 C330,150 140,150 102,190', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '2' }, g);
+  // crew screen
+  const crew = el('g', { 'data-s': '7,8' }, g);
+  el('rect', { x: 420, y: 340, width: 270, height: 150, class: 'ink fill' }, crew);
+  el('text', { x: 432, y: 360, class: 'q' }, crew, 'CONTROL ROOM');
+  el('text', { x: 432, y: 392 }, crew, 'F1  LOCKED · tagged');
+  el('text', { x: 432, y: 414 }, crew, 'close: 2 crew + line check');
+  el('text', { x: 432, y: 436, class: 'q' }, crew, 'ticket: span 12 (advice)');
+  el('path', { d: 'M304,398 L420,410', class: 'hair', 'data-s': '7,8' }, g);
+
+  const parts = svg.querySelectorAll<SVGElement>('[data-s]');
+  const set = (n: number) => {
+    if (label) label.textContent = `Step ${n} of 8`;
+    parts.forEach((p) => {
+      const on = (p.dataset.s || '').split(',').includes(String(n));
+      p.style.opacity = on ? '1' : '0.28';
+      p.querySelectorAll('rect.box').forEach((r) => r.classList.toggle('hl', on));
+      if (p.tagName === 'path') p.classList.toggle('hl', on);
+    });
+    brk.setAttribute('opacity', n >= 1 ? '1' : '0.25');
+    bkr.setAttribute('class', `ink ${n >= 6 && n < 9 ? 'bkr-open' : 'bkr-closed'}`);
+    svg.querySelector('[data-feeder]')?.setAttribute('class', n >= 6 ? 'hair' : 'ink');
+    if (n === 5 && !reduced) {
+      gsap.killTweensOf(pkt);
+      const path = svg.querySelector<SVGPathElement>('path[d="M318,278 L365,100"]')!;
+      const L = path.getTotalLength(); const o = { t: 0 };
+      gsap.to(o, { t: 1, duration: 0.6, repeat: 2, ease: 'power2.in', onUpdate: () => { const pt = path.getPointAtLength(o.t * L); pkt.setAttribute('x', String(pt.x - 5)); pkt.setAttribute('y', String(pt.y - 3)); pkt.setAttribute('opacity', '1'); }, onComplete: () => pkt.setAttribute('opacity', '0') });
+    }
+  };
+  set(1);
+  const steps = document.querySelectorAll<HTMLElement>('[data-step]');
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      steps.forEach((s) => s.classList.toggle('on', s === e.target));
+      set(Number((e.target as HTMLElement).dataset.step));
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+  steps[0]?.classList.add('on');
+}
