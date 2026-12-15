@@ -93,11 +93,8 @@ async function shot(page, selector, name, pad = 0) {
   const p = await open('/storm-maker/');
   await reveal(p);
   await shot(p, '[data-loop]', 'storm-loop', 16);
+  await shot(p, '[data-case-list]', 'storm-cases', 12);
   await p.close();
-  const h = await open('/');
-  await reveal(h);
-  await shot(h, '.cases', 'storm-cases', 12);
-  await h.close();
 }
 // 6. the gate to the breaker, and priorities
 {
@@ -121,6 +118,19 @@ async function shot(page, selector, name, pad = 0) {
   await p.click('[data-wr-run]');
   await p.waitForSelector('.wr-match', { timeout: 20000 });
   await shot(p, '[data-wr]', 'tool-wasm', 16);
+  await p.close();
+}
+
+// 9. the workspace, on the simulated bench after a drop (whole window), and the bench drawing alone
+{
+  const p = await open('/app/#bench');
+  await p.waitForTimeout(600);
+  await p.click('[data-b-drop]');
+  await p.waitForSelector('[data-bench-log] li.ok', { timeout: 20000 });
+  await p.waitForTimeout(500);
+  await p.screenshot({ path: `${out}/workspace.png` });
+  console.log('wrote docs/img/workspace.png');
+  await shot(p, '.bench-dwg', 'bench', 8);
   await p.close();
 }
 

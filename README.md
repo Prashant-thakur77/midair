@@ -19,7 +19,7 @@
 
 **[Drop the wire on the live site →](https://midair.prashantthakur.dev)**
 
-[Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) · [Where the QNX code is](#where-the-qnx-code-is) · [Evidence method](#the-evidence-method) · [Status](#status) · [Project site](#the-project-site) · [Tools](#tools-for-engineers)
+[Try it](#try-it-in-your-browser) · [The problem](#the-problem) · [Results](#results) · [How it works](#how-it-works) · [Getting started](#run-it) · [Hardware](#hardware) · [Where the QNX code is](#where-the-qnx-code-is) · [Evidence method](#the-evidence-method) · [Roadmap](#roadmap) · [Troubleshooting](#troubleshooting)
 
 </div>
 
@@ -53,15 +53,77 @@ Every number in this file sits between `claim` markers and is recomputed from it
 `tools/check_claims.py` on every change; CI fails if one drifts. Misses are shown in the same
 tables as wins.
 
+## Try it in your browser
+
+Nothing to install. The workspace at **https://midair.prashantthakur.dev/app/** holds every tool in
+one place, each running on the same exported evidence and, where it says so, on the relay's own C code
+compiled to WebAssembly.
+
+| Tool | What you do | What it shows |
+|---|---|---|
+| [Drop the wire](https://midair.prashantthakur.dev/app/#fall) | Break a conductor, slow it down 20 times, change the pole height | The committed host demo's own timeline: trip, breaker open, landing |
+| [The bench](https://midair.prashantthakur.dev/app/#bench) | Release the latch, pull the Pi's power, repair and close | The table-top rig from `hardware/`, simulated board by board, with the process bus and the hardwired trip line |
+| [Run the relay's code](https://midair.prashantthakur.dev/app/#records) | Pick a recorded event, a relay and a far-end link case, press run | `qnx/detect/*.c` deciding on every 4 kHz sample in your browser, checked against the host build on the page: <!--claim:wasm.runs_matched-->24 of 24<!--/claim--> cases match |
+| [The labeller's second opinion](https://midair.prashantthakur.dev/app/#records) | Shown under every run | The labeller's neural network (`qnx/labeller/mlp.c`) naming the event; matches the host bit for bit on <!--claim:labeller.wasm_equivalence-->1,000 of 1,000<!--/claim--> vectors |
+| [Crash a process](https://midair.prashantthakur.dev/app/#crash) | Pick a fault to inject in the worst second | Every trial of the fault campaign, isolated processes against our one-process build |
+| [Try to close it](https://midair.prashantthakur.dev/app/#close) | Try every way to get a locked breaker closed | Each refusal is a rule of `lockoutd`, checked against the real processes |
+| [The breaker gate](https://midair.prashantthakur.dev/app/#gate) | Send open and close requests as different callers | Who the security policy lets through `/dev/breaker` |
+| [Storm-maker cases](https://midair.prashantthakur.dev/app/#storm) | Read the list | Every event that fooled the relay, fixed or not, and why |
+| [Fall-time margin](https://midair.prashantthakur.dev/app/#margin) and [node planner](https://midair.prashantthakur.dev/app/#planner) | Enter your own line | Whether your breaker beats the fall; where far-end nodes are needed |
+
+<p align="center"><img src="docs/img/workspace.png" alt="The MIDAIR workspace: a tool list on the left (watch it, the bench, check your own line, inside the relay, try to break it) and the simulated bench on the right" width="100%"></p>
+
+## The problem
+
+A conductor that parts does not go dead. It falls with the full feeder voltage on it, onto dry grass,
+a road, a fence or a person, and on most feeders nothing opens the breaker while it falls:
+
+| What protects a feeder today | Why it misses a falling conductor | On our held-out feeders (dead before ground) |
+|---|---|---|
+| Time and instantaneous overcurrent (51/51N, 50/50N) | A break removes load, so current falls instead of rising. On the ground, a high-impedance contact can draw less than the load did. | <!--claim:heldout.ieee34.base_51.air-->0<!--/claim--> of <!--claim:heldout.ieee34.full.breaks-->240<!--/claim--> (IEEE 34), <!--claim:heldout.ieee123.base_51.air-->0<!--/claim--> of <!--claim:heldout.ieee123.full.breaks-->241<!--/claim--> (IEEE 123), our 51/51N baseline |
+| Broken-conductor element (negative-sequence ratio I2/I1) | Needs enough unbalance at the station and a long enough delay to ride through load changes | IEEE 34: <!--claim:heldout.ieee34.base_46bc.air-->103<!--/claim-->; IEEE 123: <!--claim:heldout.ieee123.base_46bc.air-->14<!--/claim-->; our I2/I1 baseline |
+| Automatic reclosing | Built for temporary faults: it puts voltage back on the line, including on a wire that is lying on the ground | |
+| A crew closing by hand | Needs to know the line is whole; nothing in the relay stops a close onto a broken phase | |
+
+Gravity sets the deadline. From a 9 m pole the wire reaches the ground in about 1.35 s
+(√(2h/g)); the relay's decision, the trip message and the breaker's own opening time all have to fit
+inside it. MIDAIR is built around that one second: see the decision, open the breaker before the
+landing, and then make sure nobody (no process, no crash, no power cut, no single person) puts the
+voltage back until the line is proven whole.
+
+## What MIDAIR does
+
+- **Sees the break while the wire falls.** Far-end nodes report which phases still have voltage at
+  the end of the line; a phase that is gone at the far end while the station still feeds it is a
+  parted conductor, not a fault or a load step. A station-only method covers feeders without nodes.
+- **Opens the breaker over two paths.** A GOOSE TRIP on the process bus and a hardwired opto line
+  whose pulse spacing says "may stay closed" or "must open"; the breaker IED acts on whichever
+  arrives first, and on silence.
+- **Locks the feeder and keeps it locked.** `lockoutd` writes the lock to two CRC-checked copies
+  and syncs them before it answers. It survives its own crash, a reboot and a power cut, and an
+  unreadable lock file is treated as locked.
+- **Closes only on proof.** Two different crew members, a relay that is not blind, a healthy
+  breaker IED, and a line check that probes every phase through a resistor and sees it arrive at the
+  far end.
+- **Keeps a crash in one box.** Eight kinds of process with fixed priorities and cores; one door to
+  the breaker (`/dev/breaker`, a resource manager attached under the security policy); the screen
+  server, the recorder and the labeller can crash, stall or spin without touching the trip path.
+- **Tries to fool itself.** The storm-maker searches for grid events that make the relay wrong
+  and keeps every success as a regression test, published whether fixed or not.
+- **Shows its work.** Every number in this repository and on the site is recomputed from a file in
+  `evidence/` by `tools/check_claims.py`, on every change, in CI.
+
 ## Contents
 
+- [Try it in your browser](#try-it-in-your-browser) · [The problem](#the-problem) · [What MIDAIR does](#what-midair-does)
 - [Results](#results): held-out feeders, the blind zone, isolation, the lockout, the storm-maker
-- [How it works](#how-it-works): one break, from the first sample to the refused close
+- [How it works](#how-it-works): the architecture, one break from the first sample to the refused close
+- [What the storm-maker broke](#what-the-storm-maker-broke) · [AI in MIDAIR, and where it is not allowed](#ai-in-midair-and-where-it-is-not-allowed)
 - [Why a real-time OS](#why-a-real-time-os) and [where the QNX code is](#where-the-qnx-code-is)
 - [Run it](#run-it): two commands on your machine, then QEMU and the Pi 5
 - [Hardware](#hardware) · [Repository](#repository) · [Documentation](#documentation)
 - [Tools for engineers](#tools-for-engineers): fall-time margin, far-end node planner, record viewer, safety case, datasheet
-- [The evidence method](#the-evidence-method) · [Status](#status) · [What MIDAIR does not claim](#what-midair-does-not-claim)
+- [The evidence method](#the-evidence-method) · [Roadmap](#roadmap) · [Troubleshooting](#troubleshooting) · [Status](#status) · [What MIDAIR does not claim](#what-midair-does-not-claim) · [Contributing](#contributing)
 
 ## Results
 
@@ -190,6 +252,39 @@ fail and are published with the reason each one is hard (`evidence/storm/REPORT.
 
 ## How it works
 
+### Architecture
+
+```text
+ Station box (STM32H743)                     Far-end node(s) (RP2040 + W5500)
+ samples Ia Ib Ic Va Vb Vc at 4 kHz           RMS per half cycle, Va Vb Vc present?
+   │ IEC 61850-9-2LE sampled values             │ GOOSE VPRES: every 4 ms and on change
+   └───────────────┬────────────────────────────┘
+                   │ process bus (Ethernet switch)
+ ┌─────────────────┴──────────────────── MIDAIR relay, QNX 8.0 (Pi 5 or QEMU) ─────────────────┐
+ │  samplerd  (52, cores 1-3)  /dev/bpf → per-feeder ring in shared memory, ClockCycles stamp   │
+ │      │ pulse per batch                                                                       │
+ │  feederd ×N (50, cores 1-3)  phasors every sample; elements and break detector every 1 ms    │
+ │      │ devctl on /dev/breaker/F1 (the only door)        edged (46): VPRES freshness ──┐      │
+ │  lockoutd  (54, cores 1-3)  lock file ×2 + CRC + fsync → GOOSE TRIP + hardwired line │      │
+ │      │                       close rules: 2 crew, line check, not blind, IED healthy ◄┘      │
+ │  linecheck (40, core 0)     probe each phase through 100 ohm, ask the far end                 │
+ │  recorder  (20, core 0)     COMTRADE record of every event                                    │
+ │  crewd     (12, core 0)     control-room server, crew tickets, two-person close               │
+ │  labeller  (8, core 0)      neural-network advice for the crew ticket; no path to the breaker │
+ │  SLM restarts each one; the security policy decides who may open /dev/breaker               │
+ └──────────────────────────────────────────────────────────────────────────────────────────────┘
+          │ GOOSE TRIP (retransmitted)            │ hardwired line: an edge every 5 ms = may stay
+          ▼                                       ▼ closed, every 20 ms = must open, none = Pi down
+ Breaker IED in the station box: opens on the first of the two, and on silence in fire season
+```
+
+Numbers in brackets are SCHED_FIFO priorities ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §1).
+The detector itself, module by module with a worked example, is in
+[docs/DETECTOR.md](docs/DETECTOR.md); the frames on the wire, byte by byte, in
+[docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+### From the first sample to the refused close
+
 <p align="center"><img src="docs/img/one-break.png" alt="One-line diagram: the station relay's processes, breaker 52 on feeder F1, the break at span 12, the far-end node and the control room; lockoutd is opening the breaker" width="88%"></p>
 
 1. **The station box samples the feeder.** IEC 61850-9-2LE sampled values, 4,000 a second per
@@ -222,6 +317,46 @@ The detection methods are prior art (far-end voltage loss with a current change,
 standard overcurrent elements; see [docs/PRIOR_ART.md](docs/PRIOR_ART.md)). MIDAIR's own work is
 the system around them: the crash-contained architecture, the lockout that survives a crash, a
 reboot and a power cut, the storm-maker, and the evidence method.
+
+## What the storm-maker broke
+
+The first detector passed the development set. Then the storm-maker, a search built to make the
+relay wrong, found <!--claim:storm.cases_found-->14<!--/claim--> events that fooled it. Four of
+the lessons, all from `evidence/storm/REPORT.md`:
+
+1. **A break hidden inside a motor start (R001, R002).** A large motor started, its inrush raised
+   the current, and the detector's hold-off after that "no break" verdict muted the break that
+   followed. Fix: a far-end node reporting a lost phase now opens an event at once, even in the
+   hold-off (`qnx/detect/feeder.c`).
+2. **A fuse that looked like a break (R005, R006).** A high-impedance fault cleared by a fuse also
+   makes a phase vanish at the far end. The first rule vetoed a break on any recent current rise,
+   which also vetoed real breaks. Fix: veto only when the missing phases rose more than the others,
+   with one setting tuned on the development feeder (`qnx/detect/break_far.c`, `fault_rise_pu`).
+3. **A bug in our own simulator (R003, R004).** During a cold-load pickup the simulator painted
+   over the break. The relay was not wrong; the test was. Fix in `host/sim/`, and the case stays in
+   the suite.
+4. **What is still wrong (R007, R013, R014).** A single-phase load switching on with a break on the
+   same phase looks, at the station, like the fuse case above. The rule cannot tell them apart and
+   its setting leans toward not tripping. These cases still fail and are published with the reason;
+   so are the four where the standard 51 element times out on an overload, which is the protection
+   engineer's setting to change, not ours.
+
+<!--claim:storm.fixed-->7<!--/claim--> fixed, <!--claim:storm.still_failing-->7<!--/claim-->
+still failing, every one a regression test (`tests/`), and the held-out results above were run after
+the fixes with the same hashed held-out set.
+
+## AI in MIDAIR, and where it is not allowed
+
+| Part | What it is | Where it runs | What it may touch |
+|---|---|---|---|
+| Storm-maker | A language model proposes families of grid events; a parameter search looks for a wrong answer; a shrinker cuts each success to a minimal case (`host/storm/`) | Development host, development feeder only, offline | Nothing on the relay: its output is test cases |
+| Labeller | A small neural network, 40 features → 32 → 32 → 7 event classes plus the share of current lost, in fixed-order float32 C (`qnx/labeller/mlp.c`) | On the target at priority 8, core 0; also in your browser | Writes advice for the crew ticket. No channel to `lockoutd`: not linked with the breaker client, refused by the security policy |
+| The detector | Signal processing and rules, no learned weights (`qnx/detect/`) | `feederd`, priority 50 | The only part that can ask for a trip |
+
+The labeller's accuracy on held-out feeders is <!--claim:labeller.heldout.ieee34.accuracy-->65%<!--/claim-->
+on IEEE 34 and <!--claim:labeller.heldout.ieee123.accuracy-->26%<!--/claim--> on IEEE 123
+(`evidence/labeller/heldout.md`). That is why it is advice: a crew ticket shows the relay's own
+cause first, and nothing learned sits between a falling wire and the breaker.
 
 ## Why a real-time OS
 
@@ -287,50 +422,105 @@ network-namespace runs.
 1. Install QNX SDP 8.0 with the QNX Software Center and `source <sdp>/qnxsdp-env.sh`.
 2. `scripts/build-qnx.sh x86_64` (QEMU) or `scripts/build-qnx.sh aarch64` (Pi 5). The qcc version
    line is written to `build-qnx-<arch>/qcc-version.txt`.
-3. QEMU: `scripts/build-qemu-image.sh`, then `scripts/run-qemu.sh`. It boots the image, waits for
+3. Build the control-room screen once (`cd hmi && npm ci && npm run build`: the image carries
+   `hmi/dist`). The enforced image needs the system part of the security policy, which is recorded
+   on a first boot: `scripts/build-qemu-image.sh --open`, boot it, then `scripts/make-policy.sh qemu`
+   (see [docs/QUICKSTART.md](docs/QUICKSTART.md)).
+   QEMU: `scripts/build-qemu-image.sh`, then `scripts/run-qemu.sh`. It boots the image, waits for
    the relay, closes the demo feeders, plays the falling wire at the VM from the host and prints
    the timeline. The control room is at `http://<VM IP>:8080/`.
-4. Pi 5: `scripts/build-rpi5-image.sh` (or `scripts/deploy.sh <pi>` onto the Quick Start Target
+4. Pi 5: `scripts/build-rpi5-image.sh --bsp-build <bsp>/images/<rpi5>.build` (or `scripts/deploy.sh <pi>` onto the Quick Start Target
    Image), then `scripts/target-test.sh <pi>`. It runs the security-policy refusals, kills
    feederd and lockoutd under SLM and checks the lock, writing its output to `evidence/target/`.
 
 ## Hardware
 
-The table-top rig is a scaled feeder: a station box (STM32H743) that drives the line and samples
-it at 4 kHz, far-end nodes (RP2040 with W5500) that report voltage presence, and a conductor that
-really drops onto a ground plate. Parts: [hardware/BOM.md](hardware/BOM.md); wiring:
-[hardware/WIRING.md](hardware/WIRING.md); safety: [hardware/SAFETY.md](hardware/SAFETY.md).
+The table-top rig is a scaled feeder at low voltage. **Its only energy source is a fused,
+current-limited 24 V DC bench supply; nothing in it connects to mains.**
+
+<p align="center"><img src="hardware/img/rig-block.svg" alt="Block diagram of the rig: 24 V supply, DRV8313 driver and LC filters, the station box with its main and probe contacts and sensing, the three-phase line with a breakable span over a ground plate, the far-end node, the process-bus switch, the Pi 5 relay and the hardwired trip line" width="100%"></p>
+
+| Board | Part | Job |
+|---|---|---|
+| Relay | Raspberry Pi 5 running the QNX 8.0 image | Every MIDAIR process; GPIO17 drives the hardwired trip line |
+| Station box | STM32 NUCLEO-H743ZI2 | Drives the three-phase line (DRV8313 SPWM + LC filter, 50 Hz), samples it at 4 kHz, publishes sampled values, opens its main contact on TRIP or on the hardwired line |
+| Far-end node | W5500-EVB-Pico (RP2040) | Measures phase voltages at the end of the line and publishes voltage presence |
+| The span | Wooden poles with printed crossarms and insulators, and a latch over a ground plate | A conductor that really parts and falls; a shunt on the plate return is the ground truth |
+| Process bus | 5-port gigabit switch | All boards |
+
+| Signal | Station box pin | Notes |
+|---|---|---|
+| SPWM to the driver | PE9 / PE11 / PE13 (TIM1 CH1-3) | 20 kHz, filtered to a 50 Hz sine |
+| Main contact ("the breaker") | PD14 | high = closed |
+| Probe contact (line check) | PD15 | through 100 ohm per phase |
+| Hardwired line from the Pi | PF14 (EXTI) | opto-coupled; edge spacing carries the command |
+| Break wire | PF15 (EXTI) | thin loop through the span clamp: the moment the wire parts |
+| Phase currents / plate current | PA3, PC0, PB1 / PA6 | INA240A2 on 50 mOhm shunts |
+
+Full tables: [hardware/WIRING.md](hardware/WIRING.md). Parts: [hardware/BOM.md](hardware/BOM.md).
+Build it step by step: [hardware/ASSEMBLY.md](hardware/ASSEMBLY.md). Printed parts (OpenSCAD):
+[hardware/cad/](hardware/cad/). What to probe and what you should see:
+[hardware/TEST_POINTS.md](hardware/TEST_POINTS.md). Staged power-up and first drop:
+[docs/BRINGUP.md](docs/BRINGUP.md). Safety: [hardware/SAFETY.md](hardware/SAFETY.md).
 Firmware: `firmware/`, built with `scripts/build-fw.sh` (pinned, checksummed toolchain; built in CI).
+The workspace's [bench](https://midair.prashantthakur.dev/app/#bench) runs this rig as a
+simulation until photos of the built rig are in `hardware/photos/`.
 
 ## Repository
 
 ```text
-qnx/          the relay: samplerd, feederd, edged, lockoutd, linecheck, recorder, crewd, labeller,
-              the break detector (qnx/detect/), the image, SLM and security-policy files
-host/         simulator (IEEE feeders, sampled values), evaluations, storm-maker, host stand-ins
-firmware/     station box (STM32H743) and far-end node (RP2040 + W5500)
-hmi/          the control-room screens and the crew ticket
-tests/        C unit tests (ctest), Python tests (pytest), fuzzers
-evidence/     every result file the documents quote, regenerated by `make evidence`
-tools/        claims registry and check, the QNX API table writer
-data/         the dev and held-out scenario sets, with SHA-256 manifests
-hardware/     bill of materials, wiring, safety
-site/         the project website (Vite, TypeScript), built from the same claims
-docs/         architecture, protocol, requirements, hazards, claims, prior art, progress
-third_party/  vendored permissive code, each with its licence
+qnx/                      the relay, C11, one directory per process
+  common/                 codecs (9-2LE SV, GOOSE, BER), shared-memory ring, IPC, real-time setup, logging
+  detect/                 the detection library: phasors, far-end and station-only break methods,
+                          overcurrent, ground-arc detector, features, replay (built for QNX, host and WebAssembly)
+  samplerd/               raw Ethernet capture (/dev/bpf), APPID routing, per-feeder rings
+  feederd/                one relay per feeder: runs detect/ on its ring, asks lockoutd to trip
+  edged/                  far-end voltage presence: freshness, lost and late counters
+  lockoutd/               /dev/breaker resource manager, the lock file, GOOSE TRIP, the hardwired line
+  linecheck/              the pre-close probe of every phase
+  recorder/               COMTRADE event records
+  crewd/                  control-room server, crew tickets, two-person close
+  labeller/               the advice network and the span ranking for the crew ticket
+  monolith/               the same modules as threads of one process: the isolation baseline
+  image/                  QNX image build files, SLM configuration, the security policy
+  tools/                  bkrctl and other shell tools for talking to the relay
+host/                     Python and C on the development host
+  sim/                    IEEE 13/34/123 feeders (OpenDSS), scenarios, 4 kHz waveform synthesis
+  svpub/                  the simulated process bus: sampled values, VPRES, probe answers
+  eval/                   held-out evaluation, coverage, fault campaign, soak, reports
+  storm/                  the storm-maker: propose, search, shrink, keep
+  ml/                     the labeller's training and its numpy reference
+  baselines/              our 51/51N and I2/I1 relays
+  hmi/, tools/            host stand-ins and frame capture tools
+firmware/                 station box (STM32H743) and far-end node (RP2040 + W5500), shared codecs
+hmi/                      the control-room screens and the crew ticket
+hardware/                 BOM, wiring, assembly, test points, CAD, safety
+tests/                    C unit tests (ctest), Python tests (pytest), fuzzers, storm regressions
+evidence/                 every result file the documents quote, regenerated by `make evidence`
+tools/                    claims registry and check, claims export, QNX API table writer
+data/                     dev and held-out scenario sets with SHA-256 manifests
+site/                     the website and workspace (Vite, TypeScript), the WebAssembly build
+docs/                     architecture, detector, protocol, requirements, hazards, quickstart, more
+third_party/              vendored permissive code, each with its licence
 ```
 
 ## Documentation
 
 | Document | What it covers |
 |---|---|
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | clone to every result, with the output you should see |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | processes, the path of one sample, the lock, failure of each part |
-| [docs/PROTOCOL.md](docs/PROTOCOL.md) | wire formats: sampled values, GOOSE TRIP, PROBE, BKR, VPRES |
+| [docs/DETECTOR.md](docs/DETECTOR.md) | the detection library module by module, settings, a worked example |
+| [docs/PROTOCOL.md](docs/PROTOCOL.md) | wire formats: sampled values, GOOSE TRIP, PROBE, BKR, VPRES, byte by byte |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | every requirement and the test that proves it |
 | [docs/HAZARDS.md](docs/HAZARDS.md) | hazards and how each is controlled |
 | [docs/CLAIMS.md](docs/CLAIMS.md) | every claim, its script and its evidence file |
 | [docs/PRIOR_ART.md](docs/PRIOR_ART.md) | what is published already, and what is ours |
 | [docs/WHERE_QNX.md](docs/WHERE_QNX.md) | every QNX call with file and line |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | symptom, cause, check and fix, by area; every refusal code |
+| [docs/BRINGUP.md](docs/BRINGUP.md) | staged power-up of the rig, with pass criteria |
+| [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md) | checklists, demo order, failure modes and recovery |
+| [hardware/ASSEMBLY.md](hardware/ASSEMBLY.md) | building the rig, step by step, with a check after each step |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | each build step, done or blocked and why |
 
 ## The evidence method
@@ -348,7 +538,8 @@ The project site and the figures in this README are built from the same registry
 
 ## The project site
 
-Live at **https://midair.prashantthakur.dev**. `site/` is the project's website: eleven pages that tell the same story with plays you can try
+Live at **https://midair.prashantthakur.dev**, with every tool together in the workspace at
+**https://midair.prashantthakur.dev/app/**. `site/` is the project's website: twelve pages that tell the same story with plays you can try
 (drop the wire, crash a process, try to get a locked breaker closed, knock on `/dev/breaker`),
 plus the engineering pages below. Press <kbd>/</kbd> on any page to search every page, term,
 requirement, hazard, storm case and number.
@@ -401,6 +592,45 @@ utility asks first (certification, the blind zone, lost communications, crashes,
 lockout), with a glossary; and on the Evidence page, every published figure with its key and the
 evidence folder it is recomputed from.
 
+## Roadmap
+
+Done, on the development host:
+
+- [x] Codecs for 9-2LE sampled values and GOOSE, fuzzed with sanitizers, decoded by an independent implementation
+- [x] Simulator for IEEE 13/34/123 with breaks, faults, load steps, motor starts, capacitors, fuses, cold load and DER trips
+- [x] Detection library, baselines, held-out evaluation and coverage maps
+- [x] Every relay process, the lock file, `/dev/breaker` with its security policy, SLM files, the HMI
+- [x] Fault campaign (isolated against monolith), soak, lost-sample test, the storm-maker
+- [x] Station box and far-end node firmware, built in CI
+- [x] The website and workspace, with the detector and the labeller in WebAssembly, checked against the host
+
+Waiting on the QNX SDP licence and the hardware (each with its exact next command in `docs/PROGRESS.md`):
+
+- [ ] Boot the image on QEMU and the Pi 5; run `scripts/target-test.sh` (security refusals, SLM restarts, lock held)
+- [ ] Lost samples and the real-time soak on the target
+- [ ] The fault campaign on the target under SLM
+- [ ] Flash and bench-test both boards; build the table-top line; physical drops
+- [ ] Replay real vegetation high-impedance fault recordings in the held-out set
+
+Next:
+
+- [ ] Tell the far-end method and the fuse case apart (the storm-maker's still-failing R007, R013, R014)
+- [ ] A station-only fallback for stale far-end nodes, measured on a feeder where the link fails, before it ships on
+- [ ] More than one far-end node per phase per feeder in the planner and the evaluation
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `scripts/demo-host.sh` fails at `unshare` | It needs user namespaces; see [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the sysctl and the fallback |
+| `tools/check_claims.py` reports a drift | A script changed an evidence file; rerun `python3 tools/check_claims.py --write` only if the new evidence is right, and commit both |
+| `qcc: command not found` | Source the SDP: `source <sdp>/qnxsdp-env.sh` |
+| A close is refused | Every refusal names its rule; the table of `MIDAIR_REFUSE_*` codes is in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
+| Station box yellow LED | TRIP dataset lost, hardwired line static, or the relay never heard: [docs/BRINGUP.md](docs/BRINGUP.md) |
+| The in-browser run says it differs from the host | Rebuild with `site/wasm/build.sh` and run `node site/scripts/check-wasm.mjs`; it should never differ |
+
+More, area by area: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+
 ## Status
 
 Built and tested on the development host: every process, the firmware images, the HMI, the
@@ -418,6 +648,20 @@ and what it needs.
   power cut, the storm-maker, and the evidence method.
 - The held-out results are simulated feeders. The physical rig is a scale model at low voltage.
 - Host results (fault campaign, soak, lost samples) are functional tests, not timing claims.
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- **Protection engineers:** cases where the detector should trip and does not, or should not and
+  does. A scenario file that reproduces it is the most useful form; the storm-maker will keep it.
+- **Feeder data:** recorded events (breaks, high-impedance faults, motor starts) that can be
+  converted with `host/sim/` and added to a new held-out set.
+- **QNX targets:** results of `scripts/target-test.sh` on hardware we do not have.
+
+Rules that keep the numbers honest: never tune on `data/heldout/`; every number in a document comes
+from a file in `evidence/` through `tools/claims_registry.py`; `make build test` and
+`python3 tools/check_claims.py` pass before a pull request; C is C11 with `-Wall -Wextra -Werror`.
 
 ## Licence
 
