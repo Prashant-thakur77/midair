@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:JBM;src:url(jbm.ttf);font-weight:100 800}
+*{box-sizing:border-box}
+body{--cols:2;margin:0;background:#888;font-family:Archivo,sans-serif;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:8px}
+.tile{background:var(--ground);color:var(--text);padding:0 0 28px;overflow:hidden;min-width:0}
+.A{--ground:#fdfdf1;--raised:#fffff8;--inset:#f1f0e2;--text:#222020;--quiet:#5d574e;--line:#22202040;--lead:#8e2f35;--steel:#a5adb4;--tag:#e6e6e1;--ph-a:#222020;--ph-b:#8e2f35;--ph-c:#3d5575}
+.B{--ground:#e3ecda;--raised:#edf3e6;--inset:#d6e1cb;--text:#141a12;--quiet:#4a5644;--line:#141a1240;--lead:#2f4a78;--steel:#9fa9a0;--tag:#f3f6ee;--ph-a:#141a12;--ph-b:#2f4a78;--ph-c:#7a5b2e}
+.D{--ground:#e3ecda;--raised:#edf3e6;--inset:#d6e1cb;--text:#141a12;--quiet:#4a5644;--line:#141a1240;--lead:#8e2f35;--steel:#9fa9a0;--tag:#f3f6ee;--ph-a:#141a12;--ph-b:#8e2f35;--ph-c:#2f4a78}
+.E{--ground:#1d1e1a;--raised:#262722;--inset:#151612;--text:#eee5e0;--quiet:#b6ad9f;--line:#eee5e033;--lead:#e0736b;--steel:#6d7378;--tag:#3a3b35;--ph-a:#eee5e0;--ph-b:#e0736b;--ph-c:#9db6dc}
+.C{--ground:#1d1e1a;--raised:#262722;--inset:#151612;--text:#eee5e0;--quiet:#b6ad9f;--line:#eee5e033;--lead:#f2b705;--steel:#6d7378;--tag:#3a3b35;--ph-a:#eee5e0;--ph-b:#f2b705;--ph-c:#8fb0d8}
+.mono{font-family:JBM,monospace}
+nav{display:flex;align-items:center;gap:0;border-bottom:1px solid var(--line);font-family:JBM;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+nav span{padding:14px 14px;border-right:1px solid var(--line)}
+nav .logo{font-family:Archivo;font-weight:850;font-stretch:70%;font-size:20px;letter-spacing:.02em;text-transform:none;display:flex;gap:8px;align-items:center}
+nav .cta{margin-left:auto;background:var(--text);color:var(--ground);border:0}
+.sec{padding:22px 24px 0}
+.lab{font-family:JBM;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--quiet);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+h1{font-weight:850;font-stretch:62%;font-size:clamp(56px,6.6vw,118px);line-height:.86;letter-spacing:-.005em;text-transform:uppercase;margin:6px 0 14px}
+h1 em{font-style:normal;color:var(--lead)}
+p{font-size:17px;line-height:1.55;margin:0 0 14px;max-width:56ch}
+svg{width:100%;height:auto;display:block}
+.ink{stroke:var(--text);fill:none}.accent{stroke:var(--lead);fill:none}
+.wire{stroke-width:1.8}.thin{stroke-width:1.2}.hair{stroke-width:.7;opacity:.7}
+.fillp{fill:var(--raised)}.fillg{fill:var(--steel)}.fillt{fill:var(--tag)}
+.callno{font-size:10px;fill:var(--text)}.dim{font-size:12px;fill:var(--quiet)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{font-family:JBM;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--quiet)}
+td.n{font-weight:800;font-stretch:70%;font-size:22px;font-variant-numeric:tabular-nums}
+tr.us td{background:var(--inset)}
+.src{font-family:JBM;font-size:11px;color:var(--quiet);margin-top:8px}
+.clock{border:1px solid var(--line);background:var(--inset);padding:12px;font-family:JBM;font-size:11px}
+.bar{position:relative;height:46px;border-bottom:1px solid var(--text);margin:18px 0 26px}
+.mk{position:absolute;bottom:0;border-left:1px solid var(--text);height:46px;padding-left:4px;white-space:nowrap}
+.mk.l{border-color:var(--lead);color:var(--lead)}
+.fill{position:absolute;bottom:0;left:0;height:6px;background:var(--lead)}
+.kit{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.dev{width:42px;height:42px;border:1.2px solid var(--text);border-radius:50%;display:grid;place-items:center;font-family:JBM;font-size:13px}
+.tagc{background:var(--tag);border:1px solid var(--text);border-radius:3px;padding:6px 10px;font-family:JBM;font-size:12px;letter-spacing:.08em}
+.sign{background:var(--raised);border:1px solid var(--text);border-radius:8px;padding:8px 12px;text-align:center;font-weight:850;font-stretch:62%;text-transform:uppercase;line-height:1}
+.sign b{display:block;color:var(--lead);font-size:22px}.sign span{font-size:15px}
+.sw{display:flex;margin-top:12px}.sw div{flex:1;height:44px;font-family:JBM;font-size:9px;padding:3px;color:var(--quiet)}
+.name{font-family:JBM;font-size:13px;padding:10px 24px;background:var(--text);color:var(--ground)}
+</style></head><body>
+<script>
+const T = {
+ A:['A · UNIT SHEET — drawing paper, black ink, enamel red','The span drawn like a line-construction sheet.'],
+ B:['B · BULLETIN — lineman bulletin green, typeset ink, blueprint-blue stamp','The field bulletin: plain figures, a stamped verdict.'],
+ D:['D · BULLETIN + ENAMEL RED (break) + BLUEPRINT BLUE (ours)','x'],
+ E:['E · DUSK CHAPTER — scrub ground, dusk text, light enamel red','x'],
+ C:['C · DUSK FEEDER — evening scrub, dusk-sky text, safety yellow','The windy evening the wire falls in.']};
+for (const k of ["D","E"]) document.write(`
+<section class="tile ${k}"><div class="name">${T[k][0]}</div>
+<nav><span class="logo"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 6 Q11 10 20 6" class="ink thin"/><path d="M13 8.2 L16 18" class="accent thin"/><path d="M2 20 H20" class="ink thin"/></svg>MIDAIR</span><span>How it works</span><span>Evidence</span><span>Survives</span><span class="cta">Run it</span></nav>
+<div class="sec"><div class="lab"><span>§ 00 — The fall</span><span>F1 · span 12</span></div>
+<h1>Dead before<br><em>it lands.</em></h1>
+<p>A snapped power line falls from a 9 m pole in about 1.37 s. MIDAIR opens the breaker while the wire is still in the air, and keeps it open until the line proves it's whole.</p>
+<svg class="art" data-t="0.62"></svg></div>
+<div class="sec"><div class="lab"><span>§ 02 — Held-out feeders</span><span>never tuned on</span></div>
+<table><tr><th></th><th>IEEE 34</th><th>IEEE 123</th></tr>
+<tr class="us" style="color:var(--ph-c)"><td>MIDAIR, far-end nodes</td><td class="n">192</td><td class="n">120</td></tr>
+<tr><td>Our I2/I1 element</td><td class="n">103</td><td class="n">14</td></tr>
+<tr><td>Our 51/51N overcurrent</td><td class="n">0</td><td class="n">0</td></tr></table>
+<div class="src">Breaks dead before ground · src: evidence/heldout/RESULTS.md</div></div>
+<div class="sec"><div class="lab"><span>Control room · fall clock</span><span>simulated</span></div>
+<div class="clock">F1 · BREAK ON PHASE C<div class="bar"><div class="fill" style="width:6%"></div><div class="mk l" style="left:0">break 0</div><div class="mk l" style="left:3%;height:30px">trip</div><div class="mk" style="left:94%">ground 1.37 s</div></div>DEAD BEFORE GROUND · 1.234 s TO SPARE</div></div>
+<div class="sec"><div class="lab"><span>Motif kit</span><span></span></div>
+<div class="kit"><div class="dev">51</div><div class="dev">46</div><div class="dev">79</div><div class="dev">86</div><span class="tagc">F1-12</span><div class="sign"><b>Danger</b><span>Do not operate</span></div></div>
+<div class="sw"><div style="background:var(--ground);border:1px solid var(--line)">ground</div><div style="background:var(--inset)">inset</div><div style="background:var(--text)"></div><div style="background:var(--quiet)"></div><div style="background:var(--lead)"></div><div style="background:var(--steel)"></div><div style="background:var(--ph-c)"></div></div></div>
+</section>`);
+</script>
+<script src="art.js"></script>
+<script>document.querySelectorAll('svg.art').forEach(s => drawSpan(s, { broken: 1, t: +s.dataset.t }));</script>
+</body></html>

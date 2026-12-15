@@ -51,3 +51,10 @@ data/raw/
 
 # Downloaded firmware toolchain and SDKs (scripts/fetch-fw-deps.sh)
 .deps/
+
+# Design reference captures
+.design-refs/
+
+# Site build output
+site/dist/
+.design/tiles/*.ttf
