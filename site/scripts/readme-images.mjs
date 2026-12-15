@@ -5,6 +5,8 @@ import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
 
 const base = (process.argv[2] || 'http://localhost:4173').replace(/\/$/, '');
 const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../docs/img');
@@ -114,7 +116,38 @@ async function shot(page, selector, name, pad = 0) {
   await shot(p, '[data-margin]', 'tool-margin', 16);
   await shot(p, '[data-plan]', 'tool-planner', 16);
   await shot(p, '[data-rec]', 'tool-records', 16);
+  // the relay's own code run in the page (WebAssembly), on the break record
+  await p.locator('[data-wr-run]').scrollIntoViewIfNeeded();
+  await p.click('[data-wr-run]');
+  await p.waitForSelector('.wr-match', { timeout: 20000 });
+  await shot(p, '[data-wr]', 'tool-wasm', 16);
   await p.close();
+}
+
+// 8. the fall as an animated GIF for the top of the README: a video of the real hero, cut and paletted
+{
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'midair-gif-'));
+  const vctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, recordVideo: { dir: tmp, size: { width: 1280, height: 800 } } });
+  await vctx.addInitScript(() => sessionStorage.setItem('midair-st', '1'));
+  const p = await vctx.newPage();
+  const tRec = Date.now(); // the recording starts with the page
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  await p.addStyleTag({ content: '.sheet::before{animation:none!important} .hdr{transform:none!important}' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(2500);
+  const t0 = Date.now();
+  await p.click('[data-drop]');
+  await p.waitForTimeout(4200);
+  const video = p.video();
+  await vctx.close();
+  const webm = await video.path();
+  // from just before the click: the line whole, the break, the fall, then the landed state held
+  const ss = Math.max(0, (t0 - tRec) / 1000 - 0.5).toFixed(2);
+  const gif = `${out}/fall.gif`;
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', ss, '-t', '4.0', '-i', webm, '-vf',
+    'crop=1280:744:0:56,fps=15,scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', gif]);
+  await fs.rm(tmp, { recursive: true, force: true });
+  console.log('wrote docs/img/fall.gif');
 }
 
 await browser.close();

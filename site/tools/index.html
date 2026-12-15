@@ -16,11 +16,12 @@
     <div class="ph-motif" data-motif="margin" aria-hidden="true"><p class="src">Fall time √(2h/g) at six heights. Red: the committed run's time to open. Blue: the rest of the fall, with the wire dead.</p></div>
     <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>Check it against</span></span><span class="mask"><span>your own line.</span></span></h1></div>
     <div class="cols">
-      <p class="lead span-2">Three working tools for a utility looking at falling-conductor protection: will the breaker beat the wire on your poles, where would far-end nodes need to go, and what the relay actually saw.</p>
+      <p class="lead span-2">Three working tools for a utility looking at falling-conductor protection: will the breaker beat the wire on your poles, where would far-end nodes need to go, and what the relay actually saw, with the relay&rsquo;s own code to run on it in your browser.</p>
       <nav class="span-2 tool-nav" aria-label="Tools on this page">
         <a href="#margin"><span class="n">07.1</span>Fall-time margin</a>
         <a href="#planner"><span class="n">07.2</span>Far-end node planner</a>
         <a href="#records"><span class="n">07.3</span>Event record viewer</a>
+        <a href="#run"><span class="n">07.3</span>Run the relay&rsquo;s own code</a>
       </nav>
     </div>
   </header>
@@ -103,7 +104,7 @@
       <p class="rec-read mono" data-rec-read aria-live="off">Move over the plot to read the samples.</p>
       <p class="src">site/scripts/export_record.py · data/dev (the development feeder, never the held-out ones) · samples shown at 1 kHz from the 4 kHz stream · times from the event</p>
     </div>
-    <div class="calc wr" data-wr>
+    <div class="calc wr" id="run" data-wr>
       <div class="calc-in">
         <h3 class="wr-h" id="wr-h">Now run the relay&rsquo;s own code on it.</h3>
         <p class="wr-lead">The detector&rsquo;s C source, the same files the relay process is built from, compiled to WebAssembly. It reads every 4&nbsp;kHz sample of the record above, here in your browser, and stops at its decision. Swap the relay or break the far-end link, and every answer is checked against the host build&rsquo;s run of the same input.</p>

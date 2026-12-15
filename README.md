@@ -23,7 +23,7 @@
 
 </div>
 
-<p align="center"><img src="docs/img/hero.png" alt="The fall: the conductor parts, the relay trips, the breaker opens and the wire lands dead, with the margin to spare shown above the span" width="100%"></p>
+<p align="center"><img src="docs/img/fall.gif" alt="The fall, recorded from the project site: the line whole, then a conductor parts, the relay trips, the breaker opens and the wire lands dead, with the time to spare shown above the span" width="100%"></p>
 <p align="center"><sub>The project site's hero, replaying the committed host demo (<code>evidence/demo/host.json</code>). Simulated; host milliseconds are functional, not a timing claim.</sub></p>
 
 A conductor that parts at the top of a 9 m pole reaches the ground in about 1.35 s (free fall,
@@ -389,6 +389,8 @@ Pick MIDAIR, MIDAIR station-only or either baseline, and a far-end link that wor
 late or is lost at the break; each answer is checked on the page against the host build's run of
 the same input. `site/wasm/build.sh` builds it; `node site/scripts/check-wasm.mjs` runs every case
 against the host replay (`evidence/wasm/parity.json`).
+
+<p align="center"><img src="docs/img/tool-wasm.png" alt="The relay's own detector run in the browser on a recorded break: relay and far-end link choices on the left; the decision at +18.45 ms, a timeline to the landing at +1,314 ms, the samples read and a check that the host build reached the same decision on the same sample" width="100%"></p>
 
 <p align="center"><img src="docs/img/tool-records.png" alt="Record viewer: phase currents, phase voltages and far-end presence lanes around a break on phase A, with the break and the trip decision marked" width="100%"></p>
 

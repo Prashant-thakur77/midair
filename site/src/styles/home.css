@@ -39,7 +39,7 @@
 .clock { border-top: 1px solid var(--dusk-rule); padding-top: var(--s3); }
 .clock-row { display: flex; gap: var(--s5); align-items: baseline; flex-wrap: wrap; }
 .clock .t { font-size: clamp(22px, 2.4vw, 34px); font-variant-numeric: tabular-nums; color: var(--dusk-ink); min-width: 9ch; }
-.verdict { font-family: var(--f-mono); font-size: 14px; color: var(--dusk-ink); }
+.verdict { font-family: var(--f-text); font-weight: 550; font-size: 16px; color: var(--dusk-ink); }
 [data-state='locked'] .verdict { color: var(--dusk-ink); }
 .bar { position: relative; height: 54px; margin: var(--s3) 0 var(--s4); border-bottom: 1px solid var(--dusk-ink); }
 .bar-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--dusk-quiet); transform-origin: left; transform: scaleX(0); }
@@ -155,5 +155,5 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: v
 .fall-art .open-lead { stroke: var(--dusk-blue); stroke-width: 1.2; }
 
 /* share: a link that reopens the scene at the same conductor height */
-.share { white-space: nowrap; background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-family: var(--f-mono); font-size: 13px; color: var(--dusk-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
+.share { white-space: nowrap; background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-family: var(--f-text); font-weight: 650; font-size: 14.5px; color: var(--dusk-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
 .share:hover { color: var(--dusk-blue); }
