@@ -87,6 +87,11 @@ Every QNX API with its file and function: `docs/WHERE_QNX.md` (generated from th
 Held-out results, the isolation A/B, the lockout walk, the storm-maker's before/after, all
 recomputed from `evidence/` by one command.
 
+A project site built from the same registry, so it cannot show a number the evidence does not, with
+working tools a protection engineer can point at their own line: a fall-time margin calculator, a
+far-end node planner on the IEEE test feeders, an event record viewer with CSV export, the safety
+case with every requirement's test, and a printable datasheet.
+
 ## What we learned
 
 Isolation only counts if you break things on purpose and compare against the same code without
