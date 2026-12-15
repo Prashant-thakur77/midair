@@ -387,6 +387,8 @@
 @media (min-width: 1200px) {
   .ph-motif { display: block; position: absolute; right: 0; top: 96px; width: calc((100% - 3 * var(--gutter)) / 4); }
   .ph-motif .src { margin-top: 10px; max-width: none; }
+  /* Tools: the contents list gives column 4 to the drawing */
+  .ph:has(.ph-motif) .tool-nav { grid-column: span 1; }
 }
 .motif { display: block; overflow: visible; }
 .motif text { font-family: var(--f-mono); font-size: 12px; fill: var(--ink); }

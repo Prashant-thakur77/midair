@@ -49,6 +49,7 @@ export function mountFall(root: HTMLElement) {
   let raf = 0;
   let wires: SVGPathElement[] = [];
   let ends: SVGPathElement[] = [];
+  let caps: SVGCircleElement[] = [];
   let ghostG: SVGGElement | null = null;
   let tagG: SVGGElement | null = null;
   let repairStep = 0;
@@ -116,7 +117,8 @@ export function mountFall(root: HTMLElement) {
       el('rect', { x: px - 10, y: GROUND - 66, width: 20, height: 12, rx: 2, class: 'ink hair tag' }, g);
       // pole numbers only where there is room for them beside the pole
       if (W >= 560 && !(i === 0 && lowArm())) {
-        const t = el('text', { x: px - 14, y: GROUND - 40, 'text-anchor': 'end', class: 'lbl' }, g);
+        // each number on the pole's outer side, clear of the callout leaders inside the span
+        const t = el('text', { x: i === 0 ? px - 14 : px + 14, y: GROUND - 40, 'text-anchor': i === 0 ? 'end' : 'start', class: 'lbl' }, g);
         t.textContent = i === 0 ? 'F1-11' : 'F1-12';
       }
     });
@@ -138,7 +140,7 @@ export function mountFall(root: HTMLElement) {
     }
     drawBreaker(g);
 
-    wires = []; ends = [];
+    wires = []; ends = []; caps = [];
     ins[0].forEach((a, i) => {
       const b = ins[1][i];
       const p = el('path', { d: spanPath(a, b, 34), class: `wire ph${PH[i]}`, 'data-phase': PH[i] }, g);
@@ -251,8 +253,13 @@ export function mountFall(root: HTMLElement) {
       ghostG = el('g', { class: 'ghosts' }, g);
       ends = [el('path', { class: 'wire end' }, g), el('path', { class: 'wire end' }, g)];
       el('path', { d: `M${bp[0] - 9},${bp[1] - 9} l18,18 M${bp[0] + 9},${bp[1] - 9} l-18,18`, class: 'brk' }, g);
+      // a ring on each cut end, so phase A stays the broken one after every phase has gone dashed
+      caps = [el('circle', { r: 4.5, class: 'cut' }, g), el('circle', { r: 4.5, class: 'cut' }, g)];
     }
-    halves.forEach((hv, k) => { ends[k].setAttribute('d', hv.d); ends[k].classList.toggle('dead', dead); });
+    halves.forEach((hv, k) => {
+      ends[k].setAttribute('d', hv.d); ends[k].classList.toggle('dead', dead);
+      caps[k].setAttribute('cx', String(hv.ex)); caps[k].setAttribute('cy', String(Math.min(hv.ey, GROUND - 5)));
+    });
     void onGround;
   }
 

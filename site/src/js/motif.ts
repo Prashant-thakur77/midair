@@ -166,7 +166,29 @@ const hazards: Draw = (svg, W) => {
   return rows * (th + gap + 8) + 4;
 };
 
-const DRAW: Record<string, Draw> = { coverage, trials, cases, gate, bench, scale, plate, hazards };
+
+// Tools: the fall time at six heights, each bar to scale; the red head is the run's time to open, the blue rest is the wire falling dead.
+const margin: Draw = (svg, W) => {
+  const r = site.demo.slots.find((s) => s.kind === 'break')!;
+  const open = (r.open_s! - r.t_break_s!);
+  const hs = [4, 6, 8, 10, 12, 14], g = 9.81, tMax = Math.sqrt((2 * 15) / g);
+  const lx = 40, rx = W - 52, row = 26, top = 4;
+  const X = (t: number) => lx + (t / tMax) * (rx - lx);
+  hs.forEach((h, i) => {
+    const y = top + i * row, t = Math.sqrt((2 * h) / g);
+    el('text', { x: lx - 8, y: y + 13, 'text-anchor': 'end', class: 'cap q' }, svg, `${h} m`);
+    el('rect', { x: lx, y: y + 3, width: X(t) - lx, height: 12, class: 'tbar dead' }, svg);
+    el('rect', { x: lx, y: y + 3, width: X(open) - lx, height: 12, class: 'tbar live' }, svg);
+    el('text', { x: W - 1, y: y + 13, 'text-anchor': 'end', class: 'cap' }, svg, `${t.toFixed(2)} s`);
+  });
+  const yb = top + hs.length * row + 4;
+  el('path', { d: `M${lx},${yb} H${rx}`, class: 'wire thin' }, svg);
+  el('text', { x: lx, y: yb + 18, class: 'cap bl' }, svg, `open at ${Math.round(open * 1000)} ms`);
+  el('text', { x: rx, y: yb + 18, 'text-anchor': 'end', class: 'cap q' }, svg, 'fall time');
+  return yb + 26;
+};
+
+const DRAW: Record<string, Draw> = { coverage, trials, cases, gate, bench, scale, plate, hazards, margin };
 
 export function mountMotif() {
   const box = document.querySelector<HTMLElement>('[data-motif]');

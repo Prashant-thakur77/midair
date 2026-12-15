@@ -1,10 +1,12 @@
 // Tools for engineers: fall-time margin, far-end node planner, event record viewer.
 import { boot, gsap, reduced } from './shell';
+import { mountMotif } from './motif';
 import site from '../data/site.json';
 import claims from '../data/claims.json';
 import records from '../data/records.json';
 
 boot();
+mountMotif();
 
 const NS = 'http://www.w3.org/2000/svg';
 function el<K extends keyof SVGElementTagNameMap>(tag: K, a: Record<string, string | number>, p: Element, text?: string) {

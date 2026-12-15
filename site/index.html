@@ -50,15 +50,17 @@
         <span class="mk end" data-key="ground"><span class="k">wire lands</span><span class="v"></span></span>
       </div>
       <div class="ctrl">
-        <label class="mono" for="h">Conductor height <output data-height-out>8.46 m</output></label>
+        <label class="mono" for="h">Conductor height <output data-height-out>– m</output></label>
         <input id="h" type="range" min="3" max="15" step="0.01" data-height aria-describedby="h-note">
-        <span class="mono" id="h-note">Fall time √(2h/g) = <output data-fall-out>1.31 s</output></span>
+        <span class="mono" id="h-note">Fall time √(2h/g) = <output data-fall-out>{{claim:demo.host.land_ms}}</output></span>
         <button class="share mono" type="button" data-share>Link to this drop</button>
         <span class="mono samples" aria-hidden="true">F1 samples since you arrived <span data-samples>0</span> · 4,000 per second</span>
       </div>
       <p class="sr" aria-live="polite" data-live></p>
-      <p class="note mono">Host run: the relay, the breaker model and the landing are the committed demo's own timeline (<code>evidence/demo/host.json</code>). Host milliseconds are functional, not a timing claim.</p>
     </div>
+  </div>
+  <div class="sheet hero-note">
+    <p class="note mono">Host run: the relay, the breaker model and the landing are the committed demo's own timeline (<code>evidence/demo/host.json</code>). Host milliseconds are functional, not a timing claim.</p>
   </div>
 </section>
 
