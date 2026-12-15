@@ -270,6 +270,8 @@
 .sc-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--gutter); align-self: end; }
 .sc-sum > div { border-top: 1px solid var(--rule-strong); padding-top: var(--s3); }
 .sc-sum .label { margin-top: var(--s2); }
+/* wide screens: the four counts as one row under the drawing, so the lead sits close under the headline */
+@media (min-width: 1200px) { .sc-sum { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s5); } .sc-sum .num { font-size: clamp(32px, 2.6vw, 44px); } }
 .hz { border-top: 1px solid var(--rule-strong); margin-top: var(--s6); }
 .hz-i { border-bottom: 1px solid var(--rule); }
 .hz-i summary, .faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 4em minmax(0, 1fr) 28px; gap: var(--s4); align-items: baseline; padding: 16px 0; min-height: 44px; }
