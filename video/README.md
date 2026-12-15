@@ -6,6 +6,7 @@ re-editing a timeline.
 | Step | Command (from `video/`) | Writes |
 |---|---|---|
 | 1. Capture the real HMI | `python capture/hmi_take.py` (starts the host stack in a network namespace) | `film/public/captures/hmi.mp4`, `hmi.marks.json`, `hmi.events.json` |
+| 1b. Capture the workspace take | `node capture/ws_take.mjs` (serve `site/dist` first: `cd ../site && npm run preview`) | `film/public/captures/ws.mp4`, `ws.events.json` |
 | 2. Fill the narration and figures from evidence | `python build_narration.py` | `narration.json`, `film/public/figures.json`, `film/public/storm.json` |
 | 3. Voice takes (GPU venv) | `~/.venvs/tts/bin/python tools/tts_takes.py narration.json --ref refs/voice_a.wav --only <A ids>`, then again with `voice_b.wav` and the B ids | `narration/takes/` |
 | 4. Place the voice, set scene lengths | `python tools/vo_timeline.py narration.json narration/takes --film film/film.json --write` | `narration/vo_full.wav`, `timeline.json`, `script.txt` |

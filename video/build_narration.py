@@ -78,7 +78,7 @@ def holds(rule) -> str | None:
     if "?" in v:
         return f"{key} has no value yet ({why})"
     if op == "all":
-        a, b = v.split("/")
+        a, b = v.replace(" of ", "/").split("/")
         return None if a == b and int(b) > 0 else f"{key} = {v}: {why}"
     x = number(v)
     ok = {"==": x == ref, ">=": x >= ref, "<=": x <= ref, ">": x > ref}[op]

@@ -8,9 +8,10 @@ MIDAIR: a snapped power line, dead before it lands
 
 When a power line snaps, the loose end takes about a second to fall. MIDAIR, a feeder relay built on QNX 8.0, finds the break and opens the breaker while the wire is still in the air, then keeps the line dead until a check proves it is whole again. The lock survives a crash, a reboot and a power cut.
 
-Every product shot is the real MIDAIR HMI running the host build against a simulated feeder; speed changes are labelled on screen. The 3D scenes are built in code. No hardware rig footage is shown yet. Every number in the film comes from the evidence files in the repository, measured on test feeders the detector was never tuned on.
+Every product shot is the real MIDAIR HMI running the host build against a simulated feeder, or the project's own website running the relay's C code in the browser; speed changes are labelled on screen. The bench scene is a drawing of the rig, labelled simulated. The 3D scenes are built in code. No hardware rig footage is shown yet. Every number in the film comes from the evidence files in the repository, measured on test feeders the detector was never tuned on.
 
-Code, evidence and every number: <repo link>
+Try it: https://midair.prashantthakur.dev/app/
+Code, evidence and every number: https://github.com/Prashant-thakur77/midair
 
 Lahaina source: Maui County after-action report, mauicounty.gov/DocumentCenter/View/149693
 
@@ -22,8 +23,9 @@ Chapters:
 1:44 A crash in the worst second
 2:00 Feeders we never tuned on
 2:14 The storm-maker
-2:29 What makes it different
-2:42 The landing
+2:27 Try it in your browser
+2:35 What makes it different
+2:46 The landing
 
 ## Upload settings
 

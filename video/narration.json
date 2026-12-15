@@ -157,15 +157,15 @@
   "scene": "S12",
   "id": "s12b",
   "voice": "B",
-  "caption": "It found 14. We fixed 7, published the rest, and kept every case as a test. The AI never touches the trip path.",
-  "spoken": "It found 14. We fixed 7, published the rest, and kept every case as a test. The A I never touches the trip path."
+  "caption": "It found 14. We fixed 7 and published the rest. The AI never touches the trip path.",
+  "spoken": "It found 14. We fixed 7 and published the rest. The A I never touches the trip path."
  },
  {
-  "scene": "S13",
-  "id": "s13a",
+  "scene": "S12c",
+  "id": "s12c",
   "voice": "A",
-  "caption": "What makes it different?",
-  "spoken": "What makes it different?"
+  "caption": "Try it yourself: the relay's own code runs in your browser, and gives the host build's answer in 24 of 24 runs.",
+  "spoken": "Try it yourself: the relay's own code runs in your browser, and gives the host build's answer in 24 of 24 runs."
  },
  {
   "scene": "S13",

@@ -643,7 +643,7 @@
   {
    "id": "S12",
    "type": "storm",
-   "duration": 14.9,
+   "duration": 12.933,
    "title": "The storm-maker",
    "landAt": 0.6,
    "verdictAt": 7.2,
@@ -654,30 +654,87 @@
    }
   },
   {
+   "id": "S12c",
+   "type": "screen",
+   "duration": 7.8,
+   "src": "captures/ws.mp4",
+   "trimBefore": 1.5,
+   "chrome": false,
+   "min": 7.8,
+   "zooms": [
+    {
+     "at": 0.6,
+     "dur": 2.8,
+     "box": {
+      "x": 1000,
+      "y": 420,
+      "w": 740,
+      "h": 660
+     },
+     "scale": 1.4
+    },
+    {
+     "at": 3.9,
+     "dur": 3.5,
+     "box": {
+      "x": 490,
+      "y": 475,
+      "w": 1240,
+      "h": 560
+     },
+     "scale": 1.3
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "the real site · the relay's C code as WebAssembly · in your browser",
+     "at": 0.2,
+     "dur": 3.4,
+     "x": 960,
+     "y": 56,
+     "tone": "plain"
+    },
+    {
+     "kind": "label",
+     "text": "simulated · the bench is a drawing of the rig, not footage",
+     "at": 3.75,
+     "dur": 3.9,
+     "x": 960,
+     "y": 56,
+     "tone": "plain"
+    }
+   ],
+   "transition": {
+    "type": "blur",
+    "dur": 0.5
+   }
+  },
+  {
    "id": "S13",
    "type": "checklist",
-   "duration": 12.967,
+   "duration": 10.867,
    "title": "What makes it different",
    "items": [
     {
      "text": "A crash in the screen can't stop the trip.",
      "evidence": "HMI crash: {faults.hmi_crash.isolated.dead} isolated, {faults.hmi_crash.monolith.dead} monolith",
-     "at": 2.4
+     "at": 0.3
     },
     {
      "text": "The lock survives a power cut.",
      "evidence": "{faults.power_cut.isolated.lock_held} trials",
-     "at": 5.5
+     "at": 3.4
     },
     {
      "text": "An attacker hunts for its blind spots.",
      "evidence": "{storm.cases_found} found · {storm.fixed} fixed · {storm.still_failing} published",
-     "at": 8.1
+     "at": 6.0
     },
     {
      "text": "Every number comes from a script.",
      "evidence": "scripts/make-evidence.sh · tools/check_claims.py",
-     "at": 10.6
+     "at": 8.5
     }
    ],
    "transition": {
@@ -739,6 +796,7 @@
    "name": "MIDAIR",
    "tagline": "A snapped power line is dead before it lands, and stays dead until the line proves it's whole. On QNX 8.0.",
    "links": [
+    "midair.prashantthakur.dev",
     "Code, evidence and every number: link in the description"
    ]
   }

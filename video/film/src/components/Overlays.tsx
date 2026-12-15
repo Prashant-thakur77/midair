@@ -7,7 +7,7 @@ import { T } from "../theme";
 import { envelope, pop } from "../lib/anim";
 
 /** Timed accents on top of any scene: Lottie (LottieFiles free license), GIF, image, a label chip, or a drawn arrow.
- *  x/y are 0..1 of the frame; w is px. One accent at a time; they punctuate a beat, they don't decorate. */
+ *  x/y are 0..1 of the frame (values above 1 are px); w is px. One accent at a time; they punctuate a beat, they don't decorate. */
 export const Overlays: React.FC<{ items: Overlay[] }> = ({ items }) => {
   const { fps } = useVideoConfig();
   return (
@@ -52,7 +52,8 @@ const One: React.FC<{ o: Overlay }> = ({ o }) => {
       </AbsoluteFill>
     );
   }
-  const pos: React.CSSProperties = { position: "absolute", left: (o.x ?? 0.5) * W, top: (o.y ?? 0.5) * H, translate: "-50% -50%" };
+  const at = (v: number | undefined, size: number) => (v == null ? 0.5 * size : v > 1 ? v : v * size);   // 0..1 of the frame, or px
+  const pos: React.CSSProperties = { position: "absolute", left: at(o.x, W), top: at(o.y, H), translate: "-50% -50%" };
   if (o.kind === "label") {
     const bg = o.tone === "good" ? T.good : o.tone === "bad" ? T.bad : o.tone === "plain" ? T.surface : T.accent;
     return (

@@ -5,6 +5,13 @@ cd "$(dirname "$0")"
 TTS=${TTS_PY:-$HOME/.venvs/tts/bin/python}
 mkdir -p out
 (cd film && npm run render -- --concurrency=8)
+python3 - <<'PY'   # the mix runs as long as the placed voice timeline
+import json
+t = json.load(open("narration/timeline.json"))["duration"]
+m = json.load(open("mix.json")); m["duration"] = t
+for x in m["music"]: x["end"] = t
+json.dump(m, open("mix.json", "w"), indent=1)
+PY
 python3 tools/mix.py mix.json --mux film/out/film.mp4 out/mixed.mp4
 "$TTS" tools/karaoke_burn.py --film out/mixed.mp4 --cues film/public/captions/film.srt --out out/midair.mp4 \
   --font-file fonts/Inter.ttf --weight 800 --accent 2DD4BF --size 58
