@@ -426,3 +426,13 @@ kbd { font: 12px var(--f-mono); border: 1px solid currentColor; padding: 0 5px; 
 :root { --ground: var(--paper); }
 .dusk, .ftr { --ground: var(--dusk); }
 .sheet :where(.lead, .src, .tbl, .cols > p, .sec-head .label, .steps p, .faq p, dd, dt) { background-color: var(--ground); }
+
+/* the keys list: a small card in the same hand as search */
+.keys { border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: var(--s5); width: min(440px, calc(100vw - 2 * var(--gutter))); box-shadow: 0 24px 60px rgb(20 26 18 / .3); }
+.keys::backdrop { background: rgb(20 26 18 / .45); }
+.keys-h { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: var(--s3); margin-bottom: var(--s3); }
+.keys-h h2 { font-family: var(--f-display); font-weight: 850; font-stretch: 62%; font-size: 32px; text-transform: uppercase; margin: 0; line-height: 1; }
+.keys dl { margin: 0 0 var(--s4); }
+.keys dl > div { display: grid; grid-template-columns: 56px 1fr; gap: var(--s3); padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: center; }
+.keys dd { margin: 0; font-size: 16px; }
+.keys kbd { font-family: var(--f-mono); font-size: 14px; border: 1px solid var(--ink); border-bottom-width: 3px; padding: 2px 8px; display: inline-block; min-width: 14px; text-align: center; background: var(--paper-raised); }

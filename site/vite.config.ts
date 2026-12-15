@@ -33,11 +33,46 @@ function claimsAndPartials(): Plugin {
   };
 }
 
+
+// Downloads: every number as JSON, and the hazard log, requirements matrix and BOM as CSV, built from the
+// same data files the pages read, so a download can never disagree with the page.
+function downloads(): Plugin {
+  const csv = (rows: Record<string, unknown>[]) => {
+    const cols = Object.keys(rows[0] || {});
+    const q = (v: unknown) => { const t = String(v ?? '').replace(/`/g, ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    return [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\n') + '\n';
+  };
+  const files = (): Record<string, string> => {
+    const claims = JSON.parse(readFileSync(resolve(root, 'src/data/claims.json'), 'utf8'));
+    const site = JSON.parse(readFileSync(resolve(root, 'src/data/site.json'), 'utf8'));
+    return {
+      'data/midair-claims.json': JSON.stringify(claims, null, 2) + '\n',
+      'data/midair-hazards.csv': csv(site.hazards),
+      'data/midair-requirements.csv': csv(site.requirements),
+      'data/midair-bom.csv': csv(site.bom),
+    };
+  };
+  return {
+    name: 'midair-downloads',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const f = files()[(req.url || '').replace(/^\//, '').split('?')[0]];
+        if (!f) return next();
+        res.setHeader('Content-Type', req.url!.endsWith('.json') ? 'application/json' : 'text/csv; charset=utf-8');
+        res.end(f);
+      });
+    },
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(files())) this.emitFile({ type: 'asset', fileName, source });
+    },
+  };
+}
+
 export default defineConfig({
   root,
   base: '/',
   appType: 'mpa',
-  plugins: [claimsAndPartials()],
+  plugins: [claimsAndPartials(), downloads()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

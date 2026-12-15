@@ -87,9 +87,9 @@ function transitions() {
   }
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
-    if (!a || reduced || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    if (!a || reduced || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || url.pathname === location.pathname || /\.(md|json|svg|png|pdf)$/.test(url.pathname)) return;
+    if (url.origin !== location.origin || url.pathname === location.pathname || /\.(md|json|csv|svg|png|pdf)$/.test(url.pathname)) return;
     e.preventDefault();
     sessionStorage.setItem('midair-wipe', '1');
     gsap.fromTo(wipe, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.38, ease: EASE_EXIT, onComplete: () => { location.href = url.href; } });
@@ -144,6 +144,43 @@ function find() {
       open();
     }
   });
+}
+
+
+// Keyboard: the sheets are numbered like a drawing set, so [ and ] turn to the previous or next sheet.
+// ? lists every key, including the ones the page itself adds (the hero adds D, S and C).
+const SHEETS = ['/', '/how-it-works/', '/evidence/', '/survives/', '/storm-maker/', '/under-the-hood/', '/run-it/', '/tools/', '/safety/', '/datasheet/', '/faq/'];
+const pageKeys: [string, string, () => void][] = [];
+export function addKeys(list: [string, string, () => void][]) { pageKeys.push(...list); }
+function keys() {
+  let dlg: HTMLDialogElement | null = null;
+  const go = (d: number) => {
+    const i = SHEETS.indexOf(location.pathname);
+    const next = SHEETS[(Math.max(0, i) + d + SHEETS.length) % SHEETS.length];
+    const a = document.createElement('a'); a.href = next; document.body.appendChild(a); a.click(); a.remove();
+  };
+  const help = () => {
+    if (dlg?.open) { dlg.close(); return; }
+    dlg?.remove();
+    dlg = document.createElement('dialog');
+    dlg.className = 'keys';
+    dlg.setAttribute('aria-labelledby', 'keys-h');
+    const rows: [string, string][] = [['/', 'Search the site'], ['[', 'Previous sheet'], [']', 'Next sheet'], ...pageKeys.map(([k, d]) => [k, d] as [string, string]), ['?', 'This list'], ['Esc', 'Close']];
+    dlg.innerHTML = `<div class="keys-h"><h2 id="keys-h">Keys</h2><span class="label">Sheet ${Math.max(1, SHEETS.indexOf(location.pathname) + 1)} of ${SHEETS.length}</span></div><dl>${rows.map(([k, d]) => `<div><dt><kbd>${k}</kbd></dt><dd>${d}</dd></div>`).join('')}</dl><form method="dialog"><button class="btn" type="submit">Close</button></form>`;
+    document.body.appendChild(dlg);
+    dlg.showModal();
+  };
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.metaKey || e.ctrlKey || e.altKey || t.closest('input, textarea, select, [contenteditable="true"], .find')) return;
+    if (dlg?.open && e.key !== '?') return;
+    if (e.key === '?') { e.preventDefault(); help(); return; }
+    if (e.key === '[') { e.preventDefault(); go(-1); return; }
+    if (e.key === ']') { e.preventDefault(); go(1); return; }
+    const pk = pageKeys.find(([k]) => k.toLowerCase() === e.key.toLowerCase());
+    if (pk && !e.repeat) { e.preventDefault(); pk[2](); }
+  });
+  document.querySelectorAll<HTMLElement>('[data-keys-open]').forEach((b) => b.addEventListener('click', help));
 }
 
 // Header status lamp, driven by the hero simulation (and anything else that trips F1).
@@ -211,6 +248,7 @@ export function boot() {
   transitions();
   wordmark();
   find();
+  keys();
   reveals();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
