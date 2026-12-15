@@ -16,7 +16,7 @@ export function Phasors() {
   return (
     <>
       <ScreenTitle title="Phasors and waveforms" sub={`F${feeder}, 10 updates a second`} />
-      <div className="grid" style={{ gridTemplateColumns: "minmax(340px, 1fr) 2fr" }}>
+      <div className="grid split" style={{ gridTemplateColumns: "minmax(340px, 1fr) 2fr" }}>
         <Panel title="Phasors (relative to phase A voltage)">
           {relay ? <PhasorDiagram r={relay} /> : <div className="empty">No relay status.</div>}
           {relay && (

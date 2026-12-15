@@ -30,7 +30,7 @@ export function Events() {
     <>
       <ScreenTitle title="Events" sub={all ? "every feeder" : `F${feeder}`}
         right={<label className="muted" style={{ cursor: "pointer" }}><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> all feeders</label>} />
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1.3fr" }}>
+      <div className="grid split" style={{ gridTemplateColumns: "1fr 1.3fr" }}>
         <Panel title={`Records (${list.length})`}>
           {list.length === 0 ? <div className="empty">No record yet. The recorder writes one for every trip and every event verdict.</div> : (
             <table className="t">

@@ -51,7 +51,7 @@ export function Lockout() {
     <>
       <ScreenTitle title="Lockout" sub={`F${feeder}: the lock lives in lockoutd and survives a crash, a reboot and a power cut`} right={lockBadge(fs)} />
       {!lock ? <div className="empty">lockoutd is not reachable. The feeder stays as it is; nothing here can change that.</div> : (
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
+        <div className="grid split" style={{ gridTemplateColumns: "1fr 1fr" }}>
           <div className="grid" style={{ alignContent: "start" }}>
             <Panel title="Why it is locked">
               {lock.state === "closed" ? <div style={{ fontSize: 20 }}>Closed. Nothing to release.</div> : (

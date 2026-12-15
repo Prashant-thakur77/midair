@@ -161,6 +161,7 @@ button.ghost { background: transparent; color: var(--text); border: 1px solid va
   nav.side .foot { display: none; }
   .chips { display: none; }
   .g2, .g3, .g4, .fall-hero { grid-template-columns: 1fr; }
+  .grid.split { grid-template-columns: minmax(0, 1fr) !important; }
   main { padding: 12px; overflow: visible; }
   .ticket { padding: 16px; }
   .ticket .stop { font-size: 22px; }
@@ -187,7 +188,9 @@ button.ghost { background: transparent; color: var(--text); border: 1px solid va
 .replay-bar .replay-t { color: var(--accent); }
 .replay-bar .replay-cap { flex: 1 1 100%; order: 5; font-size: 16px; color: var(--text); }
 .replay-bar button { margin-left: auto; padding: 6px 14px; }
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   .shell.replay { grid-template-rows: auto auto auto 1fr; }
-  .replay-bar { grid-column: 1; padding: 10px 12px; }
+  .shell.replay > * { grid-column: 1 / -1; }
+  .replay-bar { padding: 10px 12px; font-size: 13px; }
+  .replay-bar .replay-cap { font-size: 15px; }
 }

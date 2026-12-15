@@ -63,7 +63,7 @@ export function Network() {
         <Panel><Stat value={`${fresh}/${nodes}`} label="far-end nodes fresh (under 20 ms old)" color={nodes && fresh < nodes ? "var(--warn)" : undefined} /></Panel>
         <Panel><Stat value={relay ? fmt(Math.max(...relay.i_rms), 0) : "-"} unit="A" label="highest phase current" /></Panel>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "2.2fr 1fr" }}>
+      <div className="grid split" style={{ gridTemplateColumns: "2.2fr 1fr" }}>
         <Panel title="Single-line diagram" right={<span className="muted" style={{ fontSize: 13 }}>{topo ? `${topo.edges.filter((e) => e.span).length} spans, relay at ${topo.relay_bus}` : ""}</span>}>
           {topo ? <FeederMap topo={topo} spanStyle={spanStyle} breakerClosed={energised} farend={fs?.farend} markers={markers} />
             : <div className="empty">No drawing for this feeder.</div>}
