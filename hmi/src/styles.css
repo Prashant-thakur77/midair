@@ -178,3 +178,16 @@ button.ghost { background: transparent; color: var(--text); border: 1px solid va
 
 /* on the paper ticket, the print button is ink, like the site's buttons on paper */
 .ticket button.btn { background: #141a12; color: #e3ecda; }
+
+/* the replay build: a recorded session of the real relay, said plainly above every screen */
+.shell.replay { grid-template-rows: 64px auto 1fr; }
+.replay-bar { grid-column: 1 / 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 20px;
+  background: #24251f; border-bottom: 1px solid var(--line); font-size: 14px; }
+.replay-bar b { color: var(--text); }
+.replay-bar .replay-t { color: var(--accent); }
+.replay-bar .replay-cap { flex: 1 1 100%; order: 5; font-size: 16px; color: var(--text); }
+.replay-bar button { margin-left: auto; padding: 6px 14px; }
+@media (max-width: 900px) {
+  .shell.replay { grid-template-rows: auto auto auto 1fr; }
+  .replay-bar { grid-column: 1; padding: 10px 12px; }
+}

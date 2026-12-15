@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useFeeder } from "../App";
 import { Badge, Panel, Phases, ScreenTitle, Stat, fmt } from "../components/Common";
-import { requestClose, useLive } from "../live";
+import { REPLAY, requestClose, useLive } from "../live";
 import { lockCauseText, lockStateText } from "../words";
 import { lockBadge } from "./Network";
 
@@ -85,10 +85,14 @@ export function Lockout() {
           <div className="grid" style={{ alignContent: "start" }}>
             <Panel title="Two-person release">
               <p className="muted" style={{ marginTop: 0 }}>Each crew member enters their own number and PIN. lockoutd then runs the line check and closes only if it passes.</p>
-              <div className="grid" style={{ gap: 18 }}>
-                <CrewForm n={1} feeder={feeder} disabled={!canAsk} />
-                <CrewForm n={2} feeder={feeder} disabled={!canAsk} />
-              </div>
+              {REPLAY ? (
+                <p style={{ margin: 0 }}>In this recording two crew members ask to close F1 near its end; lockoutd&rsquo;s answers appear below as they came. Asking again needs the real relay: run <code>scripts/demo-host.sh --stay</code> and open its control room.</p>
+              ) : (
+                <div className="grid" style={{ gap: 18 }}>
+                  <CrewForm n={1} feeder={feeder} disabled={!canAsk} />
+                  <CrewForm n={2} feeder={feeder} disabled={!canAsk} />
+                </div>
+              )}
             </Panel>
             <Panel title="Answers from lockoutd">
               {results.length === 0 ? <div className="muted">No request from this screen yet.</div> : (

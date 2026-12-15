@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useFeeder } from "../App";
 import { Badge, Panel, Phases, ScreenTitle, fmt } from "../components/Common";
-import { useLive } from "../live";
+import { useLive, at } from "../live";
 import type { EventEntry, EventRecord } from "../types";
 import { causeText, decisionSentence, isBreak, recordTime } from "../words";
 
@@ -21,7 +21,7 @@ export function Events() {
     setRec(null);
     setErr(null);
     if (!current) return;
-    fetch(`/events/${current.dir}/event.json`)
+    fetch(at(`/events/${current.dir}/event.json`))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))))
       .then(setRec)
       .catch((e) => setErr(String(e)));
@@ -71,9 +71,9 @@ export function Events() {
                 </tbody>
               </table>
               <div style={{ display: "flex", gap: 10, marginTop: 16 }} className="no-print">
-                <a className="btn" style={{ padding: "10px 16px", borderRadius: 2, background: "var(--accent)", color: "#151612", fontWeight: 800 }} href={`/events/${current.dir}/record.cfg`} download>COMTRADE .cfg</a>
-                <a className="ghost" style={{ padding: "9px 14px" }} href={`/events/${current.dir}/record.dat`} download>COMTRADE .dat</a>
-                <a className="ghost" style={{ padding: "9px 14px" }} href={`/events/${current.dir}/event.json`} target="_blank" rel="noreferrer">event.json</a>
+                <a className="btn" style={{ padding: "10px 16px", borderRadius: 2, background: "var(--accent)", color: "#151612", fontWeight: 800 }} href={at(`/events/${current.dir}/record.cfg`)} download>COMTRADE .cfg</a>
+                <a className="ghost" style={{ padding: "9px 14px" }} href={at(`/events/${current.dir}/record.dat`)} download>COMTRADE .dat</a>
+                <a className="ghost" style={{ padding: "9px 14px" }} href={at(`/events/${current.dir}/event.json`)} target="_blank" rel="noreferrer">event.json</a>
               </div>
             </div>
           )}

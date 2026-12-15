@@ -37,6 +37,7 @@ __pycache__/
 # Node
 node_modules/
 hmi/dist/
+hmi/dist-replay/
 
 # Large generated data (hashes and summaries are committed)
 data/dev/waves/

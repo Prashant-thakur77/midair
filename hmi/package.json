@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:replay": "tsc --noEmit && VITE_REPLAY=1 vite build --base=/control-room/ --outDir dist-replay",
     "test": "TZ=Asia/Kolkata vitest run",
     "typecheck": "tsc --noEmit"
   },

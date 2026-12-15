@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Panel, ScreenTitle, Stat, fmt } from "../components/Common";
 import { FeederMap } from "../components/FeederMap";
-import { fetchJson } from "../live";
+import { fetchJson, at } from "../live";
 import { useTopology } from "./Network";
 
 interface SpanCov { covered: boolean; breaks: number; air: number; ground: number; missed: number; air_rate: number | null }
@@ -31,7 +31,7 @@ export function Coverage() {
   const [err, setErr] = useState(false);
   const [name, setName] = useState<string>("ieee34");
   useEffect(() => {
-    fetchJson<CoverageFile>("/evidence/coverage/coverage.json").then(setCov).catch(() => setErr(true));
+    fetchJson<CoverageFile>(at("/evidence/coverage/coverage.json")).then(setCov).catch(() => setErr(true));
   }, []);
   const topo = useTopology(name);
   const fc = cov?.feeders[name];

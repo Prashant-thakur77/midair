@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Panel, ScreenTitle, fmt } from "../components/Common";
-import { useLive } from "../live";
+import { useLive, at } from "../live";
 import EVIDENCE from "../evidence-files.json";
 
 // Evidence files the repo's scripts write (evidence/...). On a unit, crewd
@@ -11,7 +11,7 @@ function useAvailable(): Record<string, boolean> {
   const [ok, setOk] = useState<Record<string, boolean>>({});
   useEffect(() => {
     FILES.forEach((f) =>
-      fetch(`/evidence/${f.path}`, { method: "HEAD" }).then((r) => setOk((o) => ({ ...o, [f.path]: r.ok }))).catch(() => setOk((o) => ({ ...o, [f.path]: false }))));
+      fetch(at(`/evidence/${f.path}`), { method: "HEAD" }).then((r) => setOk((o) => ({ ...o, [f.path]: r.ok }))).catch(() => setOk((o) => ({ ...o, [f.path]: false }))));
   }, []);
   return ok;
 }
@@ -55,7 +55,7 @@ export function Evidence() {
           <tbody>
             {FILES.map((f) => (
               <tr key={f.path}>
-                <td>{avail[f.path] ? <a href={`/evidence/${f.path}`} target="_blank" rel="noreferrer">{f.path}</a> : <span className="faint">{f.path}</span>}</td>
+                <td>{avail[f.path] ? <a href={at(`/evidence/${f.path}`)} target="_blank" rel="noreferrer">{f.path}</a> : <span className="faint">{f.path}</span>}</td>
                 <td className="muted">{f.what}</td>
                 <td className="muted" style={{ textAlign: "right" }}>{avail[f.path] === false ? "not on this unit" : ""}</td>
               </tr>

@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { loadSite, useLive } from "./live";
+import { BASE, REPLAY, loadSite, replayFrom, useLive } from "./live";
 import type { Site, StateMsg } from "./types";
 import { Network } from "./screens/Network";
 import { FallClock } from "./screens/FallClock";
@@ -14,9 +14,12 @@ import { Coverage } from "./screens/Coverage";
 const routeListeners = new Set<() => void>();
 window.addEventListener("popstate", () => routeListeners.forEach((l) => l()));
 
+// the replay build lives under BASE: routes are written without it
+const here = () => location.pathname.slice(BASE.length) + location.search;
+
 export function navigate(path: string) {
-  if (path !== location.pathname + location.search) {
-    history.pushState(null, "", path);
+  if (path !== here()) {
+    history.pushState(null, "", BASE + path);
     routeListeners.forEach((l) => l());
   }
 }
@@ -25,12 +28,12 @@ function useRoute(): string {
   return useSyncExternalStore((l) => {
     routeListeners.add(l);
     return () => routeListeners.delete(l);
-  }, () => location.pathname + location.search);
+  }, here);
 }
 
 export function Link({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
   return (
-    <a href={to} className={className} onClick={(e) => {
+    <a href={BASE + to} className={className} onClick={(e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       navigate(to);
@@ -42,7 +45,7 @@ export function Link({ to, children, className }: { to: string; children: ReactN
 export function useFeeder(): [number, (f: number) => void] {
   const route = useRoute();
   const f = Number(new URLSearchParams(route.split("?")[1] ?? "").get("f")) || 1;
-  return [f, (n: number) => navigate(`${location.pathname}?f=${n}`)];
+  return [f, (n: number) => navigate(`${location.pathname.slice(BASE.length)}?f=${n}`)];
 }
 
 export function useSite(): Site | null {
@@ -76,6 +79,26 @@ function feederStatus(state: StateMsg | null, f: number): string {
   return fs.lock?.state ?? "unknown";
 }
 
+function fmtT(t: number) {
+  return `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+}
+
+// what the replay build shows above every screen: what this is, where the recording is, what is happening
+function ReplayBar() {
+  const live = useLive();
+  const r = live.replay;
+  if (!r) return <div className="replay-bar"><b>Recorded session</b><span className="muted">loading the recording&hellip;</span></div>;
+  return (
+    <div className="replay-bar">
+      <b>Recorded session of the real relay</b>
+      <span className="muted">every MIDAIR process, host build, simulated feeder &middot; recorded {r.recorded.replace("T", " ").replace("Z", " UTC")} &middot; commit {r.commit}</span>
+      <span className="replay-t num">{fmtT(r.t)} / {fmtT(r.length)}</span>
+      <span className="replay-cap">{r.caption}</span>
+      <button className="ghost" onClick={() => replayFrom(0)}>{r.ended ? "Play again" : "Restart"}</button>
+    </div>
+  );
+}
+
 function Clock() {
   const [now, setNow] = useState(new Date());
   useEffect(() => {
@@ -92,7 +115,7 @@ export function App() {
   const [feeder, setFeeder] = useFeeder();
   const path = route.split("?")[0];
   const n = live.state?.feeders.length ?? site?.feeders.length ?? 0;
-  const stale = live.connected && live.lastMsgAt > 0 && Date.now() - live.lastMsgAt > 2000;
+  const stale = !REPLAY && live.connected && live.lastMsgAt > 0 && Date.now() - live.lastMsgAt > 2000;
   const locked = live.state?.feeders.filter((f) => f.lock && f.lock.state !== "closed").length ?? 0;
   useEffect(() => {
     if (path === "/") navigate("/network");
@@ -107,7 +130,7 @@ export function App() {
   else if (path.startsWith("/coverage")) screen = <Coverage />;
   else screen = <Network />;
   return (
-    <div className="shell">
+    <div className={`shell${REPLAY ? " replay" : ""}`}>
       <header className="top">
         <div className="brand"><span className="dot" />MIDAIR</div>
         <div className="substation">{site?.substation ?? "substation"}</div>
@@ -126,11 +149,12 @@ export function App() {
         {locked > 0 && <span className="badge alarm">{locked} feeder{locked > 1 ? "s" : ""} not closed</span>}
         <div className="conn">
           <i style={{ background: live.connected && !stale ? "var(--ok)" : "var(--alarm)" }} />
-          {live.connected ? (stale ? "no data" : "live") : "connecting"}
+          {REPLAY ? (live.replay?.ended ? "replay ended" : "replay") : live.connected ? (stale ? "no data" : "live") : "connecting"}
           {live.state && !live.state.lockoutd && <span className="badge alarm">lockoutd not reachable</span>}
         </div>
-        <Clock />
+        {!REPLAY && <Clock />}
       </header>
+      {REPLAY && <ReplayBar />}
       <nav className="side">
         {SCREENS.map((s) => (
           <Link key={s.path} to={`${s.path}?f=${feeder}`} className={path.startsWith(s.path) ? "on" : ""}>
