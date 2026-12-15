@@ -1,0 +1,196 @@
+{
+ "name": "faults",
+ "title": "Crash a process just before the wire breaks: MIDAIR against our own one-process build",
+ "command": "python3 -m host.eval.faults --per-fault 1 --workers 4 --faults hmi_crash,feederd_kill,lockoutd_kill,samplerd_kill,power_cut,none --out build/casts-out/faults",
+ "commit": "3ea84a1",
+ "started_utc": "2026-12-15T10:42:23Z",
+ "host": "Linux x86_64 development machine (not real time)",
+ "exit": 0,
+ "wall_s": 38.596,
+ "lines": [
+  [
+   9.215,
+   "HMI handler null dereference, isolated build, trial 1: breaker open before the wire landed; longest blind poll 0 ms"
+  ],
+  [
+   9.434,
+   "no fault (control), isolated build, trial 1: breaker open before the wire landed; longest blind poll 0 ms"
+  ],
+  [
+   12.216,
+   "HMI handler null dereference, monolith build, trial 1: breaker never opened (live wire on the ground at least 3.0001 s); longest blind poll 1334 ms"
+  ],
+  [
+   12.456,
+   "no fault (control), monolith build, trial 1: breaker open before the wire landed; longest blind poll 0 ms"
+  ],
+  [
+   17.562,
+   "F1 relay process killed, isolated build, trial 1: breaker open before the wire landed; longest blind poll 60 ms"
+  ],
+  [
+   17.701,
+   "samplerd process killed, isolated build, trial 1: breaker open before the wire landed; longest blind poll 20 ms"
+  ],
+  [
+   23.588,
+   "F1 relay process killed, monolith build, trial 1: breaker open before the wire landed; longest blind poll 242 ms"
+  ],
+  [
+   23.722,
+   "samplerd process killed, monolith build, trial 1: breaker open before the wire landed; longest blind poll 241 ms"
+  ],
+  [
+   26.029,
+   "lockoutd process killed, isolated build, trial 1: breaker open before the wire landed; longest blind poll 0 ms"
+  ],
+  [
+   29.452,
+   "power pulled while LOCKED, isolated build, trial 1: breaker open before the wire landed; longest blind poll 20 ms"
+  ],
+  [
+   35.114,
+   "lockoutd process killed, monolith build, trial 1: breaker open before the wire landed; longest blind poll 241 ms"
+  ],
+  [
+   38.494,
+   "power pulled while LOCKED, monolith build, trial 1: breaker open before the wire landed; longest blind poll 0 ms"
+  ],
+  [
+   38.555,
+   "# Fault campaign: isolated build against our own monolith build (host)"
+  ],
+  [
+   38.555,
+   ""
+  ],
+  [
+   38.555,
+   "Each fault 1 times per build, at a random moment in the 2 s before the wire parts, on dev break scenarios. Same scenarios, moments and settings for both builds. Platform: Linux development host, not real-time: this is a functional A/B of process isolation, not a timing claim. Live wire on the ground is counted to the end of the recorded scenario when the breaker never opened (a lower bound). Produced by `host/eval/faults.py`; every trial is in `trials.jsonl`."
+  ],
+  [
+   38.555,
+   ""
+  ],
+  [
+   38.555,
+   "| fault | build | dead before ground | never opened | live wire on ground, s (total) | blind ms (mean / max) | wrong closes | HMI answered after | trip recorded | trip labelled |"
+  ],
+  [
+   38.555,
+   "|---|---|---|---|---|---|---|---|---|---|"
+  ],
+  [
+   38.555,
+   "| no fault (control) | isolated | 1/1 | 0 | 0.0 | 0 / 0 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| no fault (control) | monolith | 1/1 | 0 | 0.0 | 0 / 0 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| HMI handler null dereference | isolated | 1/1 | 0 | 0.0 | 0 / 0 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| HMI handler null dereference | monolith | 0/1 | 1 | 3.0 | 1334 / 1334 | 0 | 1/1 | 0/1 | 0/1 |"
+  ],
+  [
+   38.555,
+   "| F1 relay process killed | isolated | 1/1 | 0 | 0.0 | 60 / 60 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| F1 relay process killed | monolith | 1/1 | 0 | 0.0 | 242 / 242 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| samplerd process killed | isolated | 1/1 | 0 | 0.0 | 20 / 20 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| samplerd process killed | monolith | 1/1 | 0 | 0.0 | 241 / 241 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| lockoutd process killed | isolated | 1/1 | 0 | 0.0 | 0 / 0 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| lockoutd process killed | monolith | 1/1 | 0 | 0.0 | 241 / 241 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| power pulled while LOCKED | isolated | 1/1 | 0 | 0.0 | 20 / 20 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   "| power pulled while LOCKED | monolith | 1/1 | 0 | 0.0 | 0 / 0 | 0 | 1/1 | 1/1 | 1/1 |"
+  ],
+  [
+   38.555,
+   ""
+  ],
+  [
+   38.555,
+   "Paired view: the same trial (scenario, fault moment, node) in both builds."
+  ],
+  [
+   38.555,
+   ""
+  ],
+  [
+   38.555,
+   "| fault | pairs | both dead before ground | only isolated | only monolith | neither |"
+  ],
+  [
+   38.555,
+   "|---|---|---|---|---|---|"
+  ],
+  [
+   38.555,
+   "| no fault (control) | 1 | 1 | 0 | 0 | 0 |"
+  ],
+  [
+   38.555,
+   "| HMI handler null dereference | 1 | 0 | 1 | 0 | 0 |"
+  ],
+  [
+   38.555,
+   "| F1 relay process killed | 1 | 1 | 0 | 0 | 0 |"
+  ],
+  [
+   38.555,
+   "| samplerd process killed | 1 | 1 | 0 | 0 | 0 |"
+  ],
+  [
+   38.555,
+   "| lockoutd process killed | 1 | 1 | 0 | 0 | 0 |"
+  ],
+  [
+   38.555,
+   "| power pulled while LOCKED | 1 | 1 | 0 | 0 | 0 |"
+  ],
+  [
+   38.555,
+   ""
+  ],
+  [
+   38.555,
+   "Power pulled while LOCKED: lock held after power came back and after two crew confirmations: isolated 1/1, monolith 1/1."
+  ],
+  [
+   38.555,
+   ""
+  ],
+  [
+   38.555,
+   "Errors (trials where the harness itself failed, for example the feeder did not close before the trial) are counted in the table's trial totals and listed in `trials.jsonl`; they are not dropped."
+  ],
+  [
+   38.555,
+   ""
+  ]
+ ]
+}

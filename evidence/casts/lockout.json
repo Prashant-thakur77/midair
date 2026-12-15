@@ -1,0 +1,136 @@
+{
+ "name": "lockout",
+ "title": "The lockout's life: kill it, restart it, corrupt its file, pull its power",
+ "command": "python3 -m host.eval.lockrun --out build/casts-out/lock",
+ "commit": "3ea84a1",
+ "started_utc": "2026-12-15T10:42:17Z",
+ "host": "Linux x86_64 development machine (not real time)",
+ "exit": 0,
+ "wall_s": 5.816,
+ "lines": [
+  [
+   0.784,
+   "PASS boot without lock file: LOCKED, cause boot-unknown"
+  ],
+  [
+   0.784,
+   "PASS boot: hardwired trip line asserted"
+  ],
+  [
+   0.811,
+   "PASS close: one crew member twice is still one confirmation"
+  ],
+  [
+   0.813,
+   "PASS close: wrong PIN refused"
+  ],
+  [
+   0.815,
+   "PASS close: two crew but no breaker IED heard from yet -> refused, no line check asked"
+  ],
+  [
+   0.859,
+   "PASS close: two crew, breaker IED healthy, no line check yet -> waits for the test"
+  ],
+  [
+   0.863,
+   "PASS line check PASS closes the feeder"
+  ],
+  [
+   0.863,
+   "PASS closed: hardwired trip line released"
+  ],
+  [
+   0.863,
+   "PASS breaker IED: powers up open, stays open while locked, closed by the crew close"
+  ],
+  [
+   0.874,
+   "PASS refuse: trip from a crew connection"
+  ],
+  [
+   0.874,
+   "PASS refuse: close from an observer connection"
+  ],
+  [
+   0.874,
+   "PASS refuse: line-check result from a crew connection"
+  ],
+  [
+   0.874,
+   "PASS refuse: close on a feeder that is already closed"
+  ],
+  [
+   0.874,
+   "PASS refuse: probe energise from a crew connection"
+  ],
+  [
+   0.874,
+   "PASS refuse: probe energise from linecheck when no close test is pending"
+  ],
+  [
+   3.405,
+   "svpub: 10000 SV frames, 10000 ticks in 2.50 s, 2 late ticks (max 0.056 ms)"
+  ],
+  [
+   3.466,
+   "PASS fault: feederd trips and lockoutd accepts"
+  ],
+  [
+   3.466,
+   "PASS fault: GOOSE TRIP reaches the breaker IED and the breaker opens"
+  ],
+  [
+   3.466,
+   "PASS fault: feeder out of service (TRIPPED for overcurrent, LOCKED for a break) with the detector's cause"
+  ],
+  [
+   3.466,
+   "PASS fault: hardwired trip line asserted"
+  ],
+  [
+   3.471,
+   "PASS feederd killed: feeder BLIND within the wait"
+  ],
+  [
+   3.475,
+   "PASS BLIND: close refused even with two crew"
+  ],
+  [
+   3.513,
+   "PASS lockoutd killed -9 and restarted: same state, same cause, trip counted once"
+  ],
+  [
+   3.513,
+   "PASS restart: hardwired trip line asserted"
+  ],
+  [
+   3.535,
+   "PASS both lock-file copies corrupt: LOCKED, cause boot-unknown"
+  ],
+  [
+   3.592,
+   "PASS fire season: relay dies on a closed feeder -> LOCKED, cause blind"
+  ],
+  [
+   3.592,
+   "PASS fire season: hardwired trip line asserted"
+  ],
+  [
+   3.653,
+   "PASS fire season: breaker IED saw close (crew), then open (relay died)"
+  ],
+  [
+   5.625,
+   "PASS lockoutd down when the wire breaks: feederd decides the trip and cannot deliver it"
+  ],
+  [
+   5.625,
+   "PASS lockoutd back: the held trip is resent and accepted, the breaker opens, the feeder out of service"
+  ],
+  [
+   5.759,
+   "29/29 checks passed"
+  ]
+ ]
+}

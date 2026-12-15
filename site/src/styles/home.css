@@ -178,3 +178,29 @@
 .try-more .link { margin: 0 2px; }
 @media (max-width: 1100px) { .try-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .try-grid { grid-template-columns: 1fr; } .try-go { width: 100%; justify-content: center; } }
+
+/* § 03 it runs: the screen recording beside the recorded terminal runs */
+.runs-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0; margin: var(--s7) 0 var(--s5); border: 1px solid var(--ink); }
+.runs-film { margin: 0; background: var(--dusk); }
+.runs-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.runs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; border-left: 1px solid var(--ink); background: var(--dusk); color: var(--dusk-ink); }
+.runs-list li { border-bottom: 1px solid var(--dusk-rule); }
+.runs-list li:last-child { border-bottom: 0; }
+.runs-list > li > a, .runs-ci { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; padding: 14px 18px; color: inherit; text-decoration: none; }
+.runs-list > li > a:hover, .runs-list > li > a:focus-visible { background: var(--dusk-raised); }
+.runs-list > li > a:hover .k::after, .runs-list > li > a:focus-visible .k::after { content: ' →'; }
+.runs-list .k { font-weight: 650; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--dusk-quiet); display: flex; gap: 8px; align-items: center; }
+.runs-list .l { font-size: 14px; line-height: 1.45; }
+.runs-list .l.ok { color: var(--dusk-open); }
+.runs-list .l.bad { color: var(--dusk-enamel); }
+.runs-ci .l a { color: var(--dusk-ink); }
+.runs-ci .lamp { background: var(--steel); border-color: var(--dusk-ink); }
+.runs-ci[data-state=pass] .lamp { background: var(--dusk-open); }
+.runs-ci[data-state=fail] .lamp { background: var(--dusk-enamel); }
+.runs-ci[data-state=running] .lamp { background: var(--dusk-blue); }
+@media (max-width: 900px) {
+  .runs-grid { grid-template-columns: 1fr; }
+  .runs-list { border-left: 0; border-top: 1px solid var(--ink); }
+}
+.runs-list .l .ok { color: var(--dusk-open); }
+.runs-list .l .bad { color: var(--dusk-enamel); font-weight: 700; }

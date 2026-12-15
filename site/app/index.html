@@ -23,6 +23,7 @@
 <div class="ws-body">
   <nav class="ws-nav" aria-label="Tools">
     <p class="ws-g">Watch it</p>
+    <a href="#real" data-go="real"><span class="t">A real run</span><span class="d">Recorded from the running system</span></a>
     <a href="#fall" data-go="fall"><span class="t">Drop the wire</span><span class="d">A break, the trip, the landing</span></a>
     <a href="#bench" data-go="bench"><span class="t">The bench</span><span class="d">The hardware rig, simulated</span></a>
     <p class="ws-g">Check your own line</p>
@@ -43,6 +44,39 @@
   </nav>
 
   <main class="ws-main" id="ws-main" tabindex="-1">
+
+    <section class="ws-tool" data-tool="real" aria-labelledby="t-real" hidden>
+      <header class="ws-head"><p class="ws-k">Watch it <span class="chip rec">Recorded</span></p><h1 id="t-real">A real run</h1>
+        <p class="ws-what">Not a drawing. Every MIDAIR process running on a development machine, recorded as it ran: the control-room screens, and the terminal of three test runs, line by line at the speed they printed.</p>
+        <p class="ws-how"><b>How:</b> play the screen recording or jump to a moment. Then pick a run below and press <i>Play</i>: it replays the real output with its real timing.</p></header>
+      <div class="real" data-real>
+        <div class="real-film">
+          <video data-real-video controls muted playsinline preload="metadata" poster="/runs/hmi-poster.webp" width="1280" height="720">
+            <source src="/runs/hmi.mp4" type="video/mp4">
+          </video>
+          <ol class="real-ch" data-real-ch aria-label="Moments in the recording"></ol>
+        </div>
+        <p class="src">Screen recording of the real control-room screens (the HMI served by crewd) while every MIDAIR process runs, host build, on a simulated feeder (dev scenarios). Made by video/capture/hmi_take.py. The fall clock&rsquo;s <i>slow &times;4</i> replay is a button on that screen. Development host, not real time: the milliseconds are functional, not a timing claim.</p>
+
+        <div class="real-runs">
+          <div class="real-tabs" role="tablist" aria-label="Recorded runs" data-real-tabs></div>
+          <div class="term" data-term>
+            <div class="term-bar">
+              <span class="term-cmd mono" data-term-cmd></span>
+              <span class="term-acts">
+                <button class="tbtn" type="button" data-term-play>Play</button>
+                <button class="tbtn ghost" type="button" data-term-all>Show all</button>
+              </span>
+            </div>
+            <div class="term-prog" aria-hidden="true"><i data-term-prog></i></div>
+            <pre class="term-out" data-term-out tabindex="0" aria-live="off" aria-label="Recorded output"></pre>
+            <div class="term-foot"><span class="mono" data-term-clock>t = 0.000 s</span><span data-term-meta></span></div>
+          </div>
+          <p class="src" data-term-src></p>
+        </div>
+        <p class="real-ci" data-ci><span class="lamp" aria-hidden="true"></span><span data-ci-text>Checking the latest test run on GitHub&hellip;</span></p>
+      </div>
+    </section>
 
     <section class="ws-tool ws-dark" data-tool="fall" aria-labelledby="t-fall" hidden>
       <header class="ws-head"><p class="ws-k">Watch it</p><h1 id="t-fall">Drop the wire</h1>

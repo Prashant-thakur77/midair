@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Python for the site's data export (reads the screen images)
+        run: pip install pillow
       - name: Control-room screens (HMI) tests and build
         working-directory: hmi
         run: npm ci && npm test && npm run build

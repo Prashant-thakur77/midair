@@ -7,8 +7,10 @@ import { mountFaults, mountTag } from './survives-kit';
 import { mountGate } from './hood-kit';
 import { mountCaseList } from './storm-kit';
 import { mountBench } from './bench-kit';
+import { mountReal } from './real-kit';
 
 const MOUNT: Record<string, () => void> = {
+  real: mountReal,
   fall: () => mountFall(document.querySelector<HTMLElement>('[data-fall]')!),
   bench: mountBench,
   margin: mountMargin,
@@ -28,7 +30,7 @@ const mounted = new Set<string>();
 if (lampLocked()) setStatus('locked');
 
 function show(id: string, focus = false) {
-  if (!MOUNT[id]) id = 'fall';
+  if (!MOUNT[id]) id = 'real';
   for (const p of panels) p.hidden = p.dataset.tool !== id;
   for (const a of links) {
     if (a.dataset.go === id) a.setAttribute('aria-current', 'page');

@@ -1,9 +1,14 @@
 import { boot, gsap, ScrollTrigger, reduced } from './shell';
 import { mountFall } from './fall';
 import { drawCoverage, drawLadder, fillCases, fillDots } from './parts';
+import { ci, runLines } from './real-kit';
 
 boot();
 selftest();
+{
+  const runs = document.querySelector<HTMLElement>('.runs');
+  if (runs) { void runLines(runs); void ci(runs, true); }
+}
 
 // first visit only: each line ticks ok in turn, ARMED lands, the sheet lifts off the hero (under 1.2 s)
 function selftest() {

@@ -1,0 +1,68 @@
+{
+ "name": "demo",
+ "title": "The falling-wire demo: every MIDAIR process (host build) on a simulated feeder",
+ "command": "python3 -m host.eval.demo --local --out build/casts-out/demo.json",
+ "commit": "3ea84a1",
+ "started_utc": "2026-12-15T10:42:10Z",
+ "host": "Linux x86_64 development machine (not real time)",
+ "exit": 0,
+ "wall_s": 7.308,
+ "lines": [
+  [
+   0.851,
+   "relay at http://127.0.0.1:8080/  station bus v0  feeders 3"
+  ],
+  [
+   0.957,
+   "breaker IED heard; feeders open. Two crew confirm a close of every feeder:"
+  ],
+  [
+   0.958,
+   "  F1 crew 11: tokens (locked)"
+  ],
+  [
+   0.959,
+   "  F1 crew 22: linecheck (close_pending_test)"
+  ],
+  [
+   0.96,
+   "  F2 crew 11: tokens (locked)"
+  ],
+  [
+   0.96,
+   "  F2 crew 22: linecheck (close_pending_test)"
+  ],
+  [
+   0.962,
+   "  F3 crew 11: tokens (locked)"
+  ],
+  [
+   0.962,
+   "  F3 crew 22: linecheck (close_pending_test)"
+  ],
+  [
+   1.066,
+   "line check passed on every feeder; breakers closed. Feeders in service."
+  ],
+  [
+   3.576,
+   "playing the scenarios once..."
+  ],
+  [
+   7.1,
+   ""
+  ],
+  [
+   7.1,
+   "F1 break dev-ieee13-brk-00000: wire parted at 0.604 s, trip at the breaker 0.624 s, breaker open 0.684 s, wire reaches the ground at 1.918 s: dead 1.234 s before it lands. Feeder locked."
+  ],
+  [
+   7.1,
+   "F2 fault dev-ieee13-fault_main-00006: tripped, breaker open 1.322 s. Feeder tripped."
+  ],
+  [
+   7.1,
+   "F3 quiet dev-ieee13-load_step-00000: no trip (correct). Feeder closed."
+  ]
+ ]
+}
