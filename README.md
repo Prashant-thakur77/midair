@@ -15,6 +15,9 @@
 ![Claims](https://img.shields.io/badge/every%20number-checked%20by%20script-8e2f35?style=flat-square)
 ![Low voltage only](https://img.shields.io/badge/rig-low%20voltage%20only-8e2f35?style=flat-square)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-141a12?style=flat-square)](LICENSE)
+[![Live site](https://img.shields.io/badge/live%20site-midair.prashantthakur.dev-2f4a78?style=flat-square)](https://midair.prashantthakur.dev)
+
+**[Drop the wire on the live site →](https://midair.prashantthakur.dev)**
 
 [Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) · [Where the QNX code is](#where-the-qnx-code-is) · [Evidence method](#the-evidence-method) · [Status](#status) · [Project site](#the-project-site) · [Tools](#tools-for-engineers)
 
@@ -345,7 +348,7 @@ The project site and the figures in this README are built from the same registry
 
 ## The project site
 
-`site/` is the project's website: eleven pages that tell the same story with plays you can try
+Live at **https://midair.prashantthakur.dev**. `site/` is the project's website: eleven pages that tell the same story with plays you can try
 (drop the wire, crash a process, try to get a locked breaker closed, knock on `/dev/breaker`),
 plus the engineering pages below. Press <kbd>/</kbd> on any page to search every page, term,
 requirement, hazard, storm case and number.
