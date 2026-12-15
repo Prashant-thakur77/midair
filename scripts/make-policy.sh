@@ -27,7 +27,8 @@ if grep -n "midair_" "$SYS" >/dev/null; then
     echo "make-policy: $SYS has midair_* rules: remove them (midair.policy is the only source)" >&2
     exit 1
 fi
-{ cat "$SYS"; echo; cat qnx/image/secpol/midair.policy; } > "$OUT/policy.txt"
+{ cat "$SYS"; echo; cat qnx/image/secpol/midair.policy
+  [ -z "${MIDAIR_TEST_POLICY:-}" ] || cat qnx/image/secpol/target-test.policy; } > "$OUT/policy.txt"
 python3 tools/policy_check.py --system "$OUT/policy.txt" --out "$OUT/policy_check.json"
 if [ -n "${QNX_HOST:-}" ] && command -v secpolcompile >/dev/null; then
     secpolcompile -o "$OUT/policy.bin" "$OUT/policy.txt"

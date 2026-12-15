@@ -1,0 +1,13 @@
+QNX midair 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+  221197         33 io-sock           
+  393236          0 slm               
+  405526       2001 lockoutd          
+  413719       2002 samplerd          
+  413720       2004 edged             
+  413721       2007 crewd             
+  413722       2008 labeller          
+  413723       2003 feederd           
+  413724       2003 feederd           
+  413725       2003 feederd           
+  413726       2005 linecheck         
+  413727       2006 recorder          

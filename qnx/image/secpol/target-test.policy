@@ -1,0 +1,13 @@
+# Added only to the image scripts/target-test.sh runs on (MIDAIR_TEST_POLICY=1 scripts/make-policy.sh).
+# The test logs in as root and starts small probes under each MIDAIR type and uid to see what that
+# type is refused, and kills processes to see them restarted. It gives root no channel to lockoutd.
+allow user_root_t self:ability {
+    spawn_setuid:2001-2008
+    spawn_setgid:2000
+    signal:9,15
+    settypeid:midair_lockout_t,midair_sampler_t,midair_feeder_t,midair_edge_t,midair_linecheck_t,midair_recorder_t,midair_crew_t,midair_ml_t
+};
+# secpolcompile rejects the rule above without this: root would otherwise gain abilities it lacks.
+allow user_root_t self:ability {
+    gain_priv:priority,connection,pathspace,public_channel
+};

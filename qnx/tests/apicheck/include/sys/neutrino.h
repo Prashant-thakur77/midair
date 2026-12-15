@@ -92,6 +92,7 @@ struct _thread_runmask { int size; };
 #endif
 typedef struct iovec iov_t;
 #define SETIOV(_iov, _addr, _len) ((_iov)->iov_base = (void *)(_addr), (_iov)->iov_len = (_len))
+#define SETIOV_CONST(_iov, _addr, _len) SETIOV(_iov, _addr, _len)
 long MsgSendv(int coid, const iov_t *siov, size_t sparts, const iov_t *riov, size_t rparts);
 int MsgReplyv(rcvid_t rcvid, long status, const iov_t *riov, size_t rparts);
 #define _NTO_TIMEOUT_RECEIVE (1 << 2)

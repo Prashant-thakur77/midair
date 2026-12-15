@@ -34,6 +34,7 @@ struct bpf_hdr {
 #define BPF_RET 0x06
 #define BPF_STMT(code, k) { (uint16_t)(code), 0, 0, k }
 #define BPF_JUMP(code, k, jt, jf) { (uint16_t)(code), jt, jf, k }
+#define BIOCPROMISC _IO('B', 105)
 #define BIOCGBLEN _IOR('B', 102, unsigned)
 #define BIOCSBLEN _IOWR('B', 102, unsigned)
 #define BIOCSETF _IOW('B', 103, struct bpf_program)

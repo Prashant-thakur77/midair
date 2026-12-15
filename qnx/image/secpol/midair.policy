@@ -52,6 +52,8 @@ allow_attach midair_lockout_t {
 };
 allow midair_lockout_t self:ability {
     nonroot
+    network/jailroot
+    connection
     mem_lock
     priority:1-54
     pathspace
@@ -64,6 +66,8 @@ allow midair_lockout_t self:ability {
 # === samplerd: the only other process on the wire; pulses each feederd
 allow midair_sampler_t self:ability {
     nonroot
+    network/jailroot
+    connection
     mem_lock
     priority:1-52
     prot_exec
@@ -72,6 +76,16 @@ allow midair_sampler_t self:ability {
 };
 
 # === feederd: one per feeder; its channel takes samplerd's pulses; trips through /dev/breaker
+allow_attach midair_feeder_t {
+    /dev/name/local/feeder1
+    /dev/name/local/feeder2
+    /dev/name/local/feeder3
+    /dev/name/local/feeder4
+    /dev/name/local/feeder5
+    /dev/name/local/feeder6
+    /dev/name/local/feeder7
+    /dev/name/local/feeder8
+};
 allow midair_feeder_t self:ability {
     nonroot
     mem_lock
@@ -94,6 +108,9 @@ allow midair_edge_t self:ability {
 };
 
 # === linecheck: takes lockoutd's request pulse; asks lockoutd for the probe and sends the result
+allow_attach midair_linecheck_t {
+    /dev/name/local/linecheck
+};
 allow midair_linecheck_t self:ability {
     nonroot
     mem_lock
@@ -119,6 +136,7 @@ allow midair_recorder_t self:ability {
 # It needs io-sock for its sockets, so /dev/bpf is kept from it by the ACL below.
 allow midair_crew_t self:ability {
     nonroot
+    mem_lock
     priority:1-12
     prot_exec
     map_fixed
@@ -129,6 +147,7 @@ allow midair_crew_t self:ability {
 # === labeller: advice only; no channel to lockoutd, no network
 allow midair_ml_t self:ability {
     nonroot
+    mem_lock
     priority:1-8
     prot_exec
     map_fixed

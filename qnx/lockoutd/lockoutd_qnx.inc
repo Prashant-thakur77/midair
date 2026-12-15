@@ -68,7 +68,7 @@ static void ocb_free(struct lk_ocb *o)
     o->used = 0;
 }
 
-static iofunc_funcs_t g_ocb_funcs = { _IOFUNC_NFUNCS, ocb_calloc, ocb_free };
+static iofunc_funcs_t g_ocb_funcs = { .nfuncs = _IOFUNC_NFUNCS, .ocb_calloc = ocb_calloc, .ocb_free = ocb_free };
 static iofunc_mount_t g_mount;
 
 static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, struct lk_ocb *ocb)
@@ -77,7 +77,7 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, struct lk_ocb *ocb
     if (st != _RESMGR_DEFAULT)
         return st;
     unsigned dcmd = (unsigned)msg->i.dcmd & 0xffffu;
-    if ((dcmd >> 8) != (_DCMD_MISC >> 8) || (dcmd & 0xffu) < 0x40u)
+    if ((dcmd >> 8) != _DCMD_MISC || (dcmd & 0xffu) < 0x40u)
         return ENOSYS;
     int code = (int)(dcmd & 0xffu) - 0x40;
     unsigned n = msg->i.nbytes;
@@ -143,6 +143,7 @@ static int qnx_serve(lockoutd_t *L, double duration)
     iofuncs.devctl = io_devctl;
     iofuncs.close_ocb = io_close_ocb;
     memset(&g_mount, 0, sizeof g_mount);
+    g_mount.conf = IOFUNC_PC_ACL;       /* the policy may put ACLs on the path */
     g_mount.funcs = &g_ocb_funcs;
     for (unsigned k = 1; k <= L->core.n_feeders; k++) {
         struct lk_attr *a = &g_attr[k - 1];
@@ -152,7 +153,8 @@ static int qnx_serve(lockoutd_t *L, double duration)
         char path[32];
         snprintf(path, sizeof path, "/dev/breaker/F%u", k);
         bool from_policy = false;
-        if (secpol_resmgr_attach(NULL, dpp, &rattr, path, _FTYPE_ANY, 0, &cfuncs, &iofuncs, a, &from_policy) == -1) {
+        if (secpol_resmgr_attach(NULL, dpp, &rattr, path, _FTYPE_ANY, 0, &cfuncs, &iofuncs, &a->hdr,
+                                 &from_policy) == -1) {
             mlog(MLOG_ERR, "attach %s: %s", path, strerror(errno));
             return 1;
         }

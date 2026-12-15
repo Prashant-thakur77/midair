@@ -59,6 +59,7 @@ typedef struct _iofunc_funcs {
 } iofunc_funcs_t;
 #define _IOFUNC_NFUNCS 2
 
+#define IOFUNC_PC_ACL 0x00000010
 typedef struct _iofunc_mount {
     uint32_t flags;
     uint32_t conf;

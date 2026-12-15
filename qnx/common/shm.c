@@ -21,7 +21,10 @@ void *midair_shm_map(const char *name, size_t size, int create)
 {
     char nm[96];
     midair_shm_name(name, nm, sizeof nm);
+    /* every process has its own uid and shares group 2000: the group needs write access whatever the umask */
+    mode_t um = umask(S_IRWXO);
     int fd = shm_open(nm, create ? (O_RDWR | O_CREAT) : O_RDWR, 0660);
+    umask(um);
     if (fd < 0)
         return NULL;
     struct stat st;

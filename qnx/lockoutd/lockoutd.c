@@ -251,6 +251,7 @@ static int apply_cmd(lockoutd_t *L, unsigned act, int feeder, int rc)
     return rc;
 }
 
+#if !defined(__QNX__)      /* the QNX front-end keeps its connections in the OCBs */
 static conn_t *conn_get(lockoutd_t *L, int client)
 {
     for (unsigned i = 0; i < sizeof L->conn / sizeof L->conn[0]; i++)
@@ -289,6 +290,8 @@ static void conn_drop(lockoutd_t *L, int client)
     }
     c->used = 0;
 }
+
+#endif
 
 /* One command. path_feeder: the /dev/breaker/Fn the command came in on. */
 static int handle(lockoutd_t *L, conn_t *c, int path_feeder, int code, const uint8_t *body, unsigned len,

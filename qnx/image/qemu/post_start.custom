@@ -2,6 +2,9 @@
 # local/snippets by scripts/build-qemu-image.sh). Runs as root at the end of
 # the image's boot script; output goes to the serial console.
 echo "MIDAIR: simulation only, low-voltage demonstration software; never connect to a real feeder."
+# Raw Ethernet: only lockoutd (2001, GOOSE TRIP and PROBE) and samplerd (2002, sampled values).
+setfacl -m user:2001:rw /dev/bpf
+setfacl -m user:2002:rw /dev/bpf
 echo "MIDAIR: starting slm (/data/midair/etc/slm.xml): lockoutd first, then the relay processes"
 on -T slm_t /data/midair/bin/slm -R 20/min /data/midair/etc/slm.xml &
 waitfor /dev/breaker/F1 20

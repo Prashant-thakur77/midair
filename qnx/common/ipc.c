@@ -112,7 +112,7 @@ int ipc_reply(ipc_server *s, int rcvid, int32_t status, const void *data, size_t
     (void)s;
     iov_t iov[2];
     SETIOV(&iov[0], &status, sizeof status);
-    SETIOV(&iov[1], data, len);
+    SETIOV_CONST(&iov[1], data, len);
     return MsgReplyv(rcvid, EOK, iov, data && len ? 2 : 1);
 }
 
@@ -137,7 +137,7 @@ int32_t ipc_send(int coid, int code, const void *data, size_t len, void *reply, 
     iov_t siov[2], riov[2];
     int32_t status = IPC_ERR_LINK;
     SETIOV(&siov[0], &h, sizeof h);
-    SETIOV(&siov[1], data, len);
+    SETIOV_CONST(&siov[1], data, len);
     SETIOV(&riov[0], &status, sizeof status);
     SETIOV(&riov[1], reply, rlen);
     if (MsgSendv(coid, siov, data && len ? 2 : 1, riov, reply && rlen ? 2 : 1) == -1)

@@ -1,6 +1,7 @@
 /* /dev/breaker client. See bkr.h. */
 #include "bkr.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

@@ -92,6 +92,9 @@ static int rx_open(rx_t *r, const char *ifname)
     snprintf(ifr.ifr_name, sizeof ifr.ifr_name, "%s", ifname);
     if (ioctl(r->fd, BIOCSETIF, &ifr) < 0)
         return -1;
+    /* SV and GOOSE are multicast: without this the NIC drops groups nobody joined */
+    if (ioctl(r->fd, BIOCPROMISC, NULL) < 0)
+        return -1;
     v = 1;
     if (ioctl(r->fd, BIOCIMMEDIATE, &v) < 0)
         return -1;

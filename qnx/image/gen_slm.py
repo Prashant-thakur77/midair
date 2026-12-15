@@ -42,13 +42,15 @@ DATA = "/data/midair"
 
 
 def component(name: str, cmd: str, args: str, *, user: str, typ: str | None, depends=(), waitfor=None,
-              log: str | None = None) -> str:
+              log: str | None = None, priority: str | None = None) -> str:
     out = [f'  <SLM:component name="{name}">']
     for d in depends:
         out.append(f"    <SLM:depend>{d}</SLM:depend>")
     out.append(f"    <SLM:command>{cmd}</SLM:command>")
     if args:
         out.append(f"    <SLM:args>{args}</SLM:args>")
+    if priority:
+        out.append(f"    <SLM:priority>{priority}</SLM:priority>")
     out.append(f"    <SLM:user>{user}</SLM:user>")
     if typ:
         out.append(f"    <SLM:type>{typ}</SLM:type>")
@@ -92,6 +94,11 @@ DEPENDS = {"samplerd": "net", "edged": ("lockoutd",), "feederd": ("lockoutd", "s
            "labeller": ("lockoutd",)}
 
 
+# slm starts a child at its own priority (10); a type whose policy caps it lower must say so or
+# the start is refused (seen on the QEMU target: "Operation not permitted")
+PRIORITY = {"labeller": "8f"}
+
+
 def render(target: str) -> str:
     t = TARGETS[target]
     roles = " ".join(f"--role-uid {ROLE_NUM[r]}={UID[p]}"
@@ -115,7 +122,8 @@ def render(target: str) -> str:
     for comp, mod, args in mods[1:]:
         dep = DEPENDS[mod]
         parts.append(component(comp, f"{BIN}/{mod}", args, user=user(mod), typ=TYPE[mod],
-                               depends=net_dep if dep == "net" else dep, log=comp))
+                               depends=net_dep if dep == "net" else dep, log=comp,
+                               priority=PRIORITY.get(mod)))
     parts.append("</SLM:system>")
     return "\n".join(parts) + "\n"
 

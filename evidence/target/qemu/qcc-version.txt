@@ -1,0 +1,3 @@
+cc: targets available in $QNX_SDP/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntoaarch64le_gpp

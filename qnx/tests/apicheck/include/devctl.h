@@ -3,7 +3,7 @@
 #define APICHECK_DEVCTL_H
 #include <stddef.h>
 #include <sys/neutrino.h>
-#define _DCMD_MISC 0x0F
+#define _DCMD_MISC 0x05
 #define _POSIX_DEVDIR_NONE 0
 #define _POSIX_DEVDIR_TO 0x80000000
 #define _POSIX_DEVDIR_FROM 0x40000000

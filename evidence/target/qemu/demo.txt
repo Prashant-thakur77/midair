@@ -1,0 +1,14 @@
+relay at http://10.77.0.2:8080/  station bus br0  feeders 3
+breaker IED heard; feeders open. Two crew confirm a close of every feeder:
+  F1 crew 11: tokens (locked)
+  F1 crew 22: linecheck (close_pending_test)
+  F2 crew 11: tokens (locked)
+  F2 crew 22: linecheck (close_pending_test)
+  F3 crew 11: tokens (locked)
+  F3 crew 22: linecheck (close_pending_test)
+line check passed on every feeder; breakers closed. Feeders in service.
+playing the scenarios once...
+
+F1 break dev-ieee13-brk-00000: wire parted at 0.604 s, trip at the breaker 0.625 s, breaker open 0.685 s, wire reaches the ground at 1.918 s: dead 1.233 s before it lands. Feeder locked.
+F2 fault dev-ieee13-fault_main-00006: tripped, breaker open 1.323 s. Feeder tripped.
+F3 quiet dev-ieee13-load_step-00000: no trip (correct). Feeder closed.

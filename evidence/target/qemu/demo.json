@@ -1,0 +1,42 @@
+{
+ "slots": [
+  {
+   "feeder": 1,
+   "kind": "break",
+   "scenario": "dev-ieee13-brk-00000",
+   "t_break_s": 0.6043,
+   "t_land_s": 1.9179156730928995,
+   "trip_rx_s": 0.625,
+   "open_s": 0.685,
+   "state_after": "locked",
+   "trips": 1,
+   "dead_before_ground_s": 1.233
+  },
+  {
+   "feeder": 2,
+   "kind": "fault",
+   "scenario": "dev-ieee13-fault_main-00006",
+   "t_break_s": null,
+   "t_land_s": null,
+   "trip_rx_s": 1.26325,
+   "open_s": 1.32325,
+   "state_after": "tripped",
+   "trips": 1
+  },
+  {
+   "feeder": 3,
+   "kind": "quiet",
+   "scenario": "dev-ieee13-load_step-00000",
+   "t_break_s": null,
+   "t_land_s": null,
+   "trip_rx_s": null,
+   "open_s": null,
+   "state_after": "closed",
+   "trips": 0
+  }
+ ],
+ "note": "Writes the result to --out (default build/demo/demo.json) and prints the timeline. Dev scenarios only. The host is not a real-time system: its milliseconds are functional, not a timing claim.",
+ "platform": "target",
+ "target": "10.77.0.2",
+ "work": "/tmp/midair-demo-1o4kkxqx"
+}
