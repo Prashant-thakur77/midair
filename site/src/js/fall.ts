@@ -3,7 +3,7 @@
 // labelled on screen as a host run (functional timing, not a timing claim).
 import site from '../data/site.json';
 import claims from '../data/claims.json';
-import { gsap, reduced, setStatus, lampLocked } from './shell';
+import { gsap, reduced, setStatus, lampLocked, addKeys } from './shell';
 
 const NS = 'http://www.w3.org/2000/svg';
 const G = 9.81;
@@ -39,6 +39,7 @@ export function mountFall(root: HTMLElement) {
   const payoff = root.querySelector<HTMLElement>('[data-payoff]')!;
   const payN = root.querySelector<HTMLElement>('[data-payoff-n]')!;
   const payS = root.querySelector<HTMLElement>('[data-payoff-s]')!;
+  const shareBtn = root.querySelector<HTMLButtonElement>('[data-share]');
 
   let W = 1600, H = 720, GROUND = 640, PXM = 52;
   let poles: number[] = [];
@@ -49,6 +50,7 @@ export function mountFall(root: HTMLElement) {
   let wires: SVGPathElement[] = [];
   let ends: SVGPathElement[] = [];
   let groundRun: SVGPathElement | null = null;
+  let ghostG: SVGGElement | null = null;
   let tagG: SVGGElement | null = null;
   let repairStep = 0;
   let bkr: { blade: SVGGElement; state: SVGTextElement; box: SVGRectElement; o: string } | null = null;
@@ -208,35 +210,80 @@ export function mountFall(root: HTMLElement) {
   }
 
   // Break on phase A: two halves hang from their insulators; each free end falls under gravity.
-  function renderFall(t: number) {
+  // Geometry of the two halves at time t: each free end falls at ½gt² and is held on a circle round its insulator.
+  function fallGeom(t: number) {
     const ins = insulators();
     const a = ins[0][2], b = ins[1][2];
     const bp = onSpan(a, b, 34, breakX);
     const dyPx = Math.min(GROUND - bp[1], 0.5 * G * t * t * PXM);
     const yEnd = bp[1] + dyPx;
-    const dead = t >= T_OPEN;
-    wires[2].setAttribute('d', '');
-    if (!ends.length) {
-      const g = svg.querySelector('.fall-art')!;
-      ends = [el('path', { class: 'wire end' }, g), el('path', { class: 'wire end' }, g)];
-      groundRun = el('path', { class: 'wire end' }, g);
-      el('path', { d: `M${bp[0] - 9},${bp[1] - 9} l18,18 M${bp[0] + 9},${bp[1] - 9} l-18,18`, class: 'brk' }, g);
-    }
-    let onGround = 0;
-    [a, b].forEach((p, k) => {
+    let onGround = false;
+    const halves = [a, b].map((p, k) => {
       const L = Math.hypot(bp[0] - p[0], bp[1] - p[1]) * 1.02;
       const vy = yEnd - p[1];
       let ex: number, ey: number;
       if (Math.abs(vy) < L) { ex = p[0] + (k === 0 ? 1 : -1) * Math.sqrt(L * L - vy * vy); ey = yEnd; }
       else { ex = p[0]; ey = p[1] + L; }
-      if (ey >= GROUND - 1) { ey = GROUND - 1; onGround = Math.max(onGround, 1); }
+      if (ey >= GROUND - 1) { ey = GROUND - 1; onGround = true; }
       const slack = Math.max(0, 1 - dyPx / (GROUND - bp[1])) * 26;
       const cx = (p[0] + ex) / 2 + (k === 0 ? -1 : 1) * 10, cy = (p[1] + ey) / 2 + slack;
-      ends[k].setAttribute('d', `M${p[0]},${p[1]} Q${cx},${cy} ${ex},${ey}`);
-      ends[k].classList.toggle('dead', dead);
+      return { d: `M${p[0]},${p[1]} Q${cx},${cy} ${ex},${ey}`, ex, ey };
     });
+    return { bp, halves, onGround };
+  }
+
+  function renderFall(t: number) {
+    const { bp, halves, onGround } = fallGeom(t);
+    const dead = t >= T_OPEN;
+    wires[2].setAttribute('d', '');
+    if (!ends.length) {
+      const g = svg.querySelector('.fall-art')!;
+      ghostG = el('g', { class: 'ghosts' }, g);
+      ends = [el('path', { class: 'wire end' }, g), el('path', { class: 'wire end' }, g)];
+      groundRun = el('path', { class: 'wire end' }, g);
+      el('path', { d: `M${bp[0] - 9},${bp[1] - 9} l18,18 M${bp[0] + 9},${bp[1] - 9} l-18,18`, class: 'brk' }, g);
+    }
+    halves.forEach((hv, k) => { ends[k].setAttribute('d', hv.d); ends[k].classList.toggle('dead', dead); });
     if (groundRun) groundRun.setAttribute('d', onGround ? `M${bp[0] - 40},${GROUND - 1} L${bp[0] + 40},${GROUND - 1}` : '');
     groundRun?.classList.toggle('dead', dead);
+  }
+
+  // A multiple exposure, like a physics plate: a faint copy of the halves every 150 ms, and a marked one
+  // at the moment the breaker opened, with how high the wire still was. Height from ½gt² at the run's open time.
+  const GHOST_DT = 0.15;
+  const ghostTimes = (upto: number) => { const ts = [T_OPEN]; for (let t = GHOST_DT * 2; t < upto - 0.05; t += GHOST_DT) ts.push(t); return ts.filter((t) => t <= upto); };
+  function ghost(t: number) {
+    if (!ghostG) return;
+    const { halves } = fallGeom(t);
+    const open = Math.abs(t - T_OPEN) < 1e-6;
+    halves.forEach((hv) => el('path', { d: hv.d, class: open ? 'ghost at-open' : 'ghost' }, ghostG!));
+    if (open) {
+      const x = (halves[0].ex + halves[1].ex) / 2, y = halves[0].ey;
+      el('circle', { cx: x, cy: y, r: 4.5, class: 'open-dot' }, ghostG);
+      const up = h - 0.5 * G * T_OPEN * T_OPEN;
+      // the label sits above the span on a short leader, kept inside the drawing
+      const ly = y - 34;
+      el('path', { d: `M${x},${y - 6} L${x},${ly + 6}`, class: 'open-lead' }, ghostG);
+      const lab = el('text', { x, y: ly, 'text-anchor': 'middle', class: 'lbl open-t' }, ghostG);
+      lab.textContent = W < 560 ? `dead · ${up.toFixed(2)} m up` : `dead at T+${Math.round(T_OPEN * 1000)} ms · still ${up.toFixed(2)} m up`;
+      const tw = lab.getComputedTextLength?.() || 0;
+      const lx = Math.max(8 + tw / 2, Math.min(W - 8 - tw / 2, x));
+      lab.setAttribute('x', String(lx));
+    }
+  }
+  function ghostsUpTo(t: number) { if (!ghostG) return; ghostG.innerHTML = ''; ghostTimes(t).forEach(ghost); }
+  // where an end touches down: a little dust thrown sideways, no spark (the line is dead)
+  function dust() {
+    if (reduced) return;
+    const g = svg.querySelector('.fall-art');
+    if (!g) return;
+    const { bp } = fallGeom(0);
+    const dg = el('g', { class: 'dust' }, g);
+    [-1, 1].forEach((sgn) => [0, 1, 2].forEach((i) => {
+      const l = el('path', { d: `M${bp[0] + sgn * (6 + i * 7)},${GROUND - 2} l${sgn * (10 + i * 4)},${-(8 - i * 2)}`, class: 'ink th' }, dg);
+      l.animate([{ opacity: 0.9, transform: 'translate(0,0)' }, { opacity: 0, transform: `translate(${sgn * 10}px,-6px)` }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    }));
+    window.setTimeout(() => dg.remove(), 480);
   }
 
   function showTag(on: boolean) {
@@ -311,9 +358,9 @@ export function mountFall(root: HTMLElement) {
     verdict.textContent = 'Phase A parted at the clamp. Falling…';
     dropBtn.disabled = true; slowBtn.disabled = true;
     const tl = fallTime();
-    let tripped = false, opened = false;
+    let tripped = false, opened = false, shown = 0;
     const finish = () => {
-      renderFall(tl); markClock(tl);
+      renderFall(tl); markClock(tl); ghostsUpTo(tl);
       tReadout.textContent = fmtMs(tl);
       markLanding();
       state = 'locked'; root.dataset.state = 'locked';
@@ -333,12 +380,14 @@ export function mountFall(root: HTMLElement) {
       const t = Math.min(tl, ((now - t0) / 1000) / slow);
       renderFall(t); markClock(t);
       tReadout.textContent = fmtMs(t);
+      const due = ghostTimes(t).length;
+      if (due !== shown) { shown = due; ghostsUpTo(t); }
       if (!tripped && t >= T_TRIP) { tripped = true; setStatus('tripped'); breaker('trip'); verdict.textContent = 'Relay decided: trip sent over GOOSE.'; }
       if (!opened && t >= T_OPEN) { opened = true; setStatus('open'); breaker('open'); verdict.textContent = 'Breaker open. The wire is dead and still in the air.'; root.dataset.state = 'dead'; }
       if (t < tl) raf = requestAnimationFrame(tick);
       else { // hard stop at the ground, no bounce
         if (svg.animate) svg.animate([{ transform: 'translateY(2px)' }, { transform: 'translateY(0)' }], { duration: 90, easing: 'ease-out' });
-        finish();
+        finish(); dust();
       }
     };
     raf = requestAnimationFrame(tick);
@@ -364,13 +413,34 @@ export function mountFall(root: HTMLElement) {
 
   dropBtn.addEventListener('click', () => drop(1));
   slowBtn.addEventListener('click', () => drop(20));
+  addKeys([
+    ['D', 'Drop the wire', () => dropBtn.click()],
+    ['S', 'Drop it 20× slower', () => slowBtn.click()],
+    ['C', 'Try to close F1, then repair', () => { if (!payoff.hidden) closeBtn.click(); }],
+    ['L', 'Copy a link to this drop', () => copyLink()],
+  ]);
 
+  // a shared drop: ?h=12 opens the scene at that conductor height
+  const qh = Number(new URLSearchParams(location.search).get('h'));
+  const shared = Number.isFinite(qh) && qh >= Number(hSlider.min) && qh <= Number(hSlider.max);
+  if (shared) h = Math.round(qh * 100) / 100;
   hSlider.value = String(h);
+  async function copyLink() {
+    const u = new URL(location.href); u.search = ''; u.hash = '';
+    u.searchParams.set('h', h.toFixed(2));
+    let ok = false;
+    try { await navigator.clipboard.writeText(u.href); ok = true; } catch { /* no clipboard: show the link instead */ }
+    history.replaceState(null, '', `?h=${h.toFixed(2)}`);
+    const msg = ok ? `Link copied: a drop from ${h.toFixed(2)} m.` : `Link to this drop is in the address bar.`;
+    live.textContent = msg;
+    if (shareBtn) { const t = shareBtn.textContent; shareBtn.textContent = ok ? 'Link copied' : 'In the address bar'; window.setTimeout(() => { shareBtn.textContent = t; }, 1800); }
+  }
+  shareBtn?.addEventListener('click', () => copyLink());
   const onH = () => {
     h = Number(hSlider.value);
     hOut.textContent = `${h.toFixed(2)} m`;
     fallOut.textContent = `${fallTime().toFixed(2)} s`;
-    if (state !== 'falling') { draw(); placeClock(); markClock(0); state = state === 'locked' ? 'locked' : 'closed'; if (state === 'locked') { renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); markLanding(); showTag(true); breaker('open'); showPayoff(true); } verdict.textContent = state === 'locked' ? verdictText() : `At ${h.toFixed(2)} m a wire takes ${fallTime().toFixed(2)} s to land; the breaker opened ${Math.round(T_OPEN * 1000)} ms after the break.`; }
+    if (state !== 'falling') { draw(); placeClock(); markClock(0); state = state === 'locked' ? 'locked' : 'closed'; if (state === 'locked') { renderFall(fallTime()); ghostsUpTo(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); markLanding(); showTag(true); breaker('open'); showPayoff(true); } verdict.textContent = state === 'locked' ? verdictText() : `At ${h.toFixed(2)} m a wire takes ${fallTime().toFixed(2)} s to land; the breaker opened ${Math.round(T_OPEN * 1000)} ms after the break.`; }
   };
   hSlider.addEventListener('input', onH);
   // the slider keeps 0.01 m resolution (the run's own height), but the keys move it in useful steps
@@ -385,18 +455,18 @@ export function mountFall(root: HTMLElement) {
   });
 
   layout(); draw(); placeClock(); onH();
-  verdict.textContent = 'F1 closed. Three phases live. Press Drop the wire, or click a conductor.';
+  verdict.textContent = shared ? `A shared drop from ${h.toFixed(2)} m. Press Drop the wire.` : 'F1 closed. Three phases live. Press Drop the wire, or click a conductor.';
   if (lampLocked()) {
     // F1 was left locked earlier in this visit: the scene comes back as it was left
     state = 'locked'; root.dataset.state = 'locked';
-    renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); markLanding();
+    renderFall(fallTime()); ghostsUpTo(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); markLanding();
     showTag(true); breaker('open'); showPayoff(true);
     verdict.textContent = `${verdictText()}. F1 is still locked from earlier in this visit.`;
     closeBtn.textContent = 'Try to close F1';
     dropBtn.querySelector('span')!.textContent = 'Drop it again';
   }
   let rt = 0;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { layout(); if (state === 'falling') return; draw(); if (state === 'locked') { renderFall(fallTime()); markLanding(); showTag(true); breaker('open'); showPayoff(true); } }, 150); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { layout(); if (state === 'falling') return; draw(); if (state === 'locked') { renderFall(fallTime()); ghostsUpTo(fallTime()); markLanding(); showTag(true); breaker('open'); showPayoff(true); } }, 150); });
 
   // idle life: the sample counter (4,000 per second per feeder), only while the hero is on screen
   // with reduced motion the count still runs, updated once a second instead of every frame

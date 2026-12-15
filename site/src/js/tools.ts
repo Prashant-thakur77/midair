@@ -96,7 +96,7 @@ const C = claims as Record<string, string>;
     }
     const hc = Math.min(h1, Math.max(h0, st.h));
     el('circle', { cx: X(hc), cy: Y(fall(hc) - tt), r: 5, class: fall(hc) - tt >= 0 ? 'dot' : 'dot late' }, sweep);
-    el('text', { x: L + 4, y: Y(0) - 6, class: 'q' }, sweep, 'margin, ms · above the line: dead before it lands');
+    el('text', { x: L + 4, y: Y(0) - 6, class: 'q' }, sweep, W < 420 ? 'margin, ms · above: dead in the air' : 'margin, ms · above the line: dead before it lands');
   }
 
   const set = (k: string, v: number) => {

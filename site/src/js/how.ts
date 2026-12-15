@@ -1,7 +1,9 @@
 // How it works: a one-line diagram whose parts light up as the steps scroll past.
 import { boot, gsap, reduced } from './shell';
+import { mountMotif } from './motif';
 
 boot();
+mountMotif();
 
 const NS = 'http://www.w3.org/2000/svg';
 function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent: Element, text?: string) {

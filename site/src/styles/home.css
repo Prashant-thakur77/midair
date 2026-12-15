@@ -49,7 +49,7 @@
 .mk.hot.hit { border-color: var(--dusk-enamel); color: var(--dusk-enamel); }
 .mk.end { transform: translateX(-100%); border-left: 0; border-right: 1px solid var(--dusk-quiet); padding: 0 6px 0 0; text-align: right; align-items: flex-end; }
 .mk.hit .v { color: inherit; }
-.ctrl { display: grid; grid-template-columns: auto minmax(120px, 280px) auto 1fr; gap: var(--s3) var(--s5); align-items: center; font-size: 13px; color: var(--dusk-quiet); }
+.ctrl { display: grid; grid-template-columns: auto minmax(120px, 280px) auto auto 1fr; gap: var(--s3) var(--s5); align-items: center; font-size: 13px; color: var(--dusk-quiet); }
 .ctrl output { color: var(--dusk-ink); }
 .ctrl .samples { justify-self: end; text-align: right; }
 .ctrl .samples span { color: var(--dusk-ink); font-variant-numeric: tabular-nums; }
@@ -138,3 +138,17 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: v
   .mk[data-key='break'] { height: 92px; }
   .clock .bar { margin-top: 44px; }
 }
+
+/* multiple exposure: where the falling halves were every 150 ms; the one at the breaker's open time is marked */
+.fall-art .ghost { fill: none; stroke: var(--dusk-ink); stroke-width: 1.2; opacity: .22; stroke-linecap: round; }
+.fall-art .ghost.at-open { stroke: var(--dusk-blue); stroke-width: 2; opacity: .9; stroke-dasharray: 4 4; }
+.fall-art .open-dot { fill: var(--dusk); stroke: var(--dusk-blue); stroke-width: 2; }
+.fall-art .open-t { fill: var(--dusk-blue); stroke: var(--dusk); stroke-width: 5px; paint-order: stroke; font-weight: 600; }
+[data-late='1'] .fall-art .ghost.at-open, [data-late='1'] .fall-art .open-dot { stroke: var(--dusk-enamel); }
+[data-late='1'] .fall-art .open-t { fill: var(--dusk-enamel); }
+.fall-art .dust path { stroke: var(--dusk-ink); }
+.fall-art .open-lead { stroke: var(--dusk-blue); stroke-width: 1.2; }
+
+/* share: a link that reopens the scene at the same conductor height */
+.share { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-family: var(--f-mono); font-size: 13px; color: var(--dusk-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
+.share:hover { color: var(--dusk-blue); }

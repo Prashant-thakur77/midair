@@ -416,3 +416,12 @@
 
 /* the source line reads under the lead it backs, not in a column of its own */
 .ph .cols > .src { grid-column: 1 / span 2; margin-top: var(--s3); }
+.motif .tbar { fill: none; stroke: var(--ink); stroke-width: 1.2; } .motif .tbar.dead { fill: var(--blueprint); stroke: var(--blueprint); } .motif .tbar.live { fill: var(--enamel); stroke: var(--enamel); }
+.motif .bl { fill: var(--blueprint); font-weight: 600; }
+.motif .plate { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 1.4; } .motif .rivet { fill: var(--paper); stroke: var(--ink); }
+.motif .pl-h { font-family: var(--f-display); font-weight: 850; font-stretch: 62%; font-size: 24px; letter-spacing: .02em; }
+/* downloads: built from the same data the page shows */
+.dls { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; }
+.dl { font-family: var(--f-mono); font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--ink); padding: 10px 0 4px; display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; box-sizing: border-box; }
+.dl::before { content: '↓'; font-weight: 700; }
+.dl:hover { color: var(--blueprint); border-color: var(--blueprint); }

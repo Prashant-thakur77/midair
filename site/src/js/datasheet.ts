@@ -1,8 +1,10 @@
 // Datasheet: limits from the C headers, processes and BOM from the repository, and a print button.
 import { boot } from './shell';
 import site from '../data/site.json';
+import { mountMotif } from './motif';
 
 boot();
+mountMotif();
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const md = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');

@@ -1,6 +1,7 @@
 // Each inner page's first screen carries a small drawing of its own subject in the fourth column,
 // drawn at true size from the same data the page reads further down.
 import site from '../data/site.json';
+import claims from '../data/claims.json';
 
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag: string, a: Record<string, string | number>, p: Element, text?: string) {
@@ -100,7 +101,57 @@ const bench: Draw = (svg, W) => {
   return units.length * (h + gap) - gap + 1;
 };
 
-const DRAW: Record<string, Draw> = { coverage, trials, cases, gate, bench };
+
+// The fall drawn to scale in time, top to bottom: break, trip and open all fit in the first few percent of it.
+const scale: Draw = (svg, W) => {
+  const r = site.demo.slots.find((s) => s.kind === 'break')!;
+  const ms = (v: number) => Math.round((v - r.t_break_s!) * 1000);
+  const trip = ms(r.trip_rx_s!), open = ms(r.open_s!), land = ms(r.t_land_s!);
+  const top = 6, Hs = 330, x = 10, bw = 14;
+  const Y = (t: number) => top + (t / land) * Hs;
+  el('rect', { x, y: Y(0), width: bw, height: Hs, class: 'tbar' }, svg);
+  el('rect', { x, y: Y(open), width: bw, height: Hs - (Y(open) - top), class: 'tbar dead' }, svg);
+  el('rect', { x, y: Y(0), width: bw, height: Y(open) - Y(0), class: 'tbar live' }, svg);
+  const mark = (t: number, a: string, b: string, cls = '', dy = 0) => {
+    el('path', { d: `M${x + bw},${Y(t)} h6 L${x + bw + 18},${Y(t) + dy}`, class: 'wire thin' }, svg);
+    el('text', { x: x + bw + 24, y: Y(t) + 4 + dy, class: `pt ${cls}` }, svg, a);
+    el('text', { x: W - 1, y: Y(t) + 4 + dy, 'text-anchor': 'end', class: 'cap q' }, svg, b);
+  };
+  mark(0, 'Phase A parts', 'T+0 ms', '', -4);
+  mark(trip, 'Trip sent', `T+${trip} ms`, '', 14);
+  mark(open, 'Breaker open', `T+${open} ms`, 'bl', 30);
+  mark(land, 'Wire lands', `T+${land} ms`);
+  el('text', { x: x + bw + 24, y: (Y(open) + Y(land)) / 2 + 30, class: 'cap bl' }, svg, `dead for the last ${claims['demo.host.dead_before_ground']}`);
+  el('text', { x: x + bw + 24, y: (Y(open) + Y(land)) / 2 + 48, class: 'cap q' }, svg, 'of the fall');
+  return top + Hs + 8;
+};
+
+// A rating plate, as riveted to the side of a relay: the figures are read from the claims when the site is built.
+const plate: Draw = (svg, W) => {
+  const rows: [string, string][] = [
+    ['Trip sent', claims['demo.host.trip_ms']],
+    ['Breaker open', claims['demo.host.open_ms']],
+    ['Wire lands', claims['demo.host.land_ms']],
+    ['Feeders', `${site.demo.slots.length} in the demo`],
+    ['Rig', 'low voltage only'],
+  ];
+  const h = 64 + rows.length * 26 + 34;
+  el('rect', { x: 0.5, y: 0.5, width: W - 1, height: h, rx: 6, class: 'plate' }, svg);
+  for (const [cx, cy] of [[12, 12], [W - 12, 12], [12, h - 11], [W - 12, h - 11]]) el('circle', { cx, cy, r: 3.5, class: 'rivet' }, svg);
+  el('text', { x: 24, y: 32, class: 'pl-h' }, svg, 'MIDAIR');
+  el('text', { x: W - 24, y: 32, 'text-anchor': 'end', class: 'cap q' }, svg, 'DS-1');
+  el('text', { x: 24, y: 50, class: 'cap q' }, svg, 'feeder relay · prototype');
+  el('path', { d: `M16,60 H${W - 16}`, class: 'wire thin' }, svg);
+  rows.forEach(([a, b], i) => {
+    const y = 82 + i * 26;
+    el('text', { x: 24, y, class: 'cap' }, svg, a);
+    el('text', { x: W - 24, y, 'text-anchor': 'end', class: 'pt' }, svg, b);
+  });
+  el('text', { x: 24, y: h - 16, class: 'cap q' }, svg, 'host run · not certified');
+  return h + 1;
+};
+
+const DRAW: Record<string, Draw> = { coverage, trials, cases, gate, bench, scale, plate };
 
 export function mountMotif() {
   const box = document.querySelector<HTMLElement>('[data-motif]');
