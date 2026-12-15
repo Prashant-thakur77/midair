@@ -1,4 +1,4 @@
-/* linecheck: the pre-close test (PLAN 6.6), on request from lockoutd.
+/* linecheck: the pre-close test (ARCHITECTURE §3), on request from lockoutd.
  *
  * lockoutd sends a pulse (MIDAIR_PULSE_LINECHECK, value = feeder) when two
  * crew members have asked to close a locked feeder. linecheck then:
@@ -19,7 +19,7 @@
  *      /dev/breaker/F<n> with the LINECHECK role.
  * No answer, lockoutd refusing the probe, no far-end node configured, or the breaker IED says
  * the breaker is closed (the far end would answer from the live line): FAIL.
- * Unknown is never present. Priority 40 (PLAN 6.1). No heap after init. */
+ * Unknown is never present. Priority 40 (ARCHITECTURE §1). No heap after init. */
 #include "linecheck.h"
 
 #include <errno.h>

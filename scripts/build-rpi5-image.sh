@@ -25,7 +25,7 @@ done
 command -v mkifs >/dev/null || { echo "build-rpi5-image: mkifs not found: source qnxsdp-env.sh" >&2; exit 2; }
 OUT=build-image/rpi5
 mkdir -p "$OUT"
-grep -q '^[^#]*wdtkick' "$BSP" || { echo "build-rpi5-image: the BSP build file does not start wdtkick; MIDAIR keeps the hardware watchdog (PLAN 6.10)" >&2; exit 1; }
+grep -q '^[^#]*wdtkick' "$BSP" || { echo "build-rpi5-image: the BSP build file does not start wdtkick; MIDAIR keeps the hardware watchdog (ARCHITECTURE §5)" >&2; exit 1; }
 grep -q '^[^#]*rpi_gpio' "$BSP" || { echo "build-rpi5-image: no rpi_gpio start line in the BSP build file" >&2; exit 1; }
 grep -q '^[^#]*io-sock' "$BSP" || { echo "build-rpi5-image: no io-sock start line found to move" >&2; exit 1; }
 python3 qnx/image/rpi5/edit_build.py "$BSP" "$OUT/midair-rpi5.build" "$OPEN"

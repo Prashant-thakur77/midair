@@ -1,4 +1,4 @@
-/* recorder: the protection engineer's record of every event (PLAN 6.7).
+/* recorder: the protection engineer's record of every event (ARCHITECTURE §1).
  *
  * Keeps the last 8 s of samples of every feeder (read from samplerd's ring,
  * never from feederd), a log of every far-end VPRES and breaker change seen,
@@ -13,7 +13,7 @@
  * most 20 ms old). event.json has every time stamp as smpCnt and as the
  * receive clock, the decision path and the settings hash.
  *
- * Two threads. The capture thread (priority 20, PLAN 6.1) drains the ring
+ * Two threads. The capture thread (priority 20, ARCHITECTURE §1) drains the ring
  * every 2 ms and, when a record's window is complete, copies it into a job
  * buffer. The writer thread (priority 19, just below) writes the files. A
  * stalled disk only delays the writing: samplerd's ring holds about 2 s, and a

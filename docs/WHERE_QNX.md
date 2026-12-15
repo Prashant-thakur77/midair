@@ -39,7 +39,7 @@ Every QNX API MIDAIR calls, with the file, line and function it is called from. 
 
 | API | used for | where (file:line, function) |
 |---|---|---|
-| `pthread_setschedparam` | SCHED_FIFO priorities per thread (PLAN 6.1) | `qnx/common/rt.c:22` rt_setup() |
+| `pthread_setschedparam` | SCHED_FIFO priorities per thread (ARCHITECTURE §1) | `qnx/common/rt.c:22` rt_setup() |
 | `ThreadCtl` | runmask: protection threads on their own cores, service processes on core 0 | `qnx/common/rt.c:37` rt_setup() |
 | `mlockall` | no page faults after start-up | `qnx/common/rt.c:18` rt_setup() |
 | `ClockCycles` | receive stamps and decision times | `qnx/common/timeutil.h:26` mt_cycles() |
@@ -60,7 +60,7 @@ Every QNX API MIDAIR calls, with the file, line and function it is called from. 
 |---|---|
 | `qnx/image/slm-rpi5.xml` | SLM: start order, dependencies and restart of every process on the Pi 5 |
 | `qnx/image/slm-qemu.xml` | SLM: the same for the QEMU image |
-| `qnx/image/slm-rpi5-mono.xml` | SLM: the monolith build (isolation A/B, PLAN 9) |
+| `qnx/image/slm-rpi5-mono.xml` | SLM: the monolith build (isolation A/B, ARCHITECTURE §4) |
 | `qnx/image/gen_slm.py` | writes the SLM files from one table |
 | `qnx/image/secpol/midair.policy` | security policy: which type may open /dev/breaker and /dev/bpf |
 | `qnx/image/rpi5/midair-start.build` | Pi 5 image additions |

@@ -1927,7 +1927,7 @@
    "rows": [
     {
      "api": "pthread_setschedparam",
-     "for": "SCHED_FIFO priorities per thread (PLAN 6.1)",
+     "for": "SCHED_FIFO priorities per thread (ARCHITECTURE \u00a71)",
      "where": [
       "qnx/common/rt.c:22 rt_setup()"
      ]

@@ -4,7 +4,7 @@
  * pulses, runs the detection engine (qnx/detect, the same code as the host
  * replay), reads the far-end table edged keeps, publishes a status block,
  * and on a trip decision sends TRIP to lockoutd and waits for its reply.
- * One process per feeder, priority 50 (PLAN 6.1). All memory is allocated
+ * One process per feeder, priority 50 (ARCHITECTURE §1). All memory is allocated
  * at start-up. */
 #include "feederd.h"
 

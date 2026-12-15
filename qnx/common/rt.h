@@ -11,7 +11,7 @@ typedef struct {
     int runmask_ok;     /* run mask applied (QNX only) */
 } rt_result;
 
-/* prio: SCHED_FIFO priority from PLAN 6.1 (lockoutd 54, samplerd 52,
+/* prio: SCHED_FIFO priority from ARCHITECTURE §1 (lockoutd 54, samplerd 52,
  * feederd 50, edged 46, linecheck 40, recorder 20, crewd 12, labeller 8).
  * cores: bit mask of CPUs (0 = leave as is). Never fails hard: on a host
  * without privileges the result says what was not applied. */
@@ -19,7 +19,7 @@ rt_result rt_setup(int prio, uint32_t cores);
 /* One line describing the result, for the process log. */
 const char *rt_describe(const rt_result *r, char *buf, unsigned n);
 
-/* Priorities (PLAN 6.1). */
+/* Priorities (ARCHITECTURE §1). */
 #define RT_PRIO_LOCKOUTD 54
 #define RT_PRIO_SAMPLERD 52
 #define RT_PRIO_FEEDERD 50

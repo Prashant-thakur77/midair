@@ -5,7 +5,7 @@
  * socket), writes each feeder's samples into its shared-memory ring, checks
  * smpCnt continuity (lost samples per feeder), pulses that feeder's feederd
  * once per receive batch, and keeps the far-end VPRES and breaker BKR tables.
- * No heap after start-up. Priority 52 (PLAN 6.1). */
+ * No heap after start-up. Priority 52 (ARCHITECTURE §1). */
 #include "samplerd.h"
 
 #include <errno.h>

@@ -91,7 +91,7 @@ endif()
 midair_daemon(crewd crewd/crewd.c crewd/cw_proto.c)
 
 # Shell client for lockoutd (crew close, line-check result, status).
-# The monolith build (PLAN 9): the same module sources compiled into one
+# The monolith build (ARCHITECTURE §4): the same module sources compiled into one
 # process, one thread per module instance, for the isolation A/B. It is built
 # beside the isolated daemons so both come from the same tree and settings.
 if(MIDAIR_MONOLITH)

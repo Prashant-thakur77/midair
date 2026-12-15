@@ -247,7 +247,7 @@ by `tools/where_qnx.py` from the source.
 | Logging | `slog2_register` qnx/common/mlog.c:mlog_init()<br>`slog2c` qnx/common/mlog.c:mlog() |
 <!--/where-qnx-->
 
-Processes, priorities and cores (PLAN 6.1): lockoutd 54, samplerd 52, feederd 50 (one per
+Processes, priorities and cores ([architecture §1](docs/ARCHITECTURE.md)): lockoutd 54, samplerd 52, feederd 50 (one per
 feeder), edged 46, linecheck 40, recorder 20, crewd 12, labeller 8; protection on cores 1 to 3,
 services on core 0. Supervision is SLM (`qnx/image/slm-*.xml`), the security policy is
 `qnx/image/secpol/midair.policy`. Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

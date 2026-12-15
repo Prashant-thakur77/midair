@@ -1,7 +1,7 @@
 """Static check of the MIDAIR security policy and SLM files, before any target.
 
 Reads qnx/image/secpol/midair.policy and qnx/image/slm-*.xml and checks that
-the rules give exactly the access PLAN 6.10 asks for, and in particular that
+the rules give exactly the access ARCHITECTURE §5 asks for, and in particular that
 nothing in them grants any of the four required refusals:
 
   1. midair_ml_t (labeller) cannot connect to lockoutd or open /dev/breaker

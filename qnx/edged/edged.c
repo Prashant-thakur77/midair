@@ -5,7 +5,7 @@
  * fresh only if its last VPRES is at most 20 ms old ("unknown" is never
  * "present"), and publish the result for feederd with a heartbeat. Counts
  * messages, VPRES lost (sqNum gaps), late arrivals (> 2 periods apart) and
- * how long each node was stale. Priority 46 (PLAN 6.1). No heap after init.
+ * how long each node was stale. Priority 46 (ARCHITECTURE §1). No heap after init.
  *
  * Config file, one line per far-end node:
  *   F<feeder> node <n> phases <mask> vthr <volts>

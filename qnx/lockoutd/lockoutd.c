@@ -6,7 +6,7 @@
  * before acknowledging anything, publishes the GOOSE TRIP dataset with
  * retransmission, mirrors it on hardwired GPIO outputs, marks a feeder BLIND
  * the moment its feederd connection drops, and enforces the close rules in
- * lock_core.c. Priority 54 (PLAN 6.1); the first MIDAIR process to start. */
+ * lock_core.c. Priority 54 (ARCHITECTURE §1); the first MIDAIR process to start. */
 #include "lockoutd.h"
 
 #include <errno.h>

@@ -8,7 +8,7 @@
 #   2. scripts/make-policy.sh <target> joins the two and runs secpolcompile;
 #   3. the image is rebuilt enforcing the compiled policy.
 # tools/policy_check.py reads this file and the SLM files and proves, before
-# any target exists, that the four refusals PLAN 6.10 requires follow from the
+# any target exists, that the four refusals ARCHITECTURE §5 requires follow from the
 # rules: no rule here grants them. scripts/target-test.sh proves them on the
 # booted image.
 #

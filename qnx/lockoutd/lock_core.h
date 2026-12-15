@@ -2,7 +2,7 @@
  * refusal codes, BLIND handling and the lock-file image. lockoutd.c wraps it
  * with the resource manager, the lock file, GOOSE and the GPIO line.
  *
- * Close executes only if ALL hold (PLAN 6.4):
+ * Close executes only if ALL hold (ARCHITECTURE §3):
  *   1. the feeder is LOCKED or TRIPPED (or waiting for its line check)
  *   2. two different crew members confirmed within 60 s
  *   3. linecheck reported PASS for that feeder within the last 10 s

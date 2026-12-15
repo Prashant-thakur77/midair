@@ -3,7 +3,7 @@
 #   scripts/target-test.sh HOST [--demo]
 # Checks, writing every answer to evidence/target/<HOST>/:
 #   - every MIDAIR process runs under SLM with its own uid (pidin)
-#   - the security policy is enforced: the four refusals of PLAN 6.10
+#   - the security policy is enforced: the four refusals of ARCHITECTURE §5
 #       1. labeller type: no connection to lockoutd, /dev/breaker refused
 #       2. crewd type: TRIP refused, /dev/bpf refused
 #       3. /dev/bpf: refused to every MIDAIR type but lockoutd's and samplerd's

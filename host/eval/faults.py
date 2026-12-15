@@ -1,4 +1,4 @@
-"""Fault campaign (PLAN 9): what process isolation buys, measured.
+"""Fault campaign (ARCHITECTURE §4): what process isolation buys, measured.
 
 The same relay is run two ways, from the same sources and settings:
 
@@ -11,7 +11,7 @@ Each trial closes the feeder the way a crew would, then plays a dev break
 scenario onto it and injects one fault at a random moment in the 2 s before the
 wire parts (a fault long before the break would be healed by the restart and
 tell nothing). The same trials, with the same scenario, moment and parameters,
-are run on both builds. Faults (PLAN 9):
+are run on both builds. Faults (ARCHITECTURE §4):
 
   hmi_crash       an HTTP handler in crewd dereferences NULL (fault hook)
   recorder_stall  the recorder's storage stops answering for 5 s (fault hook)

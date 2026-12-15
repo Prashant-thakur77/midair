@@ -1,4 +1,4 @@
-/* soak: the detector soak (PLAN 11.3, host). One feeder engine runs without a
+/* soak: the detector soak (REQUIREMENTS, Evidence, host). One feeder engine runs without a
  * stop through hours of recorded switching and storm events, stitched one after
  * another with quiet stretches between them, and every trip is counted: none
  * of the events is a broken conductor or a fault, so every trip is false.

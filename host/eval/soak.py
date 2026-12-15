@@ -1,4 +1,4 @@
-"""Detector soak (PLAN 11.3, host part): 8 feeders x 24 h of switching and storms.
+"""Detector soak (REQUIREMENTS, Evidence, host part): 8 feeders x 24 h of switching and storms.
 
 Builds a clip library and runs `soak` (host/tools/soak.c) once per feeder, in
 parallel, each with its own seed. The clips:
@@ -25,7 +25,7 @@ Writes evidence/soak/{library.json, F<n>.json, summary.json, RESULTS.md}.
 Usage: python -m host.eval.soak [--hours 24] [--feeders 8] [--gap 30] [--storm-points 10]
 Platform: Linux development host. The engine time per sample is a host
 measurement, not a real-time claim; lost samples and deadline misses on the
-target are the target soak (PLAN 11.3, scripts/target-soak).
+target are the target soak (REQUIREMENTS, Evidence, scripts/target-soak).
 """
 from __future__ import annotations
 

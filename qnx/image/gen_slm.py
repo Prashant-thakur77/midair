@@ -8,7 +8,7 @@ the Pi 5 the network stack (io-sock) is started by SLM after lockoutd, so a
 feeder is never energised by a network that came up before the lock was read.
 One feederd component per feeder.
 
-Also writes slm-<target>-mono.xml: the monolith comparison build (PLAN 9) for an evaluation image.
+Also writes slm-<target>-mono.xml: the monolith comparison build (ARCHITECTURE §4) for an evaluation image.
 
 Usage: python3 qnx/image/gen_slm.py            (rewrites qnx/image/slm-{rpi5,qemu}[-mono].xml)
        python3 qnx/image/gen_slm.py --check    (exit 1 if a file is out of date)
@@ -121,7 +121,7 @@ def render(target: str) -> str:
 
 
 def render_mono(target: str) -> str:
-    """The monolith comparison build (PLAN 9) for an evaluation image: every module a thread of one
+    """The monolith comparison build (ARCHITECTURE §4) for an evaluation image: every module a thread of one
     process, one component, restarted whole. One process holds one uid and one security type, so the
     evaluation image runs it with the open policy and maps every lockoutd role to the same uid: that
     loss is part of what the comparison measures."""

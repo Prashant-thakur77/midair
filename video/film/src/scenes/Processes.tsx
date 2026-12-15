@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { T } from "../theme";
 import { INOUT, OUT, ramp } from "../lib/anim";
 
-/** Under the hood: MIDAIR's processes as pillars. Height is the SCHED_FIFO priority (PLAN 6.1, qnx/common/rt.h),
+/** Under the hood: MIDAIR's processes as pillars. Height is the SCHED_FIFO priority (ARCHITECTURE §1, qnx/common/rt.h),
  *  the left platform is the protection cores, the right one core 0 for the services. A trip packet climbs
  *  samplerd -> feederd -> lockoutd -> /dev/breaker. With `crash`, one pillar is killed (red, collapsed),
  *  the packet still goes through, and the supervisor brings the pillar back. */

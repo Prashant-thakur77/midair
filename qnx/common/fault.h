@@ -1,4 +1,4 @@
-/* Fault-injection hooks for the fault campaign (PLAN 9, host/eval/faults.py).
+/* Fault-injection hooks for the fault campaign (ARCHITECTURE §4, host/eval/faults.py).
  * Compiled in only with the CMake option MIDAIR_FAULT_HOOKS, and live only when
  * the environment names a trigger directory (MIDAIR_FAULT_DIR). Images for
  * service are built without them. */

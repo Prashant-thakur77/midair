@@ -3,7 +3,7 @@
  * one process: one address space, one logger, one security type. Each module
  * thread sets its own SCHED_FIFO priority and run mask exactly as its process
  * does in the isolated build (rt_setup works per thread). It exists to measure
- * what process isolation buys (PLAN 9); it is not the product.
+ * what process isolation buys (ARCHITECTURE §4); it is not the product.
  *
  *   midair_mono MODULE ARGS... [-- MODULE ARGS...]...
  *   midair_mono --selftest
