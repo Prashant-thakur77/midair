@@ -184,6 +184,8 @@ const C = claims as Record<string, string>;
     const xs = lines.flatMap((l) => [l[0], l[2]]), ys = lines.flatMap((l) => [l[1], l[3]]);
     const x0 = Math.min(...xs) - 24, x1 = Math.max(...xs) + 24, y0 = Math.min(...ys) - 24, y1 = Math.max(...ys) + 24;
     svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+    // at full size on a phone the box takes the feeder's own shape, so no empty band sits under it
+    svg.style.aspectRatio = matchMedia('(max-width: 700px)').matches ? `${x1 - x0} / ${y1 - y0}` : '';
     svg.innerHTML = '';
     const cov = coveredBy(chosen);
     lines.forEach((l, i) => el('line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3], class: `cv ${par.has(key(l[0], l[1])) || par.has(key(l[2], l[3])) ? (cov.has(i) ? 'air' : 'blind') : 'untested'}` }, svg));

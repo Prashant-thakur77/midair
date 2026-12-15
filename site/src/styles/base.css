@@ -202,6 +202,7 @@ em.hot, .hot { font-style: normal; color: var(--enamel); }
 .menu li a[aria-current='page'] .n::after { content: '\A· here'; white-space: pre; color: var(--dusk-ink); }
 .menu li a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--dusk-ink); }
 .menu-foot { display: flex; flex-wrap: wrap; gap: var(--s5); padding: var(--s4) var(--gutter); border-top: 1px solid var(--dusk-rule); font-family: var(--f-mono); font-size: 12px; color: var(--dusk-quiet); }
+@media (max-width: 560px) { .menu-foot { display: none; } }
 @media (max-width: 640px) { .menu li .d { display: none; } .menu li a { grid-template-columns: 36px 1fr; padding: 7px 0 7px 14px; } .menu li a[aria-current='page'] .n::after { content: '\Ahere'; } }
 
 /* ---------- footer: dusk again, the wordmark, the line proven whole ---------- */
