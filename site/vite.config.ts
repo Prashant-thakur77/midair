@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = __dirname;
+const SITE = 'https://midair.prashantthakur.dev';
 const PAGES = ['index', 'how-it-works', 'evidence', 'survives', 'storm-maker', 'under-the-hood', 'run-it', 'tools', 'safety', 'datasheet', 'faq', '404'];
 
 // Every number on the site comes from the claims file, written from evidence/ by tools/export_claims.py.
@@ -23,6 +24,20 @@ function claimsAndPartials(): Plugin {
           });
         }
         html = html.replace(/\{\{page\}\}/g, page);
+        // a share card for every page, from its own title and description
+        const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? 'MIDAIR';
+        const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
+        const url = `${SITE}/${page === 'index' || page === '404' ? '' : `${page}/`}`;
+        const og = [
+          `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="MIDAIR">`,
+          `<meta property="og:title" content="${title}">`, `<meta property="og:description" content="${desc}">`,
+          `<meta property="og:url" content="${url}">`, `<meta property="og:image" content="${SITE}/og.png">`,
+          `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
+          `<meta property="og:image:alt" content="A snapped power line falling between two poles, dead before it lands">`,
+          `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${SITE}/og.png">`,
+          ...(page === '404' ? [] : [`<link rel="canonical" href="${url}">`]),
+        ].join('\n');
+        html = html.replace('</head>', `${og}\n</head>`);
         html = html.replace(/\{\{claim:([a-z0-9_.]+)\}\}/g, (_, key) => {
           if (!(key in claims)) throw new Error(`unknown claim key ${key} in ${ctx.path}`);
           return claims[key];

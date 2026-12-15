@@ -50,6 +50,13 @@ async function shot(page, selector, name, pad = 0) {
   await p.waitForTimeout(3200);
   await p.screenshot({ path: `${out}/hero.png`, clip: { x: 0, y: 52, width: 1440, height: 848 } });
   console.log('wrote docs/img/hero.png');
+  // the share card (1200 x 630) for every page's link preview: the same landed hero, scaled down
+  const buf = await p.screenshot({ clip: { x: 0, y: 52, width: 1440, height: 756 } });
+  const card = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await card.setContent(`<body style="margin:0"><img src="data:image/png;base64,${buf.toString('base64')}" style="display:block;width:1200px;height:630px">`);
+  await card.screenshot({ path: path.resolve(out, '../../site/public/og.png') });
+  await card.close();
+  console.log('wrote site/public/og.png');
   await p.close();
 }
 // 2. one break, followed through the processes (step 5: lockoutd opens the breaker)
