@@ -153,7 +153,10 @@ export function setStatus(state: 'closed' | 'tripped' | 'open' | 'locked') {
   if (!s || !t) return;
   s.dataset.state = state;
   t.textContent = state === 'locked' ? 'locked · tagged' : state;
+  // the lock outlives the page: a feeder left locked stays locked on every page for this visit
+  if (state === 'locked' || state === 'closed') try { sessionStorage.setItem('midair-lamp', state); } catch { /* private mode */ }
 }
+export const lampLocked = () => { try { return sessionStorage.getItem('midair-lamp') === 'locked'; } catch { return false; } };
 
 // Masked line reveals for headings marked data-split, run once.
 export function reveals(scope: ParentNode = document) {
@@ -200,6 +203,7 @@ export function reveals(scope: ParentNode = document) {
 }
 
 export function boot() {
+  if (lampLocked()) setStatus('locked');
   markCurrent();
   smoothScroll();
   header();

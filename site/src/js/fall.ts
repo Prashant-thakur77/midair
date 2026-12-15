@@ -3,7 +3,7 @@
 // labelled on screen as a host run (functional timing, not a timing claim).
 import site from '../data/site.json';
 import claims from '../data/claims.json';
-import { gsap, reduced, setStatus } from './shell';
+import { gsap, reduced, setStatus, lampLocked } from './shell';
 
 const NS = 'http://www.w3.org/2000/svg';
 const G = 9.81;
@@ -79,7 +79,7 @@ export function mountFall(root: HTMLElement) {
     return [x, y];
   }
 
-  const PH = ['A', 'B', 'C'];
+  const PH = ['C', 'B', 'A']; // the demo run breaks phase A, drawn on the outer insulator
   function insulators(): Pt[][] {
     // elevation view: three phases on the crossarm, drawn at slightly different heights so all read
     const y0 = attachY();
@@ -110,13 +110,17 @@ export function mountFall(root: HTMLElement) {
       });
       // pole tag, numbered like the real thing
       el('rect', { x: px - 10, y: GROUND - 66, width: 20, height: 12, rx: 2, class: 'ink hair tag' }, g);
-      const t = el('text', { x: px - 14, y: GROUND - 40, 'text-anchor': 'end', class: 'lbl' }, g);
-      t.textContent = i === 0 ? 'F1-11' : 'F1-12';
+      // pole numbers only where there is room for them beside the pole
+      if (W >= 560) {
+        const t = el('text', { x: px - 14, y: GROUND - 40, 'text-anchor': 'end', class: 'lbl' }, g);
+        t.textContent = i === 0 ? 'F1-11' : 'F1-12';
+      }
     });
-    // dimension line: conductor height
+    // conductor height as a dimension line; on a phone the slider below states it, and the right pole and falling half fill this edge
     const dx = W - 36;
-    el('path', { d: `M${dx},${GROUND} L${dx},${y0} M${dx - 7},${GROUND} l14,0 M${dx - 7},${y0} l14,0`, class: 'ink hair' }, g);
     const dt = el('text', { x: dx - 10, y: (GROUND + y0) / 2, 'text-anchor': 'end', class: 'lbl' }, g);
+    if (W >= 560) el('path', { d: `M${dx},${GROUND} L${dx},${y0} M${dx - 7},${GROUND} l14,0 M${dx - 7},${y0} l14,0`, class: 'ink hair' }, g);
+    else dt.setAttribute('display', 'none');
     dt.textContent = `${h.toFixed(2)} m`;
     // callouts keyed to the parts list in the legend
     const call = (x: number, y: number, tx: number, ty: number, n: string) => {
@@ -152,7 +156,7 @@ export function mountFall(root: HTMLElement) {
 
   // The station breaker, drawn as a knife switch in a box: it snaps open at the run's open time.
   function drawBreaker(g: Element) {
-    const x = 12, y = 12, w = 150, h = 92;
+    const x = W >= 900 ? 32 : 16, y = 12, w = 150, h = 92;
     const box = el('rect', { x, y, width: w, height: h, class: 'bk-box' }, g);
     const t = el('text', { x: x + 10, y: y + 20, class: 'lbl' }, g); t.textContent = '52 · F1 breaker';
     const cy = y + 54, c1 = x + 34, c2 = x + 82;
@@ -178,7 +182,7 @@ export function mountFall(root: HTMLElement) {
   }
 
   function showPayoff(on: boolean) {
-    if (!on) { payoff.hidden = true; return; }
+    if (!on) { payoff.hidden = true; root.dataset.late = ''; return; }
     const m = margin();
     const atRun = Math.abs(h - H_RUN) < 0.006;
     if (m > 0) {
@@ -190,16 +194,20 @@ export function mountFall(root: HTMLElement) {
       payS.textContent = `on the ground: from ${h.toFixed(2)} m the wire lands before the breaker opens.`;
       payoff.classList.add('live');
     }
+    root.dataset.late = m > 0 ? '' : '1';
+    payoff.hidden = false;
+    // one row along the top of the scene, centred over the break but clear of the breaker panel and the edge
     const ins = insulators();
     const bx = onSpan(ins[0][2], ins[1][2], 34, breakX)[0];
     const r = stage.getBoundingClientRect();
-    const left = Math.min(Math.max(bx / W, 0.04), 0.96) * r.width;
-    payoff.style.setProperty('--x', `${Math.round(Math.min(Math.max(left, 150), r.width - 150))}px`);
-    payoff.hidden = false;
+    const pw = payoff.getBoundingClientRect().width;
+    const left = (bx / W) * r.width;
+    const minL = (W >= 900 ? 200 : 16) + pw / 2, maxL = r.width - 16 - pw / 2;
+    payoff.style.setProperty('--x', `${Math.round(Math.max(minL, Math.min(maxL, left)))}px`);
     if (!reduced) gsap.fromTo(payoff, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.42, ease: 'expo.out' });
   }
 
-  // Break on phase C: two halves hang from their insulators; each free end falls under gravity.
+  // Break on phase A: two halves hang from their insulators; each free end falls under gravity.
   function renderFall(t: number) {
     const ins = insulators();
     const a = ins[0][2], b = ins[1][2];
@@ -287,7 +295,7 @@ export function mountFall(root: HTMLElement) {
     if (sr.bottom > innerHeight || sr.top < 0) window.scrollBy({ top: sr.bottom - innerHeight + 24, behavior: reduced ? 'auto' : 'smooth' });
     setStatus('closed');
     root.dataset.state = 'falling';
-    verdict.textContent = 'Phase C parted at the clamp. Falling…';
+    verdict.textContent = 'Phase A parted at the clamp. Falling…';
     dropBtn.disabled = true; slowBtn.disabled = true;
     const tl = fallTime();
     let tripped = false, opened = false;
@@ -324,11 +332,11 @@ export function mountFall(root: HTMLElement) {
 
   closeBtn.addEventListener('click', () => {
     if (state === 'locked' && repairStep === 0) {
-      verdict.textContent = 'Close refused: line check sees phase C missing at the far end.';
+      verdict.textContent = 'Close refused: line check sees phase A missing at the far end.';
       live.textContent = verdict.textContent;
       closeBtn.textContent = 'Repair the span, then close';
       repairStep = 1;
-      payS.textContent = 'Close refused. The line check sees phase C missing at the far end.';
+      payS.textContent = 'Close refused. The line check sees phase A missing at the far end.';
       if (!reduced) closeBtn.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }], { duration: 180, easing: 'linear' });
     } else if (repairStep === 1) {
       repairStep = 0; state = 'repaired'; root.dataset.state = 'closed';
@@ -348,12 +356,31 @@ export function mountFall(root: HTMLElement) {
     h = Number(hSlider.value);
     hOut.textContent = `${h.toFixed(2)} m`;
     fallOut.textContent = `${fallTime().toFixed(2)} s`;
-    if (state !== 'falling') { draw(); placeClock(); markClock(0); state = state === 'locked' ? 'locked' : 'closed'; if (state === 'locked') { renderFall(fallTime()); markClock(fallTime()); showTag(true); breaker('open'); showPayoff(true); } verdict.textContent = state === 'locked' ? verdictText() : `At ${h.toFixed(2)} m a wire takes ${fallTime().toFixed(2)} s to land; the breaker opened ${Math.round(T_OPEN * 1000)} ms after the break.`; }
+    if (state !== 'falling') { draw(); placeClock(); markClock(0); state = state === 'locked' ? 'locked' : 'closed'; if (state === 'locked') { renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); showTag(true); breaker('open'); showPayoff(true); } verdict.textContent = state === 'locked' ? verdictText() : `At ${h.toFixed(2)} m a wire takes ${fallTime().toFixed(2)} s to land; the breaker opened ${Math.round(T_OPEN * 1000)} ms after the break.`; }
   };
   hSlider.addEventListener('input', onH);
+  // the slider keeps 0.01 m resolution (the run's own height), but the keys move it in useful steps
+  hSlider.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const step = (Math.abs(d) === 10 || e.shiftKey ? 1 : 0.1) * Math.sign(d);
+    const v = Math.min(Number(hSlider.max), Math.max(Number(hSlider.min), Math.round((Number(hSlider.value) + step) * 100) / 100));
+    hSlider.value = String(v);
+    onH();
+  });
 
   layout(); draw(); placeClock(); onH();
   verdict.textContent = 'F1 closed. Three phases live. Press Drop the wire, or click a conductor.';
+  if (lampLocked()) {
+    // F1 was left locked earlier in this visit: the scene comes back as it was left
+    state = 'locked'; root.dataset.state = 'locked';
+    renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime());
+    showTag(true); breaker('open'); showPayoff(true);
+    verdict.textContent = `${verdictText()}. F1 is still locked from earlier in this visit.`;
+    closeBtn.textContent = 'Try to close F1';
+    dropBtn.querySelector('span')!.textContent = 'Drop it again';
+  }
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { layout(); if (state === 'falling') return; draw(); if (state === 'locked') { renderFall(fallTime()); showTag(true); breaker('open'); showPayoff(true); } }, 150); });
 

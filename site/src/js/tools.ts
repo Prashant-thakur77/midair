@@ -245,7 +245,7 @@ const C = claims as Record<string, string>;
     const r = records.records[cur] as Rec;
     const brokenPh = r.truth.kind === 'break' ? (r.truth.phase as number) - 1 : -1;
     head.innerHTML = r.kind === 'break'
-      ? `<p><b>Conductor break</b> on phase ${PH[brokenPh]}, span ${String(r.truth.span).replace(/^(\d{3})(\d{3})$/, '$1–$2')} of ${r.feeder.toUpperCase().replace('IEEE', 'IEEE ')}, ${Number(r.truth.height_m).toFixed(2)} m up. Detector: <b class="ours">trip, ${r.cause?.replace('_', ' ')}</b>, first saw it at +${r.seen_ms} ms and decided at +${r.decision_ms} ms.</p><p class="src">decision path: ${(r.path || []).join(' → ')}</p>`
+      ? `<p><b>Conductor break</b> on phase ${PH[brokenPh]}, span ${String(r.truth.span).replace(/^(\d{3})(\d{3})$/, '$1–$2')} of ${r.feeder.toUpperCase().replace('IEEE', 'IEEE ')}, ${Number(r.truth.height_m).toFixed(2)} m up. Detector: <b class="ours">trip, ${r.cause?.replace('_', ' ')}</b>, first saw it at +${r.seen_ms} ms and decided at +${r.decision_ms} ms. This is the break the home page replays; there the trip reaches the breaker at +${Math.round((site.demo.slots[0].trip_rx_s! - site.demo.slots[0].t_break_s!) * 1000)} ms.</p><p class="src">decision path: ${(r.path || []).join(' → ')}</p>`
       : `<p><b>Motor start</b> on ${r.feeder.toUpperCase().replace('IEEE', 'IEEE ')}: inrush on all three phases, no wire down. Detector: <b class="ours">no trip</b>, as it should.</p><p class="src">an event that must not trip</p>`;
     const W = Math.max(320, Math.round(svg.clientWidth || 900)), L = 58, R = 14;
     const n = r.i_a[0].length;

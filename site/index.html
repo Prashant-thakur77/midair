@@ -29,7 +29,7 @@
       </div>
     </div>
     <div class="stage">
-      <svg data-fall-svg role="img" aria-label="Two poles with three conductors at dusk, and the F1 breaker. Phase C can be broken; its two halves fall to the ground." preserveAspectRatio="xMidYMax meet"></svg>
+      <svg data-fall-svg role="img" aria-label="Two poles with three conductors at dusk, and the F1 breaker. Phase A can be broken; its two halves fall to the ground." preserveAspectRatio="xMidYMax meet"></svg>
       <div class="payoff" data-payoff hidden>
         <p class="payoff-n" data-payoff-n></p>
         <p class="payoff-s" data-payoff-s></p>
@@ -87,9 +87,9 @@
     <h2 id="s2" class="span-3" data-rise><span class="mask"><span>{{claim:heldout.both.full.covered_word}} covered break,</span></span><span class="mask"><span>dead before ground.</span></span></h2>
   </div>
   <div class="stats">
-    <div><span class="num ours" data-count>{{claim:heldout.both.full.air}}</span><span class="label">of {{claim:heldout.both.full.covered_breaks}} breaks with a far-end node beyond them</span></div>
-    <div><span class="num">{{claim:heldout.both.base_46bc.air}}</span><span class="label">our broken-conductor baseline (I2/I1)</span></div>
-    <div><span class="num">{{claim:heldout.both.base_51.air}}</span><span class="label">our overcurrent baseline (51/51N)</span></div>
+    <div><span class="num ours" data-count>{{claim:heldout.both.full.air}}</span><span class="label">of {{claim:heldout.both.breaks}} held-out breaks dead before ground: all {{claim:heldout.both.full.covered_breaks}} with a far-end node beyond them</span></div>
+    <div><span class="num">{{claim:heldout.both.base_46bc.air}}</span><span class="label">of {{claim:heldout.both.breaks}} for our broken-conductor baseline (I2/I1)</span></div>
+    <div><span class="num">{{claim:heldout.both.base_51.air}}</span><span class="label">of {{claim:heldout.both.breaks}} for our overcurrent baseline (51/51N)</span></div>
     <div><span class="num">{{claim:heldout.both.full.false_trips}}</span><span class="label">false trips in {{claim:heldout.both.nonbreak}} non-break events</span></div>
   </div>
   <div class="cols s2-map">
@@ -127,7 +127,7 @@
   <div class="sec-head"><span class="label">§ 04 — Storm-maker</span><span class="label">An AI whose job is to fool the relay</span></div>
   <div class="cols">
     <h2 id="s4" class="span-2" data-rise><span class="mask"><span>It found</span></span><span class="mask"><span>{{claim:storm.cases_found}} ways in.</span></span></h2>
-    <p class="lead span-2">In {{claim:storm.evaluations}} evaluations it searched for grid events that fool the relay. The detector was fixed for {{claim:storm.fixed}}. {{claim:storm.still_failing}} still fail, and are published with the reason each one is hard.</p>
+    <p class="lead span-2">In {{claim:storm.evaluations}} evaluations it searched for grid events that fool the relay. The detector was fixed for {{claim:storm.fixed}} of them; the other {{claim:storm.still_failing}} still fail, and are published with the reason each one is hard.</p>
   </div>
   <div class="cases cases-wide" data-cases aria-label="Fooling cases: fixed and still failing"></div>
   <p class="src">evidence/storm/REPORT.md · dev feeder only, never on the trip path</p>

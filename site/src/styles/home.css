@@ -24,10 +24,10 @@
 .fall-art .sky { stroke: var(--dusk-ink); stroke-width: 1; }
 .fall-art .lbl { font-family: var(--f-mono); font-size: 13px; fill: var(--dusk-quiet); }
 .fall-art .wire { fill: none; stroke: var(--dusk-ink); stroke-width: 2.2; stroke-linecap: round; }
-.fall-art .wire.phC, .fall-art .wire.end { stroke: var(--dusk-enamel); }
+.fall-art .wire.phA, .fall-art .wire.end { stroke: var(--dusk-enamel); }
 .fall-art .wire.end { stroke-width: 3; }
 .fall-art .wire.end.dead { stroke: var(--dusk-ink); stroke-dasharray: 10 7; }
-[data-state='closed'] .fall-art .wire.phC { stroke: var(--dusk-ink); }
+[data-state='closed'] .fall-art .wire.phA { stroke: var(--dusk-ink); }
 .fall-art .hit { stroke: transparent; stroke-width: 34; fill: none; cursor: crosshair; pointer-events: stroke; }
 .fall-art .brk { stroke: var(--dusk-enamel); stroke-width: 2; }
 .fall-art .dtag { fill: var(--dusk-ink); stroke: var(--dusk); }
@@ -100,14 +100,21 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: v
 .fall-art .bk-state.trip { fill: var(--dusk-enamel); }
 .fall-art .bk-state.open { fill: var(--dusk-open); }
 
-/* the payoff: set large over the place the wire came down, with the next thing to try */
-.payoff { position: absolute; top: 18%; left: var(--x, 50%); transform: translateX(-50%); z-index: 2; width: max-content; max-width: min(92%, 440px);
-  background: rgb(29 30 26 / .92); border: 1px solid var(--dusk-rule); padding: 14px 18px 16px; text-align: left; }
+/* the payoff: one row along the top of the scene, over the break, never on the conductors */
+.payoff { position: absolute; top: 12px; left: var(--x, 50%); transform: translateX(-50%); z-index: 2; width: max-content; max-width: calc(100% - 32px);
+  display: flex; align-items: center; gap: 16px; background: rgb(29 30 26 / .92); border: 1px solid var(--dusk-rule); padding: 10px 12px 10px 16px; text-align: left; }
 .payoff[hidden] { display: none; }
-.payoff-n { font-family: var(--f-display); font-weight: 850; font-stretch: 62%; font-size: var(--t-h2); line-height: .9; margin: 0; color: var(--dusk-blue); font-variant-numeric: tabular-nums; }
+.payoff-n { font-family: var(--f-display); font-weight: 850; font-stretch: 62%; font-size: 56px; line-height: .9; margin: 0; color: var(--dusk-blue); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .payoff.live .payoff-n { color: var(--dusk-enamel); }
-.payoff-s { font-size: 15px; line-height: 1.4; margin: 6px 0 12px; color: var(--dusk-ink); max-width: 34ch; }
-.payoff .btn { min-height: 44px; }
+.payoff-s { font-size: 15px; line-height: 1.35; margin: 0; color: var(--dusk-ink); max-width: 24ch; }
+.payoff .btn { min-height: 44px; flex: none; }
+
+/* the headline follows the wire: ink at rest, enamel while it falls live, blue once MIDAIR has made it dead */
+.dusk .hero-h .hot { color: var(--dusk-ink); transition: color var(--dur-snap, .2s); }
+[data-state='falling'] .hero-h .hot.hot, [data-late='1'] .hero-h .hot.hot { color: var(--dusk-enamel); }
+[data-state='dead'] .hero-h .hot.hot, [data-state='locked']:not([data-late='1']) .hero-h .hot.hot { color: var(--dusk-blue); }
+/* when the breaker opens the whole span goes dead, not only the broken phase */
+[data-state='dead'] .fall-art .wire, [data-state='locked'] .fall-art .wire { stroke: var(--dusk-ink); stroke-dasharray: 10 7; }
 
 @media (max-width: 560px) {
   .wide-only { display: none; }
@@ -118,9 +125,11 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: v
   .hero-acts { flex-wrap: nowrap; }
   .hero-acts .btn { padding: 0 14px; }
   .ctrl .samples { display: none; }
-  .payoff { top: 0; left: auto; right: 0; transform: none; max-width: 56%; padding: 8px 10px 10px; background: var(--dusk); }
-  .payoff-n { font-size: 40px; }
-  .payoff-s { font-size: 14px; margin-bottom: 8px; }
-  .payoff .btn { padding: 0 12px; font-size: 13px; }
-  .mk[data-key='break'] .k, .mk[data-key='break'] .v { visibility: hidden; }
+  /* the clock line already says the margin on a phone: only the next step sits on the scene */
+  .payoff { top: 12px; left: auto !important; right: 16px; transform: none; padding: 0; border: 0; background: none; }
+  .payoff-n, .payoff-s { display: none; }
+  .payoff .btn { padding: 0 14px; font-size: 13px; }
+  /* break sits one row above trips, which is only a few pixels to its right */
+  .mk[data-key='break'] { height: 92px; }
+  .clock .bar { margin-top: 44px; }
 }
