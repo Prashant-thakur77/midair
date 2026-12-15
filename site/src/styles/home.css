@@ -53,6 +53,7 @@
 .ctrl output { color: var(--dusk-ink); }
 .ctrl .samples { justify-self: end; text-align: right; }
 .ctrl .samples span { color: var(--dusk-ink); font-variant-numeric: tabular-nums; }
+.ctrl .samples { white-space: nowrap; }
 input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; height: 44px; width: 100%; cursor: pointer; }
 input[type='range']::-webkit-slider-runnable-track { height: 1px; background: var(--dusk-ink); }
 input[type='range']::-moz-range-track { height: 1px; background: var(--dusk-ink); }
@@ -150,5 +151,5 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: v
 .fall-art .open-lead { stroke: var(--dusk-blue); stroke-width: 1.2; }
 
 /* share: a link that reopens the scene at the same conductor height */
-.share { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-family: var(--f-mono); font-size: 13px; color: var(--dusk-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
+.share { white-space: nowrap; background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-family: var(--f-mono); font-size: 13px; color: var(--dusk-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
 .share:hover { color: var(--dusk-blue); }

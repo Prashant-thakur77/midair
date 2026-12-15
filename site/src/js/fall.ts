@@ -49,15 +49,17 @@ export function mountFall(root: HTMLElement) {
   let raf = 0;
   let wires: SVGPathElement[] = [];
   let ends: SVGPathElement[] = [];
-  let groundRun: SVGPathElement | null = null;
   let ghostG: SVGGElement | null = null;
   let tagG: SVGGElement | null = null;
   let repairStep = 0;
+  let skip = false; // set by Skip to the end (the button, D or Esc) while a drop is running
   let bkr: { blade: SVGGElement; state: SVGTextElement; box: SVGRectElement; o: string } | null = null;
 
   // at the run's own height use the run's own landing time, so the clock agrees with the claims to the millisecond
   const fallTime = () => (Math.abs(h - H_RUN) < 0.006 ? T_LAND_RUN : Math.sqrt((2 * h) / G));
   const attachY = () => GROUND - h * PXM;
+  // on low poles the 92 px tag cannot hang below the crossarm: it is tied to the pole instead
+  const lowArm = () => GROUND - 96 - 18 < attachY() + 6;
 
   // The drawing is laid out in screen pixels (one unit = one CSS pixel), so labels keep their size on a phone.
   function layout() {
@@ -113,7 +115,7 @@ export function mountFall(root: HTMLElement) {
       // pole tag, numbered like the real thing
       el('rect', { x: px - 10, y: GROUND - 66, width: 20, height: 12, rx: 2, class: 'ink hair tag' }, g);
       // pole numbers only where there is room for them beside the pole
-      if (W >= 560) {
+      if (W >= 560 && !(i === 0 && lowArm())) {
         const t = el('text', { x: px - 14, y: GROUND - 40, 'text-anchor': 'end', class: 'lbl' }, g);
         t.textContent = i === 0 ? 'F1-11' : 'F1-12';
       }
@@ -132,7 +134,7 @@ export function mountFall(root: HTMLElement) {
     };
     if (W >= 900) {
       call(poles[1] + 34, y0 - 14, poles[1] + 80, y0 - 58, '1');
-      call(poles[1] - 6, y0 + 60, poles[1] - 60, y0 + 110, '2');
+      call(poles[1] - 6, Math.min(y0 + 60, GROUND - 34), poles[1] - 60, Math.min(y0 + 110, GROUND - 14), '2');
     }
     drawBreaker(g);
 
@@ -225,6 +227,9 @@ export function mountFall(root: HTMLElement) {
       if (Math.abs(vy) < L) { ex = p[0] + (k === 0 ? 1 : -1) * Math.sqrt(L * L - vy * vy); ey = yEnd; }
       else { ex = p[0]; ey = p[1] + L; }
       if (ey >= GROUND - 1) { ey = GROUND - 1; onGround = true; }
+      // the slumped half lies back toward its own pole, so the two ends end up apart on the ground
+      const gap = Math.min(70, 0.14 * Math.abs(bp[0] - p[0]));
+      if (ey >= GROUND - 2) ex -= (k === 0 ? 1 : -1) * gap * Math.min(1, (dyPx / (GROUND - bp[1])) ** 3);
       // early in the fall the half keeps its sag; as the end nears the ground the conductor slumps,
       // so the last part of it lies along the ground instead of a straight line from the crossarm
       const prog = Math.min(1, dyPx / (GROUND - bp[1]));
@@ -245,12 +250,10 @@ export function mountFall(root: HTMLElement) {
       const g = svg.querySelector('.fall-art')!;
       ghostG = el('g', { class: 'ghosts' }, g);
       ends = [el('path', { class: 'wire end' }, g), el('path', { class: 'wire end' }, g)];
-      groundRun = el('path', { class: 'wire end' }, g);
       el('path', { d: `M${bp[0] - 9},${bp[1] - 9} l18,18 M${bp[0] + 9},${bp[1] - 9} l-18,18`, class: 'brk' }, g);
     }
     halves.forEach((hv, k) => { ends[k].setAttribute('d', hv.d); ends[k].classList.toggle('dead', dead); });
-    if (groundRun) groundRun.setAttribute('d', onGround ? `M${bp[0] - 40},${GROUND - 1} L${bp[0] + 40},${GROUND - 1}` : '');
-    groundRun?.classList.toggle('dead', dead);
+    void onGround;
   }
 
   // A multiple exposure, like a physics plate: a faint copy of the halves every 150 ms, and a marked one
@@ -267,12 +270,14 @@ export function mountFall(root: HTMLElement) {
       el('circle', { cx: x, cy: y, r: 4.5, class: 'open-dot' }, ghostG);
       const up = h - 0.5 * G * T_OPEN * T_OPEN;
       // the label sits above the span on a short leader, kept inside the drawing
-      const ly = y - 34;
-      el('path', { d: `M${x},${y - 6} L${x},${ly + 6}`, class: 'open-lead' }, ghostG);
+      const below = W < 560;
+      const ly = below ? y + 40 : y - 34;
+      el('path', { d: below ? `M${x},${y + 6} L${x},${ly - 14}` : `M${x},${y - 6} L${x},${ly + 6}`, class: 'open-lead' }, ghostG);
       const lab = el('text', { x, y: ly, 'text-anchor': 'middle', class: 'lbl open-t' }, ghostG);
       lab.textContent = W < 560 ? `dead · ${up.toFixed(2)} m up` : `dead at T+${Math.round(T_OPEN * 1000)} ms · still ${up.toFixed(2)} m up`;
       const tw = lab.getComputedTextLength?.() || 0;
-      const lx = Math.max(8 + tw / 2, Math.min(W - 8 - tw / 2, x));
+      const lo = below ? poles[0] + 14 : 8, hi = below ? poles[1] - 14 : W - 8;
+      const lx = Math.max(lo + tw / 2, Math.min(hi - tw / 2, x));
       lab.setAttribute('x', String(lx));
     }
   }
@@ -296,8 +301,11 @@ export function mountFall(root: HTMLElement) {
     tagG.innerHTML = '';
     if (!on) { tagG.setAttribute('opacity', '0'); return; }
     // hangs below the crossarm, but never lower than the ground allows (a 92 px tag on a low pole)
-    const x = poles[0] + 40, y = Math.min(Math.max(GROUND - 170, attachY() + 20), GROUND - 96);
-    el('path', { d: `M${x},${y - 18} l0,14`, class: 'ink hair' }, tagG);
+    tagG.parentNode?.appendChild(tagG);
+    const low = lowArm(), left = low && poles[0] > 110;
+    const x = left ? poles[0] - 54 : poles[0] + 40, y = Math.min(Math.max(GROUND - 170, attachY() + 20), GROUND - 96);
+    if (!low) el('path', { d: `M${x},${y - 18} l0,14`, class: 'ink hair' }, tagG);
+    else el('path', { d: left ? `M${poles[0] - 8},${y + 8} L${x + 38},${y + 8}` : `M${poles[0] + 8},${y + 8} L${x - 38},${y + 8}`, class: 'ink hair' }, tagG);
     el('rect', { x: x - 38, y: y - 4, width: 76, height: 92, rx: 3, class: 'dtag' }, tagG);
     el('rect', { x: x - 38, y: y - 4, width: 76, height: 24, class: 'dtag-band' }, tagG);
     const t1 = el('text', { x, y: y + 14, 'text-anchor': 'middle', class: 'dtag-t' }, tagG); t1.textContent = 'DANGER';
@@ -320,6 +328,8 @@ export function mountFall(root: HTMLElement) {
     el('path', { d: `M${bx},${GROUND - 6} v8`, class: 'ink th' }, lg);
     const t = el('text', { x: bx, y: GROUND + 22, 'text-anchor': 'middle', class: 'lbl land-t' }, lg);
     t.textContent = `lands ${fmtMs(fallTime())}`;
+    const tw = t.getComputedTextLength?.() || 0;
+    t.setAttribute('x', String(Math.max(8 + tw / 2, Math.min(W - 8 - tw / 2, bx))));
   }
 
   // The clock axis is broken at 100 ms: the first 100 ms (decision, trip, open) get 40% of the width.
@@ -361,7 +371,10 @@ export function mountFall(root: HTMLElement) {
     setStatus('closed');
     root.dataset.state = 'falling';
     verdict.textContent = 'Phase A parted at the clamp. Falling…';
-    dropBtn.disabled = true; slowBtn.disabled = true;
+    // while it falls: the height is fixed, and the drop button (or D, or Esc) skips to the end
+    slowBtn.disabled = true; hSlider.disabled = true; skip = false;
+    const dropLabel = dropBtn.querySelector('span')!;
+    if (!reduced) dropLabel.textContent = 'Skip to the end';
     const tl = fallTime();
     let tripped = false, opened = false, shown = 0;
     const finish = () => {
@@ -372,7 +385,7 @@ export function mountFall(root: HTMLElement) {
       setStatus('locked'); showTag(true); breaker('open'); showPayoff(true);
       verdict.textContent = verdictText();
       live.textContent = `${verdictText()}. F1 locked; the close is refused until a line check passes.`;
-      dropBtn.disabled = false; slowBtn.disabled = false;
+      slowBtn.disabled = false; hSlider.disabled = false;
       closeBtn.textContent = 'Try to close F1';
       dropBtn.querySelector('span')!.textContent = 'Drop it again';
     };
@@ -382,7 +395,8 @@ export function mountFall(root: HTMLElement) {
     }
     const t0 = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(tl, ((now - t0) / 1000) / slow);
+      const t = skip ? tl : Math.min(tl, ((now - t0) / 1000) / slow);
+      if (skip && !tripped) { tripped = true; setStatus('tripped'); breaker('trip'); }
       renderFall(t); markClock(t);
       tReadout.textContent = fmtMs(t);
       const due = ghostTimes(t).length;
@@ -416,10 +430,11 @@ export function mountFall(root: HTMLElement) {
     }
   });
 
-  dropBtn.addEventListener('click', () => drop(1));
+  dropBtn.addEventListener('click', () => { if (state === 'falling') skip = true; else drop(1); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state === 'falling') skip = true; });
   slowBtn.addEventListener('click', () => drop(20));
   addKeys([
-    ['D', 'Drop the wire', () => dropBtn.click()],
+    ['D', 'Drop the wire (while it falls: skip to the end)', () => dropBtn.click()],
     ['S', 'Drop it 20× slower', () => slowBtn.click()],
     ['C', 'Try to close F1, then repair', () => { if (!payoff.hidden) closeBtn.click(); }],
     ['L', 'Copy a link to this drop', () => copyLink()],

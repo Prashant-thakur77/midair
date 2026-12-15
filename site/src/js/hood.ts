@@ -37,11 +37,12 @@ const CW = compact ? 124 : 170, GW = compact ? 18 : 34, LW = compact ? 76 : 110,
 const GX = compact ? 148 + extra * 0.5 : 330, LX = compact ? GX + GW + 8 + extra * 0.25 : 470, BX = compact ? LX + LW + 8 + extra * 0.25 : 640;
 art.classList.toggle('compact', compact);
 art.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const callerWires: SVGLineElement[] = [];
 callers.forEach((c, i) => {
   const y = rowY(i);
   el('rect', { x: 4, y: y - 16, width: CW, height: 32, class: 'box' }, art);
   el('text', { x: 12, y: y + 5 }, art, c);
-  el('line', { x1: CW + 4, y1: y, x2: GX, y2: 150, class: i === 4 ? 'wire cut' : 'wire' }, art);
+  callerWires.push(el('line', { x1: CW + 4, y1: y, x2: GX, y2: 150, class: i === 4 ? 'wire cut' : 'wire' }, art) as SVGLineElement);
 });
 el('rect', { x: GX, y: 30, width: GW, height: 240, class: 'gate-door' }, art);
 el('text', { x: compact ? GX : GX + GW / 2, y: 20, 'text-anchor': compact ? 'start' : 'middle', class: 'q' }, art, '/dev/breaker/F1');
@@ -64,8 +65,12 @@ function send(r: Req, btn: HTMLButtonElement) {
   out.className = `gate-out ${r.pass === 'breaker' ? 'ok' : r.pass === 'lockoutd' ? 'hold' : 'no'}`;
   tl?.kill();
   const y0 = rowY(r.row);
+  // the caller's own wire lights, so a refusal is read against who asked
+  callerWires.forEach((w, i) => w.classList.toggle('lit', i === r.row));
+  // a refusal at the gate stops on that caller's wire, just short of the door
+  const atGate = { x: CW + 4 + (GX - CW - 4) * 0.82, y: y0 + (150 - y0) * 0.82 };
   pkt.setAttribute('class', `pkt ${r.pass === 'breaker' ? 'ok' : r.pass === 'lockoutd' ? 'hold' : 'no'}`);
-  const end = r.pass === 'policy' ? { x: CW + 4, y: y0 } : r.pass === 'gate' ? { x: GX, y: 150 } : r.pass === 'lockoutd' ? { x: LX - 9, y: 150 } : { x: BX - 9, y: 150 }; // stops at the box's edge, never on its label
+  const end = r.pass === 'policy' ? { x: CW + 4, y: y0 } : r.pass === 'gate' ? atGate : r.pass === 'lockoutd' ? { x: LX - 9, y: 150 } : { x: BX - 9, y: 150 }; // stops at the box's edge, never on its label
   if (reduced) {
     gsap.set(pkt, { attr: { x: end.x - 6, y: end.y - 6 }, opacity: 1 });
     gsap.set(stop, { attr: { transform: `translate(${end.x - 14},${end.y})` }, opacity: r.pass === 'gate' || r.pass === 'policy' ? 1 : 0 });
@@ -74,7 +79,8 @@ function send(r: Req, btn: HTMLButtonElement) {
   tl = gsap.timeline();
   gsap.set(stop, { opacity: 0 });
   tl.set(pkt, { attr: { x: CW - 2, y: y0 - 6 }, opacity: 1 });
-  if (r.pass !== 'policy') tl.to(pkt, { attr: { x: GX - 6, y: 144 }, duration: 0.32, ease: 'power1.in' });
+  if (r.pass === 'gate') tl.to(pkt, { attr: { x: atGate.x - 6, y: atGate.y - 6 }, duration: 0.3, ease: 'power1.in' });
+  else if (r.pass !== 'policy') tl.to(pkt, { attr: { x: GX - 6, y: 144 }, duration: 0.32, ease: 'power1.in' });
   if (r.pass === 'lockoutd') tl.to(pkt, { attr: { x: LX - 15 }, duration: 0.12, ease: 'none' });
   if (r.pass === 'breaker') tl.to(pkt, { attr: { x: BX - 15 }, duration: 0.3, ease: 'none' });
   if (r.pass === 'gate' || r.pass === 'policy')

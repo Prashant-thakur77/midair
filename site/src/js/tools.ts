@@ -89,7 +89,12 @@ const C = claims as Record<string, string>;
     el('text', { x: L - 6, y: H - B, 'text-anchor': 'end' }, sweep, `${Math.round(lo)}`);
     let d = '';
     for (let h = h0; h <= h1 + 1e-9; h += 0.25) d += `${d ? 'L' : 'M'}${X(h).toFixed(1)},${Y(fall(h) - tt).toFixed(1)}`;
-    el('path', { d, class: 'curve' }, sweep);
+    // above the zero line the margin is MIDAIR's result (blue); below it the wire lands live (enamel)
+    const defs = el('defs', {}, sweep);
+    const cpA = el('clipPath', { id: 'sw-above' }, defs); el('rect', { x: 0, y: 0, width: W, height: Y(0) }, cpA);
+    const cpB = el('clipPath', { id: 'sw-below' }, defs); el('rect', { x: 0, y: Y(0), width: W, height: H }, cpB);
+    el('path', { d, class: 'curve', 'clip-path': 'url(#sw-above)' }, sweep);
+    el('path', { d, class: 'curve late', 'clip-path': 'url(#sw-below)' }, sweep);
     for (const h of [5, 10, 15, 20]) {
       el('line', { x1: X(h), x2: X(h), y1: H - B, y2: H - B + 5, class: 'tick' }, sweep);
       el('text', { x: X(h), y: H - 8, 'text-anchor': h === h1 ? 'end' : 'middle' }, sweep, st.unit === 'ft' ? `${Math.round(h / FT)} ft` : `${h} m`);
@@ -219,12 +224,19 @@ const C = claims as Record<string, string>;
     draw();
     const dot = [...svg.querySelectorAll<SVGGElement>('.spot.on')].find((g) => { const c = g.querySelector('circle')!; return key(Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))) === best; });
     if (dot && !reduced) gsap.fromTo(dot, { scale: 2.2, transformOrigin: 'center' }, { scale: 1, duration: 0.42, ease: 'expo.out' });
-    // on a phone the map scrolls sideways: bring the new node into view
-    const fig = svg.closest<HTMLElement>('.dwg.scroll');
-    if (dot && fig && fig.scrollWidth > fig.clientWidth) {
-      const d = dot.getBoundingClientRect(), f = fig.getBoundingClientRect();
-      fig.scrollTo({ left: fig.scrollLeft + (d.left + d.width / 2) - (f.left + f.width / 2), behavior: reduced ? 'auto' : 'smooth' });
-    }
+    showNodes(dot ? [dot] : []);
+  }
+  // on a phone the map scrolls sideways: bring the placed nodes (or the new one) into view, and the map on screen
+  function showNodes(only: Element[] = []) {
+    const fig = svg.closest<HTMLElement>('.dwg.scroll') || svg.parentElement!;
+    const dots = only.length ? only : [...svg.querySelectorAll('.spot.on')];
+    const behavior = reduced ? 'auto' : 'smooth';
+    const fr = fig.getBoundingClientRect();
+    if (fr.top < 0 || fr.bottom > innerHeight) fig.scrollIntoView({ block: 'nearest', behavior });
+    if (!dots.length || fig.scrollWidth <= fig.clientWidth) return;
+    const rs = dots.map((d) => d.getBoundingClientRect());
+    const l = Math.min(...rs.map((r) => r.left)), r = Math.max(...rs.map((r) => r.right));
+    fig.scrollTo({ left: fig.scrollLeft + (l + r) / 2 - (fr.left + fr.width / 2), behavior });
   }
   root.querySelectorAll<HTMLButtonElement>('[data-feeder]').forEach((b) => b.addEventListener('click', () => {
     feeder = b.dataset.feeder as 'ieee34' | 'ieee123';
@@ -232,7 +244,7 @@ const C = claims as Record<string, string>;
     load();
   }));
   root.querySelector('[data-plan="suggest"]')!.addEventListener('click', suggest);
-  root.querySelector('[data-plan="tested"]')!.addEventListener('click', () => { chosen = new Set(tested); draw(); });
+  root.querySelector('[data-plan="tested"]')!.addEventListener('click', () => { chosen = new Set(tested); draw(); showNodes(); });
   root.querySelector('[data-plan="clear"]')!.addEventListener('click', () => { chosen = new Set(); draw(); });
   load();
 }
@@ -252,7 +264,7 @@ const C = claims as Record<string, string>;
     const r = records.records[cur] as Rec;
     const brokenPh = r.truth.kind === 'break' ? (r.truth.phase as number) - 1 : -1;
     head.innerHTML = r.kind === 'break'
-      ? `<p><b>Conductor break</b> on phase ${PH[brokenPh]}, span ${String(r.truth.span).replace(/^(\d{3})(\d{3})$/, '$1–$2')} of ${r.feeder.toUpperCase().replace('IEEE', 'IEEE ')}, ${Number(r.truth.height_m).toFixed(2)} m up. Detector: <b class="ours">trip, ${r.cause?.replace('_', ' ')}</b>, first saw it at +${r.seen_ms} ms and decided at +${r.decision_ms} ms. This is the break the home page replays; there the trip reaches the breaker at +${Math.round((site.demo.slots[0].trip_rx_s! - site.demo.slots[0].t_break_s!) * 1000)} ms.</p><p class="src">decision path: ${(r.path || []).join(' → ')}</p>`
+      ? `<p><b>Conductor break</b> on phase ${PH[brokenPh]}, model line ${String(r.truth.span).replace(/^(\d{3})(\d{3})$/, '$1–$2')} of ${r.feeder.toUpperCase().replace('IEEE', 'IEEE ')} (drawn on the home page as span 11–12), ${Number(r.truth.height_m).toFixed(2)} m up. Detector: <b class="ours">trip, ${r.cause?.replace('_', ' ')}</b>, first saw it at +${r.seen_ms} ms and decided at +${r.decision_ms} ms. This is the break the home page replays; there the trip reaches the breaker at +${Math.round((site.demo.slots[0].trip_rx_s! - site.demo.slots[0].t_break_s!) * 1000)} ms.</p><p class="src">decision path: ${(r.path || []).join(' → ')}</p>`
       : `<p><b>Motor start</b> on ${r.feeder.toUpperCase().replace('IEEE', 'IEEE ')}: inrush on all three phases, no wire down. Detector: <b class="ours">no trip</b>, as it should.</p><p class="src">an event that must not trip</p>`;
     const W = Math.max(320, Math.round(svg.clientWidth || 900)), L = 58, R = 14;
     const n = r.i_a[0].length;

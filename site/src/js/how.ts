@@ -45,15 +45,15 @@ if (svg) {
   // feeder: from the breaker out along the top to the far end, with poles and the break
   el('path', { d: 'M395,95 L700,95', class: 'ink', 'data-feeder': '1' }, g);
   for (const x of [450, 520, 590, 660]) el('line', { x1: x, y1: 95, x2: x, y2: 135, class: 'hair' }, g);
-  el('text', { x: 548, y: 155, class: 'q' }, g, 'span 12');
+  el('text', { x: 548, y: 155, class: 'q' }, g, 'span 11–12');
   const brk = el('g', { 'data-s': '1,6', opacity: 0.25 }, g);
   el('path', { d: 'M548,85 l12,20 M560,85 l-12,20', class: 'ink hl' }, brk);
   // far-end node beyond the break
-  const fe = el('g', { 'data-s': '3' }, g);
+  const fe = el('g', { 'data-s': '3', 'data-p': '3' }, g);
   el('circle', { cx: 690, cy: 200, r: 18, class: 'ink fill' }, fe);
   el('line', { x1: 690, y1: 95, x2: 690, y2: 182, class: 'hair' }, fe);
   el('text', { x: 708, y: 240, 'text-anchor': 'end' }, fe, 'far-end node');
-  el('text', { x: 708, y: 256, 'text-anchor': 'end', class: 'q' }, fe, 'sees A B –');
+  el('text', { x: 708, y: 256, 'text-anchor': 'end', class: 'q' }, fe, 'sees – B C');
   el('path', { d: 'M672,205 C560,240 400,210 304,206', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '3' }, g);
   // samples arrow from the station box
   el('path', { d: 'M380,140 C380,182 160,170 102,188', class: 'hair', 'stroke-dasharray': '3 4', 'data-s': '2' }, g);
@@ -63,7 +63,7 @@ if (svg) {
   el('text', { x: 432, y: 360, class: 'q' }, crew, 'CONTROL ROOM');
   el('text', { x: 432, y: 392 }, crew, 'F1  LOCKED · tagged');
   el('text', { x: 432, y: 414 }, crew, 'close: 2 crew + line check');
-  el('text', { x: 432, y: 436, class: 'q' }, crew, 'ticket: span 12 (advice)');
+  el('text', { x: 432, y: 436, class: 'q' }, crew, 'ticket: span 11–12 (advice)');
   el('path', { d: 'M304,398 L420,410', class: 'hair', 'data-s': '7,8' }, g);
 
   const parts = svg.querySelectorAll<SVGElement>('[data-s]');
@@ -82,7 +82,10 @@ if (svg) {
       // never shrink text below 12px (13px drawn at 0.93); when the lit parts are wider than the view, show their start whole
       const k = Math.min(1, Math.max(0.93, Math.min(cw / (x1 - x0 + 40), ch / (y1 - y0 + 40))));
       const w = cw / k, h = ch / k;
-      const mx = x1 - x0 + 40 <= w ? (x0 + x1) / 2 : x0 - 20 + w / 2, my = y1 - y0 + 40 <= h ? (y0 + y1) / 2 : y0 - 20 + h / 2;
+      // too wide to show whole: centre on the step's own part (the first lit one) rather than cut a box in half at the edge
+      const prim = lit.find((p) => (p.dataset.p || '').split(',').includes(String(n))) || lit[0];
+      const pb = prim ? (prim as unknown as SVGGraphicsElement).getBBox() : { x: x0, y: y0, width: 0, height: 0 };
+      const mx = x1 - x0 + 40 <= w ? (x0 + x1) / 2 : pb.x + pb.width / 2, my = y1 - y0 + 40 <= h ? (y0 + y1) / 2 : pb.y + pb.height / 2;
       const cx = Math.min(Math.max(mx, w / 2), 720 - w / 2), cy = Math.min(Math.max(my, h / 2), 520 - h / 2);
       to = { x: cx - w / 2, y: cy - h / 2, w, h };
     }
