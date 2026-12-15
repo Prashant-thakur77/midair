@@ -45,6 +45,36 @@ def test_rpi5_build_edit_orders_the_boot():
     assert "/proc/boot/secpolicy.bin=build-image/rpi5/policy.bin" not in edit_build.edit(BSP, True)
 
 
+# the layout of the published Pi 5 board support package: the network comes up in an inline script
+BSP_NET = """[virtual=aarch64le,raw -compress] boot = {
+    startup-bcm2712-rpi5 -v -u reg -a -W 5000
+}
+[+script] startup-script = {
+    wdtkick -W0x24:0x5A028E4C
+    ksh /proc/boot/net_start.sh
+    [+session] ksh &
+}
+net_start.sh = {
+#!/bin/sh
+gpio-rp1 set 32 op pd dh
+io-sock -m phy -m fdt -d cgem
+dhcpcd -bqq
+}
+/sbin/io-sock=io-sock
+"""
+
+
+def test_rpi5_build_edit_starts_midair_before_an_inline_network_script():
+    code = [ln.split("#", 1)[0].strip() for ln in edit_build.edit(BSP_NET, True).splitlines()]
+    slm = next(i for i, c in enumerate(code) if c.startswith("on -T slm_t"))
+    mount = next(i for i, c in enumerate(code) if c.startswith("mount -t qnx6") and c.endswith("/data"))
+    assert code.index("gpio-rp1 set 32 op pd dh") < slm and mount < slm < code.index("ksh /proc/boot/net_start.sh")
+    assert not any(c.startswith("io-sock -") for c in code)
+    assert code.index("waitfor /dev/socket 30") < code.index("dhcpcd -bqq")   # DHCP waits for slm's io-sock
+    assert "startup-bcm2712-rpi5 -c prot:0xe -v -u reg -a -W 5000" in code
+    assert "/sbin/io-sock=io-sock" in code
+
+
 def test_rpi5_build_edit_refuses_a_file_without_a_script_block():
     with pytest.raises(ValueError):
         edit_build.edit("[virtual=aarch64le,raw] .bootstrap = {\n}\n", True)

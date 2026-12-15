@@ -26,11 +26,14 @@ command -v mkifs >/dev/null || { echo "build-rpi5-image: mkifs not found: source
 OUT=build-image/rpi5
 mkdir -p "$OUT"
 grep -q '^[^#]*wdtkick' "$BSP" || { echo "build-rpi5-image: the BSP build file does not start wdtkick; MIDAIR keeps the hardware watchdog (ARCHITECTURE §5)" >&2; exit 1; }
-grep -q '^[^#]*rpi_gpio' "$BSP" || { echo "build-rpi5-image: no rpi_gpio start line in the BSP build file" >&2; exit 1; }
+grep -q '^[^#]*rpi_gpio' "$BSP" || echo "build-rpi5-image: the BSP build file starts no rpi_gpio server: the hardwired trip output needs one (docs/BRINGUP.md); trips still go out as GOOSE" >&2
 grep -q '^[^#]*io-sock' "$BSP" || { echo "build-rpi5-image: no io-sock start line found to move" >&2; exit 1; }
 python3 qnx/image/rpi5/edit_build.py "$BSP" "$OUT/midair-rpi5.build" "$OPEN"
 if [ "$OPEN" = 0 ]; then
     scripts/make-policy.sh rpi5
 fi
-mkifs "$OUT/midair-rpi5.build" "$OUT/ifs-rpi5.bin"
+# the BSP keeps its own programs in install/ and prebuilt/ next to images/
+ROOTS=(); BSPDIR="$(cd "$(dirname "$BSP")/.." && pwd)"
+for d in install prebuilt; do [ -d "$BSPDIR/$d" ] && ROOTS+=("-r$BSPDIR/$d"); done
+mkifs "${ROOTS[@]}" "$OUT/midair-rpi5.build" "$OUT/ifs-rpi5.bin"
 echo "build-rpi5-image: $OUT/ifs-rpi5.bin"
