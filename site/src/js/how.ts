@@ -86,8 +86,28 @@ if (svg) {
       const prim = lit.find((p) => (p.dataset.p || '').split(',').includes(String(n))) || lit[0];
       const pb = prim ? (prim as unknown as SVGGraphicsElement).getBBox() : { x: x0, y: y0, width: 0, height: 0 };
       const mx = x1 - x0 + 40 <= w ? (x0 + x1) / 2 : pb.x + pb.width / 2, my = y1 - y0 + 40 <= h ? (y0 + y1) / 2 : pb.y + pb.height / 2;
-      const cx = Math.min(Math.max(mx, w / 2), 720 - w / 2), cy = Math.min(Math.max(my, h / 2), 520 - h / 2);
-      to = { x: cx - w / 2, y: cy - h / 2, w, h };
+      let cx = Math.min(Math.max(mx, w / 2), 720 - w / 2);
+      const cy = Math.min(Math.max(my, h / 2), 520 - h / 2); // starting point for the vertical search below
+      // slide the view so its side edges fall between boxes and labels, never through one
+      const solid = Array.from(svg.querySelectorAll<SVGGraphicsElement>('rect.box, text')).map((e) => e.getBBox()).filter((b) => b.width > 0 && b.width < w - 8);
+      const cuts = (x: number) => solid.reduce((n, b) => n + ((b.x < x - w / 2 && b.x + b.width > x - w / 2) || (b.x < x + w / 2 && b.x + b.width > x + w / 2) ? 1 : 0), 0);
+      let best = cx, bestCost = 1e9;
+      for (let x = w / 2; x <= 720 - w / 2 + 0.1; x += 4) {
+        const hides = pb.x < x - w / 2 || pb.x + pb.width > x + w / 2 ? 1e6 : 0; // the step's own part stays whole
+        const cost = hides + cuts(x) * 1000 + Math.abs(x - cx);
+        if (cost < bestCost) { bestCost = cost; best = x; }
+      }
+      cx = best;
+      // the same for the top and bottom edges
+      const solidY = Array.from(svg.querySelectorAll<SVGGraphicsElement>('rect.box, text')).map((e) => e.getBBox()).filter((b) => b.height > 0 && b.height < h - 8 && b.x + b.width > cx - w / 2 && b.x < cx + w / 2);
+      const cutsY = (y: number) => solidY.reduce((n, b) => n + ((b.y < y - h / 2 && b.y + b.height > y - h / 2) || (b.y < y + h / 2 && b.y + b.height > y + h / 2) ? 1 : 0), 0);
+      let bestY = cy, costY = 1e9;
+      for (let y = h / 2; y <= 520 - h / 2 + 0.1; y += 4) {
+        const hides = pb.y < y - h / 2 || pb.y + pb.height > y + h / 2 ? 1e6 : 0;
+        const cost = hides + cutsY(y) * 1000 + Math.abs(y - cy);
+        if (cost < costY) { costY = cost; bestY = y; }
+      }
+      to = { x: cx - w / 2, y: bestY - h / 2, w, h };
     }
     if (reduced) { Object.assign(vb, to); applyVb(); } else gsap.to(vb, { ...to, duration: 0.6, ease: 'power2.inOut', onUpdate: applyVb });
   };
