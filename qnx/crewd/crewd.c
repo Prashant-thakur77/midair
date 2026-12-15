@@ -78,6 +78,7 @@ typedef struct {
     uint64_t bc_retry_ns;
     midair_bkr_status lock[MIDAIR_MAX_FEEDERS];
     bool lock_ok[MIDAIR_MAX_FEEDERS];
+    bool lock_warned[MIDAIR_MAX_FEEDERS];
     uint8_t brk_closed[MIDAIR_MAX_FEEDERS];
     bool brk_seen[MIDAIR_MAX_FEEDERS];
     uint64_t opened_ns[MIDAIR_MAX_FEEDERS], trip_ns[MIDAIR_MAX_FEEDERS];
@@ -326,14 +327,23 @@ static void refresh_lock(crewd_t *D, uint64_t now)
         if (!D->bc[k]) {
             if (now < D->bc_retry_ns)
                 continue;
+            errno = 0;
             D->bc[k] = bkr_open((int)k + 1, MIDAIR_ROLE_CREW);
             if (!D->bc[k]) {
+                if (D->lock_ok[k] || !D->lock_warned[k])     /* once per outage, not once a second */
+                    mlog(MLOG_WARN, "F%u: lockoutd does not answer the crew connection (%s)", k + 1,
+                         errno ? strerror(errno) : "hello refused");
+                D->lock_warned[k] = true;
                 D->lock_ok[k] = false;
                 continue;
             }
         }
         int rc = bkr_cmd(D->bc[k], BKR_CMD_STATUS, NULL, 0, &D->lock[k], sizeof D->lock[k]);
+        if (rc != 0 && D->lock_ok[k])
+            mlog(MLOG_WARN, "F%u: lockoutd status read failed (%d)", k + 1, rc);
         D->lock_ok[k] = rc == 0;
+        if (rc == 0)
+            D->lock_warned[k] = false;
         if (rc == IPC_ERR_LINK) {
             bkr_close(D->bc[k]);
             D->bc[k] = NULL;
