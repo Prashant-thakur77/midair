@@ -1,0 +1,71 @@
+# MIDAIR quickstart transcript: 10-site-build
+# run: 2026-12-15T08:20:12Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ npm run build
+
+> midair-site@1.0.0 build
+> npm run claims && tsc --noEmit && vite build
+
+
+> midair-site@1.0.0 claims
+> python3 ../tools/export_claims.py src/data/claims.json && python3 scripts/export_data.py
+
+181 claims -> site/src/data/claims.json
+site data -> site/src/data/site.json {'demo': 627, 'storm': 6666, 'lockout': 2472, 'faults': 1350, 'coverage': 6966, 'processes': 385, 'where_qnx': 4278, 'storm_heldout': 4039, 'storm_search': 41, 'hmi': 431, 'policy': 2283, 'requirements': 8048, 'hazards': 6135, 'bom': 3969, 'limits': 63}
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:14). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/data/midair-bom.csv                  2.45 kB
+dist/data/midair-hazards.csv              5.00 kB
+dist/data/midair-requirements.csv         5.94 kB
+dist/data/midair-claims.json              7.88 kB │ gzip:  1.29 kB
+dist/404.html                            10.17 kB │ gzip:  3.12 kB
+dist/safety/index.html                   13.67 kB │ gzip:  4.12 kB
+dist/storm-maker/index.html              14.07 kB │ gzip:  4.33 kB
+dist/under-the-hood/index.html           14.50 kB │ gzip:  4.41 kB
+dist/survives/index.html                 16.86 kB │ gzip:  5.08 kB
+dist/how-it-works/index.html             16.87 kB │ gzip:  5.35 kB
+dist/run-it/index.html                   17.17 kB │ gzip:  5.33 kB
+dist/evidence/index.html                 18.67 kB │ gzip:  5.64 kB
+dist/index.html                          19.68 kB │ gzip:  5.84 kB
+dist/datasheet/index.html                20.44 kB │ gzip:  6.14 kB
+dist/tools/index.html                    20.65 kB │ gzip:  6.14 kB
+dist/faq/index.html                      22.18 kB │ gzip:  6.79 kB
+dist/app/index.html                      26.54 kB │ gzip:  7.60 kB
+dist/assets/app-C8tE8C3s.css              7.29 kB │ gzip:  2.12 kB
+dist/assets/fall-BWiiUCZ0.css            11.59 kB │ gzip:  3.02 kB
+dist/assets/shell-CQdRxVoU.css           28.29 kB │ gzip:  6.89 kB
+dist/assets/page-CGGJrBcS.css            36.38 kB │ gzip:  7.66 kB
+dist/assets/under-the-hood-D5sE4oB1.js    0.16 kB │ gzip:  0.14 kB
+dist/assets/survives-BWVHOhbN.js          0.16 kB │ gzip:  0.14 kB
+dist/assets/storm-maker-BRN_55-f.js       0.17 kB │ gzip:  0.14 kB
+dist/assets/tools-BeGx8t-h.js             0.17 kB │ gzip:  0.14 kB
+dist/assets/index-Ccw3Oxp_.js             1.16 kB │ gzip:  0.57 kB
+dist/assets/faq-CyreU46v.js               1.43 kB │ gzip:  0.82 kB
+dist/assets/datasheet-RIz24UsH.js         1.45 kB │ gzip:  0.79 kB
+dist/assets/404-Dw9V4Edb.js               1.58 kB │ gzip:  0.90 kB
+dist/assets/evidence-DcBlxjNA.js          1.93 kB │ gzip:  1.02 kB
+dist/assets/parts-CT6GmaEH.js             2.19 kB │ gzip:  1.12 kB
+dist/assets/run-it-ByhabH2n.js            2.64 kB │ gzip:  1.16 kB
+dist/assets/safety-C1UKHsaH.js            3.39 kB │ gzip:  1.48 kB
+dist/assets/storm-kit-BmAbs4GH.js         4.07 kB │ gzip:  1.77 kB
+dist/assets/find-BV8N3oEc.js              5.18 kB │ gzip:  2.49 kB
+dist/assets/how-it-works-BgO6Iy4q.js      5.48 kB │ gzip:  2.49 kB
+dist/assets/glossary-DdgqlsAv.js          6.08 kB │ gzip:  2.70 kB
+dist/assets/motif-B7WNniC5.js             6.33 kB │ gzip:  2.73 kB
+dist/assets/claims-CtJg0kht.js            7.18 kB │ gzip:  1.30 kB
+dist/assets/hood-kit-qGvRWy9s.js          7.37 kB │ gzip:  3.15 kB
+dist/assets/survives-kit-BENmcNJO.js      7.79 kB │ gzip:  3.20 kB
+dist/assets/app-OBoK-g5I.js              10.37 kB │ gzip:  4.45 kB
+dist/assets/fall-DDcslhg_.js             15.76 kB │ gzip:  6.16 kB
+dist/assets/site-7CmKKpTh.js             42.66 kB │ gzip: 11.61 kB
+dist/assets/tools-kit-D00m8Qm9.js        43.31 kB │ gzip: 18.23 kB
+dist/assets/shell-Boluo9oQ.js           145.24 kB │ gzip: 54.07 kB
+
+✓ built in 537ms
+# exit status: 0, wall time: 2.9 s

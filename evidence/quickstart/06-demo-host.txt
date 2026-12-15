@@ -1,0 +1,20 @@
+# MIDAIR quickstart transcript: 06-demo-host
+# run: 2026-12-15T08:18:40Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+# note: run after 05-pytest in the same clone, so the dev waves it plays were already rendered into data/dev/waves/ (a cache); without it the first run renders them first
+$ scripts/demo-host.sh
+relay at http://127.0.0.1:8080/  station bus v0  feeders 3
+breaker IED heard; feeders open. Two crew confirm a close of every feeder:
+  F1 crew 11: tokens (locked)
+  F1 crew 22: linecheck (close_pending_test)
+  F2 crew 11: tokens (locked)
+  F2 crew 22: linecheck (close_pending_test)
+  F3 crew 11: tokens (locked)
+  F3 crew 22: linecheck (close_pending_test)
+line check passed on every feeder; breakers closed. Feeders in service.
+playing the scenarios once...
+
+F1 break dev-ieee13-brk-00000: wire parted at 0.604 s, trip at the breaker 0.624 s, breaker open 0.684 s, wire reaches the ground at 1.918 s: dead 1.234 s before it lands. Feeder locked.
+F2 fault dev-ieee13-fault_main-00006: tripped, breaker open 1.322 s. Feeder tripped.
+F3 quiet dev-ieee13-load_step-00000: no trip (correct). Feeder closed.
+# exit status: 0, wall time: 8.1 s

@@ -1,0 +1,16 @@
+# MIDAIR quickstart transcript: 11-site-preview
+# run: 2026-12-15T08:20:15Z, fresh clone at commit 8f1ebe2, after 10-site-build
+# host: Linux x86_64
+$ cd site && npm run preview        (stopped after 12 s)
+
+> midair-site@1.0.0 preview
+> vite preview --port 4173
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:14). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+Port 4173 is in use, trying another one...
+  ➜  Local:   http://localhost:4174/
+  ➜  Network: use --host to expose
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:4174/    (while the server ran)
+200

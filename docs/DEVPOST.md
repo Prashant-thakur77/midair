@@ -16,7 +16,7 @@ policy, message passing with disconnect pulses, SLM supervision, and raw Etherne
 
 ## Inspiration
 
-A conductor that breaks at the top of a 9 m pole takes about 1.37 seconds to reach the ground.
+A conductor that breaks at the top of a 9 m pole takes about 1.35 seconds to reach the ground.
 If the feeder is still energised when it lands, the wire lies live on a road or in dry grass,
 often drawing too little current for ordinary overcurrent protection to see it. People ride
 and walk into those wires; on Indian roads this year that killed two cousins on a motorcycle in

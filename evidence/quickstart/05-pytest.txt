@@ -1,0 +1,8 @@
+# MIDAIR quickstart transcript: 05-pytest
+# run: 2026-12-15T08:17:00Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ python3 -m pytest -q tests/py
+.....................................sss................................ [ 62%]
+............................................                             [100%]
+113 passed, 3 skipped in 90.13s (0:01:30)
+# exit status: 0, wall time: 90.8 s

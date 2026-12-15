@@ -1,0 +1,11 @@
+# MIDAIR quickstart transcript: 05b-pytest-skips
+# run: 2026-12-15T08:18:37Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ python3 -m pytest -q -rs tests/py/test_hmi.py
+sss                                                                      [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/py/test_hmi.py:21: hmi dependencies not installed (cd hmi && npm ci)
+SKIPPED [1] tests/py/test_hmi.py:25: hmi dependencies not installed (cd hmi && npm ci)
+SKIPPED [1] tests/py/test_hmi.py:30: hmi dependencies not installed (cd hmi && npm ci)
+3 skipped in 0.16s
+# exit status: 0, wall time: 0.5 s

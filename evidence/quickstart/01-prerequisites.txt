@@ -1,0 +1,13 @@
+# MIDAIR quickstart transcript: 01-prerequisites
+# run: 2026-12-15T08:16:43Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ cmake --version | head -1; cc --version | head -1; python3 --version; python3 -c "import numpy, scipy, opendssdirect, cmaes, comtrade, hypothesis, pytest, matplotlib, h5py; print(\"requirements.txt modules import: ok\")"; node --version; npm --version; command -v unshare && unshare -rn true && echo "unshare -rn: ok"
+cmake version 4.2.3
+cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.10.13
+requirements.txt modules import: ok
+v24.10.0
+11.6.1
+/usr/bin/unshare
+unshare -rn: ok
+# exit status: 0, wall time: 1.8 s

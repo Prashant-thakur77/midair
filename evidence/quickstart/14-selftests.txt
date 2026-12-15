@@ -1,0 +1,14 @@
+# MIDAIR quickstart transcript: 14-selftests
+# run: 2026-12-15T08:22:53Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ for p in lockoutd samplerd feederd edged linecheck recorder crewd labeller midair_mono; do build/qnx/$p --selftest 2>&1 | tail -n 1; done
+lockoutd selftest: pass
+samplerd selftest: pass (frames 10, lost 3)
+feederd selftest: pass (cause break_farend, decision 15.8 ms after the break)
+edged selftest: pass
+linecheck selftest: pass
+recorder selftest: pass
+crewd selftest: pass
+labeller selftest: pass (model 9b3c8e6b)
+midair_mono selftest: pass
+# exit status: 0, wall time: 0.0 s

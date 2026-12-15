@@ -1,0 +1,31 @@
+# MIDAIR quickstart transcript: 15-target-conf-rig
+# run: 2026-12-15T08:29:56Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ python3 -m host.eval.target_conf --out <scratch> --rig && echo '$ cat farend.conf' && cat <scratch> && echo '$ head -n 4 feeders.conf' && head -n 4 <scratch> && echo '$ grep -n physical site.json' && grep -n physical <scratch>
+F1: break dev-ieee13-brk-00000
+F2: fault dev-ieee13-fault_main-00006
+F3: quiet dev-ieee13-load_step-00000
+$ cat farend.conf
+# far-end nodes: F<feeder> node <n> phases <mask> vthr <volts> (host/eval/target_conf.py)
+F1 node 0 phases 7 vthr 1441.066
+F1 node 1 phases 6 vthr 1441.066
+F1 node 2 phases 7 vthr 166.277
+F1 node 3 phases 7 vthr 1441.066
+F2 node 0 phases 7 vthr 1441.066
+F2 node 1 phases 6 vthr 1441.066
+F2 node 2 phases 7 vthr 166.277
+F2 node 3 phases 7 vthr 1441.066
+F3 node 0 phases 7 vthr 1441.066
+F3 node 1 phases 6 vthr 1441.066
+F3 node 2 phases 7 vthr 166.277
+F3 node 3 phases 7 vthr 1441.066
+$ head -n 4 feeders.conf
+# MIDAIR relay settings for ieee13 (host/eval/target_conf.py)
+mode full
+nominal_v_ln 2401.7771198288433
+oc51_pickup_a 793.4351638958663
+$ grep -n physical site.json
+8:   "physical": true,
+15:   "physical": false,
+22:   "physical": false,
+# exit status: 0, wall time: 1.9 s

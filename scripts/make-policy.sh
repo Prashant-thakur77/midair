@@ -15,7 +15,7 @@ if [ ! -f "$SYS" ]; then
     cat >&2 <<MSG
 make-policy: $SYS is missing. Record it once on the target:
   1. scripts/build-${T}-image.sh --open      (image with an open policy, secpolgenerate running)
-  2. boot it, run scripts/target-test.sh --demo (every MIDAIR process does its work)
+  2. boot it, run scripts/target-test.sh <target> --demo (every MIDAIR process does its work)
   3. copy /dev/secpolgenerate/policy from the target to $SYS and delete every
      rule for midair_* types from it (those come from midair.policy)
 MSG

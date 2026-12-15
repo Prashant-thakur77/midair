@@ -1,0 +1,174 @@
+# MIDAIR quickstart transcript: 02-build
+# run: 2026-12-15T08:16:45Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo && cmake --build build -j
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: <clone>/build
+[  2%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/oc.c.o
+[  2%] Building C object host/CMakeFiles/midair_hostlib.dir/lib/rawsock.c.o
+[  3%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/hif.c.o
+[  4%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/dsp.c.o
+[  4%] Building C object qnx/CMakeFiles/tryopen.dir/tools/tryopen.c.o
+[  5%] Building C object CMakeFiles/midair_fwlogic_obj.dir/firmware/farend/fe_logic.c.o
+[  6%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/break_single.c.o
+[  7%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/break_far.c.o
+[ 10%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/replay.c.o
+[  9%] Building C object qnx/CMakeFiles/midair_mlp_obj.dir/labeller/mlp.c.o
+[ 10%] Building C object qnx/CMakeFiles/midair_common.dir/common/sv.c.o
+[ 11%] Building C object CMakeFiles/midair_fwlogic_obj.dir/firmware/station/st_logic.c.o
+[ 12%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/feeder.c.o
+[ 14%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/features.c.o
+[ 14%] Building C object qnx/CMakeFiles/midair_common.dir/common/ber.c.o
+[ 15%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/settings.c.o
+[ 16%] Building C object qnx/CMakeFiles/midair_common.dir/common/goose.c.o
+[ 16%] Building C object qnx/CMakeFiles/midair_detect_obj.dir/detect/farend.c.o
+[ 17%] Building C object qnx/CMakeFiles/midair_common.dir/common/ipc.c.o
+[ 18%] Building C object qnx/CMakeFiles/midair_common.dir/common/crc32.c.o
+[ 19%] Building C object CMakeFiles/midair_fwlogic_obj.dir/firmware/farend/w5500.c.o
+[ 20%] Building C object qnx/CMakeFiles/midair_common.dir/common/shm.c.o
+[ 21%] Building C object qnx/CMakeFiles/midair_common.dir/common/rt.c.o
+[ 22%] Building C object qnx/CMakeFiles/midair_common.dir/common/gpio.c.o
+[ 22%] Building C object qnx/CMakeFiles/midair_common.dir/common/bkr.c.o
+[ 23%] Building C object qnx/CMakeFiles/midair_common.dir/common/mlog.c.o
+[ 24%] Building C object qnx/CMakeFiles/midair_common.dir/common/ethio.c.o
+[ 25%] Building C object qnx/CMakeFiles/midair_common.dir/common/feconf.c.o
+[ 26%] Building C object qnx/CMakeFiles/midair_common.dir/common/fault.c.o
+[ 27%] Linking C executable tryopen
+[ 27%] Built target midair_fwlogic_obj
+[ 28%] Linking C shared library libmdfw.so
+[ 28%] Built target tryopen
+[ 29%] Linking C static library libmidair_fwlogic.a
+[ 29%] Linking C static library libmidair_hostlib.a
+[ 29%] Built target midair_mlp_obj
+[ 29%] Built target midair_fwlogic_shared
+[ 30%] Linking C shared library libmlabel.so
+[ 30%] Built target midair_mlp_shared
+[ 31%] Linking C static library libmidair_common.a
+[ 31%] Built target midair_fwlogic
+[ 31%] Built target midair_common
+[ 31%] Built target midair_hostlib
+[ 32%] Building C object tests/host/CMakeFiles/test_codec.dir/test_codec.c.o
+[ 32%] Building C object qnx/CMakeFiles/bkrctl.dir/tools/bkrctl.c.o
+[ 33%] Building C object host/CMakeFiles/svpub.dir/svpub/svpub.c.o
+[ 34%] Building C object qnx/CMakeFiles/midair_lockcore.dir/lockoutd/lock_core.c.o
+[ 35%] Building C object tests/host/CMakeFiles/test_timeutil.dir/test_timeutil.c.o
+[ 36%] Building C object qnx/CMakeFiles/midair_lockcore.dir/lockoutd/lockfile.c.o
+[ 37%] Building C object host/CMakeFiles/inject.dir/tools/inject.c.o
+[ 38%] Building C object host/CMakeFiles/capture.dir/tools/capture.c.o
+[ 39%] Building C object tests/host/CMakeFiles/test_ipc.dir/test_ipc.c.o
+[ 40%] Building C object tests/host/CMakeFiles/test_ring.dir/test_ring.c.o
+[ 41%] Building C object tests/host/CMakeFiles/test_fw.dir/test_fw.c.o
+[ 41%] Built target midair_detect_obj
+[ 42%] Linking C executable test_timeutil
+[ 44%] Linking C static library libmidair_detect.a
+[ 44%] Linking C shared library libmdetect.so
+[ 44%] Built target test_timeutil
+[ 45%] Linking C executable capture
+[ 46%] Linking C executable bkrctl
+[ 46%] Built target midair_detect_shared
+[ 46%] Built target midair_detect
+[ 46%] Built target capture
+[ 46%] Built target bkrctl
+[ 46%] Linking C executable test_ipc
+[ 47%] Building C object qnx/CMakeFiles/edged_lib.dir/edged/edged.c.o
+[ 48%] Building C object qnx/CMakeFiles/samplerd_lib.dir/samplerd/samplerd.c.o
+[ 49%] Building C object qnx/CMakeFiles/labeller_lib.dir/labeller/labeller.c.o
+[ 50%] Building C object qnx/CMakeFiles/mdstat.dir/tools/mdstat.c.o
+[ 51%] Building C object qnx/CMakeFiles/feederd_lib.dir/feederd/feederd.c.o
+[ 52%] Building C object qnx/CMakeFiles/crewd_lib.dir/crewd/cw_proto.c.o
+[ 53%] Building C object host/CMakeFiles/replay.dir/tools/replay.c.o
+[ 54%] Building C object qnx/CMakeFiles/recorder_lib.dir/recorder/recorder.c.o
+[ 55%] Building C object qnx/CMakeFiles/linecheck_lib.dir/linecheck/linecheck.c.o
+[ 56%] Building C object qnx/CMakeFiles/recorder_lib.dir/recorder/comtrade.c.o
+[ 57%] Building C object tests/host/CMakeFiles/test_detect.dir/test_detect.c.o
+[ 58%] Building C object host/CMakeFiles/soak.dir/tools/soak.c.o
+[ 59%] Building C object qnx/CMakeFiles/crewd_lib.dir/crewd/crewd.c.o
+[ 60%] Linking C executable inject
+[ 60%] Built target test_ipc
+[ 60%] Built target inject
+[ 61%] Linking C static library libmidair_lockcore.a
+[ 62%] Linking C executable test_codec
+[ 62%] Linking C executable mdstat
+[ 63%] Linking C executable test_ring
+[ 63%] Built target midair_lockcore
+[ 63%] Built target test_codec
+[ 64%] Building C object tests/host/CMakeFiles/test_lockout.dir/test_lockout.c.o
+[ 65%] Building C object qnx/CMakeFiles/lockoutd_lib.dir/lockoutd/lockoutd.c.o
+[ 66%] Building C object qnx/CMakeFiles/midair_mono.dir/samplerd/samplerd.c.o
+[ 66%] Built target mdstat
+[ 67%] Building C object qnx/CMakeFiles/midair_mono.dir/linecheck/linecheck.c.o
+[ 68%] Building C object qnx/CMakeFiles/midair_mono.dir/edged/edged.c.o
+[ 69%] Building C object qnx/CMakeFiles/midair_mono.dir/monolith/monolith.c.o
+[ 69%] Building C object qnx/CMakeFiles/midair_mono.dir/feederd/feederd.c.o
+[ 69%] Built target test_ring
+[ 70%] Building C object qnx/CMakeFiles/midair_mono.dir/lockoutd/lockoutd.c.o
+[ 71%] Building C object qnx/CMakeFiles/midair_mono.dir/recorder/comtrade.c.o
+[ 73%] Building C object qnx/CMakeFiles/midair_mono.dir/recorder/recorder.c.o
+[ 72%] Building C object qnx/CMakeFiles/midair_mono.dir/crewd/crewd.c.o
+[ 74%] Building C object qnx/CMakeFiles/midair_mono.dir/labeller/labeller.c.o
+[ 74%] Building C object qnx/CMakeFiles/midair_mono.dir/crewd/cw_proto.c.o
+[ 74%] Linking C executable svpub
+[ 74%] Linking C executable replay
+[ 75%] Linking C static library libedged_lib.a
+[ 76%] Linking C executable test_fw
+[ 76%] Built target svpub
+[ 76%] Built target edged_lib
+[ 77%] Linking C static library liblinecheck_lib.a
+[ 77%] Built target test_fw
+[ 77%] Built target replay
+[ 78%] Building C object qnx/CMakeFiles/edged.dir/edged/main.c.o
+[ 79%] Linking C executable edged
+[ 79%] Built target linecheck_lib
+[ 80%] Linking C executable soak
+[ 81%] Building C object qnx/CMakeFiles/linecheck.dir/linecheck/main.c.o
+[ 81%] Linking C static library libfeederd_lib.a
+[ 81%] Built target edged
+[ 81%] Linking C executable linecheck
+[ 81%] Built target soak
+[ 83%] Linking C executable test_lockout
+[ 83%] Linking C static library libsamplerd_lib.a
+[ 83%] Built target linecheck
+[ 83%] Built target feederd_lib
+[ 83%] Built target test_lockout
+[ 84%] Building C object qnx/CMakeFiles/feederd.dir/feederd/main.c.o
+[ 84%] Built target samplerd_lib
+[ 85%] Building C object qnx/CMakeFiles/samplerd.dir/samplerd/main.c.o
+[ 86%] Linking C executable feederd
+[ 87%] Linking C static library liblabeller_lib.a
+[ 88%] Linking C executable samplerd
+[ 88%] Built target feederd
+[ 88%] Built target labeller_lib
+[ 88%] Built target samplerd
+[ 89%] Linking C static library liblockoutd_lib.a
+[ 90%] Building C object qnx/CMakeFiles/labeller.dir/labeller/main.c.o
+[ 91%] Linking C executable labeller
+[ 92%] Linking C static library librecorder_lib.a
+[ 92%] Built target lockoutd_lib
+[ 92%] Built target labeller
+[ 93%] Building C object qnx/CMakeFiles/lockoutd.dir/lockoutd/main.c.o
+[ 93%] Built target recorder_lib
+[ 94%] Linking C executable test_detect
+[ 95%] Linking C executable lockoutd
+[ 96%] Building C object qnx/CMakeFiles/recorder.dir/recorder/main.c.o
+[ 97%] Linking C executable recorder
+[ 97%] Built target test_detect
+[ 97%] Built target lockoutd
+[ 97%] Built target recorder
+[ 97%] Linking C static library libcrewd_lib.a
+[ 97%] Built target crewd_lib
+[ 98%] Building C object qnx/CMakeFiles/crewd.dir/crewd/main.c.o
+[ 99%] Linking C executable crewd
+[ 99%] Built target crewd
+[100%] Linking C executable midair_mono
+[100%] Built target midair_mono
+# exit status: 0, wall time: 3.3 s

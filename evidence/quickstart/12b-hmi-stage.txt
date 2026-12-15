@@ -1,0 +1,6 @@
+# MIDAIR quickstart transcript: 12b-hmi-stage
+# run: 2026-12-15T08:22:20Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ python3 -m host.hmi.stage --out <scratch>
+stage: hmi/dist is missing; build it with: cd hmi && npm ci && npm run build
+# exit status: 1, wall time: 0.0 s

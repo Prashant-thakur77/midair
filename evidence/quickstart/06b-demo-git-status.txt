@@ -1,0 +1,6 @@
+# MIDAIR quickstart transcript: 06b-demo-git-status
+# run: 2026-12-15T08:24:56Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ git status --short evidence/; git diff --stat evidence/demo/host.json; echo "(empty output above: evidence/demo/host.json identical to the committed file)"
+(empty output above: evidence/demo/host.json identical to the committed file)
+# exit status: 0, wall time: 0.0 s

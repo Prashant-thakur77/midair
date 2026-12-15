@@ -1,0 +1,18 @@
+# MIDAIR quickstart transcript: 13-firmware-build
+# run: 2026-12-15T08:21:25Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+# note: .deps/ (toolchain and SDKs) came from an earlier scripts/fetch-fw-deps.sh run; the download is not in this time
+$ scripts/build-fw.sh 2>&1 | tail -n 12 | sed "s/ $(id -un) $(id -gn) / user group /"
+[ 90%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+[ 91%] Building CXX object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+[ 92%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/hardware_flash/flash.c.o
+[ 93%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/pico_unique_id/unique_id.c.o
+[ 95%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/pico_stdio_uart/stdio_uart.c.o
+[ 96%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/hardware_xip_cache/xip_cache.c.o
+[ 97%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/hardware_adc/adc.c.o
+[ 98%] Building C object CMakeFiles/farend.dir<clone>/.deps/pico-sdk/src/rp2_common/hardware_spi/spi.c.o
+[100%] Linking CXX executable farend.elf
+[100%] Built target farend
+-rw-rw-r-- 1 user group 164352 Dec 15 13:52 build-fw/farend/farend.uf2
+-rwxrwxr-x 1 user group  46616 Dec 15 13:51 build-fw/station/station.bin
+# exit status: 0, wall time: 44.8 s

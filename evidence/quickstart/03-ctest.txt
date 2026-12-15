@@ -1,0 +1,46 @@
+# MIDAIR quickstart transcript: 03-ctest
+# run: 2026-12-15T08:16:51Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ ctest --test-dir build --output-on-failure
+Test project <clone>/build
+      Start  1: test_timeutil
+ 1/18 Test  #1: test_timeutil ....................   Passed    0.00 sec
+      Start  2: test_codec
+ 2/18 Test  #2: test_codec .......................   Passed    0.00 sec
+      Start  3: qnx_apicheck
+ 3/18 Test  #3: qnx_apicheck .....................   Passed    0.22 sec
+      Start  4: test_detect
+ 4/18 Test  #4: test_detect ......................   Passed    0.03 sec
+      Start  5: test_ring
+ 5/18 Test  #5: test_ring ........................   Passed    0.05 sec
+      Start  6: test_ipc
+ 6/18 Test  #6: test_ipc .........................   Passed    0.02 sec
+      Start  7: test_lockout
+ 7/18 Test  #7: test_lockout .....................   Passed    0.00 sec
+      Start  8: selftest_samplerd
+ 8/18 Test  #8: selftest_samplerd ................   Passed    0.00 sec
+      Start  9: selftest_feederd
+ 9/18 Test  #9: selftest_feederd .................   Passed    0.00 sec
+      Start 10: selftest_edged
+10/18 Test #10: selftest_edged ...................   Passed    0.00 sec
+      Start 11: selftest_linecheck
+11/18 Test #11: selftest_linecheck ...............   Passed    0.00 sec
+      Start 12: selftest_recorder
+12/18 Test #12: selftest_recorder ................   Passed    0.00 sec
+      Start 13: selftest_lockoutd
+13/18 Test #13: selftest_lockoutd ................   Passed    0.00 sec
+      Start 14: selftest_labeller
+14/18 Test #14: selftest_labeller ................   Passed    0.00 sec
+      Start 15: selftest_crewd
+15/18 Test #15: selftest_crewd ...................   Passed    0.00 sec
+      Start 16: selftest_midair_mono
+16/18 Test #16: selftest_midair_mono .............   Passed    0.00 sec
+      Start 17: test_fw
+17/18 Test #17: test_fw ..........................   Passed    0.00 sec
+      Start 18: labeller_vectors
+18/18 Test #18: labeller_vectors .................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =   0.37 sec
+# exit status: 0, wall time: 0.4 s

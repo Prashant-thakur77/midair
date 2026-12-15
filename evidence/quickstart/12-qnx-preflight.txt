@@ -1,0 +1,32 @@
+# MIDAIR quickstart transcript: 12-qnx-preflight
+# run: 2026-12-15T08:22:14Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ for c in "scripts/build-qnx.sh x86_64" "scripts/build-qemu-image.sh" "scripts/run-qemu.sh" "scripts/build-rpi5-image.sh" "scripts/deploy.sh" "scripts/target-test.sh" "scripts/make-policy.sh qemu"; do echo "\$ $c"; $c; echo "(exit $?)"; done; echo "\$ command -v qcc mkqnximage mkifs"; command -v qcc mkqnximage mkifs; echo "(exit $?)"
+$ scripts/build-qnx.sh x86_64
+build-qnx: QNX SDP 8.0 not found. Source <sdp>/qnxsdp-env.sh (sets QNX_HOST, QNX_TARGET).
+(exit 2)
+$ scripts/build-qemu-image.sh
+build-qemu-image: mkqnximage not found: source qnxsdp-env.sh
+(exit 2)
+$ scripts/run-qemu.sh
+run-qemu: no image in build-image/qemu/vm: run scripts/build-qemu-image.sh first
+(exit 2)
+$ scripts/build-rpi5-image.sh
+build-rpi5-image: give the BSP build file with --bsp-build
+(exit 2)
+$ scripts/deploy.sh
+usage: scripts/deploy.sh HOST [--rig]
+(exit 2)
+$ scripts/target-test.sh
+usage: scripts/target-test.sh HOST [--demo]
+(exit 2)
+$ scripts/make-policy.sh qemu
+make-policy: qnx/image/secpol/system-qemu.policy is missing. Record it once on the target:
+  1. scripts/build-qemu-image.sh --open      (image with an open policy, secpolgenerate running)
+  2. boot it, run scripts/target-test.sh --demo (every MIDAIR process does its work)
+  3. copy /dev/secpolgenerate/policy from the target to qnx/image/secpol/system-qemu.policy and delete every
+     rule for midair_* types from it (those come from midair.policy)
+(exit 2)
+$ command -v qcc mkqnximage mkifs
+(exit 1)
+# exit status: 0, wall time: 0.1 s

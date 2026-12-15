@@ -1,0 +1,19 @@
+# MIDAIR quickstart transcript: 08-site-dev
+# run: 2026-12-15T08:19:51Z, fresh clone at commit 8f1ebe2; site/node_modules copied from an earlier npm ci (npm ci not re-run here)
+# host: Linux x86_64
+$ cd site && npm run dev        (stopped after 15 s)
+
+> midair-site@1.0.0 dev
+> vite
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:14). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+1:49:51 pm [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.3  ready in 209 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:5173/    (while the server ran)
+200

@@ -1,0 +1,31 @@
+# MIDAIR quickstart transcript: 09-check-wasm
+# run: 2026-12-15T08:17:03Z, fresh clone at commit 8f1ebe2
+# host: Linux x86_64
+$ node site/scripts/check-wasm.mjs
+ok   dev-ieee13-brk-00000 full working break_farend @2491 host break_farend @2491 2492 samples 1.1 ms
+ok   dev-ieee13-brk-00000 full late50 break_farend @2691 host break_farend @2691 2692 samples 0.5 ms
+ok   dev-ieee13-brk-00000 full lost no trip host no trip 19672 samples 3.3 ms
+ok   dev-ieee13-brk-00000 single working break_single @2563 host break_single @2563 2564 samples 0.4 ms
+ok   dev-ieee13-brk-00000 single late50 break_single @2563 host break_single @2563 2564 samples 0.2 ms
+ok   dev-ieee13-brk-00000 single lost break_single @2563 host break_single @2563 2564 samples 0.2 ms
+ok   dev-ieee13-brk-00000 base_51 working no trip host no trip 19672 samples 1.5 ms
+ok   dev-ieee13-brk-00000 base_51 late50 no trip host no trip 19672 samples 1.5 ms
+ok   dev-ieee13-brk-00000 base_51 lost no trip host no trip 19672 samples 1.5 ms
+ok   dev-ieee13-brk-00000 base_46bc working negseq_46bc @5831 host negseq_46bc @5831 5832 samples 0.4 ms
+ok   dev-ieee13-brk-00000 base_46bc late50 negseq_46bc @5831 host negseq_46bc @5831 5832 samples 0.4 ms
+ok   dev-ieee13-brk-00000 base_46bc lost negseq_46bc @5831 host negseq_46bc @5831 5832 samples 0.4 ms
+ok   dev-ieee13-motor_start-00350 full working no trip host no trip 21248 samples 1.9 ms
+ok   dev-ieee13-motor_start-00350 full late50 no trip host no trip 21248 samples 1.8 ms
+ok   dev-ieee13-motor_start-00350 full lost no trip host no trip 21248 samples 1.7 ms
+ok   dev-ieee13-motor_start-00350 single working no trip host no trip 21248 samples 1.8 ms
+ok   dev-ieee13-motor_start-00350 single late50 no trip host no trip 21248 samples 1.8 ms
+ok   dev-ieee13-motor_start-00350 single lost no trip host no trip 21248 samples 1.6 ms
+ok   dev-ieee13-motor_start-00350 base_51 working no trip host no trip 21248 samples 1.6 ms
+ok   dev-ieee13-motor_start-00350 base_51 late50 no trip host no trip 21248 samples 1.6 ms
+ok   dev-ieee13-motor_start-00350 base_51 lost no trip host no trip 21248 samples 1.5 ms
+ok   dev-ieee13-motor_start-00350 base_46bc working no trip host no trip 21248 samples 1.6 ms
+ok   dev-ieee13-motor_start-00350 base_46bc late50 no trip host no trip 21248 samples 1.6 ms
+ok   dev-ieee13-motor_start-00350 base_46bc lost no trip host no trip 21248 samples 1.5 ms
+ok   labeller: 1000 of 1000 vectors bit-identical, model 9b3c8e6b
+24 of 24 runs match the host build
+# exit status: 0, wall time: 0.2 s

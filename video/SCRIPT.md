@@ -20,7 +20,7 @@ Narration lines are written to be read at about 150 words a minute.
 | Shot | Picture | Sound |
 |---|---|---|
 | 1 | Table-top rig, slow motion (240 fps): the span parts at the pole top and starts to fall. | Wire snap, then silence. |
-| 2 | Freeze. The HMI's fall clock appears over the frozen frame: `0.000 s / 1.37 s`. | One low pulse. |
+| 2 | Freeze. The HMI's fall clock appears over the frozen frame: `0.000 s / 1.35 s`. | One low pulse. |
 
 Narration: "When a power line snaps, the free end takes about a second and a third to reach the
 ground. This film happens inside that second."
