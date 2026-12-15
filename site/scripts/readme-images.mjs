@@ -1,0 +1,105 @@
+// Captures the README figures from the project site, so every figure shows the same numbers the
+// site is built from (src/data/claims.json and site.json, both written from evidence/).
+// Usage: npm run build && npx vite preview --port 4173 &  then  node scripts/readme-images.mjs [baseUrl]
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const base = (process.argv[2] || 'http://localhost:4173').replace(/\/$/, '');
+const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../docs/img');
+await fs.mkdir(out, { recursive: true });
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+// skip the first-visit self-test and the column-rule draw so every capture starts settled
+await ctx.addInitScript(() => sessionStorage.setItem('midair-st', '1'));
+const errors = [];
+
+async function open(p) {
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${p}: ${e.message}`));
+  await page.goto(base + p, { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: '.sheet::before{animation:none!important} .hdr{transform:none!important}' });
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+async function reveal(page) {
+  // play every scroll reveal once, then come back
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+  });
+  await page.waitForTimeout(1500);
+}
+async function shot(page, selector, name, pad = 0) {
+  const el = page.locator(selector).first();
+  await el.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  const b = await el.boundingBox();
+  await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, (await page.evaluate(() => scrollY)) + b.y - 70));
+  await page.waitForTimeout(300);
+  const bb = await el.boundingBox();
+  await page.screenshot({ path: `${out}/${name}.png`, clip: { x: Math.max(0, bb.x - pad), y: Math.max(0, bb.y - pad), width: bb.width + pad * 2, height: bb.height + pad * 2 } });
+  console.log('wrote', `docs/img/${name}.png`);
+}
+
+// 1. the hero, after the wire has landed
+{
+  const p = await open('/');
+  await p.click('[data-drop]');
+  await p.waitForTimeout(3200);
+  await p.screenshot({ path: `${out}/hero.png`, clip: { x: 0, y: 52, width: 1440, height: 848 } });
+  console.log('wrote docs/img/hero.png');
+  await p.close();
+}
+// 2. one break, followed through the processes (step 5: lockoutd opens the breaker)
+{
+  const p = await open('/how-it-works/');
+  await p.evaluate(() => document.querySelectorAll('.walk-steps > li')[4].scrollIntoView({ block: 'center' }));
+  await p.waitForTimeout(1500);
+  const bb = await p.evaluate(() => { const r = document.querySelector('[data-ol] > g').getBoundingClientRect(); return { x: r.x - 24, y: r.y - 24, width: r.width + 48, height: r.height + 48 }; });
+  await p.screenshot({ path: `${out}/one-break.png`, clip: bb });
+  console.log('wrote docs/img/one-break.png');
+  await p.close();
+}
+// 3. held-out table and coverage maps
+{
+  const p = await open('/evidence/');
+  await reveal(p);
+  await shot(p, '.tbl-wrap', 'heldout', 16);
+  await shot(p, '.maps', 'coverage', 16);
+  await p.close();
+}
+// 4. the fault campaign and the lockout tag
+{
+  const p = await open('/survives/');
+  await reveal(p);
+  await shot(p, '[data-panel]', 'faults', 16);
+  for (const a of ['kill', 'power', 'close']) { await p.click(`[data-act="${a}"]`); await p.waitForTimeout(1800); }
+  await shot(p, '[data-tagplay]', 'lockout', 0);
+  await p.close();
+}
+// 5. the storm-maker loop and its cases
+{
+  const p = await open('/storm-maker/');
+  await reveal(p);
+  await shot(p, '[data-loop]', 'storm-loop', 16);
+  await p.close();
+  const h = await open('/');
+  await reveal(h);
+  await shot(h, '.cases', 'storm-cases', 12);
+  await h.close();
+}
+// 6. the gate to the breaker, and priorities
+{
+  const p = await open('/under-the-hood/');
+  await reveal(p);
+  await p.locator('.gate-acts button').nth(1).click();
+  await p.waitForTimeout(1200);
+  await shot(p, '[data-gate]', 'gate', 0);
+  await shot(p, '[data-ladder]', 'priorities', 16);
+  await p.close();
+}
+
+await browser.close();
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
