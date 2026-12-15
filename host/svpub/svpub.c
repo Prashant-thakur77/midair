@@ -155,10 +155,31 @@ static void logev(const char *ev, int feeder, int64_t sample, const mdw *m, cons
     fflush(evlog);
 }
 
+/* GOOSE sequence per far-end node, as the node firmware keeps it: stNum+1 and sqNum 0 when the
+ * present bits change, sqNum+1 on every other message, so edged can count lost messages. */
+#define VP_FEEDERS 8
+#define VP_NODES 4
+static struct {
+    uint32_t stnum, sqnum;
+    uint8_t present;
+    bool seen;
+} vpseq[VP_FEEDERS + 1][VP_NODES + 1];
+
 static void send_vpres(int feeder, int node, uint8_t present, const int32_t rms[3])
 {
     goose_frame g;
     memset(&g, 0, sizeof g);
+    if (feeder >= 0 && feeder <= VP_FEEDERS && node >= 0 && node <= VP_NODES) {
+        __typeof__(vpseq[0][0]) *q = &vpseq[feeder][node];
+        if (!q->seen || q->present != present) {
+            q->stnum++;
+            q->sqnum = 0;
+            q->present = present;
+            q->seen = true;
+        }
+        g.stnum = q->stnum;
+        g.sqnum = q->sqnum++;
+    }
     goose_mac((uint8_t)(0x10 + feeder), g.hdr.dst);
     memcpy(g.hdr.src, rs.mac, 6);
     g.hdr.appid = GOOSE_APPID_VPRES(feeder, node);

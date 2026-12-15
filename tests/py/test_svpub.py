@@ -85,3 +85,30 @@ wait
     assert len(counts) > 2 * 4400                      # more than two laps of the 1.1 s wave
     steps = [(b - a) % 4000 for a, b in zip(counts, counts[1:])]
     assert all(s == 1 for s in steps), sorted(set(steps))
+
+
+@pytest.mark.skipif(not netns_ok(), reason="needs unshare -rn and a host build")
+def test_svpub_vpres_counts_like_a_node(tmp_path):
+    """Far-end VPRES carries a real GOOSE sequence (stNum from 1, sqNum +1 per message), so edged can count losses."""
+    import re
+    sc = {"id": "v", "feeder": "ieee13", "seed": 4, "duration_s": 1.0, "events": []}
+    _, out = render.run(sc)
+    mdw = tmp_path / "v.mdw"
+    render.write_mdw(str(mdw), [out])
+    cap = tmp_path / "cap.txt"
+    script = f"""
+set -e
+ip link add v0 type veth peer name v1; ip link set v0 up; ip link set v1 up
+{BIN}/capture v1 1.2 0 > {cap} &
+sleep 0.3
+{BIN}/svpub v0 {mdw} --duration 0.6 &
+wait
+"""
+    subprocess.run(["unshare", "-rn", "bash", "-c", script], check=True, timeout=30)
+    seq = {}
+    for m in re.finditer(r"GOOSE appid=(0x[0-9a-f]+) .*?goID=VPRES stNum=(\d+) sqNum=(\d+)", cap.read_text()):
+        seq.setdefault(m.group(1), []).append((int(m.group(2)), int(m.group(3))))
+    assert seq, "no VPRES frames captured"
+    for appid, s in seq.items():
+        assert all(st >= 1 for st, _ in s), (appid, s)
+        assert all(b == (st, sq + 1) for (st, sq), b in zip(s, s[1:])), (appid, s)

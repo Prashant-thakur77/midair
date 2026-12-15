@@ -26,6 +26,22 @@ jobs:
         run: for f in /tmp/midair-*/*.log; do echo "== $f"; tail -n 25 "$f"; done || true
       - name: Claims check
         run: python tools/check_claims.py
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Control-room screens (HMI) tests and build
+        working-directory: hmi
+        run: npm ci && npm test && npm run build
+      - name: Site build (claims export, type check, bundle)
+        working-directory: site
+        run: npm ci && npm run build
   firmware:
     runs-on: ubuntu-24.04
     steps:
