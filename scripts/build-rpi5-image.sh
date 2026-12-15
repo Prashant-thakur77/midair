@@ -36,4 +36,5 @@ fi
 ROOTS=(); BSPDIR="$(cd "$(dirname "$BSP")/.." && pwd)"
 for d in install prebuilt; do [ -d "$BSPDIR/$d" ] && ROOTS+=("-r$BSPDIR/$d"); done
 mkifs "${ROOTS[@]}" "$OUT/midair-rpi5.build" "$OUT/ifs-rpi5.bin"
+mv -f procnto-smp-instr.sym startup-bcm2712-rpi5.sym "$OUT/" 2>/dev/null || true   # kept by [+keeplinked]
 echo "build-rpi5-image: $OUT/ifs-rpi5.bin"

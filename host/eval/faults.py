@@ -44,6 +44,7 @@ import argparse
 import json
 import os
 import random
+import resource
 import shutil
 import signal
 import subprocess
@@ -89,6 +90,13 @@ def plan(per_fault: int, seed: int = 9) -> list[dict]:
     return trials
 
 
+def no_core_dump() -> None:
+    """A crashed process must be gone at once, as a killed one is. Where the host pipes core dumps to a crash
+    reporter, the dead process is held for a second or more, and the restart would be timed against the reporter.
+    A core limit of 1 byte makes the kernel skip the dump even when it is piped (core(5))."""
+    resource.setrlimit(resource.RLIMIT_CORE, (1, 1))
+
+
 class Stack:
     """The relay's modules, as processes or as one monolith, under an SLM stand-in that restarts what dies."""
 
@@ -119,7 +127,8 @@ class Stack:
 
     def _spawn(self, name: str):
         fh = open(os.path.join(self.R.tmp, f"{self.tag}-{name}.log"), "a")
-        self.procs[name] = subprocess.Popen(self.argv(name), stdout=fh, stderr=subprocess.STDOUT, env=self.R.env)
+        self.procs[name] = subprocess.Popen(self.argv(name), stdout=fh, stderr=subprocess.STDOUT, env=self.R.env,
+                                            preexec_fn=no_core_dump)
         fh.close()
 
     def start(self):
@@ -224,6 +233,28 @@ def files_for(R: Run, sc: dict, wave: dict, tag: str, port: int) -> dict[str, li
     }
 
 
+HOOK_LOG = {"hmi_crash": ("crewd", "null dereference"), "recorder_stall": ("recorder", "storage stalled"),
+            "labeller_spin": ("labeller", "infinite loop")}
+
+
+def landed(fault: str, stk: Stack, R: Run, flood_txt: str) -> str | None:
+    """Did the injected fault take effect? None if it did, else what is missing. A fault that never happened
+    must not be counted as one that was survived."""
+    died = [x["name"] for x in stk.restarts]
+    if fault in HOOK_LOG:
+        module, text = HOOK_LOG[fault]
+        with open(os.path.join(R.tmp, stk.log(module)), errors="replace") as fh:
+            if f"fault hook: {text}" not in fh.read():
+                return f"the {module} hook did not fire"
+    if fault == "hmi_crash" and stk.holder("crewd") not in died:
+        return "crewd did not crash"
+    if fault.endswith("_kill") and stk.holder(fault.split("_")[0]) not in died:
+        return f"{fault.split('_')[0]} did not die"
+    if fault == "goose_flood" and not flood_txt:
+        return "the flood did not run"
+    return None
+
+
 def unplug(wave: dict, node: int, t_from: float) -> dict:
     w = dict(wave)
     w["vpres"] = [v for v in wave["vpres"] if not (v[1] == node and v[0] >= t_from)]
@@ -315,6 +346,7 @@ def trial(t: dict, R: Run, k: int) -> dict:
     render.write_mdw(qmdw, [pipeline.quiet_part(wave0, wave0["truth"]["t_break"])])
     if os.path.exists(R.lock):
         os.remove(R.lock)
+    drop_shm(R.env["MIDAIR_SHM"])       # or the labeller would report the last trial's trip as this one's
 
     stk = Stack(R, t["build"], files_for(R, sc, wave0, tag, port), tag)
     poll = Poll(R)
@@ -390,6 +422,10 @@ def trial(t: dict, R: Run, k: int) -> dict:
                 flood[0].kill()
         if fault == "power_cut":
             out.update(power_cut(t, R, stk, wave, mdw, tag, poll))
+        miss = landed(fault, stk, R, out.get("flood", ""))
+        out["fault_landed"] = miss is None
+        if miss:
+            out["error"] = "fault not injected: " + miss
         out["restarts"] = [{"name": r["name"], "rc": r["rc"]} for r in stk.restarts]
         return out
     finally:
