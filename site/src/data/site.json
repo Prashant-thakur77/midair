@@ -2291,5 +2291,591 @@
    "w": 1280,
    "h": 720
   }
- ]
+ ],
+ "policy": {
+  "checks": [
+   {
+    "check": "slm-rpi5.xml: lockoutd is the first component and every MIDAIR component depends on it, directly or through one that does",
+    "pass": true
+   },
+   {
+    "check": "slm-rpi5.xml: every component restarts on death",
+    "pass": true
+   },
+   {
+    "check": "slm-rpi5.xml: one feederd component per feeder",
+    "pass": true
+   },
+   {
+    "check": "slm-rpi5.xml: each MIDAIR process runs with its own type and uid",
+    "pass": true
+   },
+   {
+    "check": "slm-rpi5.xml: lockoutd pins the feeder, crew and line-check roles to their processes' uids",
+    "pass": true
+   },
+   {
+    "check": "slm-qemu.xml: lockoutd is the first component and every MIDAIR component depends on it, directly or through one that does",
+    "pass": true
+   },
+   {
+    "check": "slm-qemu.xml: every component restarts on death",
+    "pass": true
+   },
+   {
+    "check": "slm-qemu.xml: one feederd component per feeder",
+    "pass": true
+   },
+   {
+    "check": "slm-qemu.xml: each MIDAIR process runs with its own type and uid",
+    "pass": true
+   },
+   {
+    "check": "slm-qemu.xml: lockoutd pins the feeder, crew and line-check roles to their processes' uids",
+    "pass": true
+   },
+   {
+    "check": "each MIDAIR process has its own uid",
+    "pass": true
+   },
+   {
+    "check": "every MIDAIR type used by SLM is declared in the policy",
+    "pass": true
+   },
+   {
+    "check": "each type's priority ability tops out at its process's SCHED_FIFO priority (rt.h)",
+    "pass": true
+   },
+   {
+    "check": "/dev/breaker/F1..F8 are attached by lockoutd only",
+    "pass": true
+   },
+   {
+    "check": "/dev/breaker: owner lockoutd; access list exactly feederd, linecheck, crewd",
+    "pass": true
+   },
+   {
+    "check": "channel to lockoutd: only feederd, linecheck, crewd (and slm to wait for it)",
+    "pass": true
+   },
+   {
+    "check": "refusal 1: labeller (midair_ml_t) has no channel to lockoutd and is not on /dev/breaker's list",
+    "pass": true
+   },
+   {
+    "check": "refusal 2: crewd (midair_crew_t) is not on /dev/bpf's list and cannot speak as a feederd (the feeder role is pinned to another uid), so it can never send TRIP",
+    "pass": true
+   },
+   {
+    "check": "refusal 3: of the MIDAIR users only lockoutd and samplerd are on /dev/bpf's list",
+    "pass": true
+   },
+   {
+    "check": "refusal 3: only lockoutd, samplerd and crewd (web sockets) reach io-sock at all",
+    "pass": true
+   },
+   {
+    "check": "refusal 4: no rule gives a root shell (user_root_t) a channel to lockoutd (MIDAIR rules only: no system policy given)",
+    "pass": true
+   }
+  ],
+  "passed": 21,
+  "total": 21
+ },
+ "requirements": [
+  {
+   "group": "Protection",
+   "id": "P1",
+   "requirement": "Trip a broken conductor during its fall when a far-end node is downstream of the span on that phase",
+   "test": "`tests/py/test_pipeline_e2e.py::test_break_through_the_pipeline`; `python -m host.eval.report heldout` (`evidence/heldout/`)"
+  },
+  {
+   "group": "Protection",
+   "id": "P2",
+   "requirement": "Decide only from the phase channels: the ground-truth slots (In, Vn) never change a decision",
+   "test": "`tests/py/test_detect.py::test_ground_truth_slots_ignored`; `tests/host/test_detect.c::test_replay`"
+  },
+  {
+   "group": "Protection",
+   "id": "P3",
+   "requirement": "The same detector object code runs on the relay, in the host replay and in the evaluation",
+   "test": "`tests/py/test_detect.py::test_replay_tool_agrees_with_binding`"
+  },
+  {
+   "group": "Protection",
+   "id": "P4",
+   "requirement": "Standard 50/51/51N elements trip faults (IEC standard inverse)",
+   "test": "`tests/host/test_detect.c::test_oc`"
+  },
+  {
+   "group": "Protection",
+   "id": "P5",
+   "requirement": "Phasors from a one-cycle DFT that matches a reference",
+   "test": "`tests/py/test_detect.py::test_dft_matches_numpy`; `tests/host/test_detect.c::test_dft`"
+  },
+  {
+   "group": "Protection",
+   "id": "P6",
+   "requirement": "Lost samples are counted, never filled in",
+   "test": "`tests/host/test_ring.c` (overrun accounting)"
+  },
+  {
+   "group": "Protection",
+   "id": "P7",
+   "requirement": "A trip lockoutd could not receive is held and resent until it is accepted",
+   "test": "lockout walk step 9 (`evidence/lockout/host_e2e.json`)"
+  },
+  {
+   "group": "Protection",
+   "id": "P8",
+   "requirement": "Settings in force are identified by a hash in every record",
+   "test": "recorded in each event.json (`settings_crc`, seen in `evidence/pipeline/host_break.json`); no separate test"
+  },
+  {
+   "group": "Lock",
+   "id": "L1",
+   "requirement": "Only lockoutd can move a breaker; it owns `/dev/breaker`",
+   "test": "`tests/py/test_policy.py::test_policy_and_slm_pass` (**target**)"
+  },
+  {
+   "group": "Lock",
+   "id": "L2",
+   "requirement": "At boot every trip output is asserted before the lock file is read; no valid copy means LOCKED",
+   "test": "`tests/host/test_lockout.c::test_core`; lockout walk step 1 and 7"
+  },
+  {
+   "group": "Lock",
+   "id": "L3",
+   "requirement": "The lock file is written and synced before GOOSE, the hardwired output and the reply",
+   "test": "`lockoutd --selftest` (file holds the trip after the reply); lockout walk step 4"
+  },
+  {
+   "group": "Lock",
+   "id": "L4",
+   "requirement": "Two alternating copies with CRC; a damaged newest copy falls back to the other",
+   "test": "`tests/host/test_lockout.c::test_image_and_file`"
+  },
+  {
+   "group": "Lock",
+   "id": "L5",
+   "requirement": "A close needs two different crew within 60 s, a relay that is not blind, a healthy breaker IED and a passing line check, in that order",
+   "test": "`tests/host/test_lockout.c::test_core`; lockout walk step 2"
+  },
+  {
+   "group": "Lock",
+   "id": "L6",
+   "requirement": "Every refusal has a code and a reason in words",
+   "test": "`tests/host/test_lockout.c::test_core`; `tests/py/test_crewd.py::test_close_request_without_lockoutd_is_refused_in_words`"
+  },
+  {
+   "group": "Lock",
+   "id": "L7",
+   "requirement": "A storage failure never closes a feeder: a close is refused and undone, a trip goes ahead and the lock file is invalidated",
+   "test": "`lockoutd --selftest`; `tests/host/test_lockout.c::test_image_and_file`"
+  },
+  {
+   "group": "Lock",
+   "id": "L8",
+   "requirement": "The lock survives kill -9, restart and power cut",
+   "test": "lockout walk steps 5, 6, 7; fault campaign `power_cut` (`evidence/faults/`)"
+  },
+  {
+   "group": "Lock",
+   "id": "L9",
+   "requirement": "In fire season a closed feeder whose relay dies is tripped",
+   "test": "lockout walk step 8"
+  },
+  {
+   "group": "Lock",
+   "id": "L10",
+   "requirement": "The probe energises only the feeder under test, only through a healthy breaker IED, for at most 250 ms",
+   "test": "`tests/host/test_lockout.c::test_core`"
+  },
+  {
+   "group": "Isolation and supervision",
+   "id": "I1",
+   "requirement": "One relay process per feeder: a dead relay blinds only its own feeder",
+   "test": "fault campaign `feederd_kill`; lockout walk step 5"
+  },
+  {
+   "group": "Isolation and supervision",
+   "id": "I2",
+   "requirement": "A crash, hang or storage stall outside protection does not stop protection",
+   "test": "fault campaign `hmi_crash`, `labeller_spin`, `recorder_stall`"
+  },
+  {
+   "group": "Isolation and supervision",
+   "id": "I3",
+   "requirement": "A stalled disk loses no samples from the record",
+   "test": "`recorder --selftest` (record copied out before the ring moves on); fault campaign `recorder_stall`"
+  },
+  {
+   "group": "Isolation and supervision",
+   "id": "I4",
+   "requirement": "SLM starts lockoutd before the network and restarts every process",
+   "test": "`tests/py/test_image.py::test_slm_starts_lockoutd_before_io_sock_on_the_pi`; `tests/py/test_policy.py::test_slm_files_are_generated_from_the_script` (**target**)"
+  },
+  {
+   "group": "Isolation and supervision",
+   "id": "I5",
+   "requirement": "The monolith build runs the same modules in one process, for the A/B",
+   "test": "`selftest_midair_mono` (ctest); `tests/py/test_faults.py`"
+  },
+  {
+   "group": "Isolation and supervision",
+   "id": "I6",
+   "requirement": "Every process has `--selftest`",
+   "test": "ctest `selftest_*`"
+  },
+  {
+   "group": "Security",
+   "id": "S1",
+   "requirement": "The on-device model cannot reach the breaker",
+   "test": "`tests/py/test_labeller.py::test_labeller_has_no_breaker_or_ipc_client`; `tests/py/test_policy.py` (**target**)"
+  },
+  {
+   "group": "Security",
+   "id": "S2",
+   "requirement": "crewd cannot send TRIP and cannot open `/dev/bpf`",
+   "test": "lockout walk \"refuse: trip from a crew connection\"; `tests/py/test_policy.py` (**target**)"
+  },
+  {
+   "group": "Security",
+   "id": "S3",
+   "requirement": "Only the sampler and lockout types may open `/dev/bpf`",
+   "test": "`tests/py/test_policy.py` (**target**)"
+  },
+  {
+   "group": "Security",
+   "id": "S4",
+   "requirement": "A root shell without a MIDAIR type cannot open `/dev/breaker`",
+   "test": "`tests/py/test_policy.py::test_refusal_4_against_a_system_policy` (**target**)"
+  },
+  {
+   "group": "Security",
+   "id": "S5",
+   "requirement": "A feederd may only trip its own feeder",
+   "test": "`lockoutd --selftest`; `tests/host/test_lockout.c::test_core`"
+  },
+  {
+   "group": "Network",
+   "id": "N1",
+   "requirement": "SV and GOOSE encode to the standard layout",
+   "test": "`tests/host/test_codec.c::test_sv_golden`, `test_goose_golden`; `scripts/interop.sh` (`evidence/interop/`)"
+  },
+  {
+   "group": "Network",
+   "id": "N2",
+   "requirement": "Decoders reject malformed frames and never read outside them",
+   "test": "`tests/host/test_codec.c::test_sv_rejects`; `scripts/fuzz.sh` (`evidence/fuzz/`)"
+  },
+  {
+   "group": "Network",
+   "id": "N3",
+   "requirement": "GOOSE retransmission at 0, 2, 4, 8 ... ms up to the heartbeat",
+   "test": "`tests/host/test_codec.c::test_goose_retx`"
+  },
+  {
+   "group": "Network",
+   "id": "N4",
+   "requirement": "A GOOSE flood does not stop a trip",
+   "test": "fault campaign `goose_flood`"
+  },
+  {
+   "group": "Evidence",
+   "id": "E1",
+   "requirement": "Every number in the README and Devpost text comes from a file in `evidence/`",
+   "test": "`tests/py/test_check_claims.py::test_repository_claims_are_green`"
+  },
+  {
+   "group": "Evidence",
+   "id": "E2",
+   "requirement": "Nothing is tuned on the held-out feeders, and the storm-maker never reads them",
+   "test": "`tests/py/test_dataset.py::test_guard_blocks_heldout_reads_after_enter_tuning`; `tests/py/test_storm.py::test_storm_maker_never_reads_heldout`; `tests/py/test_labeller.py::test_training_never_reads_heldout`"
+  },
+  {
+   "group": "Evidence",
+   "id": "E3",
+   "requirement": "Development and held-out splits use different feeders",
+   "test": "`tests/py/test_dataset.py::test_splits_use_different_feeders`"
+  },
+  {
+   "group": "Evidence",
+   "id": "E4",
+   "requirement": "`docs/WHERE_QNX.md` matches the source",
+   "test": "`python tools/where_qnx.py --check`"
+  },
+  {
+   "group": "HMI",
+   "id": "H1",
+   "requirement": "Every screen renders against the live processes without a page error",
+   "test": "`python -m host.eval.pipeline --screens` (`evidence/pipeline/host_break.json`, `evidence/hmi/`)"
+  },
+  {
+   "group": "HMI",
+   "id": "H2",
+   "requirement": "Cause and decision-path names on screen match the C sources",
+   "test": "`hmi` vitest (`tests/py/test_hmi.py::test_unit_tests`)"
+  }
+ ],
+ "hazards": [
+  {
+   "group": "",
+   "#": "H1",
+   "hazard": "A broken conductor reaches the ground still energised",
+   "cause": "detection too slow, or the break not seen at all",
+   "mitigation": "far-end voltage loss with a current change trips during the fall; the decision runs every millisecond at priority 50 on its own cores; the coverage map shows where far-end nodes cannot see a break",
+   "test (evidence)": "held-out evaluation `python -m host.eval.report heldout` (`evidence/heldout/RESULTS.md`); `tests/py/test_pipeline_e2e.py::test_break_through_the_pipeline` (`evidence/pipeline/host_break.json`); `host/eval/coverage.py` (`evidence/coverage/COVERAGE.md`)"
+  },
+  {
+   "group": "",
+   "#": "H2",
+   "hazard": "A line with a broken wire is closed again (reclose, remote close, after a reboot)",
+   "cause": "automatic reclosing; one person's mistake; a lost lock state",
+   "mitigation": "lockoutd is the only process that can close; two different crew within 60 s; relay not blind; breaker IED healthy; a passing line check through a limiting resistor; no reclose",
+   "test (evidence)": "`tests/host/test_lockout.c::test_core`; `tests/py/test_lockout_e2e.py` (`evidence/lockout/host_e2e.json`)"
+  },
+  {
+   "group": "",
+   "#": "H3",
+   "hazard": "The relay process dies and the feeder runs unprotected",
+   "cause": "a bug, a crash, a kill",
+   "mitigation": "one process per feeder: only that feeder is blind; lockoutd sees the connection drop, marks the feeder BLIND, refuses closes, and in fire season trips it; SLM restarts the relay",
+   "test (evidence)": "lockout walk steps \"feederd killed\" and \"fire season\"; fault campaign `feederd_kill` (`evidence/faults/RESULTS.md`)"
+  },
+  {
+   "group": "",
+   "#": "H4",
+   "hazard": "lockoutd dies or restarts at the moment a wire breaks",
+   "cause": "a bug, a kill, SLM restart",
+   "mitigation": "the trip is held in feederd and resent every 5 ms until lockoutd answers; lockoutd's state survives in the lock file; trip outputs are asserted at boot before the file is read",
+   "test (evidence)": "lockout walk steps \"lockoutd killed -9 and restarted\" and \"lockoutd down when the fault comes\"; fault campaign `lockoutd_kill`"
+  },
+  {
+   "group": "",
+   "#": "H5",
+   "hazard": "The lock is lost on a power cut",
+   "cause": "a power cut while writing, a corrupt file",
+   "mitigation": "two alternating copies with generation and CRC, synced before anything moves; no valid copy means every feeder LOCKED",
+   "test (evidence)": "`tests/host/test_lockout.c::test_image_and_file`; lockout walk step \"both lock-file copies corrupt\"; fault campaign `power_cut`"
+  },
+  {
+   "group": "",
+   "#": "H6",
+   "hazard": "The lock file cannot be written",
+   "cause": "storage failure",
+   "mitigation": "a close that cannot be written is refused and undone (`MIDAIR_REFUSE_STORAGE`); a trip goes ahead and both copies are wiped, so the next boot locks every feeder",
+   "test (evidence)": "`lockoutd --selftest`; `tests/host/test_lockout.c::test_image_and_file`"
+  },
+  {
+   "group": "",
+   "#": "H7",
+   "hazard": "A fault in non-protection code stops protection",
+   "cause": "the HMI, the recorder or the on-device model crashes, hangs or blocks on storage",
+   "mitigation": "each runs in its own process at a lower priority on core 0; the recorder writes files from a separate thread, so a stalled disk loses no samples; the labeller has no channel to lockoutd",
+   "test (evidence)": "fault campaign `hmi_crash`, `recorder_stall`, `labeller_spin`, isolated vs monolith build"
+  },
+  {
+   "group": "",
+   "#": "H8",
+   "hazard": "Something other than the relay moves a breaker",
+   "cause": "a compromised or buggy process sends TRIP or a close",
+   "mitigation": "`/dev/breaker` attached with `secpol_resmgr_attach`; one security type per process; roles pinned to uids; a feederd may only trip its own feeder; refusals logged",
+   "test (evidence)": "`tests/py/test_policy.py` (`evidence/policy/static_check.json`); lockout walk \"refuse:\" steps; `tests/py/test_labeller.py::test_labeller_has_no_breaker_or_ipc_client`"
+  },
+  {
+   "group": "",
+   "#": "H9",
+   "hazard": "Network traffic blinds the relay",
+   "cause": "a GOOSE or SV flood, malformed frames",
+   "mitigation": "kernel filter on `/dev/bpf` for the two Ethertypes; decoders that never read outside the frame, fuzzed; samplerd at priority 52",
+   "test (evidence)": "`tests/host/test_codec.c::test_sv_rejects`; `scripts/fuzz.sh` (`evidence/fuzz/`); fault campaign `goose_flood`"
+  },
+  {
+   "group": "",
+   "#": "H10",
+   "hazard": "Nuisance trips on normal switching or storms",
+   "cause": "load steps, motor starts, capacitor switching, cold-load pickup, fuses",
+   "mitigation": "settings tuned on the development feeder only; the storm-maker searches for cases that fool the detector and keeps them as regressions; a soak through hours of switching",
+   "test (evidence)": "`evidence/dev/RESULTS.md`; `tests/py/test_storm.py::test_regression_suite` (`evidence/storm/REPORT.md`); detector soak `python -m host.eval.soak` (`evidence/soak/RESULTS.md`)"
+  },
+  {
+   "group": "",
+   "#": "H11",
+   "hazard": "A far-end node is lost and the line check passes anyway",
+   "cause": "a node unplugged or its messages delayed",
+   "mitigation": "unknown is never present: a missing or stale message fails the line check; the detector keeps protecting with the nodes it still hears",
+   "test (evidence)": "fault campaign `farend_unplug`; linecheck `--selftest`"
+  },
+  {
+   "group": "",
+   "#": "H12",
+   "hazard": "The probe energises a line that has a broken wire",
+   "cause": "a stuck probe request",
+   "mitigation": "lockoutd publishes PROBE only for the feeder waiting for the test it asked for, only through a healthy breaker IED, at most 250 ms, through a limiting resistor",
+   "test (evidence)": "`tests/host/test_lockout.c::test_core` (probe checks); lockout walk \"refuse: probe\" steps"
+  },
+  {
+   "group": "",
+   "#": "H13",
+   "hazard": "The evaluation fools itself",
+   "cause": "the relay reads ground truth, or settings are tuned on the test feeders",
+   "mitigation": "ground-truth slots flagged and never read; tuning and the storm-maker are kept off the held-out feeders by test",
+   "test (evidence)": "`tests/py/test_detect.py::test_ground_truth_slots_ignored`; `tests/py/test_storm.py::test_storm_maker_never_reads_heldout`; `tests/py/test_labeller.py::test_training_never_reads_heldout`"
+  }
+ ],
+ "bom": [
+  {
+   "group": "",
+   "item": "Raspberry Pi 5 (4 or 8 GB), official 27 W PSU, 32 GB A2 microSD, heatsink/fan",
+   "qty": "1",
+   "role in midair": "QNX 8.0 target: samplerd, feederd, lockoutd, edged, linecheck, recorder, crewd, labeller",
+   "connects to": "process-bus switch (eth0); GPIO17 to the hardwired-line opto"
+  },
+  {
+   "group": "",
+   "item": "Raspberry Pi debug probe or USB-UART",
+   "qty": "1",
+   "role in midair": "serial console when the network is down",
+   "connects to": "Pi UART"
+  },
+  {
+   "group": "",
+   "item": "STM32 NUCLEO-H743ZI2",
+   "qty": "1",
+   "role in midair": "station box: sine source, merging unit (SV), breaker IED (GOOSE), independent timing",
+   "connects to": "`firmware/station/`, pins in `WIRING.md`"
+  },
+  {
+   "group": "",
+   "item": "W5500-EVB-Pico",
+   "qty": "1",
+   "role in midair": "far-end node: voltage presence (GOOSE VPRES)",
+   "connects to": "`firmware/farend/`"
+  },
+  {
+   "group": "",
+   "item": "5-port gigabit unmanaged switch, 4 short Cat6 cables",
+   "qty": "1",
+   "role in midair": "process bus",
+   "connects to": "all boards"
+  },
+  {
+   "group": "",
+   "item": "DRV8313 breakout (or L6234)",
+   "qty": "1",
+   "role in midair": "three-phase SPWM driver from 24 V DC",
+   "connects to": "Nucleo TIM1 CH1-3, enable, nSLEEP"
+  },
+  {
+   "group": "",
+   "item": "1 mH inductor (2 A or more) + 10 uF film capacitor",
+   "qty": "3",
+   "role in midair": "LC filter per phase (cut-off about 1.6 kHz): 50 Hz sine on the line",
+   "connects to": "DRV8313 outputs"
+  },
+  {
+   "group": "",
+   "item": "24 V DC bench supply with current limit (or 24 V 3 A adapter + 3 A fuse)",
+   "qty": "1",
+   "role in midair": "the only energy source",
+   "connects to": "DRV8313 VM"
+  },
+  {
+   "group": "",
+   "item": "INA240A2 + 50 mOhm shunt (or ACS712-5A)",
+   "qty": "4",
+   "role in midair": "current sensing: three phases + ground-plate return",
+   "connects to": "Nucleo ADC1"
+  },
+  {
+   "group": "",
+   "item": "Resistor divider (1:12) + MCP6002 buffer biased at 1.65 V",
+   "qty": "3 + 3",
+   "role in midair": "voltage sensing at the station end and at the far end",
+   "connects to": "Nucleo ADC3; Pico ADC0-2"
+  },
+  {
+   "group": "",
+   "item": "5 V two-channel opto-isolated relay module (or two SSRs)",
+   "qty": "1",
+   "role in midair": "the visible breaker contact and the probe contact",
+   "connects to": "Nucleo PD14, PD15"
+  },
+  {
+   "group": "",
+   "item": "100 ohm resistor (5 W) per phase",
+   "qty": "3",
+   "role in midair": "probe energise path for the pre-close line check",
+   "connects to": "probe relay"
+  },
+  {
+   "group": "",
+   "item": "Opto-coupler (e.g. PC817) + 1 kOhm",
+   "qty": "1",
+   "role in midair": "hardwired trip line, Pi to Nucleo",
+   "connects to": "Pi GPIO17, Nucleo PF14"
+  },
+  {
+   "group": "",
+   "item": "12 V solenoid latch or SG90 servo",
+   "qty": "1",
+   "role in midair": "releases the breakable span repeatably",
+   "connects to": "bench supply / manual"
+  },
+  {
+   "group": "",
+   "item": "Thin enamelled wire loop through the span clamp",
+   "qty": "1",
+   "role in midair": "ground-truth \"break happened\" time stamp",
+   "connects to": "Nucleo PF15"
+  },
+  {
+   "group": "",
+   "item": "Aluminium tray on a tile, 47 ohm to neutral, red LED strip + driver triggered by plate current",
+   "qty": "1",
+   "role in midair": "visible \"live wire on the ground\", safe and repeatable",
+   "connects to": "plate shunt"
+  },
+  {
+   "group": "",
+   "item": "4 wooden dowels (1.2 m) on weighted bases, 3D-printed crossarms and insulators",
+   "qty": "4",
+   "role in midair": "poles",
+   "connects to": "-"
+  },
+  {
+   "group": "",
+   "item": "0.5 mm2 tinned copper, a colour per phase, plus a neutral",
+   "qty": "-",
+   "role in midair": "conductors",
+   "connects to": "-"
+  },
+  {
+   "group": "",
+   "item": "12 V 5 W bulbs (3 per branch), small 12 V DC motor behind a bridge rectifier, 220 uF switched capacitor bank, polyfuse / fast fuse branch",
+   "qty": "-",
+   "role in midair": "events that must not trip",
+   "connects to": "line"
+  },
+  {
+   "group": "",
+   "item": "Push buttons, 2 key switches (two-person release), buzzer",
+   "qty": "-",
+   "role in midair": "crew panel",
+   "connects to": "HMI / crewd"
+  },
+  {
+   "group": "",
+   "item": "Phone with 240 fps slow motion, tripod, LED panel",
+   "qty": "-",
+   "role in midair": "filming the drops",
+   "connects to": "-"
+  }
+ ],
+ "limits": {
+  "farend_nodes_per_feeder": 4,
+  "feeders": 8,
+  "sample_hz": 4000
+ }
 }

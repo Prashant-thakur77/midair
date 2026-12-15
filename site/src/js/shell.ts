@@ -104,11 +104,14 @@ function wordmark() {
   if (!btn || !hint) return;
   const wm = btn.querySelector<HTMLElement>('.wm')!;
   const drop = btn.querySelector<HTMLElement>('.ib-drop')!;
+  // whole: the segment closes the gap and reaches the baseline; fallen: it hangs from the break
+  const WHOLE = { y: '-0.04em', rotate: 0, scaleY: 1.108, transformOrigin: '50% 0' };
+  const FALLEN = { y: 0, rotate: 9, scaleY: 1, transformOrigin: '50% 0' };
   if (!reduced) {
-    gsap.set(drop, { y: '-0.1em', rotate: 0 });
+    gsap.set(drop, WHOLE);
     ScrollTrigger.create({
       trigger: btn, start: 'top 85%', once: true,
-      onEnter: () => gsap.to(drop, { y: 0, rotate: 9, duration: 0.5, ease: 'power2.in' }),
+      onEnter: () => gsap.to(drop, { ...FALLEN, duration: 0.5, ease: 'power2.in' }),
     });
   }
   let whole = false;
@@ -116,11 +119,29 @@ function wordmark() {
     whole = !whole;
     if (whole) {
       hint.textContent = 'Line check: phase A ok · B ok · C ok · whole';
-      gsap.to(drop, { rotate: 0, y: '-0.1em', duration: reduced ? 0 : DUR.ui, ease: EASE_TRIP, onComplete: () => wm.classList.add('whole') });
+      wm.classList.add('whole');
+      gsap.to(drop, { ...WHOLE, duration: reduced ? 0 : DUR.ui, ease: EASE_TRIP });
     } else {
       wm.classList.remove('whole');
       hint.textContent = 'Press the broken I to run a line check';
-      gsap.to(drop, { rotate: 9, y: 0, duration: reduced ? 0 : 0.45, ease: 'power2.in' });
+      gsap.to(drop, { ...FALLEN, duration: reduced ? 0 : 0.45, ease: 'power2.in' });
+    }
+  });
+}
+
+// Site search: "/" or Ctrl/Cmd+K anywhere, or any search button. The index loads on first use.
+function find() {
+  const open = () => import('./find').then((m) => m.openFind());
+  document.querySelectorAll<HTMLElement>('[data-find-open]').forEach((b) => b.addEventListener('click', () => {
+    if (b.closest('[data-menu]')) document.querySelector<HTMLButtonElement>('[data-menu-close]')?.click();
+    open();
+  }));
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    const typing = t.closest('input, textarea, select, [contenteditable="true"]');
+    if ((e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      open();
     }
   });
 }
@@ -185,6 +206,7 @@ export function boot() {
   menu();
   transitions();
   wordmark();
+  find();
   reveals();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Datasheet · MIDAIR</title>
+<meta name="description" content="The MIDAIR datasheet: function, interfaces, performance on held-out feeders, processes, target hardware, limits and status, on one printable sheet.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="datasheet">
+<!-- @header -->
+<main id="main">
+<div class="sheet ds">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 09</b> Datasheet</span><span>Sheet 10 of 11</span><span>Prototype · not certified</span><span>Unit DS-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>MIDAIR feeder relay.</span></span><span class="mask"><span>One sheet.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">A feeder relay that opens the breaker while a broken overhead conductor is still falling, so the wire is dead before it lands. Built as separate processes on QNX 8.0, with a lock on the breaker that survives a crash, a reboot and a power cut.</p>
+      <div class="span-2 ds-acts">
+        <button class="btn" type="button" data-print>Print or save as PDF</button>
+        <p class="src">Every figure on this sheet is read from evidence/ when the site is built.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec ds-sec" aria-labelledby="ds-f">
+    <div class="sec-head"><span class="label">1 — Function</span><span class="label">docs/ARCHITECTURE.md</span></div>
+    <h2 id="ds-f" class="ds-h">Function</h2>
+    <dl class="ds-dl">
+      <div><dt>Broken-conductor trip</dt><dd>Far-end voltage loss on a phase, with the station voltage healthy and no fault current before it, trips during the fall. A station-only method covers phases no fresh far-end node measures. The methods are published prior art behind one swappable interface.</dd></div>
+      <div><dt>Overcurrent</dt><dd>50/51/51N, IEC standard inverse, on phasors from a one-cycle DFT.</dd></div>
+      <div><dt>Lockout</dt><dd>One process owns the breakers. Lock state is written and synced to disk before anything moves, in two alternating copies with a CRC. No valid copy means locked.</dd></div>
+      <div><dt>Close</dt><dd>Two different crew members within 60 s, a relay that is not blind, a healthy breaker IED, then a passing line check (the line energised through a limiting resistor for at most 250 ms, every far-end phase back). Every refusal has a code and a reason in words.</dd></div>
+      <div><dt>Fire season</dt><dd>A setting. In fire season an undecided event is tripped at its deadline, and a closed feeder whose relay dies is tripped.</dd></div>
+      <div><dt>Records</dt><dd>8 s of history per feeder; COMTRADE and event.json for every trip and event, with the hash of the settings in force.</dd></div>
+      <div><dt>Crew screen</dt><dd>Web HMI from its own low-priority process: feeder states, coverage, events, the close request. An on-device model writes advice for the crew ticket and cannot reach the breaker.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-i">
+    <div class="sec-head"><span class="label">2 — Interfaces</span><span class="label">docs/PROTOCOL.md</span></div>
+    <h2 id="ds-i" class="ds-h">Interfaces</h2>
+    <div class="tbl-wrap"><table class="tbl ds-t">
+      <thead><tr><th scope="col">signal</th><th scope="col">direction</th><th scope="col">form</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sampled values</th><td>in, per feeder</td><td>IEC 61850-9-2LE, <span data-lim="sample_hz"></span> samples per second: Ia Ib Ic In, Va Vb Vc Vn</td></tr>
+        <tr><th scope="row">Far-end presence (VPRES)</th><td>in, per node</td><td>GOOSE: Va Vb Vc present and RMS, every 4 ms and at once on a change</td></tr>
+        <tr><th scope="row">Breaker status (BKR)</th><td>in</td><td>GOOSE from the breaker IED; not heard for 3 s means unhealthy</td></tr>
+        <tr><th scope="row">Trip</th><td>out</td><td>GOOSE TRIP repeated at 0, 2, 4, 8 … ms up to the heartbeat, and a hardwired trip line; the breaker opens on whichever arrives first</td></tr>
+        <tr><th scope="row">Line-check probe</th><td>out</td><td>GOOSE PROBE, only through a healthy breaker IED, at most 250 ms</td></tr>
+        <tr><th scope="row">Records</th><td>out</td><td>COMTRADE and event.json</td></tr>
+        <tr><th scope="row">Crew HMI</th><td>both</td><td>HTTP and WebSocket from the crew process</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Exchanged both ways with an independent open-source IEC 61850 stack and dissected by Wireshark: evidence/interop/. Not a conformance certificate.</p>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-c">
+    <div class="sec-head"><span class="label">3 — Capacity</span><span class="label">from the C headers</span></div>
+    <h2 id="ds-c" class="ds-h">Capacity</h2>
+    <div class="ds-kv">
+      <div><span class="num" data-lim="feeders"></span><p>feeders per relay, one relay process each</p><p class="src">qnx/common/msgs.h</p></div>
+      <div><span class="num" data-lim="farend_nodes_per_feeder"></span><p>far-end nodes per feeder</p><p class="src">qnx/common/feconf.h</p></div>
+      <div><span class="num" data-lim="sample_hz"></span><p>samples per second per feeder</p><p class="src">qnx/detect/md_types.h</p></div>
+    </div>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-p">
+    <div class="sec-head"><span class="label">4 — Performance</span><span class="label">simulated held-out feeders, settings tuned on IEEE 13 only</span></div>
+    <h2 id="ds-p" class="ds-h">Performance</h2>
+    <div class="tbl-wrap"><table class="tbl ds-t">
+      <thead><tr><th scope="col">measure</th><th scope="col">IEEE 34</th><th scope="col">IEEE 123</th></tr></thead>
+      <tbody>
+        <tr class="us"><td>Breaks dead before ground, with far-end nodes</td><td class="n">{{claim:heldout.ieee34.full.air}}<small class="mono"> of {{claim:heldout.ieee34.full.breaks}}</small></td><td class="n">{{claim:heldout.ieee123.full.air}}<small class="mono"> of {{claim:heldout.ieee123.full.breaks}}</small></td></tr>
+        <tr><td>Of those, breaks with a node beyond them</td><td class="n">{{claim:heldout.ieee34.full.air_covered}}<small class="mono"> of {{claim:heldout.ieee34.full.covered_breaks}}</small></td><td class="n">{{claim:heldout.ieee123.full.air_covered}}<small class="mono"> of {{claim:heldout.ieee123.full.covered_breaks}}</small></td></tr>
+        <tr><td>Decision time, median</td><td class="n">{{claim:heldout.ieee34.full.p50_ms}}</td><td class="n">{{claim:heldout.ieee123.full.p50_ms}}</td></tr>
+        <tr><td>Decision time, max</td><td class="n">{{claim:heldout.ieee34.full.max_ms}}</td><td class="n">{{claim:heldout.ieee123.full.max_ms}}</td></tr>
+        <tr><td>False trips on non-break events</td><td class="n">{{claim:heldout.ieee34.full.false_trips}}<small class="mono"> of {{claim:heldout.ieee34.full.nonbreak}}</small></td><td class="n">{{claim:heldout.ieee123.full.false_trips}}<small class="mono"> of {{claim:heldout.ieee123.full.nonbreak}}</small></td></tr>
+        <tr><td>Baseline: our 51/51N overcurrent, dead before ground</td><td class="n">{{claim:heldout.ieee34.base_51.air}}</td><td class="n">{{claim:heldout.ieee123.base_51.air}}</td></tr>
+        <tr><td>Baseline: our I2/I1 element, dead before ground</td><td class="n">{{claim:heldout.ieee34.base_46bc.air}}</td><td class="n">{{claim:heldout.ieee123.base_46bc.air}}</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ds-kv">
+      <div><span class="num ours">{{claim:soak.false_trips_break_detector}}</span><p>break-detector false trips in {{claim:soak.feeder_hours}} simulated feeder-hours</p><p class="src">evidence/soak/RESULTS.md</p></div>
+      <div><span class="num ours">{{claim:lost.8f.lost}}</span><p>samples lost of {{claim:lost.8f.sent}} at 8 feeders, host sockets</p><p class="src">evidence/lost/</p></div>
+      <div><span class="num">{{claim:faults.per_fault}}</span><p>trials per injected fault, per build, in the fault campaign</p><p class="src">evidence/faults/RESULTS.md</p></div>
+    </div>
+    <p class="src">Host results are functional tests, not timing claims. The physical rig is a low-voltage scale model.</p>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-r">
+    <div class="sec-head"><span class="label">5 — Processes</span><span class="label">docs/ARCHITECTURE.md §1</span></div>
+    <h2 id="ds-r" class="ds-h">Processes</h2>
+    <div class="tbl-wrap"><table class="tbl ds-t">
+      <thead><tr><th scope="col">process</th><th scope="col">SCHED_FIFO</th><th scope="col">cores</th><th scope="col">does</th></tr></thead>
+      <tbody data-ds-procs></tbody>
+    </table></div>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-h">
+    <div class="sec-head"><span class="label">6 — Hardware</span><span class="label">hardware/BOM.md</span></div>
+    <h2 id="ds-h" class="ds-h">Target and bench</h2>
+    <p class="ds-p">QNX 8.0 on a Raspberry Pi 5, or QEMU x86_64 for reviewers. The bench rig is a low voltage scale model; never connect it to mains.</p>
+    <div class="tbl-wrap"><table class="tbl ds-t ds-bom">
+      <thead><tr><th scope="col">item</th><th scope="col">qty</th><th scope="col">role</th></tr></thead>
+      <tbody data-ds-bom></tbody>
+    </table></div>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-l">
+    <div class="sec-head"><span class="label">7 — Limits and status</span><span class="label">README, Status</span></div>
+    <h2 id="ds-l" class="ds-h">Limits and status</h2>
+    <ul class="ds-lim">
+      <li><b>Not certified.</b> MIDAIR is not a certified protection relay and is not for live networks.</li>
+      <li><b>Simulated feeders.</b> The held-out results are on simulated IEEE test feeders.</li>
+      <li><b>Blind zone.</b> A break with no far-end node beyond it, on that phase, is not seen by the far-end method. The coverage maps and the planner on the Tools page show where.</li>
+      <li><b>Target runs pending.</b> Built and tested on the development host. Running the image on QEMU and the Pi 5, the on-target security refusals, the fault campaign under SLM, the real-time soak and the physical drops wait on the QNX SDP and hardware.</li>
+      <li><b>Prior art.</b> Broken-conductor detection, the pre-close line test and reclose blocking are published methods. MIDAIR's own work is the system around them: the crash-contained architecture, the lock that survives a crash, a reboot and a power cut, the storm-maker, and the evidence method.</li>
+    </ul>
+  </section>
+
+  <section class="sec ds-sec" aria-labelledby="ds-e">
+    <div class="sec-head"><span class="label">8 — Evidence index</span><span class="label">make evidence</span></div>
+    <h2 id="ds-e" class="ds-h">Where each figure comes from</h2>
+    <dl class="ds-dl ds-ev">
+      <div><dt><code>evidence/heldout/</code></dt><dd>held-out evaluation: MIDAIR and the two baselines on IEEE 34 and IEEE 123</dd></div>
+      <div><dt><code>evidence/coverage/</code></dt><dd>covered and blind spans per feeder and phase</dd></div>
+      <div><dt><code>evidence/faults/</code></dt><dd>fault campaign, isolated build against the monolith build</dd></div>
+      <div><dt><code>evidence/lockout/</code></dt><dd>the lock walk on the host build</dd></div>
+      <div><dt><code>evidence/policy/</code></dt><dd>static check of the security policy and SLM file</dd></div>
+      <div><dt><code>evidence/soak/</code></dt><dd>simulated feeder-hours of non-break events</dd></div>
+      <div><dt><code>evidence/lost/</code></dt><dd>samples sent and received through real sockets</dd></div>
+      <div><dt><code>evidence/storm/</code></dt><dd>the storm-maker's search and its regressions</dd></div>
+      <div><dt><code>evidence/interop/</code></dt><dd>SV and GOOSE exchanged with an independent stack, with captures</dd></div>
+      <div><dt><code>evidence/pipeline/</code></dt><dd>one break through every process, read back independently</dd></div>
+    </dl>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/datasheet.ts"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Safety case · MIDAIR</title>
+<meta name="description" content="The MIDAIR safety case: every hazard with its cause, mitigation and test, every requirement with the test that shows it, and the static checks of the security policy and the lock.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="safety">
+<!-- @header -->
+<main id="main">
+<div class="sheet">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 08</b> Safety case</span><span>Sheet 9 of 11</span><span>Hazards · requirements · checks</span><span>Unit SC-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>What could go wrong,</span></span><span class="mask"><span>and what stops it.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">The hazard log and the requirements a utility reviewer would ask for first. Each line names the test that shows it, and every table here is read from the repository's own documents when the site is built.</p>
+      <div class="span-2 sc-sum">
+        <div><span class="num" data-n-haz>–</span><p class="label">hazards logged</p></div>
+        <div><span class="num" data-n-req>–</span><p class="label">requirements, each with a test</p></div>
+        <div><span class="num ours">{{claim:policy.checks}}</span><p class="label">security policy checks</p></div>
+        <div><span class="num ours">{{claim:lockout.checks}}</span><p class="label">lock walk checks</p></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec" id="hazards" aria-labelledby="hz-h">
+    <div class="sec-head"><span class="label">§ 08.1 — Hazard log</span><span class="label">docs/HAZARDS.md</span></div>
+    <div class="cols">
+      <h2 id="hz-h" class="span-2" data-rise><span class="mask"><span>Every way</span></span><span class="mask"><span>we found to fail.</span></span></h2>
+      <p class="span-2">Start with H1: the wire reaches the ground still live. The rest are the ways the relay itself could fail, be fooled, or be talked into closing. Open one to see its cause, what MIDAIR does about it, and where the test result lives.</p>
+    </div>
+    <div class="hz" data-hazards></div>
+  </section>
+
+  <section class="sec" id="requirements" aria-labelledby="rq-h">
+    <div class="sec-head"><span class="label">§ 08.2 — Requirements matrix</span><span class="label">docs/REQUIREMENTS.md</span></div>
+    <div class="cols">
+      <h2 id="rq-h" class="span-2" data-rise><span class="mask"><span>Every requirement</span></span><span class="mask"><span>names its test.</span></span></h2>
+      <p class="span-2">Filter by area or search the text. A requirement marked <b>target</b> also has a check that runs on the QNX target; those runs are still waiting on the hardware, as the Status line on the Datasheet says.</p>
+    </div>
+    <div class="rq-bar">
+      <div class="chips" role="group" aria-label="Filter by area" data-req-chips></div>
+      <label class="rq-find"><span class="label">Search</span><input type="search" data-req-q placeholder="e.g. lock file, GOOSE, crew" autocomplete="off"></label>
+    </div>
+    <p class="src" data-req-count aria-live="polite"></p>
+    <div class="tbl-wrap"><table class="tbl rq">
+      <thead><tr><th scope="col">id</th><th scope="col">area</th><th scope="col">requirement</th><th scope="col">test that shows it</th></tr></thead>
+      <tbody data-req-body></tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="checks" aria-labelledby="ck-h">
+    <div class="sec-head"><span class="label">§ 08.3 — Static and walk checks</span><span class="label">evidence/policy · evidence/lockout</span></div>
+    <div class="cols">
+      <h2 id="ck-h" class="span-2" data-rise><span class="mask"><span>Checked line</span></span><span class="mask"><span>by line.</span></span></h2>
+      <p class="span-2">Two lists a reviewer can read without running anything: the static check of the security policy and the supervision file, and the end-to-end walk of the lock on the host build, including kill -9 of each side and a power cut.</p>
+    </div>
+    <div class="ck-cols">
+      <div><h3>Security policy and SLM <span class="mono" data-ck-pol-n></span></h3><ol class="ck" data-ck-pol></ol><p class="src">evidence/policy/static_check.json</p></div>
+      <div><h3>The lock, end to end <span class="mono" data-ck-lock-n></span></h3><ol class="ck" data-ck-lock></ol><p class="src">evidence/lockout/host_e2e.json</p></div>
+    </div>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/safety.ts"></script>
+</body>
+</html>

@@ -72,6 +72,33 @@ def hmi_images():
     return names
 
 
+def hdr(rel, name):
+    """An integer #define from a C header, so a limit on the site is the one the code builds with."""
+    return int(re.search(r"#define %s\s+(\d+)" % name, open(os.path.join(ROOT, rel)).read()).group(1))
+
+
+def md_tables(rel):
+    """Every markdown table in a doc, as rows of {header: cell}, with the ## heading it sits under."""
+    rows, head, group = [], None, ""
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if line.startswith("## "):
+                group, head = line[3:].strip(), None
+                continue
+            if not line.startswith("|"):
+                head = None
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if head is None:
+                head = [c.lower() for c in cells]
+            elif set("".join(cells)) <= set("-: "):
+                continue
+            else:
+                rows.append({"group": group, **dict(zip(head, cells))})
+    return rows
+
+
 def main():
     demo = load("demo/host.json")
     storm = load("storm/report.json")
@@ -90,6 +117,16 @@ def main():
         "storm_heldout": storm.get("heldout_before_after", {}),
         "storm_search": {k: storm["search"][k] for k in ("evaluations_all_runs", "runs") if k in storm["search"]},
         "hmi": hmi_images(),
+        "policy": (lambda p: {"checks": [{"check": c["check"], "pass": c["pass"]} for c in p["checks"]],
+                              "passed": p["passed"], "total": p["total"]})(load("policy/static_check.json")),
+        "requirements": md_tables("docs/REQUIREMENTS.md"),
+        "hazards": md_tables("docs/HAZARDS.md"),
+        "bom": md_tables("hardware/BOM.md"),
+        "limits": {
+            "farend_nodes_per_feeder": hdr("qnx/common/feconf.h", "FECONF_MAX_NODES"),
+            "feeders": hdr("qnx/common/msgs.h", "MIDAIR_MAX_FEEDERS"),
+            "sample_hz": hdr("qnx/detect/md_types.h", "MD_FS_HZ"),
+        },
     }
     dst = os.path.join(ROOT, "site", "src", "data", "site.json")
     with open(dst, "w", encoding="utf-8") as f:

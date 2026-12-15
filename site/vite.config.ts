@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = __dirname;
-const PAGES = ['index', 'how-it-works', 'evidence', 'survives', 'storm-maker', 'under-the-hood', 'run-it', '404'];
+const PAGES = ['index', 'how-it-works', 'evidence', 'survives', 'storm-maker', 'under-the-hood', 'run-it', 'tools', 'safety', 'datasheet', 'faq', '404'];
 
 // Every number on the site comes from the claims file, written from evidence/ by tools/export_claims.py.
 // {{claim:KEY}} in any page or partial becomes the value; an unknown key fails the build.

@@ -12,7 +12,7 @@
 <main id="main">
 <div class="sheet">
   <header class="ph">
-    <div class="ph-strip"><span><b>§ 02</b> Evidence</span><span>Sheet 3 of 7</span><span>IEEE 34 · IEEE 123 · held out</span><span>Unit EV-1</span></div>
+    <div class="ph-strip"><span><b>§ 02</b> Evidence</span><span>Sheet 3 of 11</span><span>IEEE 34 · IEEE 123 · held out</span><span>Unit EV-1</span></div>
     <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>Every number,</span></span><span class="mask"><span>with its baseline.</span></span></h1></div>
     <div class="cols">
       <p class="lead span-2">Each figure on this site is recomputed by a script from a file under <code>evidence/</code>. The check fails if any published number drifts from its source. Misses are shown in the same table as wins.</p>
@@ -85,6 +85,22 @@
         <li><p><strong>This site does the same.</strong> It is built from those same recompute functions; a number with no source stops the build.</p></li>
       </ol>
     </div>
+  </section>
+  <section class="sec" id="numbers" aria-labelledby="nb">
+    <div class="sec-head"><span class="label">§ 02.5 — Every number</span><span class="label">site/src/data/claims.json</span></div>
+    <div class="cols">
+      <h2 id="nb" class="span-2" data-rise><span class="mask"><span>Every figure,</span></span><span class="mask"><span>with its key.</span></span></h2>
+      <p class="span-2">Each figure on this site, in the README and in the film has a key. The value here is what <code>tools/check_claims.py</code> recomputes from the evidence folder named beside it. Filter by key or value.</p>
+    </div>
+    <div class="rq-bar">
+      <div class="chips" role="group" aria-label="Filter by evidence folder" data-nb-chips></div>
+      <label class="rq-find"><span class="label">Filter</span><input type="search" data-nb-q placeholder="e.g. ieee34 p50, power_cut, soak" autocomplete="off"></label>
+    </div>
+    <p class="src" data-nb-count aria-live="polite"></p>
+    <div class="tbl-wrap nb-wrap"><table class="tbl nb">
+      <thead><tr><th scope="col">key</th><th scope="col">value</th><th scope="col">from</th></tr></thead>
+      <tbody data-nb-body></tbody>
+    </table></div>
   </section>
 </div>
 </main>

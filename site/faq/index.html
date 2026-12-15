@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>FAQ and glossary · MIDAIR</title>
+<meta name="description" content="Plain answers to the questions a utility asks about MIDAIR: certification, far-end nodes, the blind zone, lost communications, crashes, closing after a lockout, power cuts and IEC 61850. Plus a glossary.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+</head>
+<body data-page="faq">
+<!-- @header -->
+<main id="main">
+<div class="sheet">
+  <header class="ph">
+    <div class="ph-strip"><span><b>§ 10</b> FAQ</span><span>Sheet 11 of 11</span><span>Plain answers first</span><span>Unit FQ-1</span></div>
+    <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>The questions</span></span><span class="mask"><span>a utility asks first.</span></span></h1></div>
+    <div class="cols">
+      <p class="lead span-2">Short answers, with where to check each one. Where MIDAIR does not do something yet, the answer says so.</p>
+      <nav class="span-2 tool-nav" aria-label="On this page">
+        <a href="#scope"><span class="n">10.1</span>What it is, and is not</a>
+        <a href="#detect"><span class="n">10.2</span>Detection and coverage</a>
+        <a href="#fail"><span class="n">10.3</span>When things fail</a>
+        <a href="#fit"><span class="n">10.4</span>Fitting it in</a>
+        <a href="#glossary"><span class="n">10.5</span>Glossary</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sec" id="scope" aria-labelledby="q1">
+    <div class="sec-head"><span class="label">§ 10.1 — What it is, and is not</span><span class="label">README · Status</span></div>
+    <h2 id="q1" class="faq-h">What it is, and is not.</h2>
+    <div class="faq">
+      <details id="certified"><summary>Can we put MIDAIR on our network?</summary><div class="faq-a">
+        <p>No. MIDAIR is a prototype, not a certified protection relay, and not for live networks. It was built to show that the wire can be dead before it lands, and to measure that honestly. The bench rig runs at low voltage only.</p>
+        <p class="src">README.md, What MIDAIR does not claim</p></div></details>
+      <details id="status"><summary>What has been run, and what is still waiting?</summary><div class="faq-a">
+        <p>Every process, the far-end firmware, the crew screen, the simulator, the storm-maker and the evaluations are built and tested on the development host. Running the image on QEMU and the Raspberry Pi 5, the on-target security refusals, the fault campaign under SLM, the real-time soak and the physical drops wait on the QNX SDP and the hardware.</p>
+        <p class="src">README.md, Status · docs/PROGRESS.md</p></div></details>
+      <details id="new"><summary>Isn't broken-conductor detection already known?</summary><div class="faq-a">
+        <p>Yes. Detecting a broken conductor, testing a line before closing and blocking a reclose are published prior art. MIDAIR's own work is the system around them: a relay split into separate processes so one crash cannot blind the rest, a lock on the breaker that survives a crash, a reboot and a power cut, the storm-maker that searches for cases that fool the detector, and the evidence method.</p>
+        <p class="src">docs/PRIOR_ART.md</p></div></details>
+      <details id="ai"><summary>Is there AI in the trip decision?</summary><div class="faq-a">
+        <p>No. The storm-maker runs on a development machine and only finds hard cases, which become regression tests. The on-device model only writes advice on the crew ticket; its security type may not open the breaker device and it has no connection to the lock.</p>
+        <p class="src">requirement S1 · <a class="link" href="/safety/#r-S1">Safety case</a></p></div></details>
+      <details id="honest"><summary>How do we know the numbers are not tuned to look good?</summary><div class="faq-a">
+        <p>Every setting was tuned on one development feeder, IEEE 13. The results are on two other feeders, IEEE 34 and IEEE 123, which the tuning and the storm-maker are blocked from reading. Every published figure is recomputed from its source file by a check that fails on any difference, and this site is built from the same functions.</p>
+        <p class="src">requirements E1-E3 · <a class="link" href="/evidence/">Evidence</a></p></div></details>
+    </div>
+  </section>
+
+  <section class="sec" id="detect" aria-labelledby="q2">
+    <div class="sec-head"><span class="label">§ 10.2 — Detection and coverage</span><span class="label">held-out feeders</span></div>
+    <h2 id="q2" class="faq-h">Detection and coverage.</h2>
+    <div class="faq">
+      <details id="fast"><summary>How fast does it decide?</summary><div class="faq-a">
+        <p>On the held-out IEEE 34 feeder the median decision is <b class="ours">{{claim:heldout.ieee34.full.p50_ms}}</b> after the break and the slowest is {{claim:heldout.ieee34.full.max_ms}}; on IEEE 123, {{claim:heldout.ieee123.full.p50_ms}} and {{claim:heldout.ieee123.full.max_ms}}. A wire falling from 8 to 10 m takes well over a second, so most of the time goes to the breaker. The margin calculator works it out for your poles and breakers.</p>
+        <p class="src">evidence/heldout/ · <a class="link" href="/tools/#margin">Fall-time margin</a></p></div></details>
+      <details id="nodes"><summary>Do we need far-end nodes?</summary><div class="faq-a">
+        <p>For good coverage, yes. With far-end nodes, <b class="ours">{{claim:heldout.ieee34.full.air}}</b> of {{claim:heldout.ieee34.full.breaks}} breaks on IEEE 34 were dead before ground; with station measurements only, {{claim:heldout.ieee34.single.air}}. A node is a small box near the end of a feeder that reports which phases still have voltage. The relay takes up to <span data-lim="farend_nodes_per_feeder"></span> per feeder.</p>
+        <p class="src">evidence/heldout/ · <a class="link" href="/tools/#planner">Node planner</a></p></div></details>
+      <details id="blind"><summary>What about breaks the nodes cannot see?</summary><div class="faq-a">
+        <p>A break with no far-end node beyond it, on that phase, is in the blind zone and the far-end method cannot see it. On IEEE 34, {{claim:coverage.ieee34.blind_breaks}} breaks fell in the blind zone and {{claim:coverage.ieee34.blind_air}} of them were dead before ground. That is part of the result, and the coverage maps show exactly which spans need a node.</p>
+        <p class="src">evidence/coverage/ · <a class="link" href="/evidence/">Evidence</a></p></div></details>
+      <details id="false"><summary>Will it trip on motor starts, capacitors or cold load?</summary><div class="faq-a">
+        <p>On the held-out feeders it tripped {{claim:heldout.ieee34.full.false_trips}} times on {{claim:heldout.ieee34.full.nonbreak}} non-break events on IEEE 34 and {{claim:heldout.ieee123.full.false_trips}} times on {{claim:heldout.ieee123.full.nonbreak}} on IEEE 123. In {{claim:soak.feeder_hours}} simulated feeder-hours of load steps, capacitor switching, motor starts, cold load, DER trips and fuse operations, the break detector tripped {{claim:soak.false_trips_break_detector}} times. The record viewer shows a motor start sample by sample.</p>
+        <p class="src">evidence/heldout/ · evidence/soak/ · <a class="link" href="/tools/#records">Record viewer</a></p></div></details>
+      <details id="storm"><summary>What kinds of break still fool it?</summary><div class="faq-a">
+        <p>The storm-maker searched {{claim:storm.evaluations}} scenarios on the development feeder and found {{claim:storm.cases_found}} cases that fooled the detector. {{claim:storm.fixed}} are fixed and {{claim:storm.still_failing}} still fail; each one is listed with the reason.</p>
+        <p class="src">evidence/storm/ · <a class="link" href="/storm-maker/">Storm-maker</a></p></div></details>
+    </div>
+  </section>
+
+  <section class="sec" id="fail" aria-labelledby="q3">
+    <div class="sec-head"><span class="label">§ 10.3 — When things fail</span><span class="label">fault campaign · lock walk</span></div>
+    <h2 id="q3" class="faq-h">When things fail.</h2>
+    <div class="faq">
+      <details id="comms"><summary>What if the far-end radio or network goes quiet?</summary><div class="faq-a">
+        <p>A node not heard from recently is treated as unknown, and unknown is never read as "phase present". For phases no fresh node measures, the station-only method decides. If an event is still undecided at its deadline, it trips in fire season and does not trip otherwise.</p>
+        <p class="src">qnx/detect/break_far.c · qnx/detect/feeder.c</p></div></details>
+      <details id="crash"><summary>What if the relay software crashes?</summary><div class="faq-a">
+        <p>Each feeder has its own relay process, so a crash blinds only that feeder. The lock process sees the connection drop, marks the feeder blind, refuses every close, and in fire season trips it; the supervisor restarts the relay. In the fault campaign, with a feeder's relay killed, the wire was dead before ground in {{claim:faults.feederd_kill.isolated.dead}} trials with separate processes and {{claim:faults.feederd_kill.monolith.dead}} with everything in one process.</p>
+        <p class="src">evidence/faults/RESULTS.md · <a class="link" href="/survives/">What survives</a></p></div></details>
+      <details id="power"><summary>What survives a power cut?</summary><div class="faq-a">
+        <p>The lock. It is written and synced to disk, in two alternating copies with a checksum, before the breaker is commanded. At boot every trip output is asserted before the lock file is read, and no valid copy means every feeder is locked. In the power-cut trials the lock held in {{claim:faults.power_cut.isolated.lock_held}} trials.</p>
+        <p class="src">requirements L2-L4, L8 · evidence/faults/</p></div></details>
+      <details id="close"><summary>How is a feeder closed again after a lockout?</summary><div class="faq-a">
+        <p>Never automatically. A close needs two different crew members within 60 seconds, a relay that is not blind, a healthy breaker, and then a passing line check: the line is energised through a limiting resistor for at most 250 ms and every far-end phase must come back. Every refusal has a code and a reason in words.</p>
+        <p class="src">requirements L5, L6, L10 · <a class="link" href="/safety/#r-L5">Safety case</a></p></div></details>
+      <details id="screen"><summary>What if the crew screen or the recorder hangs?</summary><div class="faq-a">
+        <p>Protection carries on. They run in their own processes at low priority on their own core. In the fault campaign, with the crew screen crashed, the wire was dead before ground in {{claim:faults.hmi_crash.isolated.dead}} trials with separate processes and {{claim:faults.hmi_crash.monolith.dead}} with everything in one process.</p>
+        <p class="src">evidence/faults/RESULTS.md</p></div></details>
+    </div>
+  </section>
+
+  <section class="sec" id="fit" aria-labelledby="q4">
+    <div class="sec-head"><span class="label">§ 10.4 — Fitting it in</span><span class="label">interfaces</span></div>
+    <h2 id="q4" class="faq-h">Fitting it in.</h2>
+    <div class="faq">
+      <details id="iec"><summary>Does it speak IEC 61850?</summary><div class="faq-a">
+        <p>It reads 9-2LE sampled values and GOOSE from the process bus and sends GOOSE trips, alongside a hardwired trip line. Frames were exchanged both ways with an independent open-source IEC 61850 stack and dissected by Wireshark. That is an interoperability check, not a conformance certificate.</p>
+        <p class="src">evidence/interop/ · <a class="link" href="/datasheet/">Datasheet</a></p></div></details>
+      <details id="pilot"><summary>Can it run alarm-only beside our existing protection?</summary><div class="faq-a">
+        <p>Not yet. MIDAIR's trips are real trips; there is no setting that records a decision without sending it. That would be the natural first step for a pilot. Today the closest thing is the host replay, which runs recorded samples through the same detector object code as the relay and reports each decision.</p>
+        <p class="src">requirement P3 · <a class="link" href="/run-it/">Run it</a></p></div></details>
+      <details id="season"><summary>Does it behave differently in fire season?</summary><div class="faq-a">
+        <p>Yes, it is a setting. In fire season an event still undecided at its deadline is tripped, and a closed feeder whose relay dies is tripped. Outside fire season an undecided event is recorded without a trip, and a feeder whose relay dies stays closed, marked blind, with every close refused until the relay is back.</p>
+        <p class="src">requirement L9 · qnx/detect/feeder.c</p></div></details>
+      <details id="records-q"><summary>Can we get the records into our own tools?</summary><div class="faq-a">
+        <p>Every trip and event is written as COMTRADE with an event.json beside it, carrying the hash of the settings in force. The record viewer on the Tools page downloads its samples as CSV.</p>
+        <p class="src">requirement P8 · <a class="link" href="/tools/#records">Record viewer</a></p></div></details>
+    </div>
+  </section>
+
+  <section class="sec" id="glossary" aria-labelledby="gl-h">
+    <div class="sec-head"><span class="label">§ 10.5 — Glossary</span><span class="label">plain words first</span></div>
+    <div class="cols">
+      <h2 id="gl-h" class="span-2" data-rise><span class="mask"><span>The words</span></span><span class="mask"><span>on this site.</span></span></h2>
+      <label class="rq-find span-2"><span class="label">Filter the glossary</span><input type="search" data-gl-q placeholder="e.g. GOOSE, lockout, span" autocomplete="off"></label>
+    </div>
+    <p class="src" data-gl-count aria-live="polite"></p>
+    <dl class="gl" data-gl></dl>
+  </section>
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/faq.ts"></script>
+</body>
+</html>
