@@ -254,8 +254,9 @@ def report(lib: dict, summ: dict, runs: list[dict], args) -> str:
     for k, v in sorted(summ["by_kind"].items()):
         cm = "–" if v["closest_margin"] is None else f"{v['closest_margin']:.4f}"
         L.append(f"| {k} | {v['played']} | {v['no_trip_verdicts']} | {cm} | {v['trips']} |")
-    L += ["", "Margin is the detector's own score of how close a no-trip verdict came to tripping "
-          "(0 or below: not close; 1 would trip). A seam is where one clip ends and the next quiet stretch "
+    L += ["", "Closest margin is the largest margin the detector reported on a no-trip verdict of that kind (the "
+          "soak tool keeps the maximum). How a margin is computed, and its sign, depends on the method that "
+          "decided (docs/DETECTOR.md, each method's section); it is reported as recorded, not as a pass mark. A seam is where one clip ends and the next quiet stretch "
           "begins: the wave steps to another load, frequency and phase at once, which no real feeder does; "
           "a trip there is still counted."]
     if lib["unreachable"]:

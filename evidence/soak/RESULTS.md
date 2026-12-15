@@ -24,7 +24,7 @@
 | storm:motors_stall_after_load_off | 550 | 1022 | -0.6608 | 0 |
 | storm:single_phase_lateral_load_off | 549 | 758 | -0.5905 | 145 |
 
-Margin is the detector's own score of how close a no-trip verdict came to tripping (0 or below: not close; 1 would trip). A seam is where one clip ends and the next quiet stretch begins: the wave steps to another load, frequency and phase at once, which no real feeder does; a trip there is still counted.
+Closest margin is the largest margin the detector reported on a no-trip verdict of that kind (the soak tool keeps the maximum). How a margin is computed, and its sign, depends on the method that decided (docs/DETECTOR.md, each method's section); it is reported as recorded, not as a pass mark. A seam is where one clip ends and the next quiet stretch begins: the wave steps to another load, frequency and phase at once, which no real feeder does; a trip there is still counted.
 
 16 clips are never played: their quiet head starts with a far-end section dead and no clip in the library leaves that section dead, so reaching them would take a seam that kills a section, which looks like a break: dev-ieee13-cold_load-00003, dev-ieee13-cold_load-00023, dev-ieee13-cold_load-00048, dev-ieee13-cold_load-00058, dev-ieee13-cold_load-00071, dev-ieee13-cold_load-00082, dev-ieee13-cold_load-00113, dev-ieee13-cold_load-00114, dev-ieee13-cold_load-00140, dev-ieee13-cold_load-00148, dev-ieee13-cold_load-00161, dev-ieee13-cold_load-00192, dev-ieee13-cold_load-00213, dev-ieee13-cold_load-00308, dev-ieee13-cold_load-00345, dev-ieee13-cold_load-00347.
 
