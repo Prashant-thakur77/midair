@@ -44,7 +44,7 @@ of the feeder again. That refusal holds through a process crash, a reboot and a 
 | Held-out breaks with a far-end node beyond them, dead before ground | **<!--claim:heldout.ieee34.full.air_covered-->192<!--/claim--> of <!--claim:heldout.ieee34.full.covered_breaks-->192<!--/claim-->** (IEEE 34) · **<!--claim:heldout.ieee123.full.air_covered-->120<!--/claim--> of <!--claim:heldout.ieee123.full.covered_breaks-->120<!--/claim-->** (IEEE 123) | 51/51N overcurrent: <!--claim:heldout.ieee34.base_51.air-->0<!--/claim--> · <!--claim:heldout.ieee123.base_51.air-->0<!--/claim--> | `evidence/heldout/` |
 | False trips on held-out non-break events | **<!--claim:heldout.both.full.false_trips-->2<!--/claim-->** in <!--claim:heldout.both.nonbreak-->560<!--/claim--> | | `evidence/heldout/` |
 | Median decision time, held-out | **<!--claim:heldout.ieee34.full.p50_ms-->24.8 ms<!--/claim-->** · **<!--claim:heldout.ieee123.full.p50_ms-->25.7 ms<!--/claim-->** | | detector library on recorded waves |
-| Screen server crashes 50 times in the worst second | **<!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim-->** wires dead before ground | our one-process build: <!--claim:faults.hmi_crash.monolith.dead-->9/50<!--/claim--> | `evidence/faults/` |
+| Screen server crashes 50 times in the worst second | **<!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim-->** wires dead before ground | our one-process build: <!--claim:faults.hmi_crash.monolith.dead-->44/50<!--/claim--> | `evidence/faults/` |
 | Lock still held after the power is pulled | **<!--claim:faults.power_cut.isolated.lock_held-->50/50<!--/claim-->** | | `evidence/faults/` |
 | On QNX 8.0 (QEMU x86_64), security policy enforced: refusals, `kill -9` under SLM, control room | **<!--claim:target.qemu.checks-->19/19<!--/claim-->** checks; falling wire dead <!--claim:target.qemu.demo.dead_s-->1.2 s<!--/claim--> before ground; after a hard reset, <!--claim:target.qemu.power_cut-->still locked<!--/claim--> | | `evidence/target/qemu/` |
 | Lockout rules checked against the real processes | **<!--claim:lockout.checks-->29/29<!--/claim-->** | | `evidence/lockout/` |
@@ -183,12 +183,12 @@ dead before ground.
 | Fault | isolated | monolith |
 |---|---|---|
 | No fault (control) | <!--claim:faults.none.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.none.monolith.dead-->50/50<!--/claim--> |
-| Null dereference in the HMI server | <!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.hmi_crash.monolith.dead-->9/50<!--/claim--> |
+| Null dereference in the HMI server | <!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.hmi_crash.monolith.dead-->44/50<!--/claim--> |
 | Record storage stalled for 5 s | <!--claim:faults.recorder_stall.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.recorder_stall.monolith.dead-->50/50<!--/claim--> |
 | Labeller stuck in an infinite loop | <!--claim:faults.labeller_spin.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.labeller_spin.monolith.dead-->50/50<!--/claim--> |
 | Relay process for the feeder killed | <!--claim:faults.feederd_kill.isolated.dead-->49/50<!--/claim--> | <!--claim:faults.feederd_kill.monolith.dead-->46/50<!--/claim--> |
-| Sample receiver killed | <!--claim:faults.samplerd_kill.isolated.dead-->49/50<!--/claim--> | <!--claim:faults.samplerd_kill.monolith.dead-->42/50<!--/claim--> |
-| Lockout process killed | <!--claim:faults.lockoutd_kill.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.lockoutd_kill.monolith.dead-->46/50<!--/claim--> |
+| Sample receiver killed | <!--claim:faults.samplerd_kill.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.samplerd_kill.monolith.dead-->42/50<!--/claim--> |
+| Lockout process killed | <!--claim:faults.lockoutd_kill.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.lockoutd_kill.monolith.dead-->45/50<!--/claim--> |
 | GOOSE flood on the station bus | <!--claim:faults.goose_flood.isolated.dead-->50/50<!--/claim--> | <!--claim:faults.goose_flood.monolith.dead-->50/50<!--/claim--> |
 | Far-end node unplugged (a coverage trial) | <!--claim:faults.farend_unplug.isolated.dead-->24/50<!--/claim--> | <!--claim:faults.farend_unplug.monolith.dead-->24/50<!--/claim--> |
 
@@ -196,10 +196,17 @@ Power pulled while a feeder was locked: the lock was still there after power cam
 <!--claim:faults.power_cut.isolated.lock_held-->50/50<!--/claim--> isolated and
 <!--claim:faults.power_cut.monolith.lock_held-->50/50<!--/claim--> monolith trials. Every trial,
 the paired view and the reasons are in `evidence/faults/RESULTS.md`. In no pair did the monolith
-catch a break the isolated build missed. The isolated build's two misses are a known gap: the
-feeder's relay process was killed 4 ms before the wire parted in one trial, and the sample receiver
-51 ms before in the other; each came back after the break had begun and did not decide on a phase
-that was already missing at the far end. This campaign ran on a
+catch a break the isolated build missed. The isolated build's one miss is a known gap: the
+feeder's relay process was killed 4 ms before the wire parted, came back after the break had begun
+and did not decide on a phase that was already missing at the far end.
+
+**Correction, 15 December 2026.** An earlier run of this table gave the one-process build 9/50 for
+the HMI crash. The development host's crash reporter had held the crashed process for a second or
+more before it could be restarted, which no relay would do, so that number overstated the benefit
+of isolation. The campaign now skips core dumps, starts every trial from clean shared memory and
+confirms that each fault took effect. The table is the full re-run.
+
+This campaign ran on a
 Linux development host under a stand-in supervisor: it compares process isolation with no
 isolation and makes no timing claim. The same campaign on the QNX target under SLM is still to run
 (see [Status](#status)).

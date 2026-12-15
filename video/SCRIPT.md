@@ -70,7 +70,7 @@ build with everything in one process, it doesn't."
 
 On screen: "HMI server crash, 2 s before the break: dead before ground
 <!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim--> isolated,
-<!--claim:faults.hmi_crash.monolith.dead-->9/50<!--/claim--> monolith."
+<!--claim:faults.hmi_crash.monolith.dead-->44/50<!--/claim--> monolith."
 
 ## 1:35 to 2:00 The storm-maker (still frozen)
 

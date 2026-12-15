@@ -374,7 +374,7 @@
     "wrong_closes": 0
    },
    "monolith": {
-    "dead": 9,
+    "dead": 44,
     "trials": 50,
     "wrong_closes": 0
    }
@@ -417,7 +417,7 @@
   },
   "samplerd_kill": {
    "isolated": {
-    "dead": 49,
+    "dead": 50,
     "trials": 50,
     "wrong_closes": 0
    },
@@ -434,7 +434,7 @@
     "wrong_closes": 0
    },
    "monolith": {
-    "dead": 46,
+    "dead": 45,
     "trials": 50,
     "wrong_closes": 0
    }
@@ -1798,7 +1798,7 @@
      "api": "secpol_resmgr_attach",
      "for": "attach /dev/breaker/F1..F8 under the security policy, so only the types the policy names can open it",
      "where": [
-      "qnx/lockoutd/lockoutd_qnx.inc:155 qnx_serve()"
+      "qnx/lockoutd/lockoutd_qnx.inc:156 qnx_serve()"
      ]
     },
     {
@@ -1842,7 +1842,7 @@
      "api": "devctl",
      "for": "breaker commands from feederd, crewd and linecheck (status in ret_val)",
      "where": [
-      "qnx/common/bkr.c:65 bkr_cmd()",
+      "qnx/common/bkr.c:66 bkr_cmd()",
       "qnx/lockoutd/lockoutd_qnx.inc:143 qnx_serve()"
      ]
     },
@@ -1850,7 +1850,7 @@
      "api": "timer_create",
      "for": "lockoutd's 1 ms pulse: GOOSE retransmission and breaker supervision",
      "where": [
-      "qnx/lockoutd/lockoutd_qnx.inc:171 qnx_serve()"
+      "qnx/lockoutd/lockoutd_qnx.inc:173 qnx_serve()"
      ]
     }
    ]
@@ -1924,14 +1924,14 @@
      "api": "BIOCIMMEDIATE",
      "for": "deliver each frame as it arrives",
      "where": [
-      "qnx/samplerd/samplerd.c:96 rx_open()"
+      "qnx/samplerd/samplerd.c:99 rx_open()"
      ]
     },
     {
      "api": "BIOCSETF",
      "for": "kernel filter: only SV and GOOSE EtherTypes reach samplerd",
      "where": [
-      "qnx/samplerd/samplerd.c:109 rx_open()"
+      "qnx/samplerd/samplerd.c:112 rx_open()"
      ]
     }
    ]
@@ -1987,7 +1987,7 @@
      "api": "shm_open",
      "for": "the sample rings and status blocks (seqlock, one writer each)",
      "where": [
-      "qnx/common/shm.c:24 midair_shm_map()"
+      "qnx/common/shm.c:26 midair_shm_map()"
      ]
     }
    ]
@@ -1999,15 +1999,15 @@
      "api": "slog2_register",
      "for": "one slog2 buffer set per process",
      "where": [
-      "qnx/common/mlog.c:36 mlog_init()"
+      "qnx/common/mlog.c:37 mlog_init()"
      ]
     },
     {
      "api": "slog2c",
      "for": "log lines",
      "where": [
-      "qnx/common/mlog.c:55 mlog()",
-      "qnx/common/mlog.c:65 mlog_event()"
+      "qnx/common/mlog.c:56 mlog()",
+      "qnx/common/mlog.c:66 mlog_event()"
      ]
     }
    ]

@@ -88,13 +88,13 @@ One process owns the lock and writes it to two checksummed copies. We killed eve
 We crashed the screen server at a random moment in the 2 seconds before the wire parted:
 
 - **MIDAIR, separate processes:** the wire was dead before ground in <!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim--> trials.
-- **The same code built as one process:** <!--claim:faults.hmi_crash.monolith.dead-->9/50<!--/claim-->.
+- **The same code built as one process:** <!--claim:faults.hmi_crash.monolith.dead-->44/50<!--/claim-->.
 
 ![One square per trial: filled when the wire was dead before ground, hatched red when it landed live](https://raw.githubusercontent.com/Prashant-thakur77/midair/main/docs/img/faults.png)
 
 _One square per trial. Hatched red means the wire landed live._
 
-It is not perfect. Killing the feeder's own relay process, or the sample receiver, still cost one trial each (<!--claim:faults.feederd_kill.isolated.dead-->49/50<!--/claim--> and <!--claim:faults.samplerd_kill.isolated.dead-->49/50<!--/claim-->). Those misses are published too.
+It is not perfect. Killing the feeder's own relay process a few milliseconds before the break still cost one trial (<!--claim:faults.feederd_kill.isolated.dead-->49/50<!--/claim-->). That miss is published too.
 
 ### 5. An AI tries to fool it
 

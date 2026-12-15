@@ -4,38 +4,38 @@ Each fault 50 times per build, at a random moment in the 2 s before the wire par
 
 | fault | build | dead before ground | never opened | live wire on ground, s (total) | blind ms (mean / max) | wrong closes | HMI answered after | trip recorded | trip labelled |
 |---|---|---|---|---|---|---|---|---|---|
-| no fault (control) | isolated | 50/50 | 0 | 0.0 | 2 / 40 | 0 | 50/50 | 50/50 | 50/50 |
-| no fault (control) | monolith | 50/50 | 0 | 0.0 | 1 / 20 | 0 | 50/50 | 50/50 | 50/50 |
-| HMI handler null dereference | isolated | 50/50 | 0 | 0.0 | 1 / 20 | 0 | 50/50 | 50/50 | 50/50 |
-| HMI handler null dereference | monolith | 9/50 | 41 | 123.0 | 1960 / 5433 | 0 | 49/50 | 9/50 | 10/50 |
-| recorder storage stalled 5 s | isolated | 50/50 | 0 | 0.0 | 2 / 40 | 0 | 50/50 | 50/50 | 50/50 |
+| no fault (control) | isolated | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 50/50 |
+| no fault (control) | monolith | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 50/50 |
+| HMI handler null dereference | isolated | 50/50 | 0 | 0.0 | 3 / 40 | 0 | 50/50 | 50/50 | 50/50 |
+| HMI handler null dereference | monolith | 44/50 | 6 | 18.0 | 254 / 282 | 0 | 50/50 | 44/50 | 44/50 |
+| recorder storage stalled 5 s | isolated | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 50/50 |
 | recorder storage stalled 5 s | monolith | 50/50 | 0 | 0.0 | 1 / 20 | 0 | 50/50 | 50/50 | 50/50 |
-| labeller infinite loop | isolated | 50/50 | 0 | 0.0 | 1 / 20 | 0 | 50/50 | 50/50 | 50/50 |
-| labeller infinite loop | monolith | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 50/50 |
-| F1 relay process killed | isolated | 49/50 | 1 | 3.0 | 75 / 100 | 0 | 50/50 | 49/50 | 50/50 |
-| F1 relay process killed | monolith | 46/50 | 4 | 12.0 | 245 / 261 | 0 | 50/50 | 46/50 | 46/50 |
-| samplerd process killed | isolated | 49/50 | 1 | 3.0 | 19 / 80 | 0 | 50/50 | 49/50 | 50/50 |
-| samplerd process killed | monolith | 42/50 | 8 | 24.0 | 249 / 286 | 0 | 50/50 | 42/50 | 42/50 |
-| lockoutd process killed | isolated | 50/50 | 0 | 0.0 | 20 / 60 | 0 | 50/50 | 50/50 | 50/50 |
-| lockoutd process killed | monolith | 46/50 | 4 | 12.0 | 249 / 301 | 0 | 50/50 | 46/50 | 46/50 |
-| power pulled while LOCKED | isolated | 50/50 | 0 | 0.0 | 4 / 80 | 0 | 50/50 | 50/50 | 50/50 |
-| power pulled while LOCKED | monolith | 50/50 | 0 | 0.0 | 7 / 160 | 0 | 50/50 | 50/50 | 50/50 |
-| GOOSE flood, 100k frames/s for 3 s | isolated | 50/50 | 0 | 0.0 | 5 / 100 | 0 | 50/50 | 50/50 | 50/50 |
-| GOOSE flood, 100k frames/s for 3 s | monolith | 50/50 | 0 | 0.0 | 8 / 281 | 0 | 50/50 | 50/50 | 50/50 |
-| far-end node unplugged | isolated | 24/50 | 26 | 78.0 | 5 / 40 | 0 | 50/50 | 24/50 | 36/50 |
-| far-end node unplugged | monolith | 24/50 | 26 | 78.0 | 4 / 20 | 0 | 50/50 | 24/50 | 36/50 |
+| labeller infinite loop | isolated | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 0/50 |
+| labeller infinite loop | monolith | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 0/50 |
+| F1 relay process killed | isolated | 49/50 | 1 | 3.0 | 82 / 120 | 0 | 50/50 | 49/50 | 49/50 |
+| F1 relay process killed | monolith | 46/50 | 4 | 12.0 | 255 / 283 | 0 | 50/50 | 46/50 | 46/50 |
+| samplerd process killed | isolated | 50/50 | 0 | 0.0 | 22 / 100 | 0 | 50/50 | 50/50 | 50/50 |
+| samplerd process killed | monolith | 42/50 | 8 | 24.0 | 253 / 281 | 0 | 50/50 | 42/50 | 42/50 |
+| lockoutd process killed | isolated | 50/50 | 0 | 0.0 | 23 / 60 | 0 | 50/50 | 50/50 | 50/50 |
+| lockoutd process killed | monolith | 45/50 | 5 | 15.0 | 253 / 281 | 0 | 50/50 | 45/50 | 45/50 |
+| power pulled while LOCKED | isolated | 50/50 | 0 | 0.0 | 3 / 20 | 0 | 50/50 | 50/50 | 50/50 |
+| power pulled while LOCKED | monolith | 50/50 | 0 | 0.0 | 2 / 20 | 0 | 50/50 | 50/50 | 50/50 |
+| GOOSE flood, 100k frames/s for 3 s | isolated | 50/50 | 0 | 0.0 | 4 / 20 | 0 | 50/50 | 50/50 | 50/50 |
+| GOOSE flood, 100k frames/s for 3 s | monolith | 50/50 | 0 | 0.0 | 3 / 40 | 0 | 50/50 | 50/50 | 50/50 |
+| far-end node unplugged | isolated | 24/50 | 26 | 78.0 | 4 / 40 | 0 | 50/50 | 24/50 | 24/50 |
+| far-end node unplugged | monolith | 24/50 | 26 | 78.0 | 4 / 40 | 0 | 50/50 | 24/50 | 24/50 |
 
 Paired view: the same trial (scenario, fault moment, node) in both builds.
 
 | fault | pairs | both dead before ground | only isolated | only monolith | neither |
 |---|---|---|---|---|---|
 | no fault (control) | 50 | 50 | 0 | 0 | 0 |
-| HMI handler null dereference | 50 | 9 | 41 | 0 | 0 |
+| HMI handler null dereference | 50 | 44 | 6 | 0 | 0 |
 | recorder storage stalled 5 s | 50 | 50 | 0 | 0 | 0 |
 | labeller infinite loop | 50 | 50 | 0 | 0 | 0 |
 | F1 relay process killed | 50 | 46 | 3 | 0 | 1 |
-| samplerd process killed | 50 | 42 | 7 | 0 | 1 |
-| lockoutd process killed | 50 | 46 | 4 | 0 | 0 |
+| samplerd process killed | 50 | 42 | 8 | 0 | 0 |
+| lockoutd process killed | 50 | 45 | 5 | 0 | 0 |
 | power pulled while LOCKED | 50 | 50 | 0 | 0 | 0 |
 | GOOSE flood, 100k frames/s for 3 s | 50 | 50 | 0 | 0 | 0 |
 | far-end node unplugged | 50 | 24 | 0 | 0 | 26 |
