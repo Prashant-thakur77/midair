@@ -383,6 +383,13 @@ placement that was tested it checks its own rule against the measured coverage m
 conductor break and a motor start on the development feeder, with the moment the replayed detector
 first saw the event and decided. Read any sample with the pointer, or download the samples as CSV.
 
+**The relay's own code, in your browser.** Under the viewer, the detection library (`qnx/detect/*.c`,
+the files the relay process is built from) runs as WebAssembly on every 4 kHz sample of the record.
+Pick MIDAIR, MIDAIR station-only or either baseline, and a far-end link that works, arrives 50 ms
+late or is lost at the break; each answer is checked on the page against the host build's run of
+the same input. `site/wasm/build.sh` builds it; `node site/scripts/check-wasm.mjs` runs every case
+against the host replay (`evidence/wasm/parity.json`).
+
 <p align="center"><img src="docs/img/tool-records.png" alt="Record viewer: phase currents, phase voltages and far-end presence lanes around a break on phase A, with the break and the trip decision marked" width="100%"></p>
 
 **Safety case, datasheet, FAQ.** The hazard log and the requirements matrix with the test behind

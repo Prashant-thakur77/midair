@@ -89,7 +89,7 @@ recomputed from `evidence/` by one command.
 
 A project site built from the same registry, so it cannot show a number the evidence does not, with
 working tools a protection engineer can point at their own line: a fall-time margin calculator, a
-far-end node planner on the IEEE test feeders, an event record viewer with CSV export, the safety
+far-end node planner on the IEEE test feeders, an event record viewer with CSV export, the relay's own detector compiled to WebAssembly so anyone can run it on a recorded break in their browser and see it match the host build, the safety
 case with every requirement's test, and a printable datasheet. Live at https://midair.prashantthakur.dev.
 
 ## What we learned
