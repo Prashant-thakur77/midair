@@ -27,8 +27,21 @@ Chapters:
 2:35 What makes it different
 2:46 The landing
 
+## Tags
+
+qnx, qnx 8.0, real-time operating system, rtos, embedded systems, power line safety, broken conductor, falling conductor protection, protection relay, smart grid, iec 61850, goose, electrical safety, wildfire prevention, functional safety, hackathon, qnx global hackathon, devpost, webassembly, raspberry pi 5
+
+## Pinned comment
+
+Try it in your browser, nothing to install: https://midair.prashantthakur.dev/app/
+Open the control room: https://midair.prashantthakur.dev/control-room/
+Code and evidence: https://github.com/Prashant-thakur77/midair
+
 ## Upload settings
 
-- Visibility: public (Devpost judges need it). Not made for kids.
 - File: `out/midair.mp4` (captions burned in). Do not also upload `film.srt` as a caption track.
-- Thumbnail: `out/thumb.png`.
+- Thumbnail: `out/youtube-thumb.png` (1280 x 720).
+- Visibility: Public (Devpost does not accept private or unlisted videos).
+- Audience: No, it's not made for kids.
+- Category: Science & Technology. Language: English.
+- Altered or synthetic content: read YouTube's question and answer it yourself; the narration voices are synthetic.
