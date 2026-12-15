@@ -126,7 +126,15 @@ reason; **Repair the span, then close** closes it. **Replay 20× slower** runs t
 stretched. A height slider (3-15 m; arrows move 0.1 m, Shift or Page keys 1 m, so the run's own 8.46 m stays reachable) changes the fall and the verdict; at the run's height the clock uses the run's own landing time, so it matches the claims to the millisecond. The breaker drawing (52 · F1, top left) moves CLOSED → TRIP SENT → OPEN · DEAD, its blade swinging 30° on the trip ease; the payoff (the margin in 56px display type, blueprint; enamel when the wire lands live) is one row along the top of the scene, centred over the break but clear of the breaker panel, with **Try to close F1** at its end, so it never covers a conductor. Phones: only the button sits on the scene (top right); the clock line already states the margin, and "break 0 ms" sits one row above "trips".
 
 State colour: the headline's "it lands." is ink at rest, enamel while the wire falls live, and blueprint once MIDAIR has made it dead (enamel stays if the wire lands live). When the breaker opens, every conductor in the span turns dashed ink, not only the broken phase, so the live-to-dead change at T+80 ms is visible at full speed. The broken phase is A, as in the run; a lock set earlier in the visit is restored on return (sessionStorage), with the clock and payoff it had. The clock under the scene has a
-broken axis so the first 100 ms gets 40% of the width. Mobile: the same scene, smaller, the clock
+broken axis so the first 100 ms gets 40% of the width.
+
+Multiple exposure: while the wire falls, a faint copy of both halves is left every 150 ms (dusk ink, 22%), like a
+physics plate, and the copy at the breaker's open time is marked in blueprint on a short leader: "dead at T+80 ms ·
+still 8.43 m up" (h − ½g·T_open², from the run's own times; "dead · 8.43 m up" on phones). As the free ends near the
+ground the halves slump: the curve's control point moves to the ground, so the landed conductor drapes along it
+instead of forming a V. A few ink hatch strokes kick sideways at touchdown (no spark: the line is dead). Reduced
+motion draws the exposures at once and skips the dust. A shared drop (`?h=12`) opens the scene at that height;
+**Copy a link to this drop** (or L) copies it. Keys: D drop, S slow, C close then repair, L link. Mobile: the same scene, smaller, the clock
 stacked. Reduced motion: the timeline jumps to its states in order.
 
 ## 5. Home motion score
@@ -170,7 +178,18 @@ in tables. All art is SVG drawn in code from tokens, so a palette change recolou
 | Line check | 404, footer | button / the broken I | phases probed in turn | button | the close rule |
 | Margin calculator | tools | sliders, numbers, m/ft, 50/60 Hz, presets | margin, time bar, lowest height beaten, sweep; a link keeps the numbers | all native inputs | will it beat the wire on my poles |
 | Node planner | tools | click a junction, Suggest, Tested, Clear; IEEE 34/123 | covered spans turn ink, share of line covered, warning past the node limit | Tab between spots, Enter; on phones the map scrolls sideways at full size | where the far end has to see |
+| Share a drop | home | Copy a link to this drop, or L | the link holds the conductor height; opening it sets the slider | L; tap | a result someone else can open |
+| Turn the sheets | every page | [ and ], ? for the list | previous or next sheet in drawing-set order; a keys card lists the page's own keys | keys only | the site is one drawing set |
 | Record viewer | tools | pick break or motor start; pointer over the plot; CSV | readout of every channel at the pointer; the samples as a file | buttons; tap | what the relay saw, and when it decided |
+
+### Downloads
+Every number as JSON (Evidence, Datasheet), the hazard log and requirements matrix as CSV (Safety), the BOM as CSV
+(Datasheet). They are built from the same data files the pages read (`site/vite.config.ts`, `downloads()`), so a download
+cannot disagree with the page.
+
+### Control room
+The HMI (`hmi/`) uses the same dusk, type and square edges as the site: enamel for live and alarm, green for a breaker
+open, blueprint blue for dead in the air, and the crew ticket printed on the site's paper.
 
 ## 8. Components
 
@@ -208,7 +227,9 @@ Each inner page opens with the title strip, the headline (span 3), the lead and 
 fourth column carries a small drawing of that page's own subject, drawn at true size from the same data the page reads
 below, with a one-line `src` caption: Evidence, the IEEE 123 coverage map; Survives, every fault trial (one row per fault,
 red where the wire landed live); Storm-maker, the case tiles (filled fixed, open still failing); Under the hood, the eight
-processes by priority with only lockoutd reaching the breaker; Run it, the three builds of one source tree. Where the right
+processes by priority with only lockoutd reaching the breaker; Run it, the three places one source tree runs (host build today, QEMU and Pi 5 pending); How it works, the host run
+to scale in time (break, trip and open in the first few percent, then the dead fall); Datasheet, a riveted rating plate
+with the run's figures. Where the right
 column is a contents list (Tools, FAQ), the lead follows straight on from the headline.
 
 ### Phones
