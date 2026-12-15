@@ -6,9 +6,9 @@ MIDAIR: a snapped power line, dead before it lands
 
 ## Description
 
-When a power line snaps, the loose end takes about a second to fall. MIDAIR, a feeder relay built on QNX 8.0, finds the break and opens the breaker while the wire is still in the air, then keeps the line dead until a check proves it is whole again. The lock survives a crash, a reboot and a power cut.
+When a power line snaps, the loose end takes about a second to fall. MIDAIR, a feeder relay designed for QNX 8.0, finds the break and opens the breaker while the wire is still in the air, then keeps the line dead until a check proves it is whole again. The lock survives a crash, a reboot and a power cut.
 
-Every product shot is the real MIDAIR HMI running the host build against a simulated feeder, or the project's own website running the relay's C code in the browser; speed changes are labelled on screen. The bench scene is a drawing of the rig, labelled simulated. The 3D scenes are built in code. No hardware rig footage is shown yet. Every number in the film comes from the evidence files in the repository, measured on test feeders the detector was never tuned on.
+Every product shot is the real MIDAIR HMI running the host build against a simulated feeder, or the project's own website running the relay's C code in the browser; speed changes are labelled on screen. The bench scene is a drawing of the rig, labelled simulated. The 3D scenes are built in code. No hardware rig footage is shown, and the relay has not been run on a QNX target yet. Every number in the film comes from the evidence files in the repository, measured on test feeders the detector was never tuned on.
 
 Try it: https://midair.prashantthakur.dev/app/
 Code, evidence and every number: https://github.com/Prashant-thakur77/midair
