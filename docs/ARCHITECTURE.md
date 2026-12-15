@@ -43,7 +43,7 @@ restarted by SLM (`qnx/image/slm-rpi5.xml`, written by `qnx/image/gen_slm.py`).
 | `lockoutd` | 54 | 1-3 | `/dev/breaker/F1..F8` (`secpol_resmgr_attach`), the lock file, GOOSE TRIP and PROBE, the hardwired trip outputs, the close rules | SLM restarts it; at boot every trip output is asserted before the lock file is read, and a feeder with no valid record is LOCKED. The breaker IED keeps its last TRIP dataset until the time allowed to live runs out; in fire season it then opens. A trip decided meanwhile waits in `feederd` and is resent |
 | `samplerd` | 52 | 1-3 | `/dev/bpf` receive with a kernel filter; SV decode; one ring per feeder; the VPRES and BKR tables | every feeder goes blind until SLM restarts it (in the monolith build the whole relay dies and restarts with it) |
 | `feederd` (one per feeder) | 50 | 1-3 | phasors, 50/51 overcurrent, the break detector (`qnx/detect/`), trip requests | only that feeder goes blind; lockoutd sees the connection drop (`_NTO_CHF_DISCONNECT`), marks it BLIND, refuses closes, and in fire season trips it |
-| `edged` | 46 | 1-3 | far-end set-up and VPRES freshness per feeder | the detector uses its last far-end set-up |
+| `edged` | 46 | 1-3 | far-end set-up and VPRES freshness per feeder | after 50 ms of silence (`EDGED_STALE_NS`) feederd marks every node stale, so the far-end method cannot trip until edged is back |
 | `linecheck` | 40 | 0 | the pre-close test, only when lockoutd asks | no close is possible (fail safe) |
 | `recorder` | 20 (writer thread 19) | 0 | 8 s history per feeder; COMTRADE and event.json for every trip and event | no new records; protection unaffected |
 | `crewd` | 12 | 0 | the HMI and its WebSocket; crew close requests | screen dark; protection unaffected |
