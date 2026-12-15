@@ -35,6 +35,7 @@
 .fall-art .dtag-band { fill: var(--dusk-enamel); }
 .fall-art .dtag-t { font: 850 17px var(--f-display); font-stretch: 66%; fill: var(--dusk); letter-spacing: .04em; }
 .fall-art .dtag-s { font: 600 12px var(--f-mono); fill: var(--dusk); }
+.fall-art .dtag-t.sm { font-size: 15px; }
 .clock { border-top: 1px solid var(--dusk-rule); padding-top: var(--s3); }
 .clock-row { display: flex; gap: var(--s5); align-items: baseline; flex-wrap: wrap; }
 .clock .t { font-size: clamp(22px, 2.4vw, 34px); font-variant-numeric: tabular-nums; color: var(--dusk-ink); min-width: 9ch; }

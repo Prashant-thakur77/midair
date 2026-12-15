@@ -14,12 +14,19 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, a: Record<string, stri
 const CHECK = (s: string) => site.lockout.checks.find((c) => c.check.startsWith(s))?.check;
 
 // ---- the gate ----
+// a test name in plain words: "refuse: trip from a crew connection" -> "Trip from a crew connection → refused"
+const plain = (c: string) => {
+  let t = c.replace(/^refusal \d+: /, '').replace(/ -> /g, ' → ');
+  const m = /^(refuse|close|fault): (.*)$/.exec(t);
+  if (m) t = m[1] === 'refuse' ? `${m[2]} → refused` : m[2];
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 const POLICY = (s: string) => site.policy.checks.find((c) => c.check.startsWith(s))?.check;
 type Req = { who: string; ask: string; row: number; pass: 'breaker' | 'lockoutd' | 'gate' | 'policy'; say: string; check?: string; static?: boolean };
 const REQS: Req[] = [
   { who: 'feederd', ask: 'TRIP', row: 0, pass: 'breaker', check: CHECK('fault: feederd trips'), say: `Accepted. The lock is synced to disk, the trip message goes out and the hardwired line drops.` },
   { who: 'crewd · crew', ask: 'TRIP', row: 1, pass: 'gate', check: CHECK('refuse: trip from a crew'), say: `Refused at the gate. A screen can ask to close; it can never trip or force anything.` },
-  { who: 'crewd · crew', ask: 'CLOSE', row: 1, pass: 'lockoutd', check: CHECK('close: two crew but no breaker IED'), say: 'Held by lockoutd. A close needs two different crew members, a relay that is not blind, a healthy breaker IED, then a line check that passes.' },
+  { who: 'crewd · crew', ask: 'CLOSE', row: 1, pass: 'lockoutd', check: CHECK('close: two crew but no breaker IED'), say: 'Held by lockoutd. Two crew members have agreed, but no healthy breaker IED has reported, so the close is refused and no line check is asked for. A close needs two different crew members, a relay that is not blind, a healthy breaker IED, then a line check that passes.' },
   { who: 'crewd · observer', ask: 'CLOSE', row: 2, pass: 'gate', check: CHECK('refuse: close from an observer'), say: `Refused at the gate. The role is read from the kernel, not from the request.` },
   { who: 'linecheck', ask: 'PROBE', row: 3, pass: 'gate', check: CHECK('refuse: probe energise from linecheck'), say: `Refused at the gate. The line check may only energise when lockoutd asked for a test.` },
   { who: 'labeller', ask: 'OPEN', row: 4, pass: 'policy', static: true, check: POLICY('refusal 1: labeller'), say: 'Refused before it starts. The labeller\'s security type may not open /dev/breaker at all, and it has no connection to lockoutd.' },
@@ -61,7 +68,7 @@ el('path', { d: 'M-9 -9 L9 9 M9 -9 L-9 9' }, stop);
 let tl: gsap.core.Timeline | null = null;
 function send(r: Req, btn: HTMLButtonElement) {
   acts.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-  out.innerHTML = `${r.say}${r.check ? `<span class="chk">✓ ${r.static ? 'static check of the policy file' : 'check'}: ${r.check}</span>` : ''}`;
+  out.innerHTML = `${r.say}${r.check ? `<span class="chk">✓ ${r.static ? 'static check of the policy file' : 'tested'}: ${plain(r.check)}</span>` : ''}`;
   out.className = `gate-out ${r.pass === 'breaker' ? 'ok' : r.pass === 'lockoutd' ? 'hold' : 'no'}`;
   tl?.kill();
   const y0 = rowY(r.row);

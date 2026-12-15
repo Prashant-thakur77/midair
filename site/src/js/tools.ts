@@ -72,7 +72,7 @@ const C = claims as Record<string, string>;
       ['Trip message', `${st.link.toFixed(1)} ms`],
       ['Breaker opening', `${brk.toFixed(1)} ms (${st.cyc} cycles at ${st.hz} Hz)`],
       ['Breaker open at', `${Math.round(tt)} ms`],
-      ['Lowest height it beats', fmtH(hMin)],
+      ['Lowest height it beats', hMin > 20 ? `${fmtH(hMin)}, past the sweep` : fmtH(hMin)],
     ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
     drawSweep(tt);
   }

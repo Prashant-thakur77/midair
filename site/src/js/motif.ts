@@ -136,7 +136,7 @@ const plate: Draw = (svg, W) => {
     ['Rig', 'low voltage only'],
   ];
   const h = 64 + rows.length * 26 + 34;
-  el('rect', { x: 0.5, y: 0.5, width: W - 1, height: h, rx: 6, class: 'plate' }, svg);
+  el('rect', { x: 0.5, y: 0.5, width: W - 1, height: h, class: 'plate' }, svg);
   for (const [cx, cy] of [[12, 12], [W - 12, 12], [12, h - 11], [W - 12, h - 11]]) el('circle', { cx, cy, r: 3.5, class: 'rivet' }, svg);
   el('text', { x: 24, y: 32, class: 'pl-h' }, svg, 'MIDAIR');
   el('text', { x: W - 24, y: 32, 'text-anchor': 'end', class: 'cap q' }, svg, 'DS-1');

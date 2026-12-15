@@ -435,7 +435,7 @@ kbd { font: 12px var(--f-mono); border: 1px solid currentColor; padding: 0 5px; 
 /* text knocks the column rules out: a block people read sits on the ground colour, so no hairline runs through it */
 :root { --ground: var(--paper); }
 .dusk, .ftr { --ground: var(--dusk); }
-.sheet :where(.lead, .src, .tbl, .cols > p, .sec-head .label, .steps p, .faq p, dd, dt, .calc-in, .calc-out, .plan-bar, .rec-bar, .rq-bar, .hz, .chips) { background-color: var(--ground); }
+.sheet :where(.lead, .src, .tbl, .cols > p, .sec-head .label, .steps p, .faq p, dd, dt, .calc-in, .calc-out, .plan-bar, .rec-bar, .rq-bar, .hz, .chips, .ctrl, .note) { background-color: var(--ground); }
 
 /* the keys list: a small card in the same hand as search */
 .keys { border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: var(--s5); width: min(440px, calc(100vw - 2 * var(--gutter))); box-shadow: 0 24px 60px rgb(20 26 18 / .3); }

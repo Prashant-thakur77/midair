@@ -54,6 +54,7 @@ export function mountFall(root: HTMLElement) {
   let tagG: SVGGElement | null = null;
   let repairStep = 0;
   let skip = false; // set by Skip to the end (the button, D or Esc) while a drop is running
+  let bkG: SVGGElement | null = null;
   let bkr: { blade: SVGGElement; state: SVGTextElement; box: SVGRectElement; o: string } | null = null;
 
   // at the run's own height use the run's own landing time, so the clock agrees with the claims to the millisecond
@@ -138,8 +139,6 @@ export function mountFall(root: HTMLElement) {
       call(poles[1] + 34, y0 - 14, poles[1] + 80, y0 - 58, '1');
       call(poles[1] - 6, Math.min(y0 + 60, GROUND - 34), poles[1] - 60, Math.min(y0 + 110, GROUND - 14), '2');
     }
-    drawBreaker(g);
-
     wires = []; ends = []; caps = [];
     ins[0].forEach((a, i) => {
       const b = ins[1][i];
@@ -158,7 +157,11 @@ export function mountFall(root: HTMLElement) {
       });
     });
     tagG = el('g', { class: 'tag-g', opacity: 0 }, g);
+    // the breaker panel is drawn last, on a solid plate, so a tall pole's conductors pass behind it
+    bkG = el('g', { class: 'bk-g' }, g);
+    drawBreaker(bkG);
   }
+  const panelOnTop = () => { if (bkG?.parentNode) bkG.parentNode.appendChild(bkG); };
 
   // The station breaker, drawn as a knife switch in a box: it snaps open at the run's open time.
   function drawBreaker(g: Element) {
@@ -255,6 +258,7 @@ export function mountFall(root: HTMLElement) {
       el('path', { d: `M${bp[0] - 9},${bp[1] - 9} l18,18 M${bp[0] + 9},${bp[1] - 9} l-18,18`, class: 'brk' }, g);
       // a ring on each cut end, so phase A stays the broken one after every phase has gone dashed
       caps = [el('circle', { r: 4.5, class: 'cut' }, g), el('circle', { r: 4.5, class: 'cut' }, g)];
+      panelOnTop();
     }
     halves.forEach((hv, k) => {
       ends[k].setAttribute('d', hv.d); ends[k].classList.toggle('dead', dead);
@@ -277,13 +281,13 @@ export function mountFall(root: HTMLElement) {
       el('circle', { cx: x, cy: y, r: 4.5, class: 'open-dot' }, ghostG);
       const up = h - 0.5 * G * T_OPEN * T_OPEN;
       // the label sits above the span on a short leader, kept inside the drawing
-      const below = W < 560;
-      const ly = below ? y + 40 : y - 34;
+      const below = W < 560 && y + 40 < GROUND - 10;
+      const ly = below ? y + 40 : y - (W < 560 ? 64 : 34);
       el('path', { d: below ? `M${x},${y + 6} L${x},${ly - 14}` : `M${x},${y - 6} L${x},${ly + 6}`, class: 'open-lead' }, ghostG);
       const lab = el('text', { x, y: ly, 'text-anchor': 'middle', class: 'lbl open-t' }, ghostG);
       lab.textContent = W < 560 ? `dead · ${up.toFixed(2)} m up` : `dead at T+${Math.round(T_OPEN * 1000)} ms · still ${up.toFixed(2)} m up`;
       const tw = lab.getComputedTextLength?.() || 0;
-      const lo = below ? poles[0] + 14 : 8, hi = below ? poles[1] - 14 : W - 8;
+      const lo = W < 560 ? poles[0] + 80 : 8, hi = W < 560 ? poles[1] - 14 : W - 8;
       const lx = Math.max(lo + tw / 2, Math.min(hi - tw / 2, x));
       lab.setAttribute('x', String(lx));
     }
@@ -309,16 +313,27 @@ export function mountFall(root: HTMLElement) {
     if (!on) { tagG.setAttribute('opacity', '0'); return; }
     // hangs below the crossarm, but never lower than the ground allows (a 92 px tag on a low pole)
     tagG.parentNode?.appendChild(tagG);
-    const low = lowArm(), left = low && poles[0] > 110;
-    const x = left ? poles[0] - 54 : poles[0] + 40, y = Math.min(Math.max(GROUND - 170, attachY() + 20), GROUND - 96);
-    if (!low) el('path', { d: `M${x},${y - 18} l0,14`, class: 'ink hair' }, tagG);
-    else el('path', { d: left ? `M${poles[0] - 8},${y + 8} L${x + 38},${y + 8}` : `M${poles[0] + 8},${y + 8} L${x - 38},${y + 8}`, class: 'ink hair' }, tagG);
-    el('rect', { x: x - 38, y: y - 4, width: 76, height: 92, rx: 3, class: 'dtag' }, tagG);
-    el('rect', { x: x - 38, y: y - 4, width: 76, height: 24, class: 'dtag-band' }, tagG);
-    const t1 = el('text', { x, y: y + 14, 'text-anchor': 'middle', class: 'dtag-t' }, tagG); t1.textContent = 'DANGER';
-    const t2 = el('text', { x, y: y + 40, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); t2.textContent = 'DO NOT';
-    const t3 = el('text', { x, y: y + 54, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); t3.textContent = 'CLOSE';
-    const t4 = el('text', { x, y: y + 76, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); t4.textContent = 'lockoutd';
+    panelOnTop();
+    if (W < 560) {
+      // phones: a small tag tied low on the pole, clear of the breaker panel and the falling halves at any height
+      const x = poles[0] + 40, y = GROUND - 60;
+      el('path', { d: `M${poles[0] + 6},${y + 8} L${x - 32},${y + 8}`, class: 'ink hair' }, tagG);
+      el('rect', { x: x - 32, y: y - 4, width: 64, height: 46, rx: 3, class: 'dtag' }, tagG);
+      el('rect', { x: x - 32, y: y - 4, width: 64, height: 20, class: 'dtag-band' }, tagG);
+      const a = el('text', { x, y: y + 11, 'text-anchor': 'middle', class: 'dtag-t sm' }, tagG); a.textContent = 'DANGER';
+      const b = el('text', { x, y: y + 33, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); b.textContent = 'LOCKED';
+    } else {
+      const low = lowArm(), left = low && poles[0] > 110;
+      const x = left ? poles[0] - 54 : poles[0] + 40, y = Math.min(Math.max(GROUND - 170, attachY() + 20), GROUND - 96);
+      if (!low) el('path', { d: `M${x},${y - 18} l0,14`, class: 'ink hair' }, tagG);
+      else el('path', { d: left ? `M${poles[0] - 8},${y + 8} L${x + 38},${y + 8}` : `M${poles[0] + 8},${y + 8} L${x - 38},${y + 8}`, class: 'ink hair' }, tagG);
+      el('rect', { x: x - 38, y: y - 4, width: 76, height: 92, rx: 3, class: 'dtag' }, tagG);
+      el('rect', { x: x - 38, y: y - 4, width: 76, height: 24, class: 'dtag-band' }, tagG);
+      const t1 = el('text', { x, y: y + 14, 'text-anchor': 'middle', class: 'dtag-t' }, tagG); t1.textContent = 'DANGER';
+      const t2 = el('text', { x, y: y + 40, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); t2.textContent = 'DO NOT';
+      const t3 = el('text', { x, y: y + 54, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); t3.textContent = 'CLOSE';
+      const t4 = el('text', { x, y: y + 76, 'text-anchor': 'middle', class: 'dtag-s' }, tagG); t4.textContent = 'lockoutd';
+    }
     if (reduced) tagG.setAttribute('opacity', '1');
     else gsap.fromTo(tagG, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.in' });
   }
