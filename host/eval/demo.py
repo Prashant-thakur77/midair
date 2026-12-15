@@ -326,6 +326,8 @@ def stay_local(out: str, port: int) -> int:
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, on_term)
     print(f"\nThe relay keeps running with F1's wire still broken. Control room: http://127.0.0.1:{port}/\n"
+          "Try to close F1 on its Lockout screen as two crew members (the demo's crew, from host/eval/target_conf.py: "
+          + " and ".join(f"{c} PIN {pin}" for c, pin in target_conf.CREW) + "): the line check refuses.\n"
           "Press Ctrl-C to stop every process.", flush=True)
     try:
         p.wait()

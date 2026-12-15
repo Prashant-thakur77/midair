@@ -411,7 +411,8 @@ its fault, and F3 stays in service (`evidence/demo/host.json`).
 
 To watch it in the control room, run `scripts/demo-host.sh --stay`: the relay keeps running after the
 timeline, with F1's wire still broken, and its control room opens at `http://127.0.0.1:8080/` on your
-machine until Ctrl-C. Ask to close F1 as two crew members there: the line check refuses.
+machine until Ctrl-C. On F1's Lockout screen, ask to close it as two crew members (the demo crew and
+their test PINs are in `host/eval/target_conf.py`, and the demo prints them): the line check refuses.
 
 ```sh
 make build test            # every process and tool, ctest and pytest
