@@ -409,6 +409,10 @@ It prints each feeder's timeline from the breaker's own log. In the committed ru
 dead <!--claim:demo.host.dead_before_ground-->1.234 s<!--/claim--> before it lands, F2 trips on
 its fault, and F3 stays in service (`evidence/demo/host.json`).
 
+To watch it in the control room, run `scripts/demo-host.sh --stay`: the relay keeps running after the
+timeline, with F1's wire still broken, and its control room opens at `http://127.0.0.1:8080/` on your
+machine until Ctrl-C. Ask to close F1 as two crew members there: the line check refuses.
+
 ```sh
 make build test            # every process and tool, ctest and pytest
 make evidence              # regenerate every number (several hours; scripts/make-evidence.sh --quick skips the longest)

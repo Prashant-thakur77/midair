@@ -30,9 +30,11 @@ import json
 import os
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
 
@@ -215,7 +217,40 @@ def local_stack(R: Run, etc: str, meta: dict, port: int) -> None:
                                           os.path.join(etc, "feeders.conf")], f"feederd{s['feeder']}.log")
 
 
-def inner_local(out: str) -> int:
+def _pipe(a: socket.socket, b: socket.socket) -> None:
+    """Copy one direction of a bridged connection until either side closes."""
+    try:
+        while True:
+            d = a.recv(65536)
+            if not d:
+                break
+            b.sendall(d)
+    except OSError:
+        pass
+    for x in (a, b):
+        try:
+            x.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+
+def bridge(listener: socket.socket, connect) -> None:
+    """Accept on listener; join each connection to a new one from connect(), both ways, one thread each."""
+    while True:
+        try:
+            c, _ = listener.accept()
+        except OSError:
+            return
+        try:
+            u = connect()
+        except OSError:
+            c.close()
+            continue
+        for a, b in ((c, u), (u, c)):
+            threading.Thread(target=_pipe, args=(a, b), daemon=True).start()
+
+
+def inner_local(out: str, stay_sock: str | None = None) -> int:
     subprocess.run("ip link set lo up && ip link add v0 type veth peer name v1 && ip link set v0 up "
                    "&& ip link set v1 up", shell=True, check=True)
     tmp = tempfile.mkdtemp(prefix="midair-demo-")
@@ -223,14 +258,82 @@ def inner_local(out: str) -> int:
     meta = prepare(etc)
     R = Run(tmp)
     port = 8080
+    broken = None
     try:
         local_stack(R, etc, meta, port)
-        res = drive(Target("127.0.0.1", port, "v0", sudo=False), meta, tmp)
+        T = Target("127.0.0.1", port, "v0", sudo=False)
+        res = drive(T, meta, tmp)
+        res["platform"] = "host"
+        write(out, res)
+        if stay_sock:
+            # the wire stays broken (the far-end probes answer as after the break) and the control room is
+            # served on a unix socket file, which the parent carries to the host's own loopback
+            broken = subprocess.Popen(T.svpub(os.path.join(etc, "demo.mdw"), os.path.join(tmp, "broken.jsonl"),
+                                              "--loop", "--duration", "86400", "--broken"),
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+            ls = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            ls.bind(stay_sock)
+            ls.listen(64)
+            stop = threading.Event()
+            signal.signal(signal.SIGTERM, lambda *_: stop.set())
+            threading.Thread(target=bridge, args=(ls, lambda: socket.create_connection(("127.0.0.1", port))),
+                             daemon=True).start()
+            print("STAY-READY", flush=True)
+            try:
+                stop.wait()
+            except KeyboardInterrupt:
+                pass
+            ls.close()
     finally:
+        if broken:
+            broken.terminate()
+            broken.wait(timeout=10)
         R.stop_all()
-    res["platform"] = "host"
-    write(out, res)
     shutil.rmtree(tmp, ignore_errors=True)
+    return 0
+
+
+def stay_local(out: str, port: int) -> int:
+    """--local --stay: run the demo, then keep the relay running and open its control room on the host."""
+    sockdir = tempfile.mkdtemp(prefix="midair-hmi-")
+    sock = os.path.join(sockdir, "hmi.sock")
+    lt = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    lt.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        lt.bind(("127.0.0.1", port))
+    except OSError as e:
+        print(f"demo: cannot listen on 127.0.0.1:{port} ({e.strerror}); give another --port", file=sys.stderr)
+        return 1
+    lt.listen(64)
+    p = subprocess.Popen(["unshare", "-rn", sys.executable, "-m", "host.eval.demo", "--inner", "--out", out,
+                          "--stay-sock", sock], cwd=ROOT, stdout=subprocess.PIPE, text=True, bufsize=1)
+    assert p.stdout is not None
+    for line in p.stdout:
+        if line.strip() == "STAY-READY":
+            break
+        print(line, end="", flush=True)
+    if p.poll() is not None:
+        return p.returncode or 1
+
+    def to_inner() -> socket.socket:
+        u = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        u.connect(sock)
+        return u
+
+    threading.Thread(target=bridge, args=(lt, to_inner), daemon=True).start()
+
+    def on_term(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, on_term)
+    print(f"\nThe relay keeps running with F1's wire still broken. Control room: http://127.0.0.1:{port}/\n"
+          "Press Ctrl-C to stop every process.", flush=True)
+    try:
+        p.wait()
+    except KeyboardInterrupt:
+        p.send_signal(signal.SIGTERM)
+        p.wait(timeout=30)
+    lt.close()
+    shutil.rmtree(sockdir, ignore_errors=True)
     return 0
 
 
@@ -249,11 +352,17 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--sudo", action="store_true", help="run svpub under sudo -n (raw sockets)")
     ap.add_argument("--out", default=os.path.join(ROOT, "build", "demo", "demo.json"))
+    ap.add_argument("--stay", action="store_true",
+                    help="--local: keep the relay running after the timeline and serve its control room on "
+                         "127.0.0.1:PORT of this machine until Ctrl-C")
     ap.add_argument("--inner", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--stay-sock", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     a.out = os.path.abspath(a.out)
     if a.inner:
-        return inner_local(a.out)
+        return inner_local(a.out, a.stay_sock)
+    if a.local and a.stay:
+        return stay_local(a.out, a.port)
     if a.local:
         return subprocess.run(["unshare", "-rn", sys.executable, "-m", "host.eval.demo", "--inner", "--out", a.out],
                               cwd=ROOT, timeout=300).returncode

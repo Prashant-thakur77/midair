@@ -203,9 +203,10 @@ Notes:
 - The transcript was recorded after the Python tests, which had already rendered the dev waves
   the demo plays. On a clone where nothing has run yet, the first demo renders them first and
   takes longer (not timed).
-- `relay at http://127.0.0.1:8080/` is inside the namespace: it is not reachable from a browser
-  on your desktop. To look at the control room, use QEMU (step 10) or the screenshots in
-  `evidence/hmi/`.
+- `relay at http://127.0.0.1:8080/` is the address inside the demo's own network namespace. To open
+  the control room in your browser, run `scripts/demo-host.sh --stay`: after the timeline the relay
+  keeps running with F1's wire still broken, and the demo carries its control room to
+  `http://127.0.0.1:8080/` on your machine (`--port` picks another) until Ctrl-C stops every process.
 
 ## 6. The claims check
 

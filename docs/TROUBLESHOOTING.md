@@ -52,7 +52,7 @@ Areas: [build](#build) · [tests](#tests) · [host demo](#host-demo) ·
 | `demo: dev scenario <id> not found` | `data/dev/scenarios/` incomplete (`host/eval/demo.py`) | `ls data/dev/scenarios \| wc -l` | Restore the directory from git (`git checkout -- data/dev/scenarios`) |
 | The demo takes much longer the first time | It renders the dev waves on a cache miss (`host/eval/runner.py`, cache in `data/dev/waves/`) | `ls data/dev/waves` | Expected once. Later runs reuse the cache |
 | The printed milliseconds differ from the committed `evidence/demo/host.json`, and the claims check then fails on `demo.host.dead_before_ground` | The host is not real-time; a loaded machine can shift the sample-clock timeline | `git diff evidence/demo/host.json` | `git checkout -- evidence/demo/host.json` to keep the committed run. In the recorded quickstart run the file came out identical (`evidence/quickstart/06b-demo-git-status.txt`) |
-| `http://127.0.0.1:8080/` does not open in your browser | The relay runs inside the demo's own network namespace | none needed | Expected. Use QEMU for a live control room, or `evidence/hmi/` for the screens |
+| `http://127.0.0.1:8080/` does not open in your browser | The relay runs inside the demo's own network namespace, and the plain demo stops after its timeline | none needed | Run `scripts/demo-host.sh --stay`: the relay keeps running and its control room is carried to your machine's 127.0.0.1:8080 until Ctrl-C. If 8080 is taken, `python3 -m host.eval.demo --local --stay --port 8090` |
 
 ## QNX target and QEMU
 

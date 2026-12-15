@@ -39,3 +39,29 @@ def test_quiet_set_is_before_every_event(tmp_path):
     _, _, nf, n, fs = struct.unpack("<4sIIII", hdr)
     assert nf == len(meta["slots"]) == 3 and fs == 4000
     assert all(n / fs < (s["t_break"] if s["t_break"] is not None else 1e9) for s in meta["slots"])
+
+
+@pytest.mark.skipif(not netns_ok(), reason="needs unshare -rn and a host build")
+def test_demo_stay_serves_the_control_room_on_the_host(tmp_path):
+    """--stay keeps the relay running and carries its control room out of the namespace; SIGTERM stops it all."""
+    import signal
+    import socket
+    import time
+    import urllib.request
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    p = subprocess.Popen([sys.executable, "-m", "host.eval.demo", "--local", "--stay", "--port", str(port),
+                          "--out", str(tmp_path / "demo.json")], cwd=ROOT, stdout=subprocess.PIPE, text=True)
+    try:
+        for line in p.stdout:
+            if "Control room:" in line:
+                break
+        page = urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=10).read().decode()
+        assert "MIDAIR" in page
+    finally:
+        p.send_signal(signal.SIGTERM)
+        p.wait(timeout=60)
+    time.sleep(1)
+    left = subprocess.run(["pgrep", "-f", f"host.eval.demo --inner --out {tmp_path}"], capture_output=True, text=True)
+    assert left.stdout.strip() == ""

@@ -30,6 +30,7 @@
 scripts/demo-host.sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div>
         <p>The demo closes three feeders the way a crew would, two people confirming and the line check probing the far end. Then it plays a broken conductor on F1, a main-line fault on F2 and a load step on F3, and prints each feeder's timeline from the breaker's own log. In the committed run F1 is dead <strong>{{claim:demo.host.dead_before_ground}}</strong> before the wire lands.</p>
         <p class="src">evidence/demo/host.json</p>
+        <p>Add <code>--stay</code> to keep the relay running after the timeline: its control room opens at <code>http://127.0.0.1:8080/</code> on your machine, with F1&rsquo;s wire still broken, until Ctrl-C.</p>
         <p><a class="link arrow" href="/app/?run=demo#real">See a recorded run of this command, line by line</a></p>
       </div>
     </div>
