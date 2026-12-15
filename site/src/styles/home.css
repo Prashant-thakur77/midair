@@ -56,11 +56,11 @@
 .ctrl .samples { justify-self: end; text-align: right; }
 .ctrl .samples span { color: var(--dusk-ink); font-variant-numeric: tabular-nums; }
 .ctrl .samples { white-space: nowrap; }
-input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; height: 44px; width: 100%; cursor: pointer; }
-input[type='range']::-webkit-slider-runnable-track { height: 1px; background: var(--dusk-ink); }
-input[type='range']::-moz-range-track { height: 1px; background: var(--dusk-ink); }
-input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; margin-top: -11px; background: var(--dusk-ink); border: 0; border-radius: 0; }
-input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: var(--dusk-ink); border: 0; border-radius: 0; }
+.dusk input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; height: 44px; width: 100%; cursor: pointer; }
+.dusk input[type='range']::-webkit-slider-runnable-track { height: 1px; background: var(--dusk-ink); }
+.dusk input[type='range']::-moz-range-track { height: 1px; background: var(--dusk-ink); }
+.dusk input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; margin-top: -11px; background: var(--dusk-ink); border: 0; border-radius: 0; }
+.dusk input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: var(--dusk-ink); border: 0; border-radius: 0; }
 .note { font-size: 12px; color: var(--dusk-quiet); margin: var(--s3) 0 0; max-width: none; }
 .hero-note { padding-bottom: var(--s5); }
 .hero-note .note { margin: 0; border-top: 1px solid var(--dusk-rule); padding-top: var(--s3); }
@@ -157,3 +157,24 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 22px; background: v
 /* share: a link that reopens the scene at the same conductor height */
 .share { white-space: nowrap; background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-family: var(--f-text); font-weight: 650; font-size: 14.5px; color: var(--dusk-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; justify-self: start; }
 .share:hover { color: var(--dusk-blue); }
+
+/* hero: the way into the workspace */
+.hero-try { display: inline-block; margin-top: var(--s3); color: var(--dusk-ink); font-weight: 650; font-size: 16px; text-decoration: none; border-bottom: 1px solid var(--dusk-rule); padding-bottom: 2px; }
+.hero-try:hover { border-bottom-color: var(--dusk-ink); }
+
+/* § 03: try it, every tool in one place */
+.try .lead { margin-bottom: var(--s5); }
+.try-go { font-size: 17px; padding-inline: 28px; }
+.try-grid { list-style: none; margin: var(--s7) 0 var(--s5); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule); }
+.try-grid li { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.try-grid a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 18px 22px; text-decoration: none; color: var(--ink); transition: background var(--dur-ui); }
+.try-grid a:hover, .try-grid a:focus-visible { background: var(--paper-raised); }
+.try-grid .k { font-weight: 650; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-quiet); }
+.try-grid .t { font-family: var(--f-display); font-weight: 850; font-stretch: 70%; text-transform: uppercase; font-size: clamp(24px, 2.1vw, 32px); line-height: .95; }
+.try-grid a:hover .t::after, .try-grid a:focus-visible .t::after { content: ' →'; }
+.try-grid .d { font-size: 15.5px; line-height: 1.4; color: var(--ink-2, var(--ink)); }
+.try-grid .d b { font-family: var(--f-mono); font-weight: 600; color: var(--blueprint); }
+.try-more { font-size: 15.5px; color: var(--ink-quiet); max-width: none; }
+.try-more .link { margin: 0 2px; }
+@media (max-width: 1100px) { .try-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .try-grid { grid-template-columns: 1fr; } .try-go { width: 100%; justify-content: center; } }

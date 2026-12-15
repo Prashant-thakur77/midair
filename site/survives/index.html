@@ -27,24 +27,7 @@
       <h2 id="fp" class="span-2" data-rise><span class="mask"><span>Ten ways</span></span><span class="mask"><span>to break it.</span></span></h2>
       <p class="span-2">Each square is one trial: filled when the line was dead before the wire reached the ground, hatched red when it landed live. Wrong closes count the times a breaker closed when it should not have.</p>
     </div>
-    <div class="picker" role="group" aria-label="Fault" data-picker></div>
-    <div class="cols fault-panel" data-panel aria-live="polite">
-      <div class="span-2">
-        <p class="label" data-f-name></p>
-        <p class="fault-what" data-f-what></p>
-        <dl class="fault-dl">
-          <div><dt>Longest blind time, separate</dt><dd class="mono" data-f-bi></dd></div>
-          <div><dt>Longest blind time, one process</dt><dd class="mono" data-f-bm></dd></div>
-          <div><dt>Wrong closes, both builds</dt><dd class="mono" data-f-wc></dd></div>
-        </dl>
-        <p class="src">Blind time is how long a 20 ms poll of the relay's status found no working trip path. A poll is one sample wide, so 20 to 40 ms is the method's own floor: the control, with nothing broken, reads {{claim:faults.none.isolated.blind_max_ms}} and {{claim:faults.none.monolith.blind_max_ms}}. From host/eval/faults.py.</p>
-      </div>
-      <div class="span-2 pairs" data-pairs>
-        <div class="pair"><div class="pair-h"><span class="label">MIDAIR, separate processes</span><span class="num ours" data-f-a></span></div><div class="dots" data-dots="a" aria-hidden="true"></div></div>
-        <div class="pair"><div class="pair-h"><span class="label">Our monolith build, one process</span><span class="num" data-f-b></span></div><div class="dots" data-dots="b" aria-hidden="true"></div></div>
-      </div>
-    </div>
-    <p class="src" style="margin-top:var(--s5)">Development host, not real time: a functional test of process isolation, not a timing claim. Blind time is how long no process was deciding.</p>
+    <!-- @crash-faults -->
   </section>
 
   <section class="sec" aria-labelledby="tg">
@@ -53,19 +36,7 @@
       <h2 id="tg" class="span-2" data-rise><span class="mask"><span>A tag that</span></span><span class="mask"><span>won't come off.</span></span></h2>
       <p class="span-2">After a break, MIDAIR locks the feeder open and hangs a tag on it. Try to get it closed. Each button replays one of the lockout checks listed below; the line under the tag names it.</p>
     </div>
-    <div class="tagplay" data-tagplay>
-      <div><div class="dwg scroll" style="--dwg-w:520px"><svg class="tp" viewBox="0 0 520 420" role="img" aria-label="Breaker F1 with a danger tag and the lockoutd process" data-tp></svg></div><p class="dwg-hint">Drawing at full size · swipe sideways</p></div>
-      <div>
-        <div class="acts">
-          <button class="btn ghost" type="button" data-act="kill"><span>Kill lockoutd</span><span class="mono">kill -9</span></button>
-          <button class="btn ghost" type="button" data-act="corrupt"><span>Corrupt the lock file</span><span class="mono">both copies</span></button>
-          <button class="btn ghost" type="button" data-act="power"><span>Pull the power</span><span class="mono">reboot</span></button>
-          <button class="btn ghost" type="button" data-act="close"><span>Try to close F1</span><span class="mono">one crew</span></button>
-          <button class="btn" type="button" data-act="repair"><span>Two crew + line check</span><span class="mono">the only way</span></button>
-        </div>
-        <div class="log" data-log aria-live="polite"><p class="q">Feeder F1 is locked after a break. Press anything.</p></div>
-      </div>
-    </div>
+    <!-- @crash-tag -->
   </section>
 
   <section class="sec" aria-labelledby="pc">

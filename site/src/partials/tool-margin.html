@@ -1,0 +1,29 @@
+<div class="calc" data-margin>
+  <form class="calc-in" onsubmit="return false">
+    <div class="fld">
+      <label for="m-h">Conductor height</label>
+      <div class="fld-row"><input id="m-h" type="range" min="2" max="20" step="0.1" data-k="h"><input type="number" min="1" max="40" step="0.1" data-k="h" aria-label="Conductor height, number"><select data-unit aria-label="Height unit"><option value="m">m</option><option value="ft">ft</option></select></div>
+    </div>
+    <div class="fld">
+      <label for="m-r">Relay decision <small>ms · MIDAIR held-out median {{claim:heldout.ieee34.full.p50_ms}} (IEEE 34)</small></label>
+      <div class="fld-row"><input id="m-r" type="range" min="0" max="300" step="0.1" data-k="relay"><input type="number" min="0" max="2000" step="0.1" data-k="relay" aria-label="Relay decision time, number"></div>
+    </div>
+    <div class="fld">
+      <label for="m-l">Trip message to the breaker <small>ms · your network; a starting value, not a measurement</small></label>
+      <div class="fld-row"><input id="m-l" type="range" min="0" max="100" step="0.5" data-k="link"><input type="number" min="0" max="1000" step="0.5" data-k="link" aria-label="Trip message time, number"></div>
+    </div>
+    <div class="fld">
+      <label for="m-b">Breaker opening time <small>cycles at your system frequency</small></label>
+      <div class="fld-row"><input id="m-b" type="range" min="1" max="10" step="0.5" data-k="cyc"><input type="number" min="0.5" max="30" step="0.5" data-k="cyc" aria-label="Breaker opening time in cycles, number"><select data-hz aria-label="System frequency"><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
+    </div>
+    <div class="calc-acts"><button class="btn ghost" type="button" data-preset="midair">MIDAIR held-out median</button><button class="btn ghost" type="button" data-preset="51">Example: 300 ms delayed trip</button><button class="btn ghost" type="button" data-copy-link>Copy a link to these numbers</button></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <p class="calc-n" data-out-n></p>
+    <p class="calc-s" data-out-s></p>
+    <div class="calc-bar" data-bar aria-hidden="true"></div>
+    <dl class="calc-dl" data-out-dl></dl>
+    <svg class="calc-sweep" data-sweep role="img" aria-label="Margin against conductor height for these settings"></svg>
+    <p class="src">Free fall from rest, as everywhere on this site. Real conductors swing and whip as they fall, so leave room. Your numbers stay in your browser.</p>
+  </div>
+</div>

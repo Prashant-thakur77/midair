@@ -503,3 +503,16 @@
 .wr-match.no { border-color: var(--enamel); } .wr-match.no::before { content: '\2717'; color: var(--enamel); }
 [data-wr-run][disabled] { opacity: .6; cursor: progress; }
 @media (max-width: 560px) { .seg-grid.three { grid-template-columns: 1fr; } }
+/* the labeller's second opinion, under the relay's answer */
+.wr-lb { margin: 0 0 var(--s4); padding: 14px 16px; border: 1px dashed var(--rule-strong); max-width: 64ch; }
+.wr-lb-h { margin: 0 0 6px; font-weight: 700; font-size: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.wr-lb-s { margin: 0 0 10px; font-size: 15.5px; }
+.wr-lb-bars { display: grid; gap: 4px; margin-bottom: 10px; }
+.lb-row { display: grid; grid-template-columns: 11.5em minmax(0, 1fr) 4.2em; gap: 10px; align-items: center; font-size: 14px; }
+.lb-row .lb-k { color: var(--ink-quiet); }
+.lb-row .lb-bar { height: 8px; background: var(--paper-inset); }
+.lb-row .lb-bar i { display: block; height: 100%; background: var(--steel); }
+.lb-row.top .lb-k { color: var(--ink); font-weight: 650; } .lb-row.top .lb-bar i { background: var(--blueprint); }
+.lb-row .lb-v { font: 13px var(--f-mono); text-align: right; }
+.wr-lb-note { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-quiet); }
+@media (max-width: 560px) { .lb-row { grid-template-columns: 8.5em minmax(0, 1fr) 3.8em; font-size: 13px; } }

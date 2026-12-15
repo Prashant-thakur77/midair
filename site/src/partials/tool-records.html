@@ -1,0 +1,35 @@
+<div class="rec" data-rec>
+  <div class="plan-bar">
+    <div class="seg" role="radiogroup" aria-label="Event"><button type="button" role="radio" aria-checked="true" data-rec-i="0">Conductor break</button><button type="button" role="radio" aria-checked="false" data-rec-i="1">Motor start</button></div>
+    <div class="plan-acts"><button class="btn ghost" type="button" data-rec-csv>Download CSV</button></div>
+  </div>
+  <div class="rec-head" data-rec-head></div>
+  <svg class="rec-svg" data-rec-svg role="img" aria-label="Phase currents, phase voltages and far-end voltage presence around the event"></svg>
+  <p class="rec-read mono" data-rec-read aria-live="off">Move over the plot to read the samples.</p>
+  <p class="src">site/scripts/export_record.py · data/dev (the development feeder, never the held-out ones) · samples shown at 1 kHz from the 4 kHz stream · times from the event</p>
+</div>
+<div class="calc wr" id="run" data-wr>
+  <div class="calc-in">
+    <h3 class="wr-h" id="wr-h">Now run the relay&rsquo;s own code on it.</h3>
+    <p class="wr-lead">The detector&rsquo;s C source, the same files the relay process is built from, compiled to WebAssembly. It reads every 4&nbsp;kHz sample of the record above, here in your browser, and stops at its decision. Swap the relay or break the far-end link, and every answer is checked against the host build&rsquo;s run of the same input.</p>
+    <div class="fld">
+      <span class="fld-l" id="wr-m">Relay</span>
+      <div class="seg seg-grid" role="radiogroup" aria-labelledby="wr-m"><button type="button" role="radio" aria-checked="true" data-wr-mode="full">MIDAIR</button><button type="button" role="radio" aria-checked="false" data-wr-mode="single">MIDAIR, station only</button><button type="button" role="radio" aria-checked="false" data-wr-mode="base_51">51/51N baseline</button><button type="button" role="radio" aria-checked="false" data-wr-mode="base_46bc">I2/I1 baseline</button></div>
+    </div>
+    <div class="fld">
+      <span class="fld-l" id="wr-l">Far-end link</span>
+      <div class="seg seg-grid three" role="radiogroup" aria-labelledby="wr-l"><button type="button" role="radio" aria-checked="true" data-wr-link="working">Working</button><button type="button" role="radio" aria-checked="false" data-wr-link="late50">50 ms late</button><button type="button" role="radio" aria-checked="false" data-wr-link="lost">Lost at the break</button></div>
+    </div>
+    <div class="calc-acts"><button class="btn" type="button" data-wr-run>Run it in this browser</button></div>
+  </div>
+  <div class="calc-out wr-out" aria-live="polite" aria-labelledby="wr-h">
+    <div data-wr-out><p class="calc-n wr-idle">&mdash;</p><p class="calc-s">Press run. The record (about 330&nbsp;KB) and the relay (55&nbsp;KB) load once; after that every change runs again at once.</p></div>
+    <div class="wr-lb" data-wr-lb hidden>
+      <p class="wr-lb-h">The labeller&rsquo;s second opinion <span class="chip">advice only</span></p>
+      <p class="wr-lb-s" data-wr-lb-say></p>
+      <div class="wr-lb-bars" data-wr-lb-bars></div>
+      <p class="wr-lb-note">A small neural network, the labeller process&rsquo;s own C inference, run on the features the relay just computed. It names the event and, for a break, estimates the lost current for the crew ticket. It has no channel to the breaker and never touches a trip. On held-out feeders it named the event right {{claim:labeller.heldout.ieee34.accuracy}} of the time on IEEE&nbsp;34 and {{claim:labeller.heldout.ieee123.accuracy}} on IEEE&nbsp;123: a weak second opinion, shown as it is. This build matches the host on {{claim:labeller.wasm_equivalence}} test vectors, bit for bit.</p>
+    </div>
+    <p class="src">qnx/detect/*.c and qnx/labeller/mlp.c built by site/wasm/build.sh · site/scripts/check-wasm.mjs runs every record, relay and link case against the host build (evidence/wasm/parity.json) · labeller accuracy: evidence/labeller/heldout.md · development feeder only</p>
+  </div>
+</div>

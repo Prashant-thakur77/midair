@@ -32,35 +32,7 @@
       <h2 id="mg-h" class="span-2" data-rise><span class="mask"><span>Will it open</span></span><span class="mask"><span>before it lands?</span></span></h2>
       <p class="span-2">A broken end falls about √(2h/g) seconds. The breaker has to open inside that, after the relay decides, the trip crosses the network and the contacts part. Put in your own numbers. The relay time starts at MIDAIR's median on the held-out feeders.</p>
     </div>
-    <div class="calc" data-margin>
-      <form class="calc-in" onsubmit="return false">
-        <div class="fld">
-          <label for="m-h">Conductor height</label>
-          <div class="fld-row"><input id="m-h" type="range" min="2" max="20" step="0.1" data-k="h"><input type="number" min="1" max="40" step="0.1" data-k="h" aria-label="Conductor height, number"><select data-unit aria-label="Height unit"><option value="m">m</option><option value="ft">ft</option></select></div>
-        </div>
-        <div class="fld">
-          <label for="m-r">Relay decision <small>ms · MIDAIR held-out median {{claim:heldout.ieee34.full.p50_ms}} (IEEE 34)</small></label>
-          <div class="fld-row"><input id="m-r" type="range" min="0" max="300" step="0.1" data-k="relay"><input type="number" min="0" max="2000" step="0.1" data-k="relay" aria-label="Relay decision time, number"></div>
-        </div>
-        <div class="fld">
-          <label for="m-l">Trip message to the breaker <small>ms · your network; a starting value, not a measurement</small></label>
-          <div class="fld-row"><input id="m-l" type="range" min="0" max="100" step="0.5" data-k="link"><input type="number" min="0" max="1000" step="0.5" data-k="link" aria-label="Trip message time, number"></div>
-        </div>
-        <div class="fld">
-          <label for="m-b">Breaker opening time <small>cycles at your system frequency</small></label>
-          <div class="fld-row"><input id="m-b" type="range" min="1" max="10" step="0.5" data-k="cyc"><input type="number" min="0.5" max="30" step="0.5" data-k="cyc" aria-label="Breaker opening time in cycles, number"><select data-hz aria-label="System frequency"><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
-        </div>
-        <div class="calc-acts"><button class="btn ghost" type="button" data-preset="midair">MIDAIR held-out median</button><button class="btn ghost" type="button" data-preset="51">Example: 300 ms delayed trip</button><button class="btn ghost" type="button" data-copy-link>Copy a link to these numbers</button></div>
-      </form>
-      <div class="calc-out" aria-live="polite">
-        <p class="calc-n" data-out-n></p>
-        <p class="calc-s" data-out-s></p>
-        <div class="calc-bar" data-bar aria-hidden="true"></div>
-        <dl class="calc-dl" data-out-dl></dl>
-        <svg class="calc-sweep" data-sweep role="img" aria-label="Margin against conductor height for these settings"></svg>
-        <p class="src">Free fall from rest, as everywhere on this site. Real conductors swing and whip as they fall, so leave room. Your numbers stay in your browser.</p>
-      </div>
-    </div>
+    <!-- @tool-margin -->
   </section>
 
   <section class="sec tool" id="planner" aria-labelledby="pl-h">
@@ -69,23 +41,7 @@
       <h2 id="pl-h" class="span-2" data-rise><span class="mask"><span>Where would</span></span><span class="mask"><span>the nodes go?</span></span></h2>
       <p class="span-2">The far-end method sees a break only when a node sits beyond it. Click a junction or a line end to place or remove a node; every span between it and the station turns covered. "Suggest a node" picks the spot that covers the most line still blind.</p>
     </div>
-    <div class="plan" data-plan>
-      <div class="plan-bar">
-        <div class="seg" role="radiogroup" aria-label="Feeder"><button type="button" role="radio" aria-checked="true" data-feeder="ieee34">IEEE 34</button><button type="button" role="radio" aria-checked="false" data-feeder="ieee123">IEEE 123</button></div>
-        <div class="plan-acts"><button class="btn ghost" type="button" data-plan="suggest">Suggest a node</button><button class="btn ghost" type="button" data-plan="tested">The tested placement</button><button class="btn ghost" type="button" data-plan="clear">Clear</button></div>
-      </div>
-      <div class="plan-body">
-        <div class="plan-fig"><figure class="map plan-map dwg scroll" style="--dwg-w:760px"><svg data-plan-svg role="application" aria-label="Feeder map. Use Tab to move between places a node can go, and Enter to place or remove one."></svg></figure><p class="dwg-hint">Map at full size · swipe sideways, tap a junction</p></div>
-        <div class="plan-side">
-          <p class="num ours" data-plan-pct>–</p>
-          <p class="label" data-plan-lbl>of the line covered</p>
-          <dl class="calc-dl" data-plan-dl></dl>
-          <div class="legend legend-v"><span><i></i>covered: a node beyond it</span><span><i class="blind"></i>blind: no node beyond it</span><span><b class="nd"></b>far-end node</span></div>
-          <p class="src" data-plan-agree></p>
-        </div>
-      </div>
-      <p class="src">A planning sketch on the feeder drawings in evidence/coverage/coverage.json, counted per span, not per phase. Measured results for the tested placement are on the Evidence page.</p>
-    </div>
+    <!-- @tool-planner -->
   </section>
 
   <section class="sec tool" id="records" aria-labelledby="rc-h">
@@ -94,35 +50,7 @@
       <h2 id="rc-h" class="span-2" data-rise><span class="mask"><span>What the relay</span></span><span class="mask"><span>actually saw.</span></span></h2>
       <p class="span-2">The station's own samples around two events: a conductor break, and a motor start that must not trip. Far-end voltage presence runs underneath. The markers are where the detector, replayed on the same samples, first saw the event and decided. Move across the plot to read values; download the samples as CSV.</p>
     </div>
-    <div class="rec" data-rec>
-      <div class="plan-bar">
-        <div class="seg" role="radiogroup" aria-label="Event"><button type="button" role="radio" aria-checked="true" data-rec-i="0">Conductor break</button><button type="button" role="radio" aria-checked="false" data-rec-i="1">Motor start</button></div>
-        <div class="plan-acts"><button class="btn ghost" type="button" data-rec-csv>Download CSV</button></div>
-      </div>
-      <div class="rec-head" data-rec-head></div>
-      <svg class="rec-svg" data-rec-svg role="img" aria-label="Phase currents, phase voltages and far-end voltage presence around the event"></svg>
-      <p class="rec-read mono" data-rec-read aria-live="off">Move over the plot to read the samples.</p>
-      <p class="src">site/scripts/export_record.py · data/dev (the development feeder, never the held-out ones) · samples shown at 1 kHz from the 4 kHz stream · times from the event</p>
-    </div>
-    <div class="calc wr" id="run" data-wr>
-      <div class="calc-in">
-        <h3 class="wr-h" id="wr-h">Now run the relay&rsquo;s own code on it.</h3>
-        <p class="wr-lead">The detector&rsquo;s C source, the same files the relay process is built from, compiled to WebAssembly. It reads every 4&nbsp;kHz sample of the record above, here in your browser, and stops at its decision. Swap the relay or break the far-end link, and every answer is checked against the host build&rsquo;s run of the same input.</p>
-        <div class="fld">
-          <span class="fld-l" id="wr-m">Relay</span>
-          <div class="seg seg-grid" role="radiogroup" aria-labelledby="wr-m"><button type="button" role="radio" aria-checked="true" data-wr-mode="full">MIDAIR</button><button type="button" role="radio" aria-checked="false" data-wr-mode="single">MIDAIR, station only</button><button type="button" role="radio" aria-checked="false" data-wr-mode="base_51">51/51N baseline</button><button type="button" role="radio" aria-checked="false" data-wr-mode="base_46bc">I2/I1 baseline</button></div>
-        </div>
-        <div class="fld">
-          <span class="fld-l" id="wr-l">Far-end link</span>
-          <div class="seg seg-grid three" role="radiogroup" aria-labelledby="wr-l"><button type="button" role="radio" aria-checked="true" data-wr-link="working">Working</button><button type="button" role="radio" aria-checked="false" data-wr-link="late50">50 ms late</button><button type="button" role="radio" aria-checked="false" data-wr-link="lost">Lost at the break</button></div>
-        </div>
-        <div class="calc-acts"><button class="btn" type="button" data-wr-run>Run it in this browser</button></div>
-      </div>
-      <div class="calc-out wr-out" aria-live="polite" aria-labelledby="wr-h">
-        <div data-wr-out><p class="calc-n wr-idle">&mdash;</p><p class="calc-s">Press run. The record (about 330&nbsp;KB) and the relay (40&nbsp;KB) load once; after that every change runs again at once.</p></div>
-        <p class="src">qnx/detect/*.c built by site/wasm/build.sh · site/scripts/check-wasm.mjs runs every record, relay and link case against the host build (evidence/wasm/parity.json) · development feeder only</p>
-      </div>
-    </div>
+    <!-- @tool-records -->
   </section>
 </div>
 </main>

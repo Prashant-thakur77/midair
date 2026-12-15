@@ -27,12 +27,7 @@
       <h2 id="gt" class="span-2" data-rise><span class="mask"><span>Only one door</span></span><span class="mask"><span>opens a breaker.</span></span></h2>
       <p class="span-2">Every request to move a breaker goes through one resource manager, owned by <code>lockoutd</code>. The security policy decides who may open the door at all; the caller's role, read from the kernel, decides what it may ask for. Pick a caller and a request.</p>
     </div>
-    <div class="gate" data-gate>
-      <div class="gate-acts" role="group" aria-label="Caller and request"></div>
-      <svg class="gate-art" data-gate-art role="img" aria-label="Callers, the /dev/breaker gate, lockoutd and breaker 52"></svg>
-      <p class="gate-out" data-gate-out aria-live="polite">Pick a request.</p>
-    </div>
-    <p class="src">Each answer is a lockout check (evidence/lockout/, {{claim:lockout.checks}}) or a policy check (evidence/policy/static_check.json, {{claim:policy.checks}}).</p>
+    <!-- @hood-gate -->
   </section>
 
   <section class="sec" aria-labelledby="pr">

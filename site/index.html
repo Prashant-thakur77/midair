@@ -26,6 +26,7 @@
           <button class="btn" type="button" data-drop><span>Drop the wire</span><span class="k">or click a conductor</span></button>
           <button class="btn ghost" type="button" data-slow><span><span class="wide-only">Replay </span>20× slower</span></button>
         </div>
+        <a class="hero-try" href="/app/">Try every tool in the workspace <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="stage">
@@ -101,67 +102,32 @@
       <p>Two IEEE test feeders the settings never saw: {{claim:heldout.both.breaks}} simulated breaks in all. The {{claim:heldout.both.full.not_air}} that were not dead before ground are in the blind zone: no far-end node beyond the break on that phase.</p>
       <div class="legend legend-v"><span><i></i>dead before ground</span><span><i class="blind"></i>blind zone: no node beyond</span><span><b class="nd"></b>far-end node</span></div>
       <p class="src">IEEE 34 · evidence/coverage/coverage.json · evidence/heldout/RESULTS.md</p>
-      <a class="link arrow" href="/tools/#planner">Place your own nodes</a>
-      <a class="link arrow" href="/tools/#run">Run the relay&rsquo;s own code on a recorded break</a>
+      <a class="link arrow" href="/app/#planner">Place your own nodes</a>
     </div>
   </div>
   <a class="link arrow" href="/evidence/">Every result, with its baseline and its misses</a>
 </section>
 
-<section class="sec" aria-labelledby="s3">
-  <div class="sec-head"><span class="label">§ 03 — Survives</span><span class="label">A crash in the worst second</span></div>
+<section class="sec try" aria-labelledby="s3">
+  <div class="sec-head"><span class="label">§ 03 — Try it</span><span class="label">Every tool in one workspace</span></div>
   <div class="cols">
+    <h2 id="s3" class="span-2" data-rise><span class="mask"><span>Now try</span></span><span class="mask"><span>to break it.</span></span></h2>
     <div class="span-2">
-      <h2 id="s3" data-rise><span class="mask"><span>The screen</span></span><span class="mask"><span>crashed.</span></span><span class="mask"><span>The relay didn't.</span></span></h2>
-      <p class="lead s3-lead">The same null dereference in the control-room server, {{claim:faults.per_fault}} times, at a random moment in the two seconds before the wire parts.</p>
-    </div>
-    <div class="span-2 pairs" data-pairs data-a="{{claim:faults.hmi_crash.isolated.dead}}" data-b="{{claim:faults.hmi_crash.monolith.dead}}">
-      <div class="pair"><div class="pair-h"><span class="label">MIDAIR, separate processes</span><span class="num ours">{{claim:faults.hmi_crash.isolated.dead}}</span></div><div class="dots" data-dots="a" aria-hidden="true"></div></div>
-      <div class="pair"><div class="pair-h"><span class="label">Our monolith build, one process</span><span class="num">{{claim:faults.hmi_crash.monolith.dead}}</span></div><div class="dots" data-dots="b" aria-hidden="true"></div></div>
-      <p class="src">evidence/faults/RESULTS.md · wires dead before ground, per trial</p>
+      <p class="lead">Every tool on this site sits in one workspace: drop the wire, run the relay&rsquo;s own code in your browser, crash its processes, and try to talk past the lock. Nothing to install.</p>
+      <a class="btn try-go" href="/app/">Open the workspace</a>
     </div>
   </div>
-  <div class="cols s3-lock">
-    <p class="span-2">Power pulled while a feeder was locked: the lock was still there when power came back in <strong>{{claim:faults.power_cut.isolated.lock_held}}</strong> trials. The lockout walk-through passes <strong>{{claim:lockout.checks}}</strong> checks against the real processes.</p>
-    <div class="span-2"><a class="link arrow" href="/survives/">Crash it yourself, then try to close</a></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="s4">
-  <div class="sec-head"><span class="label">§ 04 — Storm-maker</span><span class="label">An AI whose job is to fool the relay</span></div>
-  <div class="cols">
-    <h2 id="s4" class="span-2" data-rise><span class="mask"><span>It found</span></span><span class="mask"><span>{{claim:storm.cases_found}} ways in.</span></span></h2>
-    <p class="lead span-2">In {{claim:storm.evaluations}} evaluations it searched for grid events that fool the relay. The detector was fixed for {{claim:storm.fixed}} of them; the other {{claim:storm.still_failing}} still fail, and are published with the reason each one is hard.</p>
-  </div>
-  <div class="cases cases-wide" data-cases aria-label="Fooling cases: fixed and still failing"></div>
-  <p class="src">evidence/storm/REPORT.md · dev feeder only, never on the trip path</p>
-  <a class="link arrow" href="/storm-maker/">Read every case</a>
-</section>
-
-<section class="sec" aria-labelledby="s5">
-  <div class="sec-head"><span class="label">§ 05 — Under the hood</span><span class="label">QNX 8.0</span></div>
-  <div class="cols">
-    <h2 id="s5" class="span-2" data-rise><span class="mask"><span>Eight processes.</span></span><span class="mask"><span>One gate to</span></span><span class="mask"><span>the breaker.</span></span></h2>
-    <div class="span-2">
-      <p class="lead">Each feeder's relay, the sample receiver, the lock, the recorder, the control-room server and the labeller run as separate processes with fixed priorities, pinned to their cores. Only the lock process can move a breaker.</p>
-      <svg class="ladder" data-ladder data-draw viewBox="0 0 640 300" role="img" aria-label="Process priorities: lockoutd 54, samplerd 52, feederd 50, edged 46 on protection cores; linecheck 40, recorder 20, crewd 12, labeller 8 on core 0."></svg>
-    </div>
-  </div>
-  <a class="link arrow" href="/under-the-hood/">Processes, priorities and where the QNX code is</a>
-</section>
-
-<section class="sec run" aria-labelledby="s6">
-  <div class="sec-head"><span class="label">§ 06 — Run it</span><span class="label">No QNX install needed for the host build</span></div>
-  <div class="cols">
-    <h2 id="s6" class="span-2" data-rise><span class="mask"><span>Two commands.</span></span></h2>
-    <div class="span-2">
-<pre class="cmd"><span class="c"># every process, in a network namespace</span>
-make build
-scripts/demo-host.sh</pre>
-      <p>It closes three feeders the way a crew would, then breaks a conductor on F1, faults F2 and steps the load on F3. In the committed run, F1's wire is dead {{claim:demo.host.dead_before_ground}} before it lands.</p>
-      <a class="link arrow" href="/run-it/">QEMU, the Pi 5 and the table-top rig</a>
-    </div>
-  </div>
+  <ul class="try-grid" role="list">
+    <li><a href="/app/#bench"><span class="k">The hardware</span><span class="t">The bench</span><span class="d">The table-top rig, simulated: release the latch, pull the Pi&rsquo;s power.</span></a></li>
+    <li><a href="/app/#records"><span class="k">Inside the relay</span><span class="t">Run the relay&rsquo;s code</span><span class="d">The detector compiled for your browser, run on a recorded break.</span></a></li>
+    <li><a href="/app/#crash"><span class="k">Try to break it</span><span class="t">Crash a process</span><span class="d"><b>{{claim:faults.hmi_crash.isolated.dead}}</b> wires dead before ground with the screen crashed, against <b>{{claim:faults.hmi_crash.monolith.dead}}</b> in one process.</span></a></li>
+    <li><a href="/app/#close"><span class="k">Try to break it</span><span class="t">Try to close it</span><span class="d">Power cut while locked: the lock was still there in <b>{{claim:faults.power_cut.isolated.lock_held}}</b> trials. Talk your way past it.</span></a></li>
+    <li><a href="/app/#storm"><span class="k">Try to break it</span><span class="t">Storm-maker cases</span><span class="d">An AI search found <b>{{claim:storm.cases_found}}</b> ways to fool the relay: <b>{{claim:storm.fixed}}</b> fixed, <b>{{claim:storm.still_failing}}</b> still fail.</span></a></li>
+    <li><a href="/app/#margin"><span class="k">Check your own line</span><span class="t">Fall-time margin</span><span class="d">Your height, your relay, your breaker: does it open before the wire lands?</span></a></li>
+    <li><a href="/app/#planner"><span class="k">Check your own line</span><span class="t">Far-end node planner</span><span class="d">Place nodes on a feeder and see which spans stay blind.</span></a></li>
+    <li><a href="/app/#gate"><span class="k">Inside the relay</span><span class="t">The breaker gate</span><span class="d">Send open and close requests as different callers. Only one process may move the breaker.</span></a></li>
+  </ul>
+  <p class="try-more">Prefer to read? <a class="link" href="/evidence/">Results</a> · <a class="link" href="/survives/">Crash test</a> · <a class="link" href="/storm-maker/">Storm-maker</a> · <a class="link" href="/under-the-hood/">Under the hood</a> · <a class="link" href="/run-it/">Run it yourself</a></p>
 </section>
 
 </div>

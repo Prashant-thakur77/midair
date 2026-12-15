@@ -1,0 +1,17 @@
+<div class="plan" data-plan>
+  <div class="plan-bar">
+    <div class="seg" role="radiogroup" aria-label="Feeder"><button type="button" role="radio" aria-checked="true" data-feeder="ieee34">IEEE 34</button><button type="button" role="radio" aria-checked="false" data-feeder="ieee123">IEEE 123</button></div>
+    <div class="plan-acts"><button class="btn ghost" type="button" data-plan="suggest">Suggest a node</button><button class="btn ghost" type="button" data-plan="tested">The tested placement</button><button class="btn ghost" type="button" data-plan="clear">Clear</button></div>
+  </div>
+  <div class="plan-body">
+    <div class="plan-fig"><figure class="map plan-map dwg scroll" style="--dwg-w:760px"><svg data-plan-svg role="application" aria-label="Feeder map. Use Tab to move between places a node can go, and Enter to place or remove one."></svg></figure><p class="dwg-hint">Map at full size · swipe sideways, tap a junction</p></div>
+    <div class="plan-side">
+      <p class="num ours" data-plan-pct>–</p>
+      <p class="label" data-plan-lbl>of the line covered</p>
+      <dl class="calc-dl" data-plan-dl></dl>
+      <div class="legend legend-v"><span><i></i>covered: a node beyond it</span><span><i class="blind"></i>blind: no node beyond it</span><span><b class="nd"></b>far-end node</span></div>
+      <p class="src" data-plan-agree></p>
+    </div>
+  </div>
+  <p class="src">A planning sketch on the feeder drawings in evidence/coverage/coverage.json, counted per span, not per phase. Measured results for the tested placement are on the Evidence page.</p>
+</div>

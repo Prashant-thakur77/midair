@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Workspace · MIDAIR</title>
+<meta name="description" content="Every MIDAIR tool in one place: drop a wire, check your own line, run the relay's own code on a recorded break, crash its processes and try to talk past the lockout.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/home.css">
+<link rel="stylesheet" href="/src/styles/page.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+</head>
+<body class="ws" data-page="app">
+<a class="skip" href="#ws-main">Skip to the tool</a>
+<header class="ws-top">
+  <a class="logo" href="/"><span class="vh">MIDAIR home</span><!-- @wm --></a>
+  <span class="ws-title">Workspace</span>
+  <span class="ws-now" data-ws-now aria-live="polite"></span>
+  <div class="status" data-status data-state="closed" aria-live="polite"><span class="lamp" aria-hidden="true"></span><span>F1 <span data-status-text>closed</span></span></div>
+  <a class="ws-out" href="/">Back to the site</a>
+  <a class="ws-out gh" href="https://github.com/Prashant-thakur77/midair">Source</a>
+</header>
+
+<div class="ws-body">
+  <nav class="ws-nav" aria-label="Tools">
+    <p class="ws-g">Watch it</p>
+    <a href="#fall" data-go="fall"><span class="t">Drop the wire</span><span class="d">A break, the trip, the landing</span></a>
+    <a href="#bench" data-go="bench"><span class="t">The bench</span><span class="d">The hardware rig, simulated</span></a>
+    <p class="ws-g">Check your own line</p>
+    <a href="#margin" data-go="margin"><span class="t">Fall-time margin</span><span class="d">Will it open before it lands?</span></a>
+    <a href="#planner" data-go="planner"><span class="t">Far-end node planner</span><span class="d">Where the nodes need to go</span></a>
+    <p class="ws-g">Inside the relay</p>
+    <a href="#records" data-go="records"><span class="t">Run the relay&rsquo;s code</span><span class="d">On a recorded break, in your browser</span></a>
+    <a href="#gate" data-go="gate"><span class="t">The breaker gate</span><span class="d">Who may open or close it</span></a>
+    <p class="ws-g">Try to break it</p>
+    <a href="#crash" data-go="crash"><span class="t">Crash a process</span><span class="d">In the worst second</span></a>
+    <a href="#close" data-go="close"><span class="t">Try to close it</span><span class="d">Talk past the lockout</span></a>
+    <a href="#storm" data-go="storm"><span class="t">Storm-maker cases</span><span class="d">What fooled it, fixed or not</span></a>
+    <p class="ws-g">Read the proof</p>
+    <a class="ext" href="/evidence/"><span class="t">Results</span><span class="d">Held-out feeders, baselines, misses</span></a>
+    <a class="ext" href="/safety/"><span class="t">Safety case</span><span class="d">Every hazard and its test</span></a>
+    <a class="ext" href="/datasheet/"><span class="t">Datasheet</span><span class="d">One printable sheet</span></a>
+    <a class="ext" href="/run-it/"><span class="t">Run it yourself</span><span class="d">Host build, QEMU, Pi 5</span></a>
+  </nav>
+
+  <main class="ws-main" id="ws-main" tabindex="-1">
+
+    <section class="ws-tool ws-dark" data-tool="fall" aria-labelledby="t-fall" hidden>
+      <header class="ws-head"><p class="ws-k">Watch it</p><h1 id="t-fall">Drop the wire</h1>
+        <p class="ws-what">A conductor parts at the top of a pole. Watch the relay trip and the breaker open while the wire is still falling.</p>
+        <p class="ws-how"><b>How:</b> press <i>Drop the wire</i>, or click a conductor. Drag the height to try a taller or shorter pole. Then try to close F1.</p></header>
+      <div class="hero dusk ws-fall" data-fall data-state="closed">
+        <div class="hero-acts">
+          <button class="btn" type="button" data-drop><span>Drop the wire</span><span class="k">or click a conductor</span></button>
+          <button class="btn ghost" type="button" data-slow><span>Replay 20× slower</span></button>
+          <span class="chip sim">Simulated</span>
+        </div>
+        <div class="stage">
+          <svg data-fall-svg role="img" aria-label="Two poles with three conductors at dusk, and the F1 breaker. Phase A can be broken; its two halves fall to the ground." preserveAspectRatio="xMidYMax meet"></svg>
+          <div class="payoff" data-payoff hidden>
+            <p class="payoff-n" data-payoff-n></p>
+            <p class="payoff-s" data-payoff-s></p>
+            <button class="btn" type="button" data-close>Try to close F1</button>
+          </div>
+        </div>
+        <div class="clock" data-clock>
+          <div class="clock-row">
+            <span class="t mono" data-t>T+0000 ms</span>
+            <span class="verdict" data-verdict aria-hidden="true"></span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" data-fill></div>
+            <span class="axis-break" aria-hidden="true"><span>100 ms · axis broken here</span></span>
+            <span class="mk" data-key="break" data-at="0"><span class="k">break</span><span class="v">0 ms</span></span>
+            <span class="mk hot" data-key="trip"><span class="k">trips</span><span class="v"></span></span>
+            <span class="mk hot" data-key="open"><span class="k">open</span><span class="v"></span></span>
+            <span class="mk end" data-key="ground"><span class="k">wire lands</span><span class="v"></span></span>
+          </div>
+          <div class="ctrl">
+            <label class="mono" for="h">Conductor height <output data-height-out>– m</output></label>
+            <input id="h" type="range" min="3" max="15" step="0.01" data-height aria-describedby="h-note">
+            <span class="mono" id="h-note">Fall time √(2h/g) = <output data-fall-out>{{claim:demo.host.land_ms}}</output></span>
+            <button class="share mono" type="button" data-share>Link to this drop</button>
+            <span class="mono samples" aria-hidden="true">F1 samples since you arrived <span data-samples>0</span> · 4,000 per second</span>
+          </div>
+          <p class="sr" aria-live="polite" data-live></p>
+        </div>
+      </div>
+      <p class="src">The relay, the breaker model and the landing are the committed host demo&rsquo;s own timeline (evidence/demo/host.json). Host milliseconds are functional, not a timing claim.</p>
+    </section>
+
+    <section class="ws-tool" data-tool="bench" aria-labelledby="t-bench" hidden>
+      <header class="ws-head"><p class="ws-k">Watch it <span class="chip sim">Simulated</span></p><h1 id="t-bench">The bench</h1>
+        <p class="ws-what">The table-top rig MIDAIR runs on: a Raspberry Pi 5 relay on QNX, a station box driving a small three-phase line, a far-end node, and a span that really drops. Here it runs as a drawing.</p>
+        <p class="ws-how"><b>How:</b> press <i>Release the latch</i> and follow the log. Then pull the Pi&rsquo;s power and bring it back: the lock is still there.</p></header>
+      <div class="bench" data-bench>
+        <div class="bench-acts">
+          <button class="btn" type="button" data-b-drop>Release the latch</button>
+          <button class="btn ghost" type="button" data-b-power>Pull the Pi&rsquo;s power</button>
+          <button class="btn ghost" type="button" data-b-fix>Repair, check, close</button>
+        </div>
+        <div class="bench-grid">
+          <div class="bench-dwg"><div class="dwg scroll" style="--dwg-w:860px"><svg class="rig bench-svg" data-bench-svg role="img" aria-label="The rig: 24 V supply, driver, station box with its main contact, a three-phase line over two poles with a latched span above a ground plate, a far-end node, the process-bus switch and the Pi 5 relay, plus the hardwired trip line."></svg></div><p class="dwg-hint">Drawing at full size · swipe sideways</p></div>
+          <div class="bench-side">
+            <div><p class="ws-k">What each board shows</p>
+            <dl class="bench-o">
+              <div><dt>Main contact</dt><dd data-o="contact"></dd></div>
+              <div><dt>Far-end node</dt><dd data-o="node"></dd></div>
+              <div><dt>Relay (Pi 5)</dt><dd data-o="relay"></dd></div>
+              <div><dt>Hardwired line</dt><dd data-o="hw"></dd></div>
+            </dl></div>
+            <div><p class="ws-k bench-lh">What happened</p>
+            <ol class="bench-log" data-bench-log aria-live="polite"></ol></div>
+          </div>
+        </div>
+        <p class="src">Simulated from hardware/WIRING.md, hardware/BOM.md and firmware/. Shown slowed down; not a recording of the rig and not a timing claim.</p>
+        <div class="warn" role="note"><b>Low<br>voltage<br>only</b><p>The rig&rsquo;s only energy source is a current-limited, fused 24 V DC bench supply. Never connect any part of it to mains. It is a model for showing behaviour, not a protection device. <span class="src">hardware/SAFETY.md</span></p></div>
+        <h2 class="bench-h">Parts list</h2>
+        <div class="tbl-wrap"><table class="tbl bom"><thead><tr><th>Part</th><th>Qty</th><th>Job in MIDAIR</th><th>Connects to</th></tr></thead><tbody data-bom></tbody></table></div>
+        <p class="src">hardware/BOM.md</p>
+      </div>
+    </section>
+
+    <section class="ws-tool" data-tool="margin" aria-labelledby="t-margin" hidden>
+      <header class="ws-head"><p class="ws-k">Check your own line</p><h1 id="t-margin">Fall-time margin</h1>
+        <p class="ws-what">Will your breaker open before a broken wire lands? Physics plus your own settings.</p>
+        <p class="ws-how"><b>How:</b> set your conductor height, relay time, network time and breaker cycles. The margin and the sweep update as you type; copy a link to share your numbers.</p></header>
+      <!-- @tool-margin -->
+    </section>
+
+    <section class="ws-tool" data-tool="planner" aria-labelledby="t-planner" hidden>
+      <header class="ws-head"><p class="ws-k">Check your own line</p><h1 id="t-planner">Far-end node planner</h1>
+        <p class="ws-what">MIDAIR sees a break when a far-end node beyond it loses the phase. See which spans your nodes cover, and which stay blind.</p>
+        <p class="ws-how"><b>How:</b> click a spot on the feeder to add or remove a node, or press <i>Suggest a node</i> for the one that covers the most line.</p></header>
+      <!-- @tool-planner -->
+    </section>
+
+    <section class="ws-tool" data-tool="records" aria-labelledby="t-records" hidden>
+      <header class="ws-head"><p class="ws-k">Inside the relay</p><h1 id="t-records">Run the relay&rsquo;s code</h1>
+        <p class="ws-what">What the relay saw around a recorded break and a motor start, and its real detection code to run on them in your browser.</p>
+        <p class="ws-how"><b>How:</b> pick an event and move over the plot to read it. Then press <i>Run it in this browser</i>, swap the relay or break the far-end link.</p></header>
+      <!-- @tool-records -->
+    </section>
+
+    <section class="ws-tool" data-tool="gate" aria-labelledby="t-gate" hidden>
+      <header class="ws-head"><p class="ws-k">Inside the relay</p><h1 id="t-gate">The breaker gate</h1>
+        <p class="ws-what">Every command to open or close the breaker passes one gate in one process. Send requests as different callers and see which get through.</p>
+        <p class="ws-how"><b>How:</b> pick a caller and a request. Every answer is a check run against the real processes.</p></header>
+      <!-- @hood-gate -->
+    </section>
+
+    <section class="ws-tool" data-tool="crash" aria-labelledby="t-crash" hidden>
+      <header class="ws-head"><p class="ws-k">Try to break it</p><h1 id="t-crash">Crash a process</h1>
+        <p class="ws-what">Break one part of the system in the worst second, as the wire falls. Compare MIDAIR&rsquo;s separate processes with the same code built as one process.</p>
+        <p class="ws-how"><b>How:</b> pick a fault. Each dot is one trial: filled means the wire was dead before it landed.</p></header>
+      <!-- @crash-faults -->
+    </section>
+
+    <section class="ws-tool" data-tool="close" aria-labelledby="t-close" hidden>
+      <header class="ws-head"><p class="ws-k">Try to break it</p><h1 id="t-close">Try to close it</h1>
+        <p class="ws-what">The feeder is locked after a break. Try to get the breaker closed again.</p>
+        <p class="ws-how"><b>How:</b> press any action. Every refusal is one of the lockout&rsquo;s tested rules; only a passing line check and two crew members get it closed.</p></header>
+      <!-- @crash-tag -->
+    </section>
+
+    <section class="ws-tool" data-tool="storm" aria-labelledby="t-storm" hidden>
+      <header class="ws-head"><p class="ws-k">Try to break it</p><h1 id="t-storm">Storm-maker cases</h1>
+        <p class="ws-what">A search built to fool the relay found {{claim:storm.cases_found}} cases: {{claim:storm.fixed}} fixed, {{claim:storm.still_failing}} still fail. Every one, with the reason.</p>
+        <p class="ws-how"><b>How:</b> read down the list. Each case names what happened, what fooled the relay and whether it is fixed.</p></header>
+      <div class="case-list" data-case-list></div>
+    </section>
+
+  </main>
+</div>
+<script type="module" src="/src/js/app.ts"></script>
+</body>
+</html>
