@@ -1,0 +1,472 @@
+{
+ "split": "dev",
+ "note": "Development feeder. Input to the relay's detector, and the host replay's decision for each relay mode.",
+ "layout": "u32 n, u32 nv, then 6 columns (Ia Ib Ic Va Vb Vc) of n int32 second differences (sum twice to recover the samples), then nv messages of f64 t_s, u32 node, u32 present, 3 int32 rms_mv; little-endian, gzip",
+ "records": [
+  {
+   "kind": "break",
+   "id": "dev-ieee13-brk-00000",
+   "file": "dev-ieee13-brk-00000.bin.gz",
+   "fs": 4000,
+   "t_evt_s": 0.6043,
+   "n": 19672,
+   "nv": 4915,
+   "farend_phases": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_vthr": [
+    1441.066271897306,
+    1441.066271897306,
+    166.27687752661222,
+    1441.066271897306
+   ],
+   "fall_ms": 1313.6,
+   "modes": {
+    "full": {
+     "settings": {
+      "mode": 0,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32,
+      "fault_rise_a": 99.17939548698328
+     },
+     "runs": {
+      "working": {
+       "trip": true,
+       "cause": "break_farend",
+       "sample_event": 2427,
+       "sample_decision": 2491,
+       "decision_ms": 18.45,
+       "path": [
+        "drop_a",
+        "v_healthy",
+        "farend_lost",
+        "farend_event"
+       ],
+       "samples": 2492
+      },
+      "late50": {
+       "trip": true,
+       "cause": "break_farend",
+       "sample_event": 2427,
+       "sample_decision": 2691,
+       "decision_ms": 68.45,
+       "path": [
+        "drop_a",
+        "drop_c",
+        "v_healthy",
+        "farend_lost",
+        "farend_event"
+       ],
+       "samples": 2692
+      },
+      "lost": {
+       "trip": false,
+       "samples": 19672
+      }
+     }
+    },
+    "single": {
+     "settings": {
+      "mode": 1,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32,
+      "single_w0": 3.7522470326604562,
+      "single_w1": 1.7612942005573071,
+      "single_w2": -0.9974563306757664,
+      "single_w3": -0.1252453327638432,
+      "single_w4": -0.4792206804697381,
+      "single_w5": -1.0820326666062248
+     },
+     "runs": {
+      "working": {
+       "trip": true,
+       "cause": "break_single",
+       "sample_event": 2427,
+       "sample_decision": 2563,
+       "decision_ms": 36.45,
+       "path": [
+        "drop_a",
+        "drop_c",
+        "v_healthy",
+        "single_ended",
+        "burst"
+       ],
+       "samples": 2564
+      },
+      "late50": {
+       "trip": true,
+       "cause": "break_single",
+       "sample_event": 2427,
+       "sample_decision": 2563,
+       "decision_ms": 36.45,
+       "path": [
+        "drop_a",
+        "drop_c",
+        "v_healthy",
+        "single_ended",
+        "burst"
+       ],
+       "samples": 2564
+      },
+      "lost": {
+       "trip": true,
+       "cause": "break_single",
+       "sample_event": 2427,
+       "sample_decision": 2563,
+       "decision_ms": 36.45,
+       "path": [
+        "drop_a",
+        "drop_c",
+        "v_healthy",
+        "single_ended",
+        "burst"
+       ],
+       "samples": 2564
+      }
+     }
+    },
+    "base_51": {
+     "settings": {
+      "mode": 2,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32
+     },
+     "runs": {
+      "working": {
+       "trip": false,
+       "samples": 19672
+      },
+      "late50": {
+       "trip": false,
+       "samples": 19672
+      },
+      "lost": {
+       "trip": false,
+       "samples": 19672
+      }
+     }
+    },
+    "base_46bc": {
+     "settings": {
+      "mode": 3,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32,
+      "bc46_delay_ms": 829,
+      "bc46_i1_min_a": 21.522015191665982,
+      "bc46_ratio": 0.3786978700710629
+     },
+     "runs": {
+      "working": {
+       "trip": true,
+       "cause": "negseq_46bc",
+       "sample_event": 5831,
+       "sample_decision": 5831,
+       "decision_ms": 853.45,
+       "path": [],
+       "samples": 5832
+      },
+      "late50": {
+       "trip": true,
+       "cause": "negseq_46bc",
+       "sample_event": 5831,
+       "sample_decision": 5831,
+       "decision_ms": 853.45,
+       "path": [],
+       "samples": 5832
+      },
+      "lost": {
+       "trip": true,
+       "cause": "negseq_46bc",
+       "sample_event": 5831,
+       "sample_decision": 5831,
+       "decision_ms": 853.45,
+       "path": [],
+       "samples": 5832
+      }
+     }
+    }
+   }
+  },
+  {
+   "kind": "motor",
+   "id": "dev-ieee13-motor_start-00350",
+   "file": "dev-ieee13-motor_start-00350.bin.gz",
+   "fs": 4000,
+   "t_evt_s": 0.5093,
+   "n": 21248,
+   "nv": 5304,
+   "farend_phases": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "farend_vthr": [
+    1441.066271897306,
+    1441.066271897306,
+    166.27687752661222,
+    1441.066271897306
+   ],
+   "fall_ms": null,
+   "modes": {
+    "full": {
+     "settings": {
+      "mode": 0,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32,
+      "fault_rise_a": 99.17939548698328
+     },
+     "runs": {
+      "working": {
+       "trip": false,
+       "samples": 21248
+      },
+      "late50": {
+       "trip": false,
+       "samples": 21248
+      },
+      "lost": {
+       "trip": false,
+       "samples": 21248
+      }
+     }
+    },
+    "single": {
+     "settings": {
+      "mode": 1,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32,
+      "single_w0": 3.7522470326604562,
+      "single_w1": 1.7612942005573071,
+      "single_w2": -0.9974563306757664,
+      "single_w3": -0.1252453327638432,
+      "single_w4": -0.4792206804697381,
+      "single_w5": -1.0820326666062248
+     },
+     "runs": {
+      "working": {
+       "trip": false,
+       "samples": 21248
+      },
+      "late50": {
+       "trip": false,
+       "samples": 21248
+      },
+      "lost": {
+       "trip": false,
+       "samples": 21248
+      }
+     }
+    },
+    "base_51": {
+     "settings": {
+      "mode": 2,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32
+     },
+     "runs": {
+      "working": {
+       "trip": false,
+       "samples": 21248
+      },
+      "late50": {
+       "trip": false,
+       "samples": 21248
+      },
+      "lost": {
+       "trip": false,
+       "samples": 21248
+      }
+     }
+    },
+    "base_46bc": {
+     "settings": {
+      "mode": 3,
+      "nominal_v_ln": 2401.7771198288433,
+      "oc51_pickup_a": 793.4351638958663,
+      "oc51_tms": 0.1,
+      "oc51n_pickup_a": 396.7175819479331,
+      "oc51n_tms": 0.1,
+      "single_phase_max_a0": 238.5639888772324,
+      "single_phase_max_a1": 96.64111810784588,
+      "single_phase_max_a2": 164.52385996949,
+      "decide_window_ms": 80,
+      "drop_frac": 0.155,
+      "drop_min_a": 10.083238541176636,
+      "ev_burst": 15.999999999999998,
+      "ev_di_frac": 0.07999999999999999,
+      "ev_di_min_a": 6.777258691610526,
+      "fd_frac": 1.5999999999999999,
+      "fd_min_a": 171.9109521774377,
+      "hif_block_ms": 2100,
+      "hif_confirm_cycles": 16,
+      "hif_i3_min_a": 6.777258691610526,
+      "hif_var_min": 0.31,
+      "hif_window_cycles": 19,
+      "settle_ms": 32,
+      "bc46_delay_ms": 829,
+      "bc46_i1_min_a": 21.522015191665982,
+      "bc46_ratio": 0.3786978700710629
+     },
+     "runs": {
+      "working": {
+       "trip": false,
+       "samples": 21248
+      },
+      "late50": {
+       "trip": false,
+       "samples": 21248
+      },
+      "lost": {
+       "trip": false,
+       "samples": 21248
+      }
+     }
+    }
+   }
+  }
+ ]
+}

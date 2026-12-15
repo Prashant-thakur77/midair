@@ -479,3 +479,27 @@
 @page { margin: 10mm; }
 .motif .htag { fill: var(--paper-raised); stroke: var(--ink); } .motif .htag.hot { fill: var(--enamel); stroke: var(--enamel); }
 .motif .cap.on, .motif .pt.on { fill: var(--paper); }
+
+/* 07.3 run the relay's own code (WebAssembly) */
+.wr { margin-top: var(--s8); }
+.wr-h { margin: 0; }
+.wr-lead { max-width: 52ch; margin: 0; }
+.fld-l { display: block; font-weight: 650; margin-bottom: var(--s2); }
+.seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule-strong); }
+.seg-grid.three { grid-template-columns: repeat(3, 1fr); }
+.seg-grid button, .seg-grid button + button { border-left: 0; background: var(--paper); padding: 10px 14px; line-height: 1.2; text-align: left; }
+.seg-grid button[aria-checked=true] { background: var(--ink); color: var(--paper); }
+.wr-out .calc-n.ok { color: var(--blueprint); }
+.wr-line { display: block; width: 100%; max-width: 640px; margin: 0 0 var(--s4); overflow: visible; }
+.wr-line text { font: 12px var(--f-mono); fill: var(--ink-quiet); }
+.wr-line .ax { stroke: var(--rule-strong); stroke-width: 1; }
+.wr-line .fall { stroke: var(--enamel); stroke-width: 3; }
+.wr-line .dec { stroke: var(--blueprint); stroke-width: 2; } .wr-line .dec-t { fill: var(--blueprint); font-weight: 600; }
+.wr-line .land { stroke: var(--enamel); stroke-width: 2; } .wr-line .land-t { fill: var(--enamel); }
+.wr-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--s4); margin: 0 0 var(--s4); font: 13px/1.45 var(--f-mono); }
+.wr-facts dt { color: var(--ink-quiet); } .wr-facts dd { margin: 0; overflow-wrap: anywhere; }
+.wr-match { display: flex; gap: 10px; align-items: baseline; margin: 0 0 var(--s4); padding: 10px 14px; border: 1px solid var(--blueprint); max-width: 60ch; }
+.wr-match::before { content: '\2713'; color: var(--blueprint); font-weight: 700; }
+.wr-match.no { border-color: var(--enamel); } .wr-match.no::before { content: '\2717'; color: var(--enamel); }
+[data-wr-run][disabled] { opacity: .6; cursor: progress; }
+@media (max-width: 560px) { .seg-grid.three { grid-template-columns: 1fr; } }

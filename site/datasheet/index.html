@@ -29,7 +29,7 @@
     <div class="sec-head"><span class="label">1 — Function</span><span class="label">docs/ARCHITECTURE.md</span></div>
     <h2 id="ds-f" class="ds-h">Function</h2>
     <dl class="ds-dl">
-      <div><dt>Broken-conductor trip</dt><dd>Far-end voltage loss on a phase, with the station voltage healthy and no fault current before it, trips during the fall. A station-only method covers phases no fresh far-end node measures. The methods are published prior art behind one swappable interface.</dd></div>
+      <div><dt>Broken-conductor trip</dt><dd>Far-end voltage loss on a phase, with the station voltage healthy and no fault current before it, trips during the fall. A feeder without far-end nodes uses a station-only method. With nodes, a phase no fresh node measures is not tripped on; a station-only fallback for it is a setting, off as shipped. The methods are published prior art behind one swappable interface.</dd></div>
       <div><dt>Overcurrent</dt><dd>50/51/51N, IEC standard inverse, on phasors from a one-cycle DFT.</dd></div>
       <div><dt>Lockout</dt><dd>One process owns the breakers. Lock state is written and synced to disk before anything moves, in two alternating copies with a CRC. No valid copy means locked.</dd></div>
       <div><dt>Close</dt><dd>Two different crew members within 60 s, a relay that is not blind, a healthy breaker IED, then a passing line check (the line energised through a limiting resistor for at most 250 ms, every far-end phase back). Every refusal has a code and a reason in words.</dd></div>

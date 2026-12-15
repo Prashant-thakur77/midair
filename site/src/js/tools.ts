@@ -253,6 +253,142 @@ const C = claims as Record<string, string>;
   load();
 }
 
+// ---------------------------------------------------------------- 07.3 the relay's own code, in the browser
+type RelayRun = { trip: boolean; cause?: string; sample_event?: number; sample_decision?: number; decision_ms?: number; path?: string[]; samples: number };
+type RelayRec = { kind: string; id: string; file: string; fs: number; t_evt_s: number; n: number; nv: number; farend_phases: number[]; farend_vthr: number[]; fall_ms: number | null;
+  modes: Record<string, { settings: Record<string, number>; runs: Record<string, RelayRun> }> };
+type Wasm = { memory: WebAssembly.Memory; _initialize?: () => void; rows_ptr(): number; rows_max(): number; msgs_max(): number; name_ptr(): number; defaults(): void; set_setting(v: number): number;
+  put_msg(i: number, t: number, node: number, present: number, r0: number, r1: number, r2: number): void; set_node(i: number, ph: number, thr: number): void; run(n: number, nv: number, nodes: number): number;
+  r_trip(w: number): number; r_cause(w: number): number; r_event(w: number): number; r_decision(w: number): number; r_path(w: number): number; r_samples(): number; cause_name(c: number): number; path_name(b: number): number };
+
+const wr = (() => {
+  const root = document.querySelector<HTMLElement>('[data-wr]');
+  if (!root) return { record: (_i: number) => {} };
+  const out = root.querySelector<HTMLElement>('[data-wr-out]')!;
+  const runBtn = root.querySelector<HTMLButtonElement>('[data-wr-run]')!;
+  let man: { records: RelayRec[] } | null = null;
+  let X: Wasm | null = null;
+  const loaded = new Map<string, { rows: Int32Array; msgs: number[][] }>();
+  let recI = 0, mode = 'full', link = 'working', busy = false, started = false;
+  const fmt = (v: number) => v.toLocaleString('en-US');
+  const ms = (s: number, r: RelayRec) => Math.round((s / r.fs - r.t_evt_s) * 100000) / 100;
+  const cstr = (p: number) => { const m = new Uint8Array(X!.memory.buffer); let e = p; while (m[e]) e++; return new TextDecoder().decode(m.subarray(p, e)); };
+
+  async function bytes(url: string) {
+    const b = new Uint8Array(await (await fetch(url)).arrayBuffer());
+    if (b[0] !== 0x1f || b[1] !== 0x8b) return b; // already unpacked on the way
+    const s = new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  }
+  async function ensure(r: RelayRec) {
+    if (!X) {
+      const buf = await (await fetch('/relay/mdetect.wasm')).arrayBuffer();
+      const { instance } = await WebAssembly.instantiate(buf, {});
+      X = instance.exports as unknown as Wasm;
+      X._initialize?.();
+    }
+    if (loaded.has(r.id)) return loaded.get(r.id)!;
+    const b = await bytes(`/relay/${r.file}`);
+    const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    const n = dv.getUint32(0, true), nv = dv.getUint32(4, true);
+    const rows = new Int32Array(n * 8);
+    const slot = [0, 1, 2, 4, 5, 6]; // In and Vn stay zero: the relay never reads them
+    for (let c = 0; c < 6; c++) { let v = 0, d = 0; const o = 8 + c * n * 4; for (let i = 0; i < n; i++) { d += dv.getInt32(o + i * 4, true); v += d; rows[i * 8 + slot[c]] = v; } }
+    const msgs: number[][] = [];
+    for (let i = 0, o = 8 + 6 * n * 4; i < nv; i++, o += 28) msgs.push([dv.getFloat64(o, true), dv.getUint32(o + 8, true), dv.getUint32(o + 12, true), dv.getInt32(o + 16, true), dv.getInt32(o + 20, true), dv.getInt32(o + 24, true)]);
+    const rec = { rows, msgs };
+    loaded.set(r.id, rec);
+    return rec;
+  }
+
+  const MODE_NAME: Record<string, string> = { full: 'MIDAIR', single: 'MIDAIR, station only', base_51: 'The 51/51N baseline', base_46bc: 'The I2/I1 baseline' };
+  const CAUSE: Record<string, string> = { break_farend: 'a broken conductor, confirmed by the far end', break_single: 'a broken conductor, from the station currents alone', break_deadline: 'undecided at the deadline (fire season)', negseq_46bc: 'the I2/I1 broken-conductor element', oc51: 'time overcurrent', oc50: 'instantaneous overcurrent', oc51n: 'residual time overcurrent', oc50n: 'residual instantaneous overcurrent', hif_ground: 'a conductor arcing on the ground' };
+
+  function line(r: RelayRec, dec: number | null) {
+    const fall = r.fall_ms!;
+    const W = Math.round(Math.min(640, Math.max(300, out.clientWidth || 640))), H = 64, L = 4, R = 4;
+    const end = Math.max(fall, dec ?? 0) * 1.04;
+    const X0 = (t: number) => L + (t / end) * (W - L - R);
+    const near = dec != null && X0(fall) - X0(dec) < 150;
+    let g = `<line class="ax" x1="${L}" x2="${W - R}" y1="30" y2="30"/><line class="fall" x1="${X0(0)}" x2="${X0(fall)}" y1="30" y2="30"/>`;
+    g += `<text x="${L}" y="56">wire parts, 0</text>`;
+    g += `<line class="land" x1="${X0(fall)}" x2="${X0(fall)}" y1="18" y2="42"/><text class="land-t" x="${X0(fall)}" y="56" text-anchor="end">lands +${fmt(Math.round(fall))} ms</text>`;
+    if (dec != null) g += `<line class="dec" x1="${X0(dec)}" x2="${X0(dec)}" y1="14" y2="46"/><text class="dec-t" x="${X0(dec)}" y="10" text-anchor="${near ? 'end' : 'start'}" dx="${near ? -4 : 4}">decided +${dec} ms</text>`;
+    return `<svg class="wr-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="The fall from break to landing, with the decision marked">${g}</svg>`;
+  }
+
+  async function run() {
+    if (!man || busy) return;
+    const r = man.records[recI];
+    busy = true; runBtn.disabled = true;
+    if (!loaded.has(r.id)) out.innerHTML = `<p class="calc-n wr-idle">&hellip;</p><p class="calc-s">Loading the record and the relay.</p>`;
+    let rec;
+    try { rec = await ensure(r); } catch {
+      out.innerHTML = `<p class="calc-n hot">No run</p><p class="calc-s">This browser could not load or unpack the record. The host build&rsquo;s answers are in evidence/wasm/parity.json.</p>`;
+      busy = false; runBtn.disabled = false; return;
+    }
+    const x = X!;
+    new Int32Array(x.memory.buffer, x.rows_ptr(), rec.rows.length).set(rec.rows);
+    r.farend_phases.forEach((ph, i) => x.set_node(i, ph, r.farend_vthr[i]));
+    const spec = r.modes[mode];
+    x.defaults();
+    const enc = new TextEncoder();
+    for (const [k, v] of Object.entries(spec.settings)) {
+      const nb = new Uint8Array(x.memory.buffer, x.name_ptr(), 64); nb.fill(0); nb.set(enc.encode(k));
+      x.set_setting(v);
+    }
+    const msgs = link === 'lost' ? rec.msgs.filter((m) => m[0] < r.t_evt_s) : link === 'late50' ? rec.msgs.map(([t, ...m]) => [t + 0.05, ...m]) : rec.msgs;
+    msgs.forEach((m, i) => x.put_msg(i, m[0], m[1], m[2], m[3], m[4], m[5]));
+    const t0 = performance.now();
+    const rc = x.run(r.n, msgs.length, r.farend_phases.length);
+    const took = performance.now() - t0;
+    const trip = rc === 0 && !!x.r_trip(0);
+    const cause = trip ? cstr(x.cause_name(x.r_cause(0))) : '';
+    const sDec = trip ? x.r_decision(0) : 0;
+    const dec = trip ? ms(sDec, r) : null;
+    const path: string[] = [];
+    const bits = x.r_path(trip ? 0 : 2);
+    for (let b = 0; b < 17; b++) if (bits & (1 << b)) path.push(cstr(x.path_name(b)));
+    const samples = x.r_samples();
+    const h = spec.runs[link];
+    const same = rc === 0 && trip === h.trip && samples === h.samples && (!trip || (cause === h.cause && sDec === h.sample_decision));
+    const isBreak = r.kind === 'break';
+    let big: string, cls: string, say: string;
+    if (trip) {
+      big = `+${dec} ms`; cls = isBreak ? 'ok' : 'hot';
+      say = isBreak ? `${MODE_NAME[mode]} trips on ${CAUSE[cause] ?? cause}, ${dec} ms after the wire parted and ${fmt(Math.round(r.fall_ms! - dec!))} ms before it lands.` : `${MODE_NAME[mode]} trips on a motor start: a false trip.`;
+    } else {
+      big = 'No trip'; cls = isBreak ? 'hot' : 'ok';
+      say = !isBreak ? `${MODE_NAME[mode]} does not trip, as it should: a motor start is not a broken wire.`
+        : mode === 'base_51' ? 'The wire lands live. A broken wire takes load off the feeder, so an overcurrent relay sees nothing to trip on.'
+        : mode === 'full' && link === 'lost' ? 'The wire lands live. Once the link went quiet the far-end nodes went stale, and the far-end method does not trip on a phase no fresh node measures. Station only trips this record. A fallback to it is a setting; tuning on the development feeder, where the link never failed, found it changed nothing, so it ships off.'
+        : 'The wire lands live.';
+    }
+    if (mode === 'full' && link === 'late50' && trip) say += ' The far-end method waits for the far end: every millisecond the link adds, the decision waits too.';
+    out.innerHTML = `<p class="calc-n ${cls}">${big}</p><p class="calc-s">${say}</p>`
+      + (isBreak && r.fall_ms ? line(r, dec) : '')
+      + `<dl class="wr-facts"><dt>read</dt><dd>${fmt(samples)} of ${fmt(r.n)} samples${trip ? ', stopped at the trip' : ''}</dd><dt>in this browser</dt><dd>${took < 1 ? '&lt; 1' : took.toFixed(1)} ms</dd><dt>path</dt><dd>${path.join(' → ') || '—'}</dd></dl>`
+      + `<p class="wr-match${same ? '' : ' no'}">${same ? `Same answer as the host build${h.trip ? `: same cause, decided on the same sample (${fmt(h.sample_decision!)})` : ', with the same number of samples read'}.` : 'This run differs from the host build. Please tell us: that should never happen.'}</p>`;
+    busy = false; runBtn.disabled = false;
+    started = true;
+    runBtn.textContent = 'Run it again';
+  }
+
+  async function start() {
+    if (!man) { try { man = await (await fetch('/relay/records.json')).json(); } catch { out.innerHTML = '<p class="calc-n hot">No run</p><p class="calc-s">The record list did not load.</p>'; return; } }
+    await run();
+  }
+  runBtn.addEventListener('click', start);
+  const pick = (attr: string, set: (v: string) => void) => root.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    set(b.getAttribute(attr)!);
+    if (started) run();
+  }));
+  pick('data-wr-mode', (v) => { mode = v; });
+  pick('data-wr-link', (v) => { link = v; });
+  return { record: (i: number) => { recI = i; if (started) run(); } };
+})();
+
 // ---------------------------------------------------------------- 07.3 event record viewer
 {
   type Rec = (typeof records.records)[number];
@@ -352,6 +488,7 @@ const C = claims as Record<string, string>;
     root.querySelectorAll('[data-rec-i]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     read.textContent = 'Move over the plot to read the samples.';
     draw();
+    wr.record(cur);
   }));
   root.querySelector('[data-rec-csv]')!.addEventListener('click', () => {
     const r = records.records[cur] as Rec;

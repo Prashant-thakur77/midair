@@ -1,0 +1,414 @@
+{
+ "wasm_sha256": "0d8a02ddb34515142e8c801cfdba932a2cd2727a0daad9fad085989fb41966f1",
+ "wasm_bytes": 40418,
+ "split": "dev",
+ "runs": 24,
+ "matched": 24,
+ "results": [
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "full",
+   "link": "working",
+   "match": true,
+   "trip": true,
+   "cause": "break_farend",
+   "sample_decision": 2491,
+   "host": {
+    "trip": true,
+    "cause": "break_farend",
+    "sample_event": 2427,
+    "sample_decision": 2491,
+    "decision_ms": 18.45,
+    "path": [
+     "drop_a",
+     "v_healthy",
+     "farend_lost",
+     "farend_event"
+    ],
+    "samples": 2492
+   },
+   "samples": 2492
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "full",
+   "link": "late50",
+   "match": true,
+   "trip": true,
+   "cause": "break_farend",
+   "sample_decision": 2691,
+   "host": {
+    "trip": true,
+    "cause": "break_farend",
+    "sample_event": 2427,
+    "sample_decision": 2691,
+    "decision_ms": 68.45,
+    "path": [
+     "drop_a",
+     "drop_c",
+     "v_healthy",
+     "farend_lost",
+     "farend_event"
+    ],
+    "samples": 2692
+   },
+   "samples": 2692
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "full",
+   "link": "lost",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 19672
+   },
+   "samples": 19672
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "single",
+   "link": "working",
+   "match": true,
+   "trip": true,
+   "cause": "break_single",
+   "sample_decision": 2563,
+   "host": {
+    "trip": true,
+    "cause": "break_single",
+    "sample_event": 2427,
+    "sample_decision": 2563,
+    "decision_ms": 36.45,
+    "path": [
+     "drop_a",
+     "drop_c",
+     "v_healthy",
+     "single_ended",
+     "burst"
+    ],
+    "samples": 2564
+   },
+   "samples": 2564
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "single",
+   "link": "late50",
+   "match": true,
+   "trip": true,
+   "cause": "break_single",
+   "sample_decision": 2563,
+   "host": {
+    "trip": true,
+    "cause": "break_single",
+    "sample_event": 2427,
+    "sample_decision": 2563,
+    "decision_ms": 36.45,
+    "path": [
+     "drop_a",
+     "drop_c",
+     "v_healthy",
+     "single_ended",
+     "burst"
+    ],
+    "samples": 2564
+   },
+   "samples": 2564
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "single",
+   "link": "lost",
+   "match": true,
+   "trip": true,
+   "cause": "break_single",
+   "sample_decision": 2563,
+   "host": {
+    "trip": true,
+    "cause": "break_single",
+    "sample_event": 2427,
+    "sample_decision": 2563,
+    "decision_ms": 36.45,
+    "path": [
+     "drop_a",
+     "drop_c",
+     "v_healthy",
+     "single_ended",
+     "burst"
+    ],
+    "samples": 2564
+   },
+   "samples": 2564
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "base_51",
+   "link": "working",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 19672
+   },
+   "samples": 19672
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "base_51",
+   "link": "late50",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 19672
+   },
+   "samples": 19672
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "base_51",
+   "link": "lost",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 19672
+   },
+   "samples": 19672
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "base_46bc",
+   "link": "working",
+   "match": true,
+   "trip": true,
+   "cause": "negseq_46bc",
+   "sample_decision": 5831,
+   "host": {
+    "trip": true,
+    "cause": "negseq_46bc",
+    "sample_event": 5831,
+    "sample_decision": 5831,
+    "decision_ms": 853.45,
+    "path": [],
+    "samples": 5832
+   },
+   "samples": 5832
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "base_46bc",
+   "link": "late50",
+   "match": true,
+   "trip": true,
+   "cause": "negseq_46bc",
+   "sample_decision": 5831,
+   "host": {
+    "trip": true,
+    "cause": "negseq_46bc",
+    "sample_event": 5831,
+    "sample_decision": 5831,
+    "decision_ms": 853.45,
+    "path": [],
+    "samples": 5832
+   },
+   "samples": 5832
+  },
+  {
+   "record": "dev-ieee13-brk-00000",
+   "mode": "base_46bc",
+   "link": "lost",
+   "match": true,
+   "trip": true,
+   "cause": "negseq_46bc",
+   "sample_decision": 5831,
+   "host": {
+    "trip": true,
+    "cause": "negseq_46bc",
+    "sample_event": 5831,
+    "sample_decision": 5831,
+    "decision_ms": 853.45,
+    "path": [],
+    "samples": 5832
+   },
+   "samples": 5832
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "full",
+   "link": "working",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "full",
+   "link": "late50",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "full",
+   "link": "lost",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "single",
+   "link": "working",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "single",
+   "link": "late50",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "single",
+   "link": "lost",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "base_51",
+   "link": "working",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "base_51",
+   "link": "late50",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "base_51",
+   "link": "lost",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "base_46bc",
+   "link": "working",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "base_46bc",
+   "link": "late50",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  },
+  {
+   "record": "dev-ieee13-motor_start-00350",
+   "mode": "base_46bc",
+   "link": "lost",
+   "match": true,
+   "trip": false,
+   "cause": null,
+   "sample_decision": null,
+   "host": {
+    "trip": false,
+    "samples": 21248
+   },
+   "samples": 21248
+  }
+ ]
+}
