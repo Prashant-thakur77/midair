@@ -52,6 +52,9 @@ SLM_BIN="$(find "$QNX_TARGET/x86_64" -type f -name slm -perm -u+x | head -n 1)"
   done
 } > "$VM/local/snippets/data_files.custom"
 cp qnx/image/qemu/post_start.custom "$VM/local/snippets/post_start.custom"
+# QNX 8.0 accepts a run mask of several cores only if startup declared them as a cluster:
+# cores 1-3 for protection (RT_CORES_PROTECTION in qnx/common/rt.h)
+echo '#define __STARTUP_OPTS__ -c prot:0xe' > "$VM/local/snippets/definitions.custom"
 printf '# slm needs libexpat at boot (scripts/build-qemu-image.sh)\nlibexpat.so.2=usr/lib/libexpat.so.2\n' \
     > "$VM/local/snippets/ifs_files.custom"
 ARGS=(--noprompt --type=qemu --arch=x86_64 --hostname=midair --ip=dhcp --ram=2G --cpu=4 --graphics=no)

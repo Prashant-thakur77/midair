@@ -6,7 +6,7 @@ MIDAIR power cut on the QNX 8.0 QEMU image (system_reset: no shutdown, no sync)
   F3 before: {'state': 'closed', 'cause': 0, 'breaker_closed': False, 'tokens': 0}
   F3 after:  {'state': 'closed', 'cause': 0, 'breaker_closed': False, 'tokens': 0}
 lockoutd boot lines:
-{"t":2.101574,"ev":"boot","feeder":0,"lock_file":"none_or_invalid","generation":0}
-{"t":18.154138,"ev":"boot","feeder":0,"lock_file":"valid","generation":9}
-{"t":1.995803,"ev":"boot","feeder":0,"lock_file":"valid","generation":9}
+{"t":2.062755,"ev":"boot","feeder":0,"lock_file":"none_or_invalid","generation":0}
+{"t":18.212276,"ev":"boot","feeder":0,"lock_file":"valid","generation":9}
+{"t":1.923999,"ev":"boot","feeder":0,"lock_file":"valid","generation":9}
 PASS F1 comes back locked for the broken wire; every feeder comes back in its recorded state

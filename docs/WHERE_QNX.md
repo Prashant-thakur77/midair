@@ -6,14 +6,14 @@ Every QNX API MIDAIR calls, with the file, line and function it is called from. 
 
 | API | used for | where (file:line, function) |
 |---|---|---|
-| `secpol_resmgr_attach` | attach /dev/breaker/F1..F8 under the security policy, so only the types the policy names can open it | `qnx/lockoutd/lockoutd_qnx.inc:155` qnx_serve() |
+| `secpol_resmgr_attach` | attach /dev/breaker/F1..F8 under the security policy, so only the types the policy names can open it | `qnx/lockoutd/lockoutd_qnx.inc:156` qnx_serve() |
 | `ChannelCreate` | lockoutd's channel, created with _NTO_CHF_DISCONNECT and _NTO_CHF_UNBLOCK | `qnx/lockoutd/lockoutd_qnx.inc:126` qnx_serve() |
 | `_NTO_CHF_DISCONNECT` | the kernel tells lockoutd when a feederd connection dies: the feeder goes BLIND | `qnx/lockoutd/lockoutd_qnx.inc:126` qnx_serve() |
 | `io_close_ocb` | a closed feederd connection makes its feeder BLIND (and trips it in fire season) | `qnx/lockoutd/lockoutd_qnx.inc:101` io_close_ocb()<br>`qnx/lockoutd/lockoutd_qnx.inc:144` qnx_serve() |
 | `ConnectClientInfo` | the caller's credentials, checked against the role it claims | `qnx/common/ipc.c:91` ipc_server_wait()<br>`qnx/lockoutd/lockoutd_qnx.inc:54` ocb_calloc() |
 | `iofunc_func_init` | resource-manager handlers for /dev/breaker | `qnx/lockoutd/lockoutd_qnx.inc:142` qnx_serve() |
-| `devctl` | breaker commands from feederd, crewd and linecheck (status in ret_val) | `qnx/common/bkr.c:65` bkr_cmd()<br>`qnx/lockoutd/lockoutd_qnx.inc:143` qnx_serve() |
-| `timer_create` | lockoutd's 1 ms pulse: GOOSE retransmission and breaker supervision | `qnx/lockoutd/lockoutd_qnx.inc:171` qnx_serve() |
+| `devctl` | breaker commands from feederd, crewd and linecheck (status in ret_val) | `qnx/common/bkr.c:66` bkr_cmd()<br>`qnx/lockoutd/lockoutd_qnx.inc:143` qnx_serve() |
+| `timer_create` | lockoutd's 1 ms pulse: GOOSE retransmission and breaker supervision | `qnx/lockoutd/lockoutd_qnx.inc:173` qnx_serve() |
 
 ## Messages between processes
 
@@ -32,8 +32,8 @@ Every QNX API MIDAIR calls, with the file, line and function it is called from. 
 |---|---|---|
 | `BIOCSETIF` | bind to the process-bus interface | `qnx/common/ethio.c:28` ethio_open()<br>`qnx/samplerd/samplerd.c:93` rx_open() |
 | `BIOCSBLEN` | buffer size for a burst of 9-2LE frames | `qnx/samplerd/samplerd.c:90` rx_open() |
-| `BIOCIMMEDIATE` | deliver each frame as it arrives | `qnx/samplerd/samplerd.c:96` rx_open() |
-| `BIOCSETF` | kernel filter: only SV and GOOSE EtherTypes reach samplerd | `qnx/samplerd/samplerd.c:109` rx_open() |
+| `BIOCIMMEDIATE` | deliver each frame as it arrives | `qnx/samplerd/samplerd.c:99` rx_open() |
+| `BIOCSETF` | kernel filter: only SV and GOOSE EtherTypes reach samplerd | `qnx/samplerd/samplerd.c:112` rx_open() |
 
 ## Real time
 
@@ -45,14 +45,14 @@ Every QNX API MIDAIR calls, with the file, line and function it is called from. 
 | `ClockCycles` | receive stamps and decision times | `qnx/common/timeutil.h:26` mt_cycles() |
 | `SYSPAGE_ENTRY` | cycles per second, to turn ClockCycles into time | `qnx/common/timeutil.h:35` mt_cycles_per_sec() |
 | `clock_nanosleep` | absolute-time periodic loops | `qnx/edged/edged.c:242` edged_main()<br>`qnx/labeller/labeller.c:545` labeller_main()<br>`qnx/recorder/recorder.c:833` recorder_main() |
-| `shm_open` | the sample rings and status blocks (seqlock, one writer each) | `qnx/common/shm.c:24` midair_shm_map() |
+| `shm_open` | the sample rings and status blocks (seqlock, one writer each) | `qnx/common/shm.c:26` midair_shm_map() |
 
 ## Logging
 
 | API | used for | where (file:line, function) |
 |---|---|---|
-| `slog2_register` | one slog2 buffer set per process | `qnx/common/mlog.c:36` mlog_init() |
-| `slog2c` | log lines | `qnx/common/mlog.c:55` mlog()<br>`qnx/common/mlog.c:65` mlog_event() |
+| `slog2_register` | one slog2 buffer set per process | `qnx/common/mlog.c:37` mlog_init() |
+| `slog2c` | log lines | `qnx/common/mlog.c:56` mlog()<br>`qnx/common/mlog.c:66` mlog_event() |
 
 ## Image, start-up and policy files
 

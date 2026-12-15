@@ -28,7 +28,7 @@ When presenting:
 | Tier | What runs | State today | Use when |
 |---|---|---|---|
 | A. Rig | Pi 5 with the MIDAIR image, station box, far-end node, the dropping span | Not yet built or run (`docs/PROGRESS.md` 9.5, 10.2, 16.7); needs the rig settings described in [BRINGUP.md](BRINGUP.md#before-you-start) | Everything in [BRINGUP.md](BRINGUP.md) stages 1 to 10 passed on this rig |
-| B. QEMU | The MIDAIR QNX image in QEMU on the laptop, `svpub` playing a simulated break at it, the control room in a browser | Not yet run (`docs/PROGRESS.md` 1.5, 12.3) | The Pi or the rig fails, or there is no rig |
+| B. QEMU | The MIDAIR QNX image in QEMU on the laptop, `svpub` playing a simulated break at it, the control room in a browser | Runs (`scripts/run-qemu-ns.sh`, `evidence/target/qemu/demo.txt`) | The Pi or the rig fails, or there is no rig |
 | C. Host demo | Every process from the host build in a network namespace on the laptop, no QNX | Runs today (`evidence/quickstart/06-demo-host.txt`) | QEMU is not available either |
 | D. Website | The project site: the recorded host demo replayed, the plays, the detector in WebAssembly | Live, and runs locally with `npm run preview` (`evidence/quickstart/11-site-preview.txt`) | Always available as the backdrop and the last fallback |
 

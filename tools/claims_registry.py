@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Callable
 
 
@@ -155,6 +156,26 @@ def _storm_hand(root: str) -> str:
 @claim("storm.evaluations")
 def _storm_evals(root: str) -> str:
     return num(load_json(root, "storm/report.json")["search"]["evaluations_all_runs"])
+
+
+# ---------------------------------------------------------------- QNX 8.0 target (QEMU x86_64)
+@claim("target.qemu.checks")
+def _tq_checks(root: str) -> str:
+    with open(os.path.join(root, "evidence", "target/qemu/target-test.txt"), encoding="utf-8") as f:
+        ok, bad = re.search(r"^(\d+) passed, (\d+) failed$", f.read(), re.M).groups()
+    return f"{ok}/{int(ok) + int(bad)}"
+
+
+@claim("target.qemu.demo.dead_s")
+def _tq_dead(root: str) -> str:
+    slot = next(s for s in load_json(root, "target/qemu/demo.json")["slots"] if s["kind"] == "break")
+    return floor_to(slot["dead_before_ground_s"], 1) + " s"
+
+
+@claim("target.qemu.power_cut")
+def _tq_cut(root: str) -> str:
+    d = load_json(root, "target/qemu/power-cut.json")
+    return "still locked" if d["pass"] and d["after"][0]["state"] == "locked" else "FAILED"
 
 
 # ---------------------------------------------------------------- runs of the real processes (host)

@@ -52,8 +52,8 @@ swappable module (`qnx/detect/`).
 
 - No certification, no field use, no live network. The rig is low voltage.
 - No real-time figures from the development host: host runs are functional (the processes run
-  without real-time priority there). Timing claims come only from the QNX target, and none has
-  been published yet.
+  without real-time priority there). The QNX runs so far are in a virtual
+  machine and are functional too. No timing claim has been published.
 - No comparison with any other operating system.
 - The labeller is advice for the crew and is never on the trip path. Its held-out result is weak
   on IEEE 123 and is published as such (`evidence/labeller/heldout.md`).
@@ -76,4 +76,4 @@ swappable module (`qnx/detect/`).
 | `evidence/policy/` | `python3 tools/policy_check.py` | static check of the security policy and SLM files |
 | `evidence/fuzz/` | `scripts/fuzz.sh` | SV and GOOSE decoder fuzzing logs |
 | `evidence/interop/` | `scripts/interop.sh` | SV and GOOSE against an independent IEC 61850 implementation |
-| `evidence/target/` | `scripts/target-test.sh`, `scripts/run-qemu.sh` | on-target results (none yet) |
+| `evidence/target/qemu/` | `scripts/run-qemu-ns.sh scripts/qemu-proof.sh` | the relay on QNX 8.0 in QEMU, policy enforced: falling wire, refusals, `kill -9` under SLM, hard reset with a feeder locked |

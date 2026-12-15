@@ -6,9 +6,9 @@ Order follows the build order. Sections 16 and 18 come last.
 ## 1. Setup
 - [x] 1.1 Inspiration folder cloned and read-only
 - [x] 1.2 QNX platform facts read; QNX-specific rules recorded in BUILD_LOG
-- [B] 1.3 Install QNX SDP 8.0 (qcc available on the host): needs Prashant's myQNX account and the QNX Software Center login (licence is per user)
+- [x] 1.3 QNX SDP 8.0 installed on the host: qcc 12.2.0 (`evidence/target/qemu/qcc-version.txt`)
 - [B] 1.4 Pi 5 QSTI flashed, SSH works, `pidin` shows `rpi_gpio` and `io-sock`: needs hardware (Raspberry Pi 5 + microSD) and the QSTI download (myQNX login)
-- [B] 1.5 QEMU QNX image builds and boots: needs the SDP (mkqnximage) or the QSTI QEMU image, both behind the myQNX login; scripts are written so it is one command once installed
+- [x] 1.5 QEMU QNX image builds and boots: `scripts/build-qemu-image.sh`, `scripts/run-qemu-ns.sh` (`evidence/target/qemu/`)
 
 ## 2. Repo skeleton
 - [x] 2.1 Directory layout, Apache-2.0 LICENSE, short README, third_party/README.md
@@ -77,9 +77,9 @@ Order follows the build order. Sections 16 and 18 come last.
 ## 12. Security, supervision, image
 - [x] 12.1 Security policy file with all MIDAIR types and the four required refusals
 - [x] 12.2 SLM configuration (lockoutd first, restart on death, one feederd per feeder)
-- [B] 12.3 Image build files (Pi 5 and QEMU) with lockoutd before io-sock and wdtkick: needs QNX SDP 8.0 (mkqnximage, mkifs, qcc) and the Pi 5 BSP build file; scripts written, BSP edit tested on a sample
+- [B] 12.3 Image build files: QEMU built and booted; the Pi 5 image (lockoutd before io-sock, wdtkick) still needs the Pi 5 BSP build file, the `-c prot:0xe` startup option and a Pi
 - [x] 12.4 CPU pinning (runmask), SCHED_FIFO priorities, mlockall, slog2 in every process
-- [B] 12.5 On-target refusal tests, policy enforced at boot: needs QNX SDP 8.0 and a booted target (QEMU or Pi 5); run scripts/target-test.sh HOST
+- [x] 12.5 On-target refusal tests with the policy enforced at boot: pass on the QEMU image (`evidence/target/qemu/target-test.txt`); not run on a Pi 5
 
 ## 13. Storm-maker
 - [x] 13.1 Scenario language with physical ranges and the physics validator
@@ -127,7 +127,7 @@ Order follows the build order. Sections 16 and 18 come last.
 
 ## Submission checklist (section 16)
 - [B] S1 Public repo created after the submission period opened, licence in About panel: Prashant publishes the repo (rule: ask before publishing)
-- [B] S2 README names QNX SDP 8.0, Pi 5, QEMU x86_64, qcc version, exact build/run steps, expected output: all but the qcc version line, which needs the QNX SDP 8.0 (`scripts/build-qnx.sh` writes it to build-qnx-<arch>/qcc-version.txt); paste it into the README
+- [x] S2 README names QNX SDP 8.0, Pi 5, QEMU x86_64, qcc version, exact build/run steps and expected output
 - [x] S3 "Where the QNX code is" table with file:function for every QNX API
 - [x] S4 No QNX-vs-other-OS numbers anywhere (code, docs, images, history, video)
 - [x] S5 check_claims.py green; every Devpost number appears in README and evidence
@@ -139,7 +139,7 @@ Order follows the build order. Sections 16 and 18 come last.
 - [x] S11 Final collision check on Devpost
 
 ## Definition of done (section 18)
-- [B] D1 A judge boots the QEMU image with one command and watches a simulated break trip before landing, from the README alone: `scripts/run-qemu.sh` is written and its host half is tested (`scripts/demo-host.sh`); building and booting the image needs the QNX SDP 8.0
+- [x] D1 From the README alone the QEMU image boots and a simulated break trips before landing: `scripts/run-qemu-ns.sh` (`evidence/target/qemu/demo.txt`)
 - [B] D2 The physical rig drops a wire 100 times with published results: needs the rig (16.7)
 - [x] D3 Every claim recomputes from evidence/
 - [B] D4 Security policy refusals and lockout survival tests pass on the Pi: needs the SDP and the Pi (12.5)

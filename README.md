@@ -46,6 +46,7 @@ of the feeder again. That refusal holds through a process crash, a reboot and a 
 | Median decision time, held-out | **<!--claim:heldout.ieee34.full.p50_ms-->24.8 ms<!--/claim-->** · **<!--claim:heldout.ieee123.full.p50_ms-->25.7 ms<!--/claim-->** | | detector library on recorded waves |
 | Screen server crashes 50 times in the worst second | **<!--claim:faults.hmi_crash.isolated.dead-->50/50<!--/claim-->** wires dead before ground | our one-process build: <!--claim:faults.hmi_crash.monolith.dead-->9/50<!--/claim--> | `evidence/faults/` |
 | Lock still held after the power is pulled | **<!--claim:faults.power_cut.isolated.lock_held-->50/50<!--/claim-->** | | `evidence/faults/` |
+| On QNX 8.0 (QEMU x86_64), security policy enforced: refusals, `kill -9` under SLM, control room | **<!--claim:target.qemu.checks-->19/19<!--/claim-->** checks; falling wire dead <!--claim:target.qemu.demo.dead_s-->1.2 s<!--/claim--> before ground; after a hard reset, <!--claim:target.qemu.power_cut-->still locked<!--/claim--> | | `evidence/target/qemu/` |
 | Lockout rules checked against the real processes | **<!--claim:lockout.checks-->29/29<!--/claim-->** | | `evidence/lockout/` |
 | Cases the storm-maker found that fooled the relay | **<!--claim:storm.cases_found-->14<!--/claim-->**: <!--claim:storm.fixed-->7<!--/claim--> fixed, <!--claim:storm.still_failing-->7<!--/claim--> still fail, all published | | `evidence/storm/` |
 
@@ -202,6 +203,29 @@ that was already missing at the far end. This campaign ran on a
 Linux development host under a stand-in supervisor: it compares process isolation with no
 isolation and makes no timing claim. The same campaign on the QNX target under SLM is still to run
 (see [Status](#status)).
+
+### On QNX 8.0
+
+The whole relay runs on QNX 8.0 in QEMU (x86_64), started and supervised by SLM, each process with
+its own uid and security type, **with the security policy enforced**. One script
+(`scripts/qemu-proof.sh`) produces everything in `evidence/target/qemu/`:
+
+- **The falling wire.** Sampled values and far-end GOOSE reach the VM as raw Ethernet frames. The
+  relay trips and the wire is dead <!--claim:target.qemu.demo.dead_s-->1.2 s<!--/claim--> before it would land; an ordinary
+  fault on a second feeder trips; a load step on a third does not (`demo.txt`).
+- **<!--claim:target.qemu.checks-->19/19<!--/claim--> target checks** (`target-test.txt`). A root shell is refused
+  `/dev/breaker`. The labeller's type cannot reach `lockoutd`. `crewd` cannot speak as a relay
+  process to send a trip, and `lockoutd` logs the attempt. Only `lockoutd` and `samplerd` can open
+  `/dev/bpf`. `kill -9` on the relay processes raises BLIND until SLM restarts them, and
+  `kill -9 lockoutd` comes back with the same lock.
+- **A power cut.** The machine is hard-reset with F1 locked for a broken wire: F1 is
+  <!--claim:target.qemu.power_cut-->still locked<!--/claim--> when it boots, and every feeder is in its recorded state
+  (`power-cut.txt`).
+
+The feeder is simulated and a virtual machine is not a place to measure time, so these are
+functional results and not timing claims. The test image lets the root shell start probes under each
+MIDAIR type (`qnx/image/secpol/target-test.policy`); the image built without `MIDAIR_TEST_POLICY`
+does not. The Raspberry Pi 5 image has not been run.
 
 ### The lockout
 
@@ -426,17 +450,25 @@ network-namespace runs.
 
 ### On QNX 8.0 (QEMU x86_64 and Raspberry Pi 5)
 
-1. Install QNX SDP 8.0 with the QNX Software Center and `source <sdp>/qnxsdp-env.sh`.
-2. `scripts/build-qnx.sh x86_64` (QEMU) or `scripts/build-qnx.sh aarch64` (Pi 5). The qcc version
-   line is written to `build-qnx-<arch>/qcc-version.txt`.
-3. Build the control-room screen once (`cd hmi && npm ci && npm run build`: the image carries
-   `hmi/dist`). The enforced image needs the system part of the security policy, which is recorded
-   on a first boot: `scripts/build-qemu-image.sh --open`, boot it, then `scripts/make-policy.sh qemu`
-   (see [docs/QUICKSTART.md](docs/QUICKSTART.md)).
-   QEMU: `scripts/build-qemu-image.sh`, then `scripts/run-qemu.sh`. It boots the image, waits for
-   the relay, closes the demo feeders, plays the falling wire at the VM from the host and prints
-   the timeline. The control room is at `http://<VM IP>:8080/`.
-4. Pi 5: `scripts/build-rpi5-image.sh --bsp-build <bsp>/images/<rpi5>.build` (or `scripts/deploy.sh <pi>` onto the Quick Start Target
+You need QNX SDP 8.0 (installed with the QNX Software Center; we used qcc 12.2.0), QEMU with KVM, and
+Node 22 for the control-room screen. No `sudo`: QEMU and its network live in a private namespace.
+
+```sh
+source <sdp>/qnxsdp-env.sh
+(cd hmi && npm ci && npm run build)                       # the control room the image carries
+cmake -S . -B build && cmake --build build -j             # svpub, which plays the feeder at the VM
+mkdir -p build-image/qemu && ssh-keygen -q -t ed25519 -N '' -f build-image/qemu/id_ed25519
+MIDAIR_TEST_POLICY=1 scripts/build-qemu-image.sh --ip=10.77.0.2 --root=yes \
+    --ssh-ident=$PWD/build-image/qemu/id_ed25519.pub
+scripts/run-qemu-ns.sh                                    # boot QNX, close the feeders, drop the wire
+scripts/run-qemu-ns.sh scripts/qemu-proof.sh              # the demo, the refusals, kill -9, a power cut
+```
+
+Expected output of the demo (`evidence/target/qemu/demo.txt`): `F1 break ... Feeder locked.`,
+`F2 fault ... Feeder tripped.`, `F3 quiet ... no trip (correct).` Details and the other way to boot
+(`scripts/run-qemu.sh`, with `sudo`) are in [docs/QUICKSTART.md](docs/QUICKSTART.md).
+
+Pi 5 (not run yet): `scripts/build-qnx.sh aarch64`, then `scripts/build-rpi5-image.sh --bsp-build <bsp>/images/<rpi5>.build` (or `scripts/deploy.sh <pi>` onto the Quick Start Target
    Image), then `scripts/target-test.sh <pi>`. It runs the security-policy refusals, kills
    feederd and lockoutd under SLM and checks the lock, writing its output to `evidence/target/`.
 
@@ -611,9 +643,11 @@ Done, on the development host:
 - [x] Station box and far-end node firmware, built in CI
 - [x] The website and workspace, with the detector and the labeller in WebAssembly, checked against the host
 
-Waiting on the QNX SDP licence and the hardware (each with its exact next command in `docs/PROGRESS.md`):
+- [x] The relay on QNX 8.0 in QEMU: falling wire, security refusals, SLM restarts, lock kept through a hard reset
 
-- [ ] Boot the image on QEMU and the Pi 5; run `scripts/target-test.sh` (security refusals, SLM restarts, lock held)
+Waiting on hardware or target time (each with its exact next command in `docs/PROGRESS.md`):
+
+- [ ] The same on a Raspberry Pi 5
 - [ ] Lost samples and the real-time soak on the target
 - [ ] The fault campaign on the target under SLM
 - [ ] Flash and bench-test both boards; build the table-top line; physical drops
@@ -641,9 +675,10 @@ More, area by area: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 ## Status
 
 Built and tested on the development host: every process, the firmware images, the HMI, the
-simulator, the storm-maker, the evaluations above and the project site. Waiting on the QNX SDP and
-hardware: running the image on QEMU and the Pi 5, the on-target security refusals, the fault
-campaign under SLM, the real-time soak, and the physical drops. `docs/PROGRESS.md` lists each item
+simulator, the storm-maker, the evaluations above and the project site. Run on QNX 8.0 in QEMU: the
+whole relay with its security policy enforced, the falling wire, the refusals, the SLM restarts and
+a hard reset with a feeder locked. Still to do: the Pi 5, the fault campaign under SLM, the
+real-time soak, and the physical drops. `docs/PROGRESS.md` lists each item
 and what it needs.
 
 ## What MIDAIR does not claim

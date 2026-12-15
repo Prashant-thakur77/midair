@@ -48,9 +48,13 @@ QEMU with QNX SDP 8.0 installed:
 
 ```
 source <sdp>/qnxsdp-env.sh
-scripts/build-qnx.sh x86_64
-scripts/build-qemu-image.sh
-scripts/run-qemu.sh                 # boots, closes the feeders, plays the break, prints the timeline
+(cd hmi && npm ci && npm run build)                       # the control room the image carries
+cmake -S . -B build && cmake --build build -j             # svpub, which plays the feeder at the VM
+mkdir -p build-image/qemu && ssh-keygen -q -t ed25519 -N '' -f build-image/qemu/id_ed25519
+MIDAIR_TEST_POLICY=1 scripts/build-qemu-image.sh --ip=10.77.0.2 --root=yes \
+    --ssh-ident=$PWD/build-image/qemu/id_ed25519.pub
+scripts/run-qemu-ns.sh                                    # boot QNX, close the feeders, drop the wire
+scripts/run-qemu-ns.sh scripts/qemu-proof.sh              # the demo, the refusals, kill -9, a power cut
 ```
 
 Raspberry Pi 5:
@@ -67,15 +71,13 @@ python3 -m host.eval.demo --target <pi> --if <host interface on the Pi's station
 
 | Item | What to do |
 |---|---|
-| 1.3 QNX SDP 8.0 | Install with your myQNX account and the QNX Software Center; `source qnxsdp-env.sh`. |
 | 1.4 Pi 5 with QSTI | Flash the Quick Start Target Image to a microSD; check ssh, `pidin` shows `rpi_gpio` and `io-sock`. |
-| 1.5 QEMU image | After 1.3: `scripts/build-qemu-image.sh`, then `scripts/run-qemu.sh` (D1). |
 | 5.6 vegetation recordings | Download `hif_vegetation_dataset.h5` (Kaggle, login), set `MIDAIR_VEG_H5`, add `recorded:<id>` break scenarios to held-out. |
 | 7.5 lost samples on target | `scripts/target-test.sh` on the booted target; save to `evidence/target/`. |
 | 9.5 boards | Flash `build-fw/station/station.bin` (NUCLEO-H743ZI2) and `build-fw/farend/farend.uf2` (W5500-EVB-Pico); check pins against the board manual; calibrate with `zero`/`cal`. |
 | 10.2 table-top line | Build the rig from `hardware/BOM.md` and `hardware/WIRING.md`. Low voltage only (24 V current-limited supply). |
-| 12.3 image build files | Needs the SDP and the Pi 5 BSP; the scripts are written. |
-| 12.5 on-target refusals | `scripts/target-test.sh <host>` on a booted image with the policy enforced. |
+| 12.3 Pi 5 image | Needs the Pi 5 BSP build file and a Pi. The QEMU image builds and boots. |
+| 12.5 refusals on a Pi 5 | `scripts/target-test.sh <pi>`. They pass on the QEMU image. |
 | 14.2b labeller vectors on target | `labeller --vectors vectors.bin` on the target; save the line in `evidence/labeller/`. |
 | 16.3 fault campaign on target | Build with `-DMIDAIR_FAULT_HOOKS=ON`, boot with `qnx/image/slm-*-mono.xml` for the monolith arm, run the same faults under SLM. |
 | 16.5 real-time 24 h soak | On the Pi, after 12.x. |

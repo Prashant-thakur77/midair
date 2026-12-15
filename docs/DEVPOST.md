@@ -6,13 +6,13 @@ Paragraphs are on one line each so they paste cleanly.
 
 ## Tagline
 
-A snapped power line is dead before it lands, and stays dead until the line proves it's whole. Designed for QNX 8.0.
+A snapped power line is dead before it lands, and stays dead until the line proves it's whole. Built on QNX 8.0.
 
 ## Category
 
 Robotics & Medical: MIDAIR is a safety system that acts in the physical world within a hard deadline, opening a breaker before a falling wire can hurt someone.
 
-Bonus: Best Use of QNX-specific Technologies: `/dev/breaker` as a resource manager under the security policy, message passing with disconnect pulses, SLM supervision, and raw Ethernet through `/dev/bpf`. The code for each is in the repository; it has not been run on a QNX target yet.
+Bonus: Best Use of QNX-specific Technologies: `/dev/breaker` as a resource manager under the security policy, message passing with disconnect pulses, SLM supervision, and raw Ethernet through `/dev/bpf`. All of it runs on QNX 8.0 in QEMU with the security policy enforced (`evidence/target/qemu/`).
 
 <!-- story starts here -->
 
@@ -47,7 +47,7 @@ _The project site replaying our recorded demo run. Simulated feeder._
 
 MIDAIR is a protection relay for a distribution feeder, the kind of line that runs down a street.
 
-**What has been run so far:** every result below comes from the development-host build of the relay's C code, working against simulated feeders. The QNX 8.0 code and image files are written but have not been run on a QNX target yet, and the table-top rig is designed but not assembled.
+**What has been run:** the whole relay runs on QNX 8.0 in QEMU, where it passes the falling-wire demo, <!--claim:target.qemu.checks-->19/19<!--/claim--> security and crash checks, and a hard reset. The larger campaigns below (held-out breaks, 50-trial crash tests, soak) ran on the development-host build of the same C code. All feeders are simulated. The Raspberry Pi 5 and the table-top rig have not been run.
 
 ### 1. It sees the break while the wire is still falling
 
@@ -126,6 +126,17 @@ _Captured from the host build during a separate test run, so its times differ sl
 4. `lockoutd` saves the lock, sends a GOOSE trip and drives a separate hardwired trip line. The breaker acts on whichever arrives first.
 5. `linecheck`, `recorder`, `crewd` and `labeller` handle the close test, the COMTRADE record, the control room and the advice for the crew.
 
+### Running on QNX 8.0
+
+We boot our own QNX 8.0 image in QEMU. SLM starts each process with its own user and security type, and the security policy is enforced. The feeder is played at it as raw sampled-value and GOOSE frames.
+
+- **The wire falls:** the relay trips, and the line is dead <!--claim:target.qemu.demo.dead_s-->1.2 s<!--/claim--> before it would land. An ordinary fault on the next feeder trips too, and a load step does not.
+- **Root is refused:** a root shell that tries to open `/dev/breaker` gets "Operation not permitted". So does the AI labeller. The crew's screen server cannot pose as a relay process to send a trip.
+- **Crashes are contained:** after `kill -9` on the relay processes, `lockoutd` marks the feeder blind until SLM restarts them. After `kill -9` on `lockoutd` itself, it comes back with the same lock.
+- **The power goes:** we hard-reset the machine with a feeder locked. It comes back <!--claim:target.qemu.power_cut-->still locked<!--/claim-->.
+
+That is <!--claim:target.qemu.checks-->19/19<!--/claim--> scripted checks plus the reset, with [the full output in the repository](https://github.com/Prashant-thakur77/midair/tree/main/evidence/target/qemu). They show that it works, not how fast: we make no timing claim from a virtual machine.
+
 ### Why it is designed around QNX
 
 **Each job is its own process**, with a fixed SCHED_FIFO priority. Protection runs on cores 1 to 3. Screens, recording and AI stay on core 0.
@@ -174,6 +185,7 @@ _A simulated drawing, not a photo. The rig is not assembled yet._
 - **A fuse that looks like a broken wire.** Both make a phase vanish at the far end. The relay now checks whether that phase's current rose first.
 - **A lock that never unlocked.** A process killed in the middle of a write left shared memory marked busy forever. The fault tests found it, and it now heals itself.
 - **A lost trip.** A trip decided while `lockoutd` was restarting disappeared. The relay now holds it and resends until it is accepted.
+- **The first QNX boot found bugs our host tests could not.** Our check on the breaker command's class refused every command. Shared memory made by one process could not be opened by the next, because each has its own user. Multicast frames never arrived, because the network card dropped groups nobody had joined. And QNX 8.0 refused to pin protection to cores 1 to 3 until we declared them as a cluster at start-up. All of these are fixed.
 - **Our own test was wrong.** The storm-maker found a "miss" that turned out to be a bug in our simulator.
 
 ## Accomplishments that we're proud of
@@ -194,7 +206,7 @@ _A simulated drawing, not a photo. The rig is not assembled yet._
 
 ## What's next for MIDAIR
 
-1. Boot the image on QEMU and a Raspberry Pi 5, repeat the crash and lockout tests there, and measure timing on the target.
+1. Run the image on a Raspberry Pi 5, repeat the 50-trial crash campaign there, and measure timing on real hardware.
 2. Assemble the rig and drop a real wire at 24 V.
 3. Handle the cases the storm-maker still wins.
 4. Trial it on recorded field data with a utility, then work towards IEC 60255 and IEC 61508.

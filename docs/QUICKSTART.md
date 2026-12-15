@@ -300,56 +300,33 @@ Flashing and the bench are in [BRINGUP.md](BRINGUP.md). Neither image has been f
 
 ## 10. QEMU (QNX 8.0 x86_64)
 
-Not yet run by the project: the SDP was not available on the development machine
-(`docs/PROGRESS.md` items 1.3, 1.5, 12.3). The steps are the scripts' own. Without the SDP each
-script stops at once with its own message (`evidence/quickstart/12-qnx-preflight.txt`):
-
-```text
-build-qnx: QNX SDP 8.0 not found. Source <sdp>/qnxsdp-env.sh (sets QNX_HOST, QNX_TARGET).
-build-qemu-image: mkqnximage not found: source qnxsdp-env.sh
-run-qemu: no image in build-image/qemu/vm: run scripts/build-qemu-image.sh first
-```
-
-Before the image build, two inputs that a fresh clone does not have:
-
-1. **The HMI build.** The image build stages `hmi/dist`. Without it
-   (`evidence/quickstart/12b-hmi-stage.txt`):
-
-   ```text
-   stage: hmi/dist is missing; build it with: cd hmi && npm ci && npm run build
-   ```
-
-2. **The recorded system policy.** The default (enforced) image build calls
-   `scripts/make-policy.sh qemu`, which needs `qnx/image/secpol/system-qemu.policy`. That file is
-   not in the repository. Without it (`evidence/quickstart/12-qnx-preflight.txt`):
-
-   ```text
-   make-policy: qnx/image/secpol/system-qemu.policy is missing. Record it once on the target:
-     1. scripts/build-qemu-image.sh --open      (image with an open policy, secpolgenerate running)
-     2. boot it, run scripts/target-test.sh --demo (every MIDAIR process does its work)
-   ```
-
-   `target-test.sh` takes the host first: `scripts/target-test.sh <VM IP> --demo`.
-
-The sequence:
+Run by the project on 2026-12-15 with qcc 12.2.0; the output is in `evidence/target/qemu/`. You need
+QNX SDP 8.0, QEMU with KVM, Node 22, and unprivileged user namespaces (on Ubuntu 24.04:
+`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`).
 
 ```sh
 source <sdp>/qnxsdp-env.sh
-cd hmi && npm ci && npm run build && cd ..
-cmake -S . -B build && cmake --build build -j       # svpub for run-qemu.sh
-
-# once: record the system part of the security policy
-scripts/build-qemu-image.sh --open
-scripts/run-qemu.sh --boot                           # leave it running; in a second terminal:
-scripts/target-test.sh <VM IP> --demo                # waits 60 s for the demo; in a third terminal:
-python3 -m host.eval.demo --target <VM IP> --if <host interface> --sudo
-# copy /dev/secpolgenerate/policy from the VM to qnx/image/secpol/system-qemu.policy
-# and delete every midair_* rule from it (scripts/make-policy.sh refuses the file otherwise)
-
-# then the enforced image and the demo
-scripts/build-qemu-image.sh
-scripts/run-qemu.sh
+(cd hmi && npm ci && npm run build)                       # the control room the image carries
+cmake -S . -B build && cmake --build build -j             # svpub, which plays the feeder at the VM
+mkdir -p build-image/qemu && ssh-keygen -q -t ed25519 -N '' -f build-image/qemu/id_ed25519
+MIDAIR_TEST_POLICY=1 scripts/build-qemu-image.sh --ip=10.77.0.2 --root=yes \
+    --ssh-ident=$PWD/build-image/qemu/id_ed25519.pub
+scripts/run-qemu-ns.sh                                    # boot QNX, close the feeders, drop the wire
+scripts/run-qemu-ns.sh scripts/qemu-proof.sh              # the demo, the refusals, kill -9, a power cut
 ```
+
+`scripts/run-qemu-ns.sh` puts QEMU, its tap and the station bus in a private network namespace, so raw
+sampled-value frames reach the VM without `sudo`. Without a command it plays the demo; with one it
+runs that command with the VM up.
+
+The security policy is enforced. Its system part (`qnx/image/secpol/system-qemu.policy`) was recorded
+by `secpolgenerate` on an image built with `--open` while the demo and the tests ran, with every
+MIDAIR rule removed. `scripts/make-policy.sh qemu` joins it with `midair.policy`, checks the result and
+compiles it. `MIDAIR_TEST_POLICY=1` adds `target-test.policy`, which lets the root login start probes
+under each MIDAIR type; `scripts/qemu-proof.sh` needs it, the demo does not.
+
+The other way to boot, on your own network and with `sudo` for the frames, is
+`scripts/build-qemu-image.sh` and then `scripts/run-qemu.sh`; the project has not used that path.
 
 `scripts/build-qnx.sh x86_64` (called by the image build) writes the `qcc` version line to
 `build-qnx-x86_64/qcc-version.txt`. `scripts/run-qemu.sh` boots the image (console in

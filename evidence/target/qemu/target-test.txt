@@ -1,4 +1,4 @@
-MIDAIR target test on 10.77.0.2, 2026-12-15T16:57:58Z
+MIDAIR target test on 10.77.0.2, 2026-12-15T17:03:36Z
 processes: evidence/target/qemu/processes.txt
 PASS refusal 1: labeller type cannot reach lockoutd (exit 2)
      $ on -p 8f -T midair_ml_t -u 2008:2000 /data/midair/bin/bkrctl status 1
@@ -11,7 +11,7 @@ PASS refusal 2: crewd type cannot speak as a feederd to send TRIP (exit 2)
      {"result":-1000,"reason":"open_refused_or_no_lockoutd","state":0}
 PASS refusal 2: lockoutd logged that refusal (exit 0)
      $ grep '"ev":"refuse".*"role":1,"uid":2007' /data/midair/log/lockoutd.log
-     {"t":10.360341,"ev":"refuse","feeder":1,"cmd":"hello","role":1,"uid":2007,"reason":-1}
+     {"t":10.429215,"ev":"refuse","feeder":1,"cmd":"hello","role":1,"uid":2007,"reason":-1}
 PASS refusal 2: crewd type cannot open /dev/bpf (exit 1)
      $ on -T midair_crew_t -u 2007:2000 /data/midair/bin/tryopen /dev/bpf
      {"path":"/dev/bpf","opened":false,"errno":13,"error":"Permission denied","uid":2007}
@@ -45,12 +45,15 @@ PASS refusal 4: root shell cannot reach lockoutd (exit 2)
 PASS allowed: feederd type opens /dev/breaker/F1 (exit 0)
      $ on -T midair_feeder_t -u 2003:2000 /data/midair/bin/tryopen /dev/breaker/F1
      {"path":"/dev/breaker/F1","opened":true,"uid":2003}
+PASS real-time set-up: no MIDAIR process reports a refusal (exit 1)
+     $ grep -hE 'mlockall refused|SCHED_FIFO refused|runmask not applied' /data/midair/log/*.log
+     
 before: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":0,"trips":1,"closes":1}
-feederd killed: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":4,"trips":1,"closes":1}
-after SLM restart: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":4,"trips":1,"closes":1}
+feederd killed: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":6,"trips":1,"closes":1}
+after SLM restart: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":6,"trips":1,"closes":1}
 PASS kill -9 feederd: BLIND, then restarted by SLM
-lockoutd before: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":4,"trips":1,"closes":1}
+lockoutd before: {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":6,"trips":1,"closes":1}
 lockoutd after:  {"feeder":1,"state":2,"cause":1,"blind":0,"breaker_healthy":0,"tokens":0,"linecheck_pass":0,"phases":1,"fire_season":0,"blind_ms_total":0,"trips":1,"closes":1}
 PASS kill -9 lockoutd: restarted by SLM with the same state and cause
 PASS crewd serves the HMI, live state, site and evidence
-18 passed, 0 failed
+19 passed, 0 failed

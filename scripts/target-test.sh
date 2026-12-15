@@ -66,6 +66,9 @@ expect "refusal 4: root shell cannot reach lockoutd" 2 "$B/bkrctl status 1"
 expect "allowed: feederd type opens /dev/breaker/F1" 0 "on -T midair_feeder_t -u 2003:2000 $B/tryopen /dev/breaker/F1"
 fi
 
+# every process got its locked memory, its FIFO priority and its cores
+expect "real-time set-up: no MIDAIR process reports a refusal" 1 "grep -hE 'mlockall refused|SCHED_FIFO refused|runmask not applied' /data/midair/log/*.log"
+
 # crash containment under SLM
 st() { "${SSH[@]}" "on -T midair_crew_t -u 2007:2000 $B/bkrctl status $1" 2>/dev/null || true; }
 before_kill="$(st 1)"; note "before: $before_kill"

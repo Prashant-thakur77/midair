@@ -38,5 +38,5 @@
  "note": "Writes the result to --out (default build/demo/demo.json) and prints the timeline. Dev scenarios only. The host is not a real-time system: its milliseconds are functional, not a timing claim.",
  "platform": "target",
  "target": "10.77.0.2",
- "work": "/tmp/midair-demo-1o4kkxqx"
+ "work": "/tmp/midair-demo-lu0qvyoj"
 }
