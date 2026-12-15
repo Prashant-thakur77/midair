@@ -251,7 +251,7 @@ static int apply_cmd(lockoutd_t *L, unsigned act, int feeder, int rc)
     return rc;
 }
 
-#if !defined(__QNX__)      /* the QNX front-end keeps its connections in the OCBs */
+#if !BKR_RESMGR            /* the QNX front-end keeps its connections in the OCBs */
 static conn_t *conn_get(lockoutd_t *L, int client)
 {
     for (unsigned i = 0; i < sizeof L->conn / sizeof L->conn[0]; i++)
@@ -575,7 +575,7 @@ static int selftest(void)
     return fails ? 1 : 0;
 }
 
-#if defined(__QNX__)
+#if BKR_RESMGR
 #include "lockoutd_qnx.inc"
 #endif
 
@@ -689,7 +689,7 @@ int lockoutd_main(int argc, char **argv)
     char d[96];
     mlog(MLOG_INFO, "%u feeders, fire season %s, %s", n_feeders, fire ? "on" : "off",
             rt_describe(&rr, d, sizeof d));
-#if defined(__QNX__)
+#if BKR_RESMGR
     return qnx_serve(&L, duration);
 #else
     ipc_server *srv = ipc_server_open("lockoutd");
@@ -709,6 +709,14 @@ int lockoutd_main(int argc, char **argv)
             conn_drop(&L, ev.client);
             break;
         case IPC_EV_MSG: {
+#if defined(__QNX__)
+            /* monolith: a channel opened by its own process sends no connect message, and only the process's
+             * end disconnects it, so a hello is where a module's connection starts (again) */
+            if (ev.code == BKR_CMD_HELLO) {
+                conn_drop(&L, ev.client);
+                conn_add(&L, ev.client, ev.pid, geteuid());
+            }
+#endif
             conn_t *c = conn_get(&L, ev.client);
             uint8_t rep[IPC_MAX_MSG];
             unsigned rl = 0;

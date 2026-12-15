@@ -1,0 +1,7 @@
+#!/bin/sh
+# Evaluation image only: start slm on the build named in slm.choice (isolated or monolith).
+X=$(cat /data/midair/etc/slm.choice 2>/dev/null)
+[ -n "$X" ] || exit 0
+mkdir -p /data/midair/run/fault; chmod 777 /data/midair/run/fault
+MIDAIR_FAULT_DIR=/data/midair/run/fault on -T slm_t /data/midair/bin/slm -R 20/min /data/midair/etc/$X </dev/null >/dev/null 2>&1 &
+[ "$X" = slm-monolith.xml ] || waitfor /dev/breaker/F1 20

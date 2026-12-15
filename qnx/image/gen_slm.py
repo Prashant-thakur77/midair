@@ -132,7 +132,7 @@ def render_mono(target: str) -> str:
     """The monolith comparison build (ARCHITECTURE §4) for an evaluation image: every module a thread of one
     process, one component, restarted whole. One process holds one uid and one security type, so the
     evaluation image runs it with the open policy and maps every lockoutd role to the same uid: that
-    loss is part of what the comparison measures."""
+    loss is part of what the comparison measures. The type is only a name (slm starts nothing without one)."""
     t = TARGETS[target]
     roles = " ".join(f"--role-uid {ROLE_NUM[r]}=0" for r in ("feeder", "crew", "linecheck"))
     mods = module_args(target, roles)
@@ -146,9 +146,9 @@ def render_mono(target: str) -> str:
     deps: tuple[str, ...] = ()
     if t["io_sock"]:
         cmd, _, a = t["io_sock"].partition(" ")
-        parts.append(component("io-sock", cmd, a, user="0:0", typ=None, waitfor="/dev/socket/2"))
+        parts.append(component("io-sock", cmd, a, user="0:0", typ="io_sock_t", waitfor="/dev/socket/2"))
         deps = ("io-sock",)
-    parts.append(component("midair_mono", f"{BIN}/midair_mono", args, user="0:0", typ=None, depends=deps,
+    parts.append(component("midair_mono", f"{BIN}/midair_mono", args, user="0:0", typ="midair_mono_t", depends=deps,
                            log="midair_mono"))
     parts.append("</SLM:system>")
     return "\n".join(parts) + "\n"

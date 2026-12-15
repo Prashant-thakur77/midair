@@ -97,7 +97,11 @@ int ipc_server_wait(ipc_server *s, ipc_event *ev, int timeout_ms)
             continue;
         }
         ev->kind = IPC_EV_MSG;
+#ifdef MIDAIR_MONOLITH
+        ev->client = info.coid;     /* one client process, so one scoid: its connections differ by coid */
+#else
         ev->client = info.scoid;
+#endif
         ev->rcvid = (int)rcvid;
         ev->code = m.h.code;
         ev->pid = info.pid;

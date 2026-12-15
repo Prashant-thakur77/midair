@@ -1,0 +1,6 @@
+# Start-up of the QEMU evaluation image (scripts/build-qemu-image.sh --eval). It starts the build that
+# host/eval/faults_target.py last chose, so a reset machine comes back as it was; nothing on a first boot.
+echo "MIDAIR evaluation image: fault hooks, open policy. Not for service."
+setfacl -m user:2001:rw /dev/bpf
+setfacl -m user:2002:rw /dev/bpf
+/data/midair/bin/start-arm

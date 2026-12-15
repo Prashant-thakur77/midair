@@ -102,7 +102,7 @@ if(MIDAIR_MONOLITH)
   target_include_directories(midair_mono PRIVATE ${mono_dirs})
   target_link_libraries(midair_mono PRIVATE midair_lockcore midair_detect midair_common m)
   if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
-    target_link_libraries(midair_mono PRIVATE secpol)
+    target_sources(midair_mono PRIVATE common/bkr.c common/ipc.c)   # with MIDAIR_MONOLITH: see bkr.h
   endif()
 endif()
 

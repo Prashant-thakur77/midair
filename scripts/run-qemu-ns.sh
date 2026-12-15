@@ -11,18 +11,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 IP="${MIDAIR_IP:-10.77.0.2}"
-OUT="$PWD/build-image/qemu/vm/output"
+OUT="$PWD/${MIDAIR_VM:-build-image/qemu/vm}/output"
 [ -f "$OUT/ifs.bin" ] || { echo "run-qemu-ns: no image in $OUT: run scripts/build-qemu-image.sh first" >&2; exit 2; }
 if [ "${MIDAIR_NS:-}" != 1 ]; then exec unshare -rn env MIDAIR_NS=1 "$0" "$@"; fi
 mkdir -p build/qemu
-LOG="$PWD/build/qemu/console.log"; : > "$LOG"
+LOG="$PWD/${MIDAIR_CONSOLE:-build/qemu/console.log}"; : > "$LOG"
 MON="$(mktemp -u /tmp/midair-qmon.XXXXXX)"      # QEMU monitor: scripts/qemu-proof.sh cuts the power with it
 ip link set lo up
 ip link add br0 type bridge; ip tuntap add tap0 mode tap; ip link set tap0 master br0
 ip addr add "${IP%.*}.1/24" dev br0; ip link set tap0 up; ip link set br0 up
 DISK="$OUT/disk-qemu"; FMT=raw
 [ -f "$DISK" ] || { DISK="$OUT/disk-qemu.vmdk"; FMT=vmdk; }
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2G -snapshot -kernel "$OUT/ifs.bin" \
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m "${MIDAIR_RAM:-2G}" -snapshot -kernel "$OUT/ifs.bin" \
     -drive "file=$DISK,format=$FMT,if=ide,id=drv0" \
     -netdev tap,id=net0,ifname=tap0,script=no,downscript=no -device virtio-net-pci,netdev=net0,mac=52:54:00:77:00:02 \
     -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \

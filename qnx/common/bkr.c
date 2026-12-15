@@ -22,7 +22,7 @@ uint32_t midair_pin_hash(uint32_t crew_id, const char *pin)
     return h;
 }
 
-#if defined(__QNX__)
+#if BKR_RESMGR
 #include <devctl.h>
 #include <fcntl.h>
 #include <unistd.h>

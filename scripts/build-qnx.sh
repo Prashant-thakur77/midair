@@ -13,9 +13,11 @@ if [ -z "${QNX_HOST:-}" ] || [ -z "${QNX_TARGET:-}" ] || [ ! -x "${QNX_HOST}/usr
     echo "build-qnx: QNX SDP 8.0 not found. Source <sdp>/qnxsdp-env.sh (sets QNX_HOST, QNX_TARGET)." >&2
     exit 2
 fi
-EXTRA=()
+EXTRA=(); DIR="build-qnx-$ARCH"
+# MIDAIR_FAULT_HOOKS=ON: the evaluation build, in its own directory, never in an image for service
+if [ "${MIDAIR_FAULT_HOOKS:-}" = ON ]; then EXTRA+=(-DMIDAIR_FAULT_HOOKS=ON); DIR="$DIR-eval"; fi
 [ -n "${MIDAIR_RPI_GPIO_INCLUDE:-}" ] && EXTRA+=("-DMIDAIR_RPI_GPIO_INCLUDE=${MIDAIR_RPI_GPIO_INCLUDE}")
-cmake -S . -B "build-qnx-$ARCH" -DCMAKE_TOOLCHAIN_FILE="qnx/cmake/qnx-$ARCH.cmake" -DCMAKE_BUILD_TYPE=Release "${EXTRA[@]}"
-cmake --build "build-qnx-$ARCH" -j"$(nproc)"
-"$QNX_HOST/usr/bin/qcc" -V 2>&1 | head -n 3 > "build-qnx-$ARCH/qcc-version.txt" || true
-ls -l "build-qnx-$ARCH"/qnx/{lockoutd,samplerd,feederd,edged,linecheck,recorder,bkrctl,mdstat,tryopen}
+cmake -S . -B "$DIR" -DCMAKE_TOOLCHAIN_FILE="qnx/cmake/qnx-$ARCH.cmake" -DCMAKE_BUILD_TYPE=Release "${EXTRA[@]}"
+cmake --build "$DIR" -j"$(nproc)"
+"$QNX_HOST/usr/bin/qcc" -V 2>&1 | head -n 3 > "$DIR/qcc-version.txt" || true
+ls -l "$DIR"/qnx/{lockoutd,samplerd,feederd,edged,linecheck,recorder,bkrctl,mdstat,tryopen}

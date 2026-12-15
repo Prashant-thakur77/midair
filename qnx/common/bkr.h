@@ -8,6 +8,14 @@
 #ifndef MIDAIR_BKR_H
 #define MIDAIR_BKR_H
 
+/* How lockoutd is reached: on QNX as the resource manager /dev/breaker/Fn. The host build and the monolith use
+ * a named channel; QNX does not let a process open() a path it serves itself, and the monolith is one process. */
+#if defined(__QNX__) && !defined(MIDAIR_MONOLITH)
+#define BKR_RESMGR 1
+#else
+#define BKR_RESMGR 0
+#endif
+
 #include <stdint.h>
 
 #include "msgs.h"

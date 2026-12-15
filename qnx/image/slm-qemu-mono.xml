@@ -6,6 +6,7 @@
     <SLM:command>/data/midair/bin/midair_mono</SLM:command>
     <SLM:args>lockoutd --if vtnet0 --feeders 3 --lock /data/midair/lock/lock.bin --crew /data/midair/etc/crew.txt --status /data/midair/run/lockoutd.json --role-uid 1=0 --role-uid 2=0 --role-uid 3=0 -- samplerd --if vtnet0 --feeders 3 -- edged --conf /data/midair/etc/farend.conf -- feederd --feeder 1 --conf /data/midair/etc/feeders.conf -- feederd --feeder 2 --conf /data/midair/etc/feeders.conf -- feederd --feeder 3 --conf /data/midair/etc/feeders.conf -- linecheck --conf /data/midair/etc/farend.conf -- recorder --feeders 3 --out /data/midair/events -- crewd --feeders 3 --www /data/midair/www --port 8080 --events /data/midair/events --labels /data/midair/run/labels.json --site /data/midair/etc/site.json --evidence /data/midair/evidence -- labeller --feeders 3 --out /data/midair/run/labels.json --spans 1:/data/midair/etc/spans_F1.txt --spans 2:/data/midair/etc/spans_F2.txt --spans 3:/data/midair/etc/spans_F3.txt</SLM:args>
     <SLM:user>0:0</SLM:user>
+    <SLM:type>midair_mono_t</SLM:type>
     <SLM:stdout iomode="a">/data/midair/log/midair_mono.log</SLM:stdout>
     <SLM:stderr iomode="a">/data/midair/log/midair_mono.log</SLM:stderr>
     <SLM:repair>restart</SLM:repair>
