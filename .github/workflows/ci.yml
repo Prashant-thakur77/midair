@@ -20,6 +20,9 @@ jobs:
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Unit tests (Python)
         run: python -m pytest -q tests/py
+      - name: Process logs from the namespace runs (on failure)
+        if: failure()
+        run: for f in /tmp/midair-*/*.log; do echo "== $f"; tail -n 25 "$f"; done || true
       - name: Claims check
         run: python tools/check_claims.py
   firmware:
