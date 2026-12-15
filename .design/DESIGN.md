@@ -132,7 +132,10 @@ Multiple exposure: while the wire falls, a faint copy of both halves is left eve
 physics plate, and the copy at the breaker's open time is marked in blueprint on a short leader: "dead at T+80 ms ·
 still 8.43 m up" (h − ½g·T_open², from the run's own times; "dead · 8.43 m up" on phones). As the free ends near the
 ground the halves slump: the curve's control point moves to the ground, so the landed conductor drapes along it
-instead of forming a V. A few ink hatch strokes kick sideways at touchdown (no spark: the line is dead). Reduced
+instead of forming a V. A few ink hatch strokes kick sideways at touchdown (no spark: the line is dead). Each cut end carries a small enamel
+ring, so phase A stays the broken one after every phase has gone dashed, and the two ends rest apart on the ground.
+On phones the DANGER tag is a small "DANGER / LOCKED" tag tied low on the left pole, and the open label keeps clear of
+it and of the crossarms at every height; the breaker panel is drawn last, so tall poles pass behind it. Reduced
 motion draws the exposures at once and skips the dust. A shared drop (`?h=12`) opens the scene at that height;
 **Copy a link to this drop** (or L) copies it. Keys: D drop, S slow, C close then repair, L link. While the wire falls the height slider and the slow button are locked, the drop button reads **Skip to the end**, and Esc (or D) jumps to the landed state; finishing unlocks them. Mobile: the same scene, smaller, the clock
 stacked. Reduced motion: the timeline jumps to its states in order.
@@ -182,6 +185,10 @@ in tables. All art is SVG drawn in code from tokens, so a palette change recolou
 | Turn the sheets | every page | [ and ], ? for the list | previous or next sheet in drawing-set order; a keys card lists the page's own keys | keys only | the site is one drawing set |
 | Record viewer | tools | pick break or motor start; pointer over the plot; CSV | readout of every channel at the pointer; the samples as a file | buttons; tap | what the relay saw, and when it decided |
 
+### Print
+The Datasheet prints on three A4 pages with the rating plate in the header's top right; downloads and drawings are
+left off the paper.
+
 ### Downloads
 Every number as JSON (Evidence, Datasheet), the hazard log and requirements matrix as CSV (Safety), the BOM as CSV
 (Datasheet). They are built from the same data files the pages read (`site/vite.config.ts`, `downloads()`), so a download
@@ -229,7 +236,9 @@ below, with a one-line `src` caption: Evidence, the IEEE 123 coverage map; Survi
 red where the wire landed live); Storm-maker, the case tiles (filled fixed, open still failing); Under the hood, the eight
 processes by priority with only lockoutd reaching the breaker; Run it, the three places one source tree runs (host build today, QEMU and Pi 5 pending); How it works, the host run
 to scale in time (break, trip and open in the first few percent, then the dead fall); Datasheet, a riveted rating plate
-with the run's figures; Safety, the hazard log as a row of tags, one per hazard, H1 filled enamel. Where the right
+with the run's figures; Safety, the hazard log as a row of tags, one per hazard, H1 filled enamel; Tools, the fall time
+at six heights with the run's time to open in red at the head of each bar. Below 1200px the same drawing follows the
+lead at the column's width (How it works keeps only its sticky strip). Where the right
 column is a contents list (Tools, FAQ), the lead follows straight on from the headline.
 
 ### Phones
