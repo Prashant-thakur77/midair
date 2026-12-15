@@ -649,6 +649,11 @@ def main(argv=None) -> int:
         p.wait()
         if os.path.exists(po):
             rows += [json.loads(ln) for ln in open(po)]
+    bad = [p.returncode for _, p in procs if p.returncode != 0]
+    if bad:     # a worker that could not run leaves its trials out: stop rather than write a short table
+        print(f"faults: {len(bad)} worker(s) failed (exit {bad}); each needs `unshare -rn` (unprivileged user "
+              "namespaces) to give its trials a private network", file=sys.stderr)
+        return 1
     rows.sort(key=lambda r: (FAULTS.index(r["fault"]), r["i"], BUILDS.index(r["build"])))
     with open(os.path.join(a.out, "trials.jsonl"), "w") as fh:
         for r in rows:

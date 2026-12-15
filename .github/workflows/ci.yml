@@ -16,6 +16,8 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Build with sanitizers
         run: cmake -S . -B build-asan -DMIDAIR_SANITIZE=ON && cmake --build build-asan -j && ctest --test-dir build-asan --output-on-failure
+      - name: Allow unprivileged user namespaces (the fault trials run each worker in its own network)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Unit tests (Python)
         run: python -m pytest -q tests/py
       - name: Claims check
