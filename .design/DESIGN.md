@@ -134,7 +134,7 @@ still 8.43 m up" (h − ½g·T_open², from the run's own times; "dead · 8.43 m
 ground the halves slump: the curve's control point moves to the ground, so the landed conductor drapes along it
 instead of forming a V. A few ink hatch strokes kick sideways at touchdown (no spark: the line is dead). Reduced
 motion draws the exposures at once and skips the dust. A shared drop (`?h=12`) opens the scene at that height;
-**Copy a link to this drop** (or L) copies it. Keys: D drop, S slow, C close then repair, L link. Mobile: the same scene, smaller, the clock
+**Copy a link to this drop** (or L) copies it. Keys: D drop, S slow, C close then repair, L link. While the wire falls the height slider and the slow button are locked, the drop button reads **Skip to the end**, and Esc (or D) jumps to the landed state; finishing unlocks them. Mobile: the same scene, smaller, the clock
 stacked. Reduced motion: the timeline jumps to its states in order.
 
 ## 5. Home motion score
@@ -173,7 +173,7 @@ in tables. All art is SVG drawn in code from tokens, so a palette change recolou
 | Follow one break | how it works | scroll | the diagram lights the process for the step in view | scroll | the path from sample to breaker |
 | Pick a fault | survives | 10 buttons | 50+50 trial squares redraw | Tab/Enter; tap | isolation in numbers |
 | Hang the tag | survives | kill, corrupt, power, close, repair | the tag stays; each answer names its check | buttons | the lock outlives a crash |
-| Knock on the gate | under the hood | 6 caller/request buttons | a packet passes or stops at /dev/breaker | buttons | one door to the breaker |
+| Knock on the gate | under the hood | 6 caller/request buttons | the asking caller's wire lights; a packet passes, or stops on that wire at /dev/breaker | buttons | one door to the breaker |
 | Release the latch | run it | button | the span parts onto the plate | button | what the bench does |
 | Line check | 404, footer | button / the broken I | phases probed in turn | button | the close rule |
 | Margin calculator | tools | sliders, numbers, m/ft, 50/60 Hz, presets | margin, time bar, lowest height beaten, sweep; a link keeps the numbers | all native inputs | will it beat the wire on my poles |
@@ -229,13 +229,14 @@ below, with a one-line `src` caption: Evidence, the IEEE 123 coverage map; Survi
 red where the wire landed live); Storm-maker, the case tiles (filled fixed, open still failing); Under the hood, the eight
 processes by priority with only lockoutd reaching the breaker; Run it, the three places one source tree runs (host build today, QEMU and Pi 5 pending); How it works, the host run
 to scale in time (break, trip and open in the first few percent, then the dead fall); Datasheet, a riveted rating plate
-with the run's figures. Where the right
+with the run's figures; Safety, the hazard log as a row of tags, one per hazard, H1 filled enamel. Where the right
 column is a contents list (Tools, FAQ), the lead follows straight on from the headline.
 
 ### Phones
 One column, so the grid rules are the sheet's two outer edges only; no rule runs through text. Sticky drawings pin
 from the top edge with the header's height as paper (How it works: the one-line is a 36svh strip, and the step being
-read is the one just below it). Keyboard hints ("Press /", "Esc", arrow keys) are replaced by plain words on touch.
+read is the one just below it). Keyboard hints ("Press /", "Esc", arrow keys) are replaced by plain words on touch. The header keeps the status lamp
+("F1 LOCKED", without "tagged") pushed to the right edge beside Find and Menu, so the lock is visible on every page.
 
 ### Drawing at true size
 Every diagram with text is laid out so one SVG unit is one CSS pixel (viewBox width = the drawn width),
