@@ -225,8 +225,13 @@ export function mountFall(root: HTMLElement) {
       if (Math.abs(vy) < L) { ex = p[0] + (k === 0 ? 1 : -1) * Math.sqrt(L * L - vy * vy); ey = yEnd; }
       else { ex = p[0]; ey = p[1] + L; }
       if (ey >= GROUND - 1) { ey = GROUND - 1; onGround = true; }
-      const slack = Math.max(0, 1 - dyPx / (GROUND - bp[1])) * 26;
-      const cx = (p[0] + ex) / 2 + (k === 0 ? -1 : 1) * 10, cy = (p[1] + ey) / 2 + slack;
+      // early in the fall the half keeps its sag; as the end nears the ground the conductor slumps,
+      // so the last part of it lies along the ground instead of a straight line from the crossarm
+      const prog = Math.min(1, dyPx / (GROUND - bp[1]));
+      const slack = (1 - prog) * 26;
+      const mx = (p[0] + ex) / 2 + (k === 0 ? -1 : 1) * 10, my = (p[1] + ey) / 2 + slack;
+      const s2 = prog * prog * prog;
+      const cx = mx + (p[0] + 0.62 * (ex - p[0]) - mx) * s2, cy = my + (GROUND - 2 - my) * s2;
       return { d: `M${p[0]},${p[1]} Q${cx},${cy} ${ex},${ey}`, ex, ey };
     });
     return { bp, halves, onGround };
