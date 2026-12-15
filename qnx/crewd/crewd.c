@@ -548,7 +548,7 @@ static void scan_events(crewd_t *D)
                 char p[64];
                 if (e->d_name[0] == '.' || strlen(e->d_name) >= 48)
                     continue;
-                snprintf(p, sizeof p, "/%s", e->d_name);
+                snprintf(p, sizeof p, "/%.47s", e->d_name);
                 if (!cw_path_ok(p))
                     continue;
                 unsigned slot = m;
@@ -562,7 +562,7 @@ static void scan_events(crewd_t *D)
                         continue;
                 } else
                     m++;
-                snprintf(names[slot], sizeof names[slot], "%s|%u", e->d_name, k + 1);
+                snprintf(names[slot], sizeof names[slot], "%.47s|%u", e->d_name, k + 1);
             }
             closedir(d);
         }

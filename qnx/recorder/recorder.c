@@ -491,7 +491,7 @@ static void write_job(rec_t *R, job *J)
     for (unsigned i = 0; i < d.n_nodes; i++)
         for (unsigned p = 0; p < 3; p++)
             if ((d.phases[i] & (1u << p)) && m.n_dig < CT_MAX_DIG) {
-                snprintf(names[m.n_dig], sizeof names[0], "VPRES_N%u%c", i, "ABC"[p]);
+                snprintf(names[m.n_dig], sizeof names[0], "VPRES_N%u%c", i & 0xffu, "ABC"[p]); /* node index < 256 */
                 m.dig_name[m.n_dig] = names[m.n_dig];
                 m.n_dig++;
             }
