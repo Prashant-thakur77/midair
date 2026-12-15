@@ -72,8 +72,8 @@ export function FallClock() {
       )}
       <div className="fall-hero">
         <Panel><Stat value={have ? fmt(tl.decisionMs, 1) : "-"} unit="ms" label="relay decision after the wire parted (measured)" color="var(--accent)" /></Panel>
-        <Panel><Stat value={tl.openMs != null ? fmt(tl.openMs, 0) : "-"} unit="ms" label="breaker open, current zero (breaker IED report)" color={ok ? "var(--ok)" : undefined} /></Panel>
-        <Panel><Stat value={fmt(tl.landMs, 0)} unit="ms" label={`wire lands (free fall from ${height} m, modelled)`} color="var(--warn)" /></Panel>
+        <Panel><Stat value={tl.openMs != null ? fmt(tl.openMs, 0) : "-"} unit="ms" label="breaker open, current zero (breaker IED report)" color={ok ? "var(--dead)" : undefined} /></Panel>
+        <Panel><Stat value={fmt(tl.landMs, 0)} unit="ms" label={`wire lands (free fall from ${height} m, modelled)`} color="var(--text)" /></Panel>
       </div>
       <Panel title="The fall" right={
         <span className="no-print" style={{ display: "flex", gap: 8 }}>
@@ -84,7 +84,7 @@ export function FallClock() {
           {/* height against time */}
           <path d={`${curve} L${x(tl.landMs)},${yH(0)} L${x(0)},${yH(0)} Z`} fill="#9db6dc14" />
           <path d={curve} fill="none" stroke="#7c766a" strokeWidth={2} />
-          <line x1={x(0)} y1={yH(0)} x2={W - RIGHT} y2={yH(0)} stroke="#8b6a44" strokeWidth={4} />
+          <line x1={x(0)} y1={yH(0)} x2={W - RIGHT} y2={yH(0)} stroke="#eee5e0" strokeWidth={2} />
           <text x={x(0) - 10} y={yH(0) + 5} fill="#b6ad9f" fontSize={13} textAnchor="end">ground</text>
           <text x={x(0) - 10} y={yH(height) + 5} fill="#b6ad9f" fontSize={13} textAnchor="end">{fmt(height, 2)} m</text>
           {/* where the wire was when the line went dead */}
@@ -130,7 +130,7 @@ export function FallClock() {
             <text x={x(0) - 10} y={42} fill="#eee5e0" fontSize={14} fontWeight={700} textAnchor="end">wire parts</text>
             {have && <Marker x={x(tl.decisionMs)} label={`decision ${fmt(tl.decisionMs, 0)} ms`} color="var(--accent)" up anchor="start" />}
             {tl.openMs != null && <Marker x={x(tl.openMs)} label={`current zero ${fmt(tl.openMs, 0)} ms`} color="var(--dead)" anchor="start" />}
-            <Marker x={x(tl.landMs)} label={`lands ${fmt(tl.landMs, 0)} ms`} color="var(--warn)" up anchor="end" />
+            <Marker x={x(tl.landMs)} label={`lands ${fmt(tl.landMs, 0)} ms`} color="var(--text)" up anchor="end" />
           </g>
         </svg>
         <div className="muted" style={{ fontSize: 13, marginTop: 6 }}>

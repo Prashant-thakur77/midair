@@ -16,50 +16,50 @@
     "trip_rx_ms_after_break": 19.7
    },
    "edged": {
-    "ticks": 31540,
-    "late_ticks": 1,
+    "ticks": 31611,
+    "late_ticks": 0,
     "fresh_ms": 20,
     "nodes": [
      {
       "feeder": 1,
       "node": 0,
-      "msgs": 7771,
+      "msgs": 7796,
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 366
+      "stale_ms": 337
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 7782,
+      "msgs": 7807,
       "lost": 0,
       "late": 2,
       "stale_events": 3,
-      "stale_ms": 359
+      "stale_ms": 328
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 7783,
+      "msgs": 7808,
       "lost": 0,
       "late": 2,
       "stale_events": 3,
-      "stale_ms": 358
+      "stale_ms": 328
      },
      {
       "feeder": 1,
       "node": 3,
-      "msgs": 7777,
+      "msgs": 7802,
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 363
+      "stale_ms": 332
      }
     ]
    },
    "record": {
-    "dir": "20261215T052340.693_break_farend",
+    "dir": "20261215T061117.276_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -99,16 +99,16 @@
      "pre_samples": 8000,
      "post_samples": 12000,
      "pre_truncated": 0,
-     "lost_in_record": 1792,
+     "lost_in_record": 1747,
      "ring": {
       "gen": 1,
-      "first": 4635,
-      "trigger": 12635,
-      "decision": 12703,
-      "last": 24634
+      "first": 4680,
+      "trigger": 12680,
+      "decision": 12748,
+      "last": 24679
      },
      "smpcnt": {
-      "first": 635,
+      "first": 680,
       "trigger": 2427,
       "decision": 2495,
       "last": 2426
@@ -116,11 +116,11 @@
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 143460706872046,
-      "trigger": 143462733164821,
-      "decision": 143462750165843,
-      "last": 143465732915840,
-      "trip_decision": 143462750177816
+      "first": 146317258265030,
+      "trigger": 146319316065413,
+      "decision": 146319333111104,
+      "last": 146322315860883,
+      "trip_decision": 146319333127785
      },
      "digital": [
       "TRIP",
@@ -137,8 +137,8 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797312218667590914,
-     "trigger_utc_ns": 1797312220693883689
+     "start_utc_ns": 1797315075218983767,
+     "trigger_utc_ns": 1797315077276784150
     },
     "ia_max_err_a": 0.0010075683593697704,
     "compared_samples": 2736
@@ -158,7 +158,7 @@
     "cause": "break_farend",
     "lock": "locked",
     "decision_ms": 17.0,
-    "breaker_open_after_trip_ms": 66.489
+    "breaker_open_after_trip_ms": 123.232
    },
    "checks": [
     {
@@ -181,7 +181,7 @@
       },
       "linecheck": [
        {
-        "t": 143459.564543,
+        "t": 146316.112771,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -218,7 +218,7 @@
         "path": 4137,
         "margin": 0.3186,
         "lockoutd": 0,
-        "ack_us": 153.6
+        "ack_us": 327.6
        }
       ],
       "replay_cause": "break_farend"
@@ -279,7 +279,7 @@
        "VPRES_N3C"
       ],
       "settings_crc": "0xc16a516c",
-      "lost_in_record": 1792,
+      "lost_in_record": 1747,
       "t_break": 0.6043
      }
     },
@@ -330,13 +330,13 @@
        "fire_season": false,
        "span_hint": -1,
        "evidence_id": 1,
-       "since_ms": 1797312220710,
+       "since_ms": 1797315077293,
        "blind_ms_total": 0,
        "trips": 1,
        "closes": 1
       },
       "wave_points": 200,
-      "breaker_open_after_trip_ms": 66.489
+      "breaker_open_after_trip_ms": 123.232
      }
     },
     {
@@ -357,7 +357,7 @@
       ],
       "lockoutd": [
        {
-        "t": 143467.561962,
+        "t": 146324.109342,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -373,12 +373,12 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 240.1,
+        "ms": 240.8,
         "msgs": [
-         55,
-         55,
-         55,
-         55
+         56,
+         56,
+         56,
+         56
         ],
         "lockoutd": 0
        }
@@ -460,53 +460,53 @@
    },
    "pipeline": {
     "cause": "break_farend",
-    "trip_rx_ms_after_break": 27.0
+    "trip_rx_ms_after_break": 26.0
    },
    "edged": {
-    "ticks": 8280,
-    "late_ticks": 0,
+    "ticks": 8287,
+    "late_ticks": 1,
     "fresh_ms": 20,
     "nodes": [
      {
       "feeder": 1,
       "node": 0,
-      "msgs": 1974,
+      "msgs": 1971,
       "lost": 0,
       "late": 3,
       "stale_events": 3,
-      "stale_ms": 332
+      "stale_ms": 353
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 1969,
+      "msgs": 1967,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 337
+      "stale_ms": 353
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1973,
+      "msgs": 1971,
       "lost": 0,
       "late": 6,
       "stale_events": 3,
-      "stale_ms": 334
+      "stale_ms": 350
      },
      {
       "feeder": 1,
       "node": 3,
-      "msgs": 1974,
+      "msgs": 1972,
       "lost": 0,
       "late": 3,
       "stale_events": 3,
-      "stale_ms": 333
+      "stale_ms": 348
      }
     ]
    },
    "record": {
-    "dir": "20261215T052412.621_break_farend",
+    "dir": "20261215T061149.232_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -518,7 +518,7 @@
       "cause": "break_farend",
       "phases": 1,
       "sample_event": 3783,
-      "sample_decision": 3815,
+      "sample_decision": 3811,
       "margin": 0.26,
       "path": [
        "drop_a",
@@ -529,13 +529,13 @@
      },
      "measures": {
       "i_change": [
-       -0.4241,
-       -0.0073,
-       -0.0966
+       -0.399,
+       -0.0251,
+       -0.0716
       ],
       "v_pu": [
-       1.0531,
-       1.0377,
+       1.0532,
+       1.0375,
        1.0579
       ],
       "farend_lost_frac": 0.091,
@@ -546,28 +546,28 @@
      "pre_samples": 8000,
      "post_samples": 12000,
      "pre_truncated": 0,
-     "lost_in_record": 1845,
+     "lost_in_record": 1880,
      "ring": {
       "gen": 2,
-      "first": 130482,
-      "trigger": 138482,
-      "decision": 138514,
-      "last": 150481
+      "first": 130849,
+      "trigger": 138849,
+      "decision": 138877,
+      "last": 150848
      },
      "smpcnt": {
-      "first": 1938,
+      "first": 1903,
       "trigger": 3783,
-      "decision": 3815,
+      "decision": 3811,
       "last": 3782
      },
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 143492624760373,
-      "trigger": 143494660954769,
-      "decision": 143494668952472,
-      "last": 143497660766600,
-      "trip_decision": 143494668966560
+      "first": 146349238890481,
+      "trigger": 146351271915645,
+      "decision": 146351278914914,
+      "last": 146354271666129,
+      "trip_decision": 146351278930049
      },
      "digital": [
       "TRIP",
@@ -584,28 +584,28 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797312250585479187,
-     "trigger_utc_ns": 1797312252621673583
+     "start_utc_ns": 1797315107199609269,
+     "trigger_utc_ns": 1797315109232634433
     },
     "ia_max_err_a": 0.0010075683593697704,
-    "compared_samples": 4056
+    "compared_samples": 4052
    },
    "label": {
     "label": "break",
     "replay_label": "break",
-    "lost_frac": 0.9298,
+    "lost_frac": 0.87,
     "likely_spans": [
      "632670",
-     "650632",
-     "670671"
+     "670671",
+     "650632"
     ],
     "true_span": "632670"
    },
    "hmi": {
     "cause": "break_farend",
     "lock": "locked",
-    "decision_ms": 8.0,
-    "breaker_open_after_trip_ms": 122.993
+    "decision_ms": 7.0,
+    "breaker_open_after_trip_ms": 122.989
    },
    "checks": [
     {
@@ -628,7 +628,7 @@
       },
       "linecheck": [
        {
-        "t": 143491.14471,
+        "t": 146347.776092,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -661,11 +661,11 @@
         "cause": "break_farend",
         "phases": 1,
         "sample_event": 3783,
-        "sample_decision": 3815,
+        "sample_decision": 3811,
         "path": 4137,
         "margin": 0.26,
         "lockoutd": 0,
-        "ack_us": 317.1
+        "ack_us": 156.2
        }
       ],
       "replay_cause": "break_farend"
@@ -675,7 +675,7 @@
      "check": "dev-ieee13-brk-00009: GOOSE TRIP reaches the breaker IED after the break and the breaker opens",
      "pass": true,
      "seen": {
-      "trip_rx_ms_after_break": 27.0,
+      "trip_rx_ms_after_break": 26.0,
       "replay_decision_ms": 25.74999999999994
      }
     },
@@ -708,8 +708,8 @@
       "fs": 4000.0,
       "ia_max_err_a": 0.0010075683593697704,
       "ia_step_a": 0.003,
-      "compared": 4056,
-      "trip_index": 8032,
+      "compared": 4052,
+      "trip_index": 8028,
       "digital": [
        "TRIP",
        "52a",
@@ -726,7 +726,7 @@
        "VPRES_N3C"
       ],
       "settings_crc": "0xc16a516c",
-      "lost_in_record": 1845,
+      "lost_in_record": 1880,
       "t_break": 0.927
      }
     },
@@ -736,11 +736,11 @@
      "seen": {
       "label": "break",
       "cause": "break_farend",
-      "lost_frac": 0.9298,
+      "lost_frac": 0.87,
       "likely_spans": [
        "632670",
-       "650632",
-       "670671"
+       "670671",
+       "650632"
       ],
       "replay_label": "break",
       "true_span": "632670"
@@ -755,8 +755,8 @@
        "cause": "break_farend",
        "phases": 1,
        "sample_event": 3783,
-       "sample_decision": 3815,
-       "decision_ms": 8.0,
+       "sample_decision": 3811,
+       "decision_ms": 7.0,
        "margin": 0.26,
        "path": [
         "drop_a",
@@ -777,13 +777,13 @@
        "fire_season": false,
        "span_hint": -1,
        "evidence_id": 1,
-       "since_ms": 1797312252629,
+       "since_ms": 1797315109239,
        "blind_ms_total": 0,
        "trips": 1,
        "closes": 1
       },
       "wave_points": 200,
-      "breaker_open_after_trip_ms": 122.993
+      "breaker_open_after_trip_ms": 122.989
      }
     },
     {
@@ -804,7 +804,7 @@
       ],
       "lockoutd": [
        {
-        "t": 143499.358221,
+        "t": 146355.98122,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -820,7 +820,7 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 240.8,
+        "ms": 240.4,
         "msgs": [
          57,
          57,
@@ -865,7 +865,7 @@
     "trip_rx_ms_after_break": 20.6
    },
    "edged": {
-    "ticks": 8289,
+    "ticks": 8287,
     "late_ticks": 0,
     "fresh_ms": 20,
     "nodes": [
@@ -876,25 +876,25 @@
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 355
+      "stale_ms": 357
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 1957,
+      "msgs": 1959,
       "lost": 0,
-      "late": 8,
+      "late": 7,
       "stale_events": 3,
-      "stale_ms": 359
+      "stale_ms": 357
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1958,
+      "msgs": 1960,
       "lost": 0,
-      "late": 8,
+      "late": 7,
       "stale_events": 3,
-      "stale_ms": 360
+      "stale_ms": 357
      },
      {
       "feeder": 1,
@@ -903,12 +903,12 @@
       "lost": 0,
       "late": 7,
       "stale_events": 3,
-      "stale_ms": 351
+      "stale_ms": 349
      }
     ]
    },
    "record": {
-    "dir": "20261215T052420.968_break_farend",
+    "dir": "20261215T061157.554_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -948,16 +948,16 @@
      "pre_samples": 8000,
      "post_samples": 12000,
      "pre_truncated": 0,
-     "lost_in_record": 1829,
+     "lost_in_record": 1848,
      "ring": {
       "gen": 3,
-      "first": 161903,
-      "trigger": 169903,
-      "decision": 169979,
-      "last": 181902
+      "first": 162249,
+      "trigger": 170249,
+      "decision": 170325,
+      "last": 182248
      },
      "smpcnt": {
-      "first": 1750,
+      "first": 1731,
       "trigger": 3579,
       "decision": 3655,
       "last": 3578
@@ -965,11 +965,11 @@
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 143500959673688,
-      "trigger": 143503007996167,
-      "decision": 143503027015060,
-      "last": 143506007748126,
-      "trip_decision": 143503027031149
+      "first": 146357543012863,
+      "trigger": 146359593997267,
+      "decision": 146359612996624,
+      "last": 146362593737659,
+      "trip_decision": 146359613015663
      },
      "digital": [
       "TRIP",
@@ -986,8 +986,8 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797312258920392373,
-     "trigger_utc_ns": 1797312260968714852
+     "start_utc_ns": 1797315115503731593,
+     "trigger_utc_ns": 1797315117554715997
     },
     "ia_max_err_a": 0.0010087890624959073,
     "compared_samples": 3896
@@ -1007,7 +1007,7 @@
     "cause": "break_farend",
     "lock": "locked",
     "decision_ms": 19.0,
-    "breaker_open_after_trip_ms": 66.495
+    "breaker_open_after_trip_ms": 62.25
    },
    "checks": [
     {
@@ -1030,7 +1030,7 @@
       },
       "linecheck": [
        {
-        "t": 143499.526605,
+        "t": 146356.122708,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -1067,7 +1067,7 @@
         "path": 4137,
         "margin": 0.0083,
         "lockoutd": 0,
-        "ack_us": 191.2
+        "ack_us": 281.2
        }
       ],
       "replay_cause": "break_farend"
@@ -1128,7 +1128,7 @@
        "VPRES_N3C"
       ],
       "settings_crc": "0xc16a516c",
-      "lost_in_record": 1829,
+      "lost_in_record": 1848,
       "t_break": 0.8934
      }
     },
@@ -1179,13 +1179,13 @@
        "fire_season": false,
        "span_hint": -1,
        "evidence_id": 1,
-       "since_ms": 1797312260987,
+       "since_ms": 1797315117573,
        "blind_ms_total": 0,
        "trips": 1,
        "closes": 1
       },
       "wave_points": 200,
-      "breaker_open_after_trip_ms": 66.495
+      "breaker_open_after_trip_ms": 62.25
      }
     },
     {
@@ -1206,7 +1206,7 @@
       ],
       "lockoutd": [
        {
-        "t": 143507.741058,
+        "t": 146364.323568,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -1222,12 +1222,12 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 240.8,
+        "ms": 240.0,
         "msgs": [
-         58,
-         58,
-         58,
-         58
+         59,
+         59,
+         59,
+         59
         ],
         "lockoutd": 0
        }
@@ -1267,50 +1267,50 @@
     "trip_rx_ms_after_break": 18.5
    },
    "edged": {
-    "ticks": 8306,
+    "ticks": 8280,
     "late_ticks": 1,
     "fresh_ms": 20,
     "nodes": [
      {
       "feeder": 1,
       "node": 0,
-      "msgs": 1981,
+      "msgs": 1978,
       "lost": 0,
-      "late": 7,
+      "late": 8,
       "stale_events": 3,
-      "stale_ms": 313
+      "stale_ms": 298
      },
      {
       "feeder": 1,
       "node": 1,
-      "msgs": 1980,
+      "msgs": 1977,
       "lost": 0,
-      "late": 7,
+      "late": 8,
       "stale_events": 3,
-      "stale_ms": 316
+      "stale_ms": 297
      },
      {
       "feeder": 1,
       "node": 2,
-      "msgs": 1975,
+      "msgs": 1971,
       "lost": 0,
-      "late": 7,
+      "late": 9,
       "stale_events": 3,
-      "stale_ms": 316
+      "stale_ms": 303
      },
      {
       "feeder": 1,
       "node": 3,
-      "msgs": 1980,
+      "msgs": 1977,
       "lost": 0,
-      "late": 7,
+      "late": 8,
       "stale_events": 3,
-      "stale_ms": 312
+      "stale_ms": 298
      }
     ]
    },
    "record": {
-    "dir": "20261215T052429.167_break_farend",
+    "dir": "20261215T061205.764_break_farend",
     "event": {
      "feeder": 1,
      "kind": "trip",
@@ -1349,16 +1349,16 @@
      "pre_samples": 8000,
      "post_samples": 12000,
      "pre_truncated": 0,
-     "lost_in_record": 1872,
+     "lost_in_record": 1885,
      "ring": {
       "gen": 4,
-      "first": 192909,
-      "trigger": 200909,
-      "decision": 200929,
-      "last": 212908
+      "first": 193267,
+      "trigger": 201267,
+      "decision": 201287,
+      "last": 213266
      },
      "smpcnt": {
-      "first": 1187,
+      "first": 1174,
       "trigger": 3059,
       "decision": 3079,
       "last": 3058
@@ -1366,11 +1366,11 @@
      "rx_clock": {
       "unit": "monotonic_ns",
       "per_sec": 1000000000,
-      "first": 143509179937631,
-      "trigger": 143511206935316,
-      "decision": 143511211934440,
-      "last": 143514206691901,
-      "trip_decision": 143511211946879
+      "first": 146365768673629,
+      "trigger": 146367803948271,
+      "decision": 146367808948421,
+      "last": 146370803696784,
+      "trip_decision": 146367808962485
      },
      "digital": [
       "TRIP",
@@ -1387,8 +1387,8 @@
       "VPRES_N3B",
       "VPRES_N3C"
      ],
-     "start_utc_ns": 1797312267140656362,
-     "trigger_utc_ns": 1797312269167654047
+     "start_utc_ns": 1797315123729392346,
+     "trigger_utc_ns": 1797315125764666988
     },
     "ia_max_err_a": 0.0010075683593697704,
     "compared_samples": 3320
@@ -1408,7 +1408,7 @@
     "cause": "break_farend",
     "lock": "locked",
     "decision_ms": 5.0,
-    "breaker_open_after_trip_ms": 122.994
+    "breaker_open_after_trip_ms": 122.752
    },
    "checks": [
     {
@@ -1431,7 +1431,7 @@
       },
       "linecheck": [
        {
-        "t": 143507.891692,
+        "t": 146364.479978,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 1,
@@ -1468,7 +1468,7 @@
         "path": 4136,
         "margin": 0.4029,
         "lockoutd": 0,
-        "ack_us": 253.0
+        "ack_us": 181.5
        }
       ],
       "replay_cause": "break_farend"
@@ -1529,7 +1529,7 @@
        "VPRES_N3C"
       ],
       "settings_crc": "0xc16a516c",
-      "lost_in_record": 1872,
+      "lost_in_record": 1885,
       "t_break": 0.7515
      }
     },
@@ -1579,13 +1579,13 @@
        "fire_season": false,
        "span_hint": -1,
        "evidence_id": 1,
-       "since_ms": 1797312269172,
+       "since_ms": 1797315125769,
        "blind_ms_total": 0,
        "trips": 1,
        "closes": 1
       },
       "wave_points": 200,
-      "breaker_open_after_trip_ms": 122.994
+      "breaker_open_after_trip_ms": 122.752
      }
     },
     {
@@ -1606,7 +1606,7 @@
       ],
       "lockoutd": [
        {
-        "t": 143516.095551,
+        "t": 146372.682046,
         "ev": "linecheck_result",
         "feeder": 1,
         "pass": 0,
@@ -1622,12 +1622,12 @@
         "missing": 1,
         "span_hint": 0,
         "why": "far end did not see the probe on every phase",
-        "ms": 240.6,
+        "ms": 240.7,
         "msgs": [
-         59,
-         59,
-         59,
-         59
+         58,
+         58,
+         58,
+         58
         ],
         "lockoutd": 0
        }
