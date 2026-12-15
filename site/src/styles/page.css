@@ -6,6 +6,7 @@
 .ph-strip b { color: var(--ink); font-weight: 500; }
 .ph h1 { font-size: var(--t-h1); margin: var(--s7) 0 var(--s6); }
 .ph .cols { align-items: end; }
+@media (max-width: 960px) { .ph .cols { row-gap: var(--s5); } }
 .ph .lead { margin: 0; }
 .ph-art { margin-top: var(--s7); }
 @media (max-width: 760px) { .ph-strip { grid-template-columns: 1fr 1fr; } .ph-strip > span:nth-child(2) { border-right: 0; } .ph-strip > span:nth-child(n+3) { border-top: 1px solid var(--rule); } .ph-strip > span:last-child { text-align: left; } }
@@ -384,6 +385,13 @@
 /* first-screen motif: the page's own subject in the empty fourth column, wide screens only */
 .ph { position: relative; }
 .ph-motif { display: none; }
+/* narrower screens: the same drawing follows the lead, at the column's width, instead of leaving the first screen bare */
+@media (max-width: 1199px) {
+  .ph:has(.ph-motif) { display: flex; flex-direction: column; }
+  .ph-motif { display: block; order: 10; position: static; width: 100%; max-width: 440px; margin-top: var(--s6); top: auto !important; }
+  .ph-motif .src { margin-top: 10px; }
+  .ph-motif[data-motif='scale'] { display: none; }
+}
 @media (min-width: 1200px) {
   .ph-motif { display: block; position: absolute; right: 0; top: 96px; width: calc((100% - 3 * var(--gutter)) / 4); }
   .ph-motif .src { margin-top: 10px; max-width: none; }
