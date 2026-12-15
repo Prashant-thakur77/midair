@@ -130,8 +130,9 @@ def drive(T: Target, meta: dict, work: str, say=print) -> dict:
     q = subprocess.Popen(T.svpub(meta["quiet_mdw"], qlog, "--loop", "--duration", "120"),
                          stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     try:
-        if not wait_for(lambda: all(lk.get("breaker_healthy") for lk in T.locks()) and len(T.locks()) == n, 15):
-            raise SystemExit("demo: the relay does not hear the breaker IED (check the interface)")
+        if not wait_for(lambda: all(lk.get("breaker_healthy") for lk in T.locks()) and len(T.locks()) == n, 30):
+            raise SystemExit("demo: the relay does not hear the breaker IED (check the interface); "
+                             f"the control room shows {json.dumps(T.locks())}")
         say("breaker IED heard; feeders open. Two crew confirm a close of every feeder:")
         for s in meta["slots"]:      # one control-room screen per feeder: crewd limits requests per screen
             ws = WS(T.ip, T.port)

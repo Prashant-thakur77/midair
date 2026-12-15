@@ -127,7 +127,7 @@ def main():
                               "passed": p["passed"], "total": p["total"]})(load("policy/static_check.json")),
         "requirements": md_tables("docs/REQUIREMENTS.md"),
         "hazards": md_tables("docs/HAZARDS.md"),
-        "bom": md_tables("hardware/BOM.md"),
+        "bom": [r for r in md_tables("hardware/BOM.md") if "item" in r],    # the parts table; printed parts live in hardware/cad
         "limits": {
             "farend_nodes_per_feeder": hdr("qnx/common/feconf.h", "FECONF_MAX_NODES"),
             "feeders": hdr("qnx/common/msgs.h", "MIDAIR_MAX_FEEDERS"),

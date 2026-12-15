@@ -91,8 +91,8 @@ class Run:
         self.start("lockoutd", [f"{BIN_QNX}/lockoutd", "--if", "v1", "--feeders", "1", "--lock", self.lock,
                                 "--crew", self.crew, "--status", os.path.join(self.tmp, "lk_status.json"), *extra],
                    f"lockoutd{self.n_lockoutd}.log")
-        self.wait_for(lambda: os.path.exists(os.path.join(self.run_dir, "lockoutd.sock"))
-                      or self.status(quiet=True) is not None, 5, "lockoutd up")
+        # wait for an answer, not the socket file: a lockoutd killed with -9 leaves its socket behind
+        self.wait_for(lambda: self.status(quiet=True) is not None, 5, "lockoutd up")
 
     # -- observations
     def bkr(self, *args: str) -> dict:
