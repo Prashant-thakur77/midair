@@ -53,9 +53,9 @@ export function Ticket() {
         </>
       ) : <div style={{ color: "#555" }}>No span suggestion for this event. Patrol from the substation outward.</div>}
       {topo && spans.length > 0 && (
-        <div style={{ background: "#0a0e13", borderRadius: 10, marginTop: 12, padding: 6 }}>
-          <FeederMap topo={topo} height={260} spanStyle={() => ({ color: "#33404f", width: 3 })} breakerClosed={lock?.breaker_closed ?? null}
-            markers={spans.map((s, i) => ({ span: s.span, text: `${i + 1}. ${s.span}`, color: i === 0 ? "#ffb020" : "#c99a3a" }))} />
+        <div style={{ background: "#151612", borderRadius: 2, marginTop: 12, padding: 6 }}>
+          <FeederMap topo={topo} height={260} spanStyle={() => ({ color: "#4a4b42", width: 3 })} breakerClosed={lock?.breaker_closed ?? null}
+            markers={spans.map((s, i) => ({ span: s.span, text: `${i + 1}. ${s.span}`, color: i === 0 ? "#d9a54a" : "#c49a52" }))} />
         </div>
       )}
       <div className="photo">Photo of the site (attach on the phone)</div>

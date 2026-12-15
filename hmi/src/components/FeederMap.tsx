@@ -55,13 +55,13 @@ export function FeederMap({ topo, height = 520, spanStyle, breakerClosed, farend
             const m = mid(a, b);
             return (
               <g key={e.name}>
-                <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#3b4757" strokeWidth={2 * k} />
-                <circle cx={m[0] - 4 * k} cy={m[1]} r={6 * k} fill="none" stroke="#8796a8" strokeWidth={1.5 * k} />
-                <circle cx={m[0] + 4 * k} cy={m[1]} r={6 * k} fill="none" stroke="#8796a8" strokeWidth={1.5 * k} />
+                <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#55564c" strokeWidth={2 * k} />
+                <circle cx={m[0] - 4 * k} cy={m[1]} r={6 * k} fill="none" stroke="#b6ad9f" strokeWidth={1.5 * k} />
+                <circle cx={m[0] + 4 * k} cy={m[1]} r={6 * k} fill="none" stroke="#b6ad9f" strokeWidth={1.5 * k} />
               </g>
             );
           }
-          return <line key={e.name} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#3b4757" strokeWidth={2 * k}
+          return <line key={e.name} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#55564c" strokeWidth={2 * k}
             strokeDasharray="5 4" />;
         }
         const st = spanStyle(e);
@@ -71,7 +71,7 @@ export function FeederMap({ topo, height = 520, spanStyle, breakerClosed, farend
             <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={st.color} strokeWidth={(st.width ?? 4) * k}
               strokeDasharray={st.dash} strokeLinecap="round" filter={st.glow ? "url(#glow)" : undefined} />
             {showNames && (
-              <text x={mid(a, b)[0] + 4} y={mid(a, b)[1] - 5} fill="#6f7d8f" fontSize={11 * k}>{e.name}</text>
+              <text x={mid(a, b)[0] + 4} y={mid(a, b)[1] - 5} fill="#9a9285" fontSize={11 * k}>{e.name}</text>
             )}
           </g>
         );
@@ -80,27 +80,27 @@ export function FeederMap({ topo, height = 520, spanStyle, breakerClosed, farend
         const p = P(bus);
         if (!p) return null;
         const r = Math.max(2.5, Math.min(7, Math.sqrt(kw) / 6)) * k;
-        return <circle key={`ld-${bus}`} cx={p[0]} cy={p[1]} r={r} fill="#2a3644" stroke="#4a5768" />;
+        return <circle key={`ld-${bus}`} cx={p[0]} cy={p[1]} r={r} fill="#35362f" stroke="#8a8375" />;
       })}
       {topo.farends.map((fe, i) => {
         const p = P(fe.bus);
         if (!p) return null;
         const n = farend?.[i];
-        const ring = !n ? "#4a5768" : n.fresh ? "var(--ok)" : "var(--alarm)";
+        const ring = !n ? "#8a8375" : n.fresh ? "var(--ok)" : "var(--alarm)";
         return (
           <g key={`fe-${i}`}>
             <title>{`far-end node ${i} at bus ${fe.bus}: ${n ? (n.fresh ? `fresh, ${n.age_ms.toFixed(0)} ms` : "stale") : "no data"}`}</title>
-            <circle cx={p[0]} cy={p[1]} r={17 * k} fill="#0a0e13" stroke={ring} strokeWidth={3 * k} />
+            <circle cx={p[0]} cy={p[1]} r={17 * k} fill="#151612" stroke={ring} strokeWidth={3 * k} />
             {fe.phases.map((ph, k) => {
               const present = n ? (n.present >> (ph - 1)) & 1 : 0;
               const ang = (-90 + k * (360 / fe.phases.length)) * (Math.PI / 180);
               const cx = p[0] + (fe.phases.length > 1 ? 7 * k * Math.cos(ang) : 0);
               const cy = p[1] + (fe.phases.length > 1 ? 7 * k * Math.sin(ang) : 0);
               return <circle key={ph} cx={cx} cy={cy} r={4.2 * k}
-                fill={present ? ["var(--pa-hi)", "var(--pb-hi)", "var(--pc-hi)"][ph - 1] : "#1b2430"}
+                fill={present ? ["var(--pa-hi)", "var(--pb-hi)", "var(--pc-hi)"][ph - 1] : "#2a2b25"}
                 stroke={present ? "none" : "var(--alarm)"} strokeWidth={1.2 * k} />;
             })}
-            <text x={p[0]} y={p[1] + 32 * k} fill="#8796a8" fontSize={12 * k} textAnchor="middle">N{i}</text>
+            <text x={p[0]} y={p[1] + 32 * k} fill="#b6ad9f" fontSize={12 * k} textAnchor="middle">N{i}</text>
           </g>
         );
       })}
@@ -115,7 +115,7 @@ export function FeederMap({ topo, height = 520, spanStyle, breakerClosed, farend
               <animate attributeName="r" values={`${12 * k};${20 * k};${12 * k}`} dur="1.6s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite" />
             </circle>
-            <rect x={c[0] + 18 * k} y={c[1] - 26 * k} rx={5 * k} width={(m.text.length * 7.4 + 14) * k} height={22 * k} fill="#0a0e13"
+            <rect x={c[0] + 18 * k} y={c[1] - 26 * k} rx={2 * k} width={(m.text.length * 7.4 + 14) * k} height={22 * k} fill="#151612"
               stroke={m.color} strokeWidth={k} />
             <text x={c[0] + 25 * k} y={c[1] - 11 * k} fill={m.color} fontSize={13 * k} fontWeight={700}>{m.text}</text>
           </g>
@@ -125,9 +125,9 @@ export function FeederMap({ topo, height = 520, spanStyle, breakerClosed, farend
         <g>
           <title>{`feeder breaker: ${breakerClosed == null ? "unknown" : breakerClosed ? "closed" : "open"}`}</title>
           <rect x={relay[0] - 13 * k} y={relay[1] - 13 * k} width={26 * k} height={26 * k} rx={3 * k}
-            fill={breakerClosed ? "var(--alarm)" : breakerClosed === false ? "#0a0e13" : "#2a3644"}
-            stroke={breakerClosed === false ? "var(--ok)" : "#e8eef4"} strokeWidth={3 * k} />
-          <text x={relay[0]} y={relay[1] - 22 * k} fill="#e8eef4" fontSize={13 * k} fontWeight={700} textAnchor="middle">
+            fill={breakerClosed ? "var(--alarm)" : breakerClosed === false ? "#151612" : "#35362f"}
+            stroke={breakerClosed === false ? "var(--ok)" : "#eee5e0"} strokeWidth={3 * k} />
+          <text x={relay[0]} y={relay[1] - 22 * k} fill="#eee5e0" fontSize={13 * k} fontWeight={700} textAnchor="middle">
             52{breakerClosed === undefined ? "" : breakerClosed === null ? " ?" : breakerClosed ? " CLOSED" : " OPEN"}
           </text>
         </g>

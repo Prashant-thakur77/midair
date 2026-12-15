@@ -71,7 +71,7 @@ export function Events() {
                 </tbody>
               </table>
               <div style={{ display: "flex", gap: 10, marginTop: 16 }} className="no-print">
-                <a className="btn" style={{ padding: "10px 16px", borderRadius: 8, background: "var(--accent)", color: "#03222b", fontWeight: 800 }} href={`/events/${current.dir}/record.cfg`} download>COMTRADE .cfg</a>
+                <a className="btn" style={{ padding: "10px 16px", borderRadius: 2, background: "var(--accent)", color: "#151612", fontWeight: 800 }} href={`/events/${current.dir}/record.cfg`} download>COMTRADE .cfg</a>
                 <a className="ghost" style={{ padding: "9px 14px" }} href={`/events/${current.dir}/record.dat`} download>COMTRADE .dat</a>
                 <a className="ghost" style={{ padding: "9px 14px" }} href={`/events/${current.dir}/event.json`} target="_blank" rel="noreferrer">event.json</a>
               </div>

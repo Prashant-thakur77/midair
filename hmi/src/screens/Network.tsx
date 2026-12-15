@@ -39,10 +39,10 @@ export function Network() {
   const notClosed = lock && lock.state !== "closed";
   const spanStyle = (): SpanStyle => energised
     ? { color: "var(--accent)", width: 4 }
-    : { color: "#33404f", width: 4, dash: energised === false ? "2 6" : undefined };
+    : { color: "#4a4b42", width: 4, dash: energised === false ? "2 6" : undefined };
   const markers = notClosed && label
     ? (label.likely_spans ?? []).map((s, i) => ({ span: s.span, text: `${i + 1}. span ${s.span}, phase ${s.phase} (advice)`,
-      color: i === 0 ? "var(--warn)" : "#c99a3a" }))
+      color: i === 0 ? "var(--warn)" : "#c49a52" }))
     : [];
   return (
     <>
@@ -69,7 +69,7 @@ export function Network() {
             : <div className="empty">No drawing for this feeder.</div>}
           <div className="legend">
             <span><i style={{ background: "var(--accent)" }} />energised span</span>
-            <span><i style={{ background: "#33404f" }} />de-energised</span>
+            <span><i style={{ background: "#4a4b42" }} />de-energised</span>
             <span><i style={{ background: "var(--ok)", height: 10, width: 10, borderRadius: 5 }} />far-end node fresh</span>
             <span><i style={{ background: "var(--alarm)", height: 10, width: 10, borderRadius: 5 }} />stale</span>
             <span><i style={{ background: "var(--warn)" }} />likely span (labeller, advice only)</span>

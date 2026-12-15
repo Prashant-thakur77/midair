@@ -7,7 +7,7 @@ import { lockBadge } from "./Network";
 
 function Rule({ ok, text, detail }: { ok: boolean | null; text: string; detail?: string }) {
   return (
-    <li style={{ display: "flex", gap: 12, alignItems: "baseline", padding: "8px 0", borderBottom: "1px solid #18222d" }}>
+    <li style={{ display: "flex", gap: 12, alignItems: "baseline", padding: "8px 0", borderBottom: "1px solid #2c2d27" }}>
       <span style={{ fontWeight: 900, width: 22, color: ok == null ? "var(--faint)" : ok ? "var(--ok)" : "var(--alarm)" }}>
         {ok == null ? "·" : ok ? "✓" : "✗"}
       </span>
@@ -94,7 +94,7 @@ export function Lockout() {
               {results.length === 0 ? <div className="muted">No request from this screen yet.</div> : (
                 <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {results.map((r, i) => (
-                    <li key={i} style={{ padding: "10px 0", borderBottom: "1px solid #18222d" }}>
+                    <li key={i} style={{ padding: "10px 0", borderBottom: "1px solid #2c2d27" }}>
                       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                         <Badge kind={r.result === "accepted" ? "ok" : r.result === "tokens" || (r.result === "linecheck" && r.state === "close_pending_test") ? "info" : "alarm"}>{r.result.replace(/_/g, " ")}</Badge>
                         {r.crew != null && <span className="muted">crew {r.crew}</span>}

@@ -80,10 +80,10 @@ function PhasorDiagram({ r }: { r: Relay }) {
           </marker>
         ))}
       </defs>
-      <circle cx={C} cy={C} r={R} fill="none" stroke="#233040" />
-      <circle cx={C} cy={C} r={R * 0.5} fill="none" stroke="#1a2430" />
-      <line x1={C - R} y1={C} x2={C + R} y2={C} stroke="#1a2430" />
-      <line x1={C} y1={C - R} x2={C} y2={C + R} stroke="#1a2430" />
+      <circle cx={C} cy={C} r={R} fill="none" stroke="#3a3b34" />
+      <circle cx={C} cy={C} r={R * 0.5} fill="none" stroke="#2a2b25" />
+      <line x1={C - R} y1={C} x2={C + R} y2={C} stroke="#2a2b25" />
+      <line x1={C} y1={C - R} x2={C} y2={C + R} stroke="#2a2b25" />
       {[0, 1, 2].map((p) => {
         const [vx, vy] = tip(r.v_rms[p] / vmax, r.v_ang[p], R);
         const [ix, iy] = tip(r.i_rms[p] / imax, r.i_ang[p], R * 0.62);
@@ -99,7 +99,7 @@ function PhasorDiagram({ r }: { r: Relay }) {
           </g>
         );
       })}
-      <text x={8} y={S - 8} fill="#8796a8" fontSize={11}>solid: voltage · dashed: current{Math.max(...r.i_rms) < I_MIN_A ? " (no current flowing)" : ""}</text>
+      <text x={8} y={S - 8} fill="#b6ad9f" fontSize={11}>solid: voltage · dashed: current{Math.max(...r.i_rms) < I_MIN_A ? " (no current flowing)" : ""}</text>
     </svg>
   );
 }
@@ -113,14 +113,14 @@ function WaveChart({ w, chans, scale, unit }: { w: WaveMsg; chans: ("ia" | "ib" 
   const y = (v: number) => H / 2 - (v / peak) * (H / 2 - 14);
   return (
     <svg className="svgbox" viewBox={`0 0 ${Wd} ${H}`} role="img" aria-label="waveforms">
-      <line x1={50} y1={H / 2} x2={Wd - 10} y2={H / 2} stroke="#233040" />
+      <line x1={50} y1={H / 2} x2={Wd - 10} y2={H / 2} stroke="#3a3b34" />
       {[0, 50, 100, 150, 200].map((ms) => (
         <g key={ms}>
-          <line x1={x((ms / 200) * (n - 1))} y1={10} x2={x((ms / 200) * (n - 1))} y2={H - 10} stroke="#18222d" />
-          <text x={x((ms / 200) * (n - 1))} y={H - 1} fill="#6f7d8f" fontSize={11} textAnchor="middle">{ms - 200} ms</text>
+          <line x1={x((ms / 200) * (n - 1))} y1={10} x2={x((ms / 200) * (n - 1))} y2={H - 10} stroke="#2c2d27" />
+          <text x={x((ms / 200) * (n - 1))} y={H - 1} fill="#9a9285" fontSize={11} textAnchor="middle">{ms - 200} ms</text>
         </g>
       ))}
-      <text x={6} y={16} fill="#8796a8" fontSize={11}>{fmt(peak, peak < 10 ? 2 : 0)} {unit}</text>
+      <text x={6} y={16} fill="#b6ad9f" fontSize={11}>{fmt(peak, peak < 10 ? 2 : 0)} {unit}</text>
       {data.map((d, k) => {
         const p = d.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
         return (

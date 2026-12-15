@@ -82,25 +82,25 @@ export function FallClock() {
         </span>}>
         <svg className="svgbox" viewBox={`0 0 ${W} ${H + 120}`} role="img" aria-label="fall clock">
           {/* height against time */}
-          <path d={`${curve} L${x(tl.landMs)},${yH(0)} L${x(0)},${yH(0)} Z`} fill="#3dd6f512" />
-          <path d={curve} fill="none" stroke="#56606e" strokeWidth={2} />
-          <line x1={x(0)} y1={yH(0)} x2={W - RIGHT} y2={yH(0)} stroke="#8b5e34" strokeWidth={4} />
-          <text x={x(0) - 10} y={yH(0) + 5} fill="#8796a8" fontSize={13} textAnchor="end">ground</text>
-          <text x={x(0) - 10} y={yH(height) + 5} fill="#8796a8" fontSize={13} textAnchor="end">{fmt(height, 2)} m</text>
+          <path d={`${curve} L${x(tl.landMs)},${yH(0)} L${x(0)},${yH(0)} Z`} fill="#9db6dc14" />
+          <path d={curve} fill="none" stroke="#7c766a" strokeWidth={2} />
+          <line x1={x(0)} y1={yH(0)} x2={W - RIGHT} y2={yH(0)} stroke="#8b6a44" strokeWidth={4} />
+          <text x={x(0) - 10} y={yH(0) + 5} fill="#b6ad9f" fontSize={13} textAnchor="end">ground</text>
+          <text x={x(0) - 10} y={yH(height) + 5} fill="#b6ad9f" fontSize={13} textAnchor="end">{fmt(height, 2)} m</text>
           {/* where the wire was when the line went dead */}
           {have && ok && (
             <g>
-              <line x1={x(tl.openMs!)} y1={yH(tl.heightAtDeadM!)} x2={x(tl.openMs!)} y2={yH(0)} stroke="var(--ok)" strokeDasharray="3 4" />
-              <circle cx={x(tl.openMs!)} cy={yH(tl.heightAtDeadM!)} r={6} fill="none" stroke="var(--ok)" strokeWidth={2} />
-              <text x={x(tl.openMs!) + 12} y={yH(tl.heightAtDeadM!) + 24} fill="var(--ok)" fontSize={14} fontWeight={700}>
+              <line x1={x(tl.openMs!)} y1={yH(tl.heightAtDeadM!)} x2={x(tl.openMs!)} y2={yH(0)} stroke="var(--dead)" strokeDasharray="3 4" />
+              <circle cx={x(tl.openMs!)} cy={yH(tl.heightAtDeadM!)} r={6} fill="none" stroke="var(--dead)" strokeWidth={2} />
+              <text x={x(tl.openMs!) + 12} y={yH(tl.heightAtDeadM!) + 24} fill="var(--dead)" fontSize={14} fontWeight={700}>
                 line dead here, {fmt(tl.heightAtDeadM, 1)} m up
               </text>
             </g>
           )}
           {/* the wire now */}
           {have && <line x1={x(Math.min(t, tl.landMs))} y1={yH(hNow) - 3} x2={x(Math.min(t, tl.landMs))} y2={yH(hNow) + 3}
-            stroke={dead ? "var(--ok)" : "var(--alarm)"} strokeWidth={10} strokeLinecap="round" />}
-          {have && <circle cx={x(Math.min(t, tl.landMs))} cy={yH(hNow)} r={9} fill={dead ? "var(--ok)" : "var(--alarm)"}>
+            stroke={dead ? "var(--dead)" : "var(--alarm)"} strokeWidth={10} strokeLinecap="round" />}
+          {have && <circle cx={x(Math.min(t, tl.landMs))} cy={yH(hNow)} r={9} fill={dead ? "var(--dead)" : "var(--alarm)"}>
             {!dead && <animate attributeName="opacity" values="1;0.4;1" dur="0.4s" repeatCount="indefinite" />}
           </circle>}
           {have && (() => {
@@ -108,28 +108,28 @@ export function FallClock() {
             const nearEnd = px > W - 220;
             return (
               <text x={nearEnd ? px - 14 : px + 14} y={yH(hNow) - 14} textAnchor={nearEnd ? "end" : "start"}
-                fill={dead ? "var(--ok)" : "#ffd6de"} fontSize={15} fontWeight={700}>
+                fill={dead ? "var(--dead)" : "#f4d3cf"} fontSize={15} fontWeight={700}>
                 {t >= tl.landMs ? (dead ? "landed on a dead line" : "landed live") : `${dead ? "dead" : "live"} · ${fmt(hNow, 1)} m`}
               </text>
             );
           })()}
           {/* the timeline bar */}
           <g transform={`translate(0 ${H + 10})`}>
-            <rect x={x(0)} y={20} width={x(span) - x(0)} height={34} rx={6} fill="#16202b" />
-            <rect x={x(0)} y={20} width={Math.max(0, x(Math.min(t, tl.openMs ?? t)) - x(0))} height={34} rx={6} fill="#ff4d6d55" />
+            <rect x={x(0)} y={20} width={x(span) - x(0)} height={34} rx={2} fill="#262722" />
+            <rect x={x(0)} y={20} width={Math.max(0, x(Math.min(t, tl.openMs ?? t)) - x(0))} height={34} rx={2} fill="#e0736b55" />
             {tl.openMs != null && t > tl.openMs && (
-              <rect x={x(tl.openMs)} y={20} width={Math.max(0, x(Math.min(t, tl.landMs)) - x(tl.openMs))} height={34} fill="#2bd9a055" />
+              <rect x={x(tl.openMs)} y={20} width={Math.max(0, x(Math.min(t, tl.landMs)) - x(tl.openMs))} height={34} fill="#9db6dc55" />
             )}
             {ticks.map((ms) => (
               <g key={ms}>
-                <line x1={x(ms)} y1={56} x2={x(ms)} y2={ms % 500 === 0 ? 66 : 61} stroke="#4a5768" />
-                {ms % 500 === 0 && <text x={x(ms)} y={82} fill="#8796a8" fontSize={12} textAnchor="middle">{ms} ms</text>}
+                <line x1={x(ms)} y1={56} x2={x(ms)} y2={ms % 500 === 0 ? 66 : 61} stroke="#8a8375" />
+                {ms % 500 === 0 && <text x={x(ms)} y={82} fill="#b6ad9f" fontSize={12} textAnchor="middle">{ms} ms</text>}
               </g>
             ))}
-            <line x1={x(0)} y1={14} x2={x(0)} y2={56} stroke="#e8eef4" strokeWidth={3} />
-            <text x={x(0) - 10} y={42} fill="#e8eef4" fontSize={14} fontWeight={700} textAnchor="end">wire parts</text>
+            <line x1={x(0)} y1={14} x2={x(0)} y2={56} stroke="#eee5e0" strokeWidth={3} />
+            <text x={x(0) - 10} y={42} fill="#eee5e0" fontSize={14} fontWeight={700} textAnchor="end">wire parts</text>
             {have && <Marker x={x(tl.decisionMs)} label={`decision ${fmt(tl.decisionMs, 0)} ms`} color="var(--accent)" up anchor="start" />}
-            {tl.openMs != null && <Marker x={x(tl.openMs)} label={`current zero ${fmt(tl.openMs, 0)} ms`} color="var(--ok)" anchor="start" />}
+            {tl.openMs != null && <Marker x={x(tl.openMs)} label={`current zero ${fmt(tl.openMs, 0)} ms`} color="var(--dead)" anchor="start" />}
             <Marker x={x(tl.landMs)} label={`lands ${fmt(tl.landMs, 0)} ms`} color="var(--warn)" up anchor="end" />
           </g>
         </svg>

@@ -13,7 +13,7 @@ interface FeederCov {
 }
 interface CoverageFile { split: string; mode: string; source: string; feeders: Record<string, FeederCov> }
 
-const COL = { high: "#2bd9a0", low: "#ffb020", blind: "#ff4d6d", none: "#3a4250" };
+const COL = { high: "#8fd09b", low: "#d9a54a", blind: "#e0736b", none: "#4a4b42" };
 
 export function spanColor(vals: (SpanCov | undefined)[]): string {
   const one = (v?: SpanCov) => {
