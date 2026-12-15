@@ -41,7 +41,7 @@
 @media (max-width: 900px) {
   .walk { grid-template-columns: 1fr; }
   /* pinned from the very top with the header's height as paper, so nothing shows through when the header slides away */
-  .walk-art { position: sticky; top: 0; height: calc(36svh + var(--header-h)); padding-top: var(--header-h); grid-column: 1; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--rule-strong); box-sizing: border-box; }
+  .walk-art { position: sticky; top: 0; height: calc(min(34svh, 250px) + var(--header-h)); padding-top: var(--header-h); grid-column: 1; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--rule-strong); box-sizing: border-box; }
   .walk-steps { grid-column: 1; padding-bottom: 10vh; }
   .walk-steps li { min-height: 48vh; }
 }
@@ -64,7 +64,10 @@
 .tagplay svg { width: 100%; height: auto; max-height: 420px; }
 .tagplay .acts { display: grid; gap: 8px; align-content: start; }
 .tagplay .acts .btn { justify-content: space-between; }
-.tagplay .log { font-family: var(--f-mono); font-size: 13px; border-top: 1px solid var(--rule); padding-top: var(--s3); margin-top: var(--s3); height: 12em; overflow: hidden; }
+.tagplay .log { font-family: var(--f-mono); font-size: 13px; border-top: 1px solid var(--rule); padding-top: var(--s3); margin-top: var(--s3); min-height: 12em; }
+.tagplay .log p:first-child { color: var(--ink); font-weight: 600; } .tagplay .log p:first-child.no { color: var(--enamel); }
+.tagplay .acts .btn:disabled { opacity: .55; cursor: progress; }
+@media (max-width: 560px) { .tagplay .acts .btn { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 14px; text-align: left; } }
 .tagplay .log p { margin: 0 0 4px; font-size: 13px; }
 .tagplay .log .no { color: var(--enamel); }
 .tp .ink { stroke: var(--ink); fill: none; stroke-width: 1.4; } .tp .hair { stroke: var(--ink); fill: none; stroke-width: .8; }
@@ -124,7 +127,7 @@
 .gate-art { width: 100%; height: auto; }
 .gate-art text { font-family: var(--f-mono); font-size: 13px; fill: var(--ink); }
 .gate-art.compact text:not(.big) { font-size: 12px; }
-@media (max-width: 600px) { .gate { padding: 12px; } }
+@media (max-width: 600px) { .gate { padding: 12px; } .gate-acts button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 10px; } .gate-acts button .mono { font-weight: 700; } }
 .gate-art text.q { fill: var(--ink-quiet); font-size: 12px; }
 .gate-art text.big { font-family: var(--f-display); font-weight: 850; font-stretch: 66%; font-size: 26px; }
 .gate-art .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; } .gate-art .box.strong { stroke-width: 2.4; }
@@ -142,7 +145,7 @@
 .steps-run li { border-top: 1px solid var(--rule); padding: var(--s4) 0; display: grid; grid-template-columns: 40px 1fr; gap: var(--s3); }
 .steps-run li::before { counter-increment: r; content: counter(r); font-family: var(--f-mono); font-size: 13px; color: var(--ink-quiet); }
 .status-tbl td:last-child { font-family: var(--f-mono); font-size: 13px; }
-.pend { color: var(--enamel); } .done { color: var(--blueprint); }
+.pend { color: var(--ink-quiet); font-style: italic; } .done { color: var(--blueprint); }
 .warn { border: 1px solid var(--ink); background: var(--tag); border-radius: 10px; padding: var(--s5); display: grid; grid-template-columns: auto 1fr; gap: var(--s5); align-items: center; }
 .warn b { font-family: var(--f-display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: 40px; line-height: .9; color: var(--enamel); }
 .warn p { margin: 0; }
@@ -220,7 +223,7 @@
 .calc-dl div { display: flex; justify-content: space-between; gap: var(--s4); padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .calc-dl dt { color: var(--ink-quiet); }
 .calc-dl dd { margin: 0; font-family: var(--f-mono); font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
-.calc-dl.warn div:first-child dd { color: var(--enamel); }
+.calc-dl.over div:first-child dd { color: var(--enamel); }
 .calc-sweep { box-sizing: content-box; width: calc(100% - 2px); height: 170px; display: block; border: 1px solid var(--rule); background: var(--paper-raised); margin-bottom: var(--s3); }
 .calc-sweep text, .rec-svg text { font: 12px var(--f-mono); fill: var(--ink-quiet); }
 .calc-sweep .zero, .rec-svg .zero { stroke: var(--rule-strong); stroke-width: 1; }
@@ -383,14 +386,13 @@
 @media (min-width: 1200px) {
   .ph-motif { display: block; position: absolute; right: 0; top: 96px; width: calc((100% - 3 * var(--gutter)) / 4); }
   .ph-motif .src { margin-top: 10px; max-width: none; }
-  .ph:has(.ph-motif) .cols > .src { grid-column: span 1; }
 }
 .motif { display: block; overflow: visible; }
 .motif text { font-family: var(--f-mono); font-size: 12px; fill: var(--ink); }
 .motif .cap { font-size: 12px; } .motif .q { fill: var(--ink-quiet); }
 .motif .cv { stroke-width: 2; stroke-linecap: round; }
-.motif .cv.air { stroke: var(--blueprint); } .motif .cv.blind { stroke: var(--ink-quiet); stroke-dasharray: 3 3; } .motif .cv.untested { stroke: var(--rule-strong); stroke-width: 1; }
-.motif .node { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; } .motif .stn { fill: var(--ink); }
+.motif .cv.air { stroke: var(--ink); } .motif .cv.blind { stroke: var(--enamel); stroke-dasharray: 1 4; stroke-width: 2.6; } .motif .cv.untested { stroke: var(--steel); stroke-width: 1; }
+.motif .node { fill: var(--paper-raised); stroke: var(--blueprint); stroke-width: 2.4; } .motif .stn { fill: var(--ink); }
 .motif .sq { fill: var(--ink); } .motif .sq.live { fill: var(--enamel); }
 .motif .tile { fill: none; stroke: var(--ink); } .motif .tile.fixed { fill: var(--blueprint); stroke: var(--blueprint); } .motif .tile.open { stroke: var(--enamel); stroke-dasharray: 4 3; }
 .motif .tt { font-weight: 600; } .motif .tt.on, .motif .ts.on { fill: var(--paper); } .motif .ts { fill: var(--enamel); }
@@ -399,3 +401,18 @@
 .motif .bkr { fill: var(--enamel); } .motif .scr { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 /* where the right column is a contents list, the lead reads straight on from the headline */
 .ph .cols:has(.tool-nav) { align-items: start; }
+
+/* on a phone the result rides along while the inputs are changed: the number sticks to the top of the screen */
+@media (max-width: 760px) {
+  .calc { display: flex; flex-direction: column; }
+  .calc-out { display: contents; }
+  .calc-n { order: -2; position: sticky; top: 0; z-index: 3; background: var(--paper); margin: 0; padding: 10px 0 8px; border-bottom: 1px solid var(--rule-strong); }
+  .calc-s { order: -1; margin-top: 0; }
+}
+
+/* a median and its max: two lines that never break inside a number */
+.tbl td.two { white-space: nowrap; } .tbl td.two small { display: block; color: var(--ink-quiet); }
+.motif .pbox.pend, .motif .scr.pend { fill: none; stroke: var(--ink-quiet); stroke-dasharray: 4 3; }
+
+/* the source line reads under the lead it backs, not in a column of its own */
+.ph .cols > .src { grid-column: 1 / span 2; margin-top: var(--s3); }

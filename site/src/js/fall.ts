@@ -62,7 +62,7 @@ export function mountFall(root: HTMLElement) {
     const r = svg.getBoundingClientRect();
     W = Math.round(Math.max(300, r.width)); H = Math.round(Math.max(200, r.height));
     GROUND = H - 26; PXM = (GROUND - 70) / 15;
-    const margin = W < 560 ? 46 : W < 1000 ? 110 : 220;
+    const margin = W < 560 ? 60 : W < 1000 ? 110 : 220; // the crossarm reaches 52 px either side of the pole
     poles = [margin, W - margin];
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }
@@ -243,7 +243,8 @@ export function mountFall(root: HTMLElement) {
     if (!tagG) return;
     tagG.innerHTML = '';
     if (!on) { tagG.setAttribute('opacity', '0'); return; }
-    const x = poles[0] + 40, y = Math.max(GROUND - 170, attachY() + 20);
+    // hangs below the crossarm, but never lower than the ground allows (a 92 px tag on a low pole)
+    const x = poles[0] + 40, y = Math.min(Math.max(GROUND - 170, attachY() + 20), GROUND - 96);
     el('path', { d: `M${x},${y - 18} l0,14`, class: 'ink hair' }, tagG);
     el('rect', { x: x - 38, y: y - 4, width: 76, height: 92, rx: 3, class: 'dtag' }, tagG);
     el('rect', { x: x - 38, y: y - 4, width: 76, height: 24, class: 'dtag-band' }, tagG);
@@ -256,6 +257,18 @@ export function mountFall(root: HTMLElement) {
   }
 
   const fmtMs = (s: number) => `T+${String(Math.round(s * 1000)).padStart(4, '0')} ms`;
+  // where the wire touched the ground: a tick and the time, so the end of the fall is read, not guessed
+  function markLanding() {
+    const g = svg.querySelector('.fall-art');
+    if (!g) return;
+    g.querySelector('.land')?.remove();
+    const ins = insulators();
+    const bx = onSpan(ins[0][2], ins[1][2], 34, breakX)[0];
+    const lg = el('g', { class: 'land' }, g);
+    el('path', { d: `M${bx},${GROUND - 6} v8`, class: 'ink th' }, lg);
+    const t = el('text', { x: bx, y: GROUND + 22, 'text-anchor': 'middle', class: 'lbl land-t' }, lg);
+    t.textContent = `lands ${fmtMs(fallTime())}`;
+  }
 
   // The clock axis is broken at 100 ms: the first 100 ms (decision, trip, open) get 40% of the width.
   const ZOOM = 0.1, ZW = 0.4;
@@ -302,6 +315,7 @@ export function mountFall(root: HTMLElement) {
     const finish = () => {
       renderFall(tl); markClock(tl);
       tReadout.textContent = fmtMs(tl);
+      markLanding();
       state = 'locked'; root.dataset.state = 'locked';
       setStatus('locked'); showTag(true); breaker('open'); showPayoff(true);
       verdict.textContent = verdictText();
@@ -336,7 +350,7 @@ export function mountFall(root: HTMLElement) {
       live.textContent = verdict.textContent;
       closeBtn.textContent = 'Repair the span, then close';
       repairStep = 1;
-      payS.textContent = 'Close refused. The line check sees phase A missing at the far end.';
+      payS.textContent = 'to spare. Close refused: the line check sees phase A missing at the far end.';
       if (!reduced) closeBtn.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }], { duration: 180, easing: 'linear' });
     } else if (repairStep === 1) {
       repairStep = 0; state = 'repaired'; root.dataset.state = 'closed';
@@ -356,7 +370,7 @@ export function mountFall(root: HTMLElement) {
     h = Number(hSlider.value);
     hOut.textContent = `${h.toFixed(2)} m`;
     fallOut.textContent = `${fallTime().toFixed(2)} s`;
-    if (state !== 'falling') { draw(); placeClock(); markClock(0); state = state === 'locked' ? 'locked' : 'closed'; if (state === 'locked') { renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); showTag(true); breaker('open'); showPayoff(true); } verdict.textContent = state === 'locked' ? verdictText() : `At ${h.toFixed(2)} m a wire takes ${fallTime().toFixed(2)} s to land; the breaker opened ${Math.round(T_OPEN * 1000)} ms after the break.`; }
+    if (state !== 'falling') { draw(); placeClock(); markClock(0); state = state === 'locked' ? 'locked' : 'closed'; if (state === 'locked') { renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); markLanding(); showTag(true); breaker('open'); showPayoff(true); } verdict.textContent = state === 'locked' ? verdictText() : `At ${h.toFixed(2)} m a wire takes ${fallTime().toFixed(2)} s to land; the breaker opened ${Math.round(T_OPEN * 1000)} ms after the break.`; }
   };
   hSlider.addEventListener('input', onH);
   // the slider keeps 0.01 m resolution (the run's own height), but the keys move it in useful steps
@@ -375,21 +389,23 @@ export function mountFall(root: HTMLElement) {
   if (lampLocked()) {
     // F1 was left locked earlier in this visit: the scene comes back as it was left
     state = 'locked'; root.dataset.state = 'locked';
-    renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime());
+    renderFall(fallTime()); markClock(fallTime()); tReadout.textContent = fmtMs(fallTime()); markLanding();
     showTag(true); breaker('open'); showPayoff(true);
     verdict.textContent = `${verdictText()}. F1 is still locked from earlier in this visit.`;
     closeBtn.textContent = 'Try to close F1';
     dropBtn.querySelector('span')!.textContent = 'Drop it again';
   }
   let rt = 0;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { layout(); if (state === 'falling') return; draw(); if (state === 'locked') { renderFall(fallTime()); showTag(true); breaker('open'); showPayoff(true); } }, 150); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { layout(); if (state === 'falling') return; draw(); if (state === 'locked') { renderFall(fallTime()); markLanding(); showTag(true); breaker('open'); showPayoff(true); } }, 150); });
 
   // idle life: the sample counter (4,000 per second per feeder), only while the hero is on screen
-  if (samples && !reduced) {
+  // with reduced motion the count still runs, updated once a second instead of every frame
+  if (samples) {
     let on = true, n = 0, last = performance.now();
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; last = performance.now(); });
     io.observe(root);
-    const loop = (now: number) => { if (on) { n += Math.round((now - last) * 4); last = now; samples.textContent = n.toLocaleString('en-US'); } requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
+    const step = (now: number) => { if (on) { n += Math.round((now - last) * 4); last = now; samples.textContent = n.toLocaleString('en-US'); } };
+    if (reduced) window.setInterval(() => step(performance.now()), 1000);
+    else { const loop = (now: number) => { step(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
 }

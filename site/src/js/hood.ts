@@ -65,7 +65,7 @@ function send(r: Req, btn: HTMLButtonElement) {
   tl?.kill();
   const y0 = rowY(r.row);
   pkt.setAttribute('class', `pkt ${r.pass === 'breaker' ? 'ok' : r.pass === 'lockoutd' ? 'hold' : 'no'}`);
-  const end = r.pass === 'policy' ? { x: CW + 4, y: y0 } : r.pass === 'gate' ? { x: GX, y: 150 } : r.pass === 'lockoutd' ? { x: LX + LW / 2, y: 150 } : { x: BX + BW / 2, y: 150 };
+  const end = r.pass === 'policy' ? { x: CW + 4, y: y0 } : r.pass === 'gate' ? { x: GX, y: 150 } : r.pass === 'lockoutd' ? { x: LX - 9, y: 150 } : { x: BX - 9, y: 150 }; // stops at the box's edge, never on its label
   if (reduced) {
     gsap.set(pkt, { attr: { x: end.x - 6, y: end.y - 6 }, opacity: 1 });
     gsap.set(stop, { attr: { transform: `translate(${end.x - 14},${end.y})` }, opacity: r.pass === 'gate' || r.pass === 'policy' ? 1 : 0 });
@@ -75,8 +75,8 @@ function send(r: Req, btn: HTMLButtonElement) {
   gsap.set(stop, { opacity: 0 });
   tl.set(pkt, { attr: { x: CW - 2, y: y0 - 6 }, opacity: 1 });
   if (r.pass !== 'policy') tl.to(pkt, { attr: { x: GX - 6, y: 144 }, duration: 0.32, ease: 'power1.in' });
-  if (r.pass === 'lockoutd' || r.pass === 'breaker') tl.to(pkt, { attr: { x: LX + LW / 2 - 6 }, duration: 0.18, ease: 'none' });
-  if (r.pass === 'breaker') tl.to(pkt, { attr: { x: BX + BW / 2 - 6 }, duration: 0.14, ease: 'none' });
+  if (r.pass === 'lockoutd') tl.to(pkt, { attr: { x: LX - 15 }, duration: 0.12, ease: 'none' });
+  if (r.pass === 'breaker') tl.to(pkt, { attr: { x: BX - 15 }, duration: 0.3, ease: 'none' });
   if (r.pass === 'gate' || r.pass === 'policy')
     tl.set(stop, { attr: { transform: `translate(${end.x - 14},${end.y})` }, opacity: 1 }).to(pkt, { opacity: 0, duration: 0.09 });
 }

@@ -21,7 +21,7 @@ const coverage: Draw = (svg, W) => {
   const H = Math.round((y1 - y0) * k) + 16;
   const X = (x: number) => 8 + (x - x0) * k, Y = (y: number) => 8 + (y - y0) * k;
   for (const [ax, ay, bx, by, st] of c.lines) el('line', { x1: X(ax), y1: Y(ay), x2: X(bx), y2: Y(by), class: `cv ${st}` }, svg);
-  for (const [nx, ny] of c.nodes) el('rect', { x: X(nx) - 4, y: Y(ny) - 4, width: 8, height: 8, class: 'node' }, svg);
+  for (const [nx, ny] of c.nodes) el('circle', { cx: X(nx), cy: Y(ny), r: 5, class: 'node' }, svg);
   el('rect', { x: X(c.station[0]) - 6, y: Y(c.station[1]) - 6, width: 12, height: 12, class: 'stn' }, svg);
   return H;
 };
@@ -82,12 +82,13 @@ const gate: Draw = (svg, W) => {
 };
 
 const bench: Draw = (svg, W) => {
-  const units = [['Development machine', 'host build, no QNX'], ['QEMU', 'QNX 8.0 image'], ['Raspberry Pi 5', 'QNX 8.0 image']];
+  // honest about status: only the host build runs today; the QNX images wait on the SDP (see the status table below)
+  const units: [string, string, boolean][] = [['Development machine', 'host build · runs today', true], ['QEMU', 'QNX 8.0 image · pending', false], ['Raspberry Pi 5', 'QNX 8.0 image · pending', false]];
   const h = 64, gap = 40;
-  units.forEach(([a, b], i) => {
+  units.forEach(([a, b, ok], i) => {
     const y = i * (h + gap);
-    el('rect', { x: 0.5, y: y + 0.5, width: W - 1, height: h, class: 'pbox' }, svg);
-    el('rect', { x: 12, y: y + 14, width: 44, height: 30, class: 'scr' }, svg);
+    el('rect', { x: 0.5, y: y + 0.5, width: W - 1, height: h, class: ok ? 'pbox' : 'pbox pend' }, svg);
+    el('rect', { x: 12, y: y + 14, width: 44, height: 30, class: ok ? 'scr' : 'scr pend' }, svg);
     el('path', { d: `M26,${y + 50} h16`, class: 'wire thin' }, svg);
     el('text', { x: 70, y: y + 28, class: 'pt' }, svg, a);
     el('text', { x: 70, y: y + 46, class: 'cap q' }, svg, b);

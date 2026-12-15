@@ -13,7 +13,7 @@
 <div class="sheet">
   <header class="ph">
     <div class="ph-strip"><span><b>§ 02</b> Evidence</span><span>Sheet 3 of 11</span><span>IEEE 34 · IEEE 123 · held out</span><span>Unit EV-1</span></div>
-    <div class="ph-motif" data-motif="coverage" aria-hidden="true"><p class="src">IEEE 123, held out. Blue: dead before ground in at least 90% of tested breaks. Dashed: blind zone. Squares: far-end nodes.</p></div>
+    <div class="ph-motif" data-motif="coverage" aria-hidden="true"><p class="src">IEEE 123, held out, keyed like the maps below. Solid: dead before ground in at least 90% of tested breaks. Red dots: blind zone. Rings: far-end nodes.</p></div>
     <div class="cols"><h1 class="span-3" data-rise><span class="mask"><span>Every number,</span></span><span class="mask"><span>with its baseline.</span></span></h1></div>
     <div class="cols">
       <p class="lead span-2">Each figure on this site is recomputed by a script from a file under <code>evidence/</code>. The check fails if any published number drifts from its source. Misses are shown in the same table as wins.</p>
@@ -39,7 +39,7 @@
           <tr><td>Baseline: our 51/51N overcurrent relay</td><td class="n">{{claim:heldout.ieee34.base_51.air}}</td><td class="n">{{claim:heldout.ieee123.base_51.air}}</td></tr>
           <tr><td>Non-break events (load steps, motors, capacitors, fuses, cold load, DER trips)</td><td class="n">{{claim:heldout.ieee34.full.nonbreak}}</td><td class="n">{{claim:heldout.ieee123.full.nonbreak}}</td></tr>
           <tr><td>MIDAIR false trips</td><td class="n">{{claim:heldout.ieee34.full.false_trips}}</td><td class="n">{{claim:heldout.ieee123.full.false_trips}}</td></tr>
-          <tr><td>MIDAIR decision time, median / max</td><td class="n">{{claim:heldout.ieee34.full.p50_ms}} <small class="mono">/ {{claim:heldout.ieee34.full.max_ms}}</small></td><td class="n">{{claim:heldout.ieee123.full.p50_ms}} <small class="mono">/ {{claim:heldout.ieee123.full.max_ms}}</small></td></tr>
+          <tr><td>MIDAIR decision time, median / max</td><td class="n two">{{claim:heldout.ieee34.full.p50_ms}} <small class="mono">max {{claim:heldout.ieee34.full.max_ms}}</small></td><td class="n two">{{claim:heldout.ieee123.full.p50_ms}} <small class="mono">max {{claim:heldout.ieee123.full.max_ms}}</small></td></tr>
         </tbody>
         <caption class="src">evidence/heldout/RESULTS.md · python -m host.eval.report heldout · decision times from the detector library on recorded waves, not from a target</caption>
       </table>

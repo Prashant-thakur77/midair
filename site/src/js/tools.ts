@@ -86,12 +86,13 @@ const C = claims as Record<string, string>;
     el('line', { x1: L, x2: W - R, y1: Y(0), y2: Y(0), class: 'zero' }, sweep);
     el('text', { x: L - 6, y: Y(0) + 4, 'text-anchor': 'end' }, sweep, '0');
     el('text', { x: L - 6, y: T + 10, 'text-anchor': 'end' }, sweep, `+${Math.round(hi)}`);
+    el('text', { x: L - 6, y: H - B, 'text-anchor': 'end' }, sweep, `${Math.round(lo)}`);
     let d = '';
     for (let h = h0; h <= h1 + 1e-9; h += 0.25) d += `${d ? 'L' : 'M'}${X(h).toFixed(1)},${Y(fall(h) - tt).toFixed(1)}`;
     el('path', { d, class: 'curve' }, sweep);
     for (const h of [5, 10, 15, 20]) {
       el('line', { x1: X(h), x2: X(h), y1: H - B, y2: H - B + 5, class: 'tick' }, sweep);
-      el('text', { x: X(h), y: H - 8, 'text-anchor': 'middle' }, sweep, st.unit === 'ft' ? `${Math.round(h / FT)} ft` : `${h} m`);
+      el('text', { x: X(h), y: H - 8, 'text-anchor': h === h1 ? 'end' : 'middle' }, sweep, st.unit === 'ft' ? `${Math.round(h / FT)} ft` : `${h} m`);
     }
     const hc = Math.min(h1, Math.max(h0, st.h));
     el('circle', { cx: X(hc), cy: Y(fall(hc) - tt), r: 5, class: fall(hc) - tt >= 0 ? 'dot' : 'dot late' }, sweep);
@@ -202,7 +203,7 @@ const C = claims as Record<string, string>;
       ['Spans covered', `${cov.size} of ${reach.length}`],
       ['Spans still blind', `${reach.length - cov.size}`],
     ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-    pdl.classList.toggle('warn', chosen.size > MAXN);
+    pdl.classList.toggle('over', chosen.size > MAXN);
   }
   function suggest() {
     const cov = coveredBy(chosen);

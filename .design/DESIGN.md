@@ -123,7 +123,9 @@ demo's trip time (header lamp: closed → tripped); the breaker opens (phase goe
 the wire lands at √(2h/g); the verdict reads "Dead before ground · 1.234 s to spare" (from the claim),
 the DANGER tag hangs, the header shows "F1 locked · tagged". **Try to close F1** is refused with the
 reason; **Repair the span, then close** closes it. **Replay 20× slower** runs the same timeline
-stretched. A height slider (3-15 m, 0.01 m steps, starting at the run's own height) changes the fall and the verdict; at the run's height the clock uses the run's own landing time, so it matches the claims to the millisecond. The breaker drawing (52 · F1, top left) moves CLOSED → TRIP SENT → OPEN · DEAD, its blade swinging 30° on the trip ease; the payoff number (the margin, display type, blueprint; enamel when the wire lands live) appears above the break point with **Try to close F1** under it. Phones: the payoff sits top right at 40px, the clock labels shorten. The clock under the scene has a
+stretched. A height slider (3-15 m; arrows move 0.1 m, Shift or Page keys 1 m, so the run's own 8.46 m stays reachable) changes the fall and the verdict; at the run's height the clock uses the run's own landing time, so it matches the claims to the millisecond. The breaker drawing (52 · F1, top left) moves CLOSED → TRIP SENT → OPEN · DEAD, its blade swinging 30° on the trip ease; the payoff (the margin in 56px display type, blueprint; enamel when the wire lands live) is one row along the top of the scene, centred over the break but clear of the breaker panel, with **Try to close F1** at its end, so it never covers a conductor. Phones: only the button sits on the scene (top right); the clock line already states the margin, and "break 0 ms" sits one row above "trips".
+
+State colour: the headline's "it lands." is ink at rest, enamel while the wire falls live, and blueprint once MIDAIR has made it dead (enamel stays if the wire lands live). When the breaker opens, every conductor in the span turns dashed ink, not only the broken phase, so the live-to-dead change at T+80 ms is visible at full speed. The broken phase is A, as in the run; a lock set earlier in the visit is restored on return (sessionStorage), with the clock and payoff it had. The clock under the scene has a
 broken axis so the first 100 ms gets 40% of the width. Mobile: the same scene, smaller, the clock
 stacked. Reduced motion: the timeline jumps to its states in order.
 
@@ -200,6 +202,19 @@ and the case list. Command block with copy. Low-voltage sign. Page wipe. Self-te
 | Datasheet | one printable sheet for an evaluation file | function · interfaces · capacity · performance · processes · hardware · limits · evidence index | none; prints clean |
 | FAQ | the questions a utility asks first | scope · detection · failures · fitting it in · glossary with filter | accordions |
 | 404 | get back | no line reaches this page · line check · live feeders | probe snaps |
+
+### First screens
+Each inner page opens with the title strip, the headline (span 3), the lead and its `src` line. At 1200px and wider the
+fourth column carries a small drawing of that page's own subject, drawn at true size from the same data the page reads
+below, with a one-line `src` caption: Evidence, the IEEE 123 coverage map; Survives, every fault trial (one row per fault,
+red where the wire landed live); Storm-maker, the case tiles (filled fixed, open still failing); Under the hood, the eight
+processes by priority with only lockoutd reaching the breaker; Run it, the three builds of one source tree. Where the right
+column is a contents list (Tools, FAQ), the lead follows straight on from the headline.
+
+### Phones
+One column, so the grid rules are the sheet's two outer edges only; no rule runs through text. Sticky drawings pin
+from the top edge with the header's height as paper (How it works: the one-line is a 36svh strip, and the step being
+read is the one just below it). Keyboard hints ("Press /", "Esc", arrow keys) are replaced by plain words on touch.
 
 ### Drawing at true size
 Every diagram with text is laid out so one SVG unit is one CSS pixel (viewBox width = the drawn width),

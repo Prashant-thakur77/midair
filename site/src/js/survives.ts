@@ -127,7 +127,7 @@ function log(text: string, ok = true) {
   p.className = ok ? '' : 'no';
   p.textContent = (ok ? '✓ ' : '✕ refused · ') + text;
   logBox.prepend(p);
-  while (logBox.children.length > 5) logBox.lastElementChild!.remove();
+  while (logBox.children.length > 4) logBox.lastElementChild!.remove();
 }
 const wait = (ms: number) => new Promise((r) => setTimeout(r, reduced ? Math.min(ms, 120) : ms));
 function setLocked(on: boolean, why = 'break') {
@@ -206,8 +206,17 @@ const acts: Record<string, () => Promise<void>> = {
 document.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) =>
   b.addEventListener('click', async () => {
     if (busy) return;
+    // one sequence at a time: the other buttons wait, and say so, until this one has finished
     busy = true;
-    try { await acts[b.dataset.act!](); } finally { busy = false; }
+    const all = document.querySelectorAll<HTMLButtonElement>('[data-act]');
+    all.forEach((x) => { x.disabled = true; });
+    document.querySelector('[data-tagplay]')?.setAttribute('aria-busy', 'true');
+    try { await acts[b.dataset.act!](); } finally {
+      busy = false;
+      all.forEach((x) => { x.disabled = false; });
+      document.querySelector('[data-tagplay]')?.removeAttribute('aria-busy');
+      b.focus();
+    }
   }),
 );
 mountMotif();
