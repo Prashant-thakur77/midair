@@ -16,11 +16,11 @@
 ![Low voltage only](https://img.shields.io/badge/rig-low%20voltage%20only-8e2f35?style=flat-square)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-141a12?style=flat-square)](LICENSE)
 
-[Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) · [Where the QNX code is](#where-the-qnx-code-is) · [Evidence method](#the-evidence-method) · [Status](#status) · [Project site](#the-project-site)
+[Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) · [Where the QNX code is](#where-the-qnx-code-is) · [Evidence method](#the-evidence-method) · [Status](#status) · [Project site](#the-project-site) · [Tools](#tools-for-engineers)
 
 </div>
 
-<p align="center"><img src="docs/img/hero.png" alt="The fall: the conductor parts, the relay trips at 20 ms, the breaker is open at 80 ms, and the wire lands at 1316 ms, dead" width="100%"></p>
+<p align="center"><img src="docs/img/hero.png" alt="The fall: the conductor parts, the relay trips, the breaker opens and the wire lands dead, with the margin to spare shown above the span" width="100%"></p>
 <p align="center"><sub>The project site's hero, replaying the committed host demo (<code>evidence/demo/host.json</code>). Simulated; host milliseconds are functional, not a timing claim.</sub></p>
 
 A conductor that parts at the top of a 9 m pole reaches the ground in about 1.35 s (free fall,
@@ -57,6 +57,7 @@ tables as wins.
 - [Why a real-time OS](#why-a-real-time-os) and [where the QNX code is](#where-the-qnx-code-is)
 - [Run it](#run-it): two commands on your machine, then QEMU and the Pi 5
 - [Hardware](#hardware) · [Repository](#repository) · [Documentation](#documentation)
+- [Tools for engineers](#tools-for-engineers): fall-time margin, far-end node planner, record viewer, safety case, datasheet
 - [The evidence method](#the-evidence-method) · [Status](#status) · [What MIDAIR does not claim](#what-midair-does-not-claim)
 
 ## Results
@@ -108,7 +109,7 @@ The same fault, at a random moment in the 2 s before the wire parts, injected
 our own monolith build of the same modules (all of them threads of one process). Count: wires
 dead before ground.
 
-<p align="center"><img src="docs/img/faults.png" alt="Trial squares for the screen-server crash: 50 of 50 dead before ground with separate processes, 9 of 50 in the one-process build" width="100%"></p>
+<p align="center"><img src="docs/img/faults.png" alt="Trial squares for the screen-server crash, separate processes against the one-process build: one square per trial, filled when the wire was dead before ground" width="100%"></p>
 <p align="center"><sub>One square per trial. Filled: the line was dead before the wire reached the ground. Hatched red: it landed live.</sub></p>
 
 | Fault | isolated | monolith |
@@ -159,7 +160,7 @@ for <!--claim:storm.fixed-->7<!--/claim-->; <!--claim:storm.still_failing-->7<!-
 fail and are published with the reason each one is hard (`evidence/storm/REPORT.md`).
 
 <p align="center"><img src="docs/img/storm-loop.png" alt="The storm-maker loop: propose, validate, search, shrink and keep" width="100%"></p>
-<p align="center"><img src="docs/img/storm-cases.png" alt="The fourteen cases: R001 to R006 and R008 fixed, R007 and R009 to R014 still fail" width="78%"></p>
+<p align="center"><img src="docs/img/storm-cases.png" alt="The storm-maker cases, each marked fixed or still fails" width="78%"></p>
 
 ### Also measured
 
@@ -344,8 +345,10 @@ The project site and the figures in this README are built from the same registry
 
 ## The project site
 
-`site/` is the project's website: eight pages that tell the same story with plays you can try
-(drop the wire, crash a process, try to get a locked breaker closed, knock on `/dev/breaker`).
+`site/` is the project's website: eleven pages that tell the same story with plays you can try
+(drop the wire, crash a process, try to get a locked breaker closed, knock on `/dev/breaker`),
+plus the engineering pages below. Press <kbd>/</kbd> on any page to search every page, term,
+requirement, hazard, storm case and number.
 
 ```sh
 cd site && npm ci
@@ -353,6 +356,38 @@ npm run dev                # http://localhost:5173
 npm run build              # writes the claims, type-checks, builds dist/
 npm run readme-images      # recaptures docs/img/ from a running preview
 ```
+
+## Tools for engineers
+
+The site's "For engineers" pages turn the evidence into things a protection engineer can use on
+their own line. All of them run in the browser from the same exported data; nothing is sent anywhere.
+
+**Fall-time margin.** Conductor height (m or ft), relay decision time, trip message time and breaker
+opening cycles at 50 or 60 Hz give the margin before the wire lands, the lowest height that setup
+beats, and a sweep across heights. The relay time starts at MIDAIR's held-out median; a link
+carries your numbers.
+
+<p align="center"><img src="docs/img/tool-margin.png" alt="Fall-time margin calculator: height, relay, network and breaker inputs on the left; the margin, a time bar against the landing, the breakdown and a sweep across heights on the right" width="100%"></p>
+
+**Far-end node planner.** Place or remove far-end nodes on the IEEE 34 and IEEE 123 drawings and see
+which spans become covered, or let it suggest the node that covers the most line still blind. It
+warns past the relay's limit of nodes per feeder (read from `qnx/common/feconf.h`), and for the
+placement that was tested it checks its own rule against the measured coverage map.
+
+<p align="center"><img src="docs/img/tool-planner.png" alt="Far-end node planner on IEEE 34: covered spans in ink, blind spans dotted red, nodes as circles, with the share of line covered" width="100%"></p>
+
+**Event record viewer.** The station's own currents, voltages and far-end presence around a
+conductor break and a motor start on the development feeder, with the moment the replayed detector
+first saw the event and decided. Read any sample with the pointer, or download the samples as CSV.
+
+<p align="center"><img src="docs/img/tool-records.png" alt="Record viewer: phase currents, phase voltages and far-end presence lanes around a break on phase A, with the break and the trip decision marked" width="100%"></p>
+
+**Safety case, datasheet, FAQ.** The hazard log and the requirements matrix with the test behind
+each line, filterable and linkable (`docs/HAZARDS.md`, `docs/REQUIREMENTS.md`); a printable one-page
+datasheet whose capacity figures are read from the C headers; plain answers to the questions a
+utility asks first (certification, the blind zone, lost communications, crashes, closing after a
+lockout), with a glossary; and on the Evidence page, every published figure with its key and the
+evidence folder it is recomputed from.
 
 ## Status
 

@@ -53,7 +53,8 @@ export function mountFall(root: HTMLElement) {
   let repairStep = 0;
   let bkr: { blade: SVGGElement; state: SVGTextElement; box: SVGRectElement; o: string } | null = null;
 
-  const fallTime = () => Math.sqrt((2 * h) / G);
+  // at the run's own height use the run's own landing time, so the clock agrees with the claims to the millisecond
+  const fallTime = () => (Math.abs(h - H_RUN) < 0.006 ? T_LAND_RUN : Math.sqrt((2 * h) / G));
   const attachY = () => GROUND - h * PXM;
 
   // The drawing is laid out in screen pixels (one unit = one CSS pixel), so labels keep their size on a phone.

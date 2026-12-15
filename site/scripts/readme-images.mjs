@@ -100,6 +100,15 @@ async function shot(page, selector, name, pad = 0) {
   await shot(p, '[data-ladder]', 'priorities', 16);
   await p.close();
 }
+// 7. the engineering tools: margin calculator, node planner, record viewer
+{
+  const p = await open('/tools/');
+  await reveal(p);
+  await shot(p, '[data-margin]', 'tool-margin', 16);
+  await shot(p, '[data-plan]', 'tool-planner', 16);
+  await shot(p, '[data-rec]', 'tool-records', 16);
+  await p.close();
+}
 
 await browser.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
