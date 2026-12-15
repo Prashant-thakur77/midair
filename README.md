@@ -17,7 +17,7 @@
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-141a12?style=flat-square)](LICENSE)
 [![Live site](https://img.shields.io/badge/live%20site-midair.prashantthakur.dev-2f4a78?style=flat-square)](https://midair.prashantthakur.dev)
 
-**[Drop the wire on the live site →](https://midair.prashantthakur.dev)**
+**[Drop the wire on the live site →](https://midair.prashantthakur.dev)** · **[Watch the film (3 min) →](https://youtu.be/XzZ5iz7QBSk)**
 
 [Try it](#try-it-in-your-browser) · [The problem](#the-problem) · [Results](#results) · [How it works](#how-it-works) · [Getting started](#run-it) · [Hardware](#hardware) · [Where the QNX code is](#where-the-qnx-code-is) · [Evidence method](#the-evidence-method) · [Roadmap](#roadmap) · [Troubleshooting](#troubleshooting)
 

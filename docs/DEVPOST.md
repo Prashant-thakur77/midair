@@ -37,6 +37,7 @@ _The project site replaying our recorded demo run. Simulated feeder._
 
 ## Try it now
 
+- **[Watch the film](https://youtu.be/XzZ5iz7QBSk)** (3 minutes).
 - **[Drop the wire](https://midair.prashantthakur.dev)** on the home page.
 - **[Open the workspace](https://midair.prashantthakur.dev/app/)**: every tool in one place, nothing to install.
 - **[Open the control room](https://midair.prashantthakur.dev/control-room/)**: the relay's own screens, replaying a session recorded from the running processes.
