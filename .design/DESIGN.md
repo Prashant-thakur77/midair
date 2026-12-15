@@ -48,6 +48,8 @@ Every colour is sampled from a photographed source (see `world.md`).
 | `--enamel` | #8e2f35 | **only** the break, a trip, a miss, live danger | enamel danger sign red |
 | `--blueprint` | #2f4a78 | **only** MIDAIR's own results | blueprint line |
 | `--steel` | #9fa9a0 | service processes, ground plate | galvanised steel |
+| `--open` | #3f7a4a | **only** a breaker that is open (the panel convention: green open, red closed and live) | utility panel lamp |
+| `--ink-2` | #34402f | hover fill on ink buttons | ink, one step lighter |
 | `--tag` | #f3f6ee | aluminium tags, case tiles | pole tag aluminium |
 | `--dusk` | #1d1e1a | dusk chapter ground | scrub at dusk |
 | `--dusk-raised` | #262722 | dusk panels | |
@@ -55,9 +57,15 @@ Every colour is sampled from a photographed source (see `world.md`).
 | `--dusk-quiet` | #b6ad9f | dusk secondary | enamel cream |
 | `--dusk-enamel` | #e0736b | the break on dusk | enamel red, lifted |
 | `--dusk-blue` | #9db6dc | MIDAIR results on dusk | dusk sky, high |
+| `--dusk-open` | #8fd09b | breaker open, on dusk | panel lamp, lifted |
 
 Proportion: about 70 paper, 20 ink, 10 enamel and blueprint together. Every text colour clears
 4.5:1 on every surface it sits on (`palette-check.mjs`; lowest is dusk-enamel on dusk-raised at 4.90).
+
+**Colour meaning is strict.** Enamel never decorates: no red hover, no red current-page marker, no
+red focus ring. Hover is ink (a thicker underline, an inset bar, the ink-2 fill); focus is an ink
+outline (dusk-ink on dusk). Blueprint is only for MIDAIR's own numbers; a baseline or a neutral
+count stays ink. Green appears only on the breaker drawing, when it is open.
 
 ### Type
 Archivo variable (width 62-125, weight) for display; JetBrains Mono for labels, numbers in prose,
@@ -115,7 +123,7 @@ demo's trip time (header lamp: closed → tripped); the breaker opens (phase goe
 the wire lands at √(2h/g); the verdict reads "Dead before ground · 1.234 s to spare" (from the claim),
 the DANGER tag hangs, the header shows "F1 locked · tagged". **Try to close F1** is refused with the
 reason; **Repair the span, then close** closes it. **Replay 20× slower** runs the same timeline
-stretched. A height slider (3-15 m) changes the fall and the verdict. The clock under the scene has a
+stretched. A height slider (3-15 m, 0.01 m steps, starting at the run's own height) changes the fall and the verdict; at the run's height the clock uses the run's own landing time, so it matches the claims to the millisecond. The breaker drawing (52 · F1, top left) moves CLOSED → TRIP SENT → OPEN · DEAD, its blade swinging 30° on the trip ease; the payoff number (the margin, display type, blueprint; enamel when the wire lands live) appears above the break point with **Try to close F1** under it. Phones: the payoff sits top right at 40px, the clock labels shorten. The clock under the scene has a
 broken axis so the first 100 ms gets 40% of the width. Mobile: the same scene, smaller, the clock
 stacked. Reduced motion: the timeline jumps to its states in order.
 
@@ -158,13 +166,21 @@ in tables. All art is SVG drawn in code from tokens, so a palette change recolou
 | Knock on the gate | under the hood | 6 caller/request buttons | a packet passes or stops at /dev/breaker | buttons | one door to the breaker |
 | Release the latch | run it | button | the span parts onto the plate | button | what the bench does |
 | Line check | 404, footer | button / the broken I | phases probed in turn | button | the close rule |
+| Margin calculator | tools | sliders, numbers, m/ft, 50/60 Hz, presets | margin, time bar, lowest height beaten, sweep; a link keeps the numbers | all native inputs | will it beat the wire on my poles |
+| Node planner | tools | click a junction, Suggest, Tested, Clear; IEEE 34/123 | covered spans turn ink, share of line covered, warning past the node limit | Tab between spots, Enter; on phones the map scrolls sideways at full size | where the far end has to see |
+| Record viewer | tools | pick break or motor start; pointer over the plot; CSV | readout of every channel at the pointer; the samples as a file | buttons; tap | what the relay saw, and when it decided |
 
 ## 8. Components
 
-Header (logo, five numbered tabs, status lamp, Run it CTA; menu button under 1180px). Menu: full-screen
-dusk index 00-06, clip-path wipe down, links in display type stretch on hover, focus trapped, Esc
-closes. Footer: dusk; CTA "Stays dead until the line proves it's whole."; four rows (Story, System,
-Sheet, Not claimed); the oversized wordmark. Title strip per page. Section head (§ number + right
+Header (logo, numbered tabs above 1360px, Search with its / key, status lamp, Run it CTA, Menu always).
+Menu: full-screen dusk index in four named groups (The story 00-01; The proof 02-04, 08; The build
+05-06; For engineers 07, 09, 10) plus Search; clip-path wipe down, links in display type stretch on
+hover, the current page marked "· here" with an ink bar, focus trapped, Esc closes. Search: / or
+Ctrl/Cmd+K anywhere; one dialog indexing pages, tools, glossary terms, requirements, hazards, storm
+cases and every claim; arrow keys, Enter, Esc; matches marked. Footer: dusk; CTA "Stays dead until
+the line proves it's whole."; rows Story and proof, Build with For engineers, Sheet (with Search),
+Not claimed; the oversized wordmark. Filter chips (`.fchip`, 44px, ink when pressed), search fields,
+accordions (`details`, plus/minus drawn in ink), the requirements table that stacks on phones. Title strip per page. Section head (§ number + right
 label). Tables with the MIDAIR row marked by a blueprint bar. Stat strip. Trial squares. Case tiles
 and the case list. Command block with copy. Low-voltage sign. Page wipe. Self-test loader.
 
@@ -179,7 +195,22 @@ and the case list. Command block with copy. Low-voltage sign. Page wipe. Self-te
 | Storm-maker | the search that tries to fool the relay | loop · every case · the fixes · held-out before/after | loop draws |
 | Under the hood | the QNX system | the gate · priorities and cores · if it dies · one sample's path · every QNX call | packet snaps |
 | Run it | try it | two commands · QNX steps · the bench · status · not claimed | latch drop |
+| Tools | check it against your own line | fall-time margin calculator · far-end node planner · event record viewer | bar and sweep redraw; suggested node snaps in |
+| Safety case | what could go wrong and what stops it | hazard log (H1-H13, accordions) · requirements matrix with filters · policy and lock checks | accordions open on the trip ease |
+| Datasheet | one printable sheet for an evaluation file | function · interfaces · capacity · performance · processes · hardware · limits · evidence index | none; prints clean |
+| FAQ | the questions a utility asks first | scope · detection · failures · fitting it in · glossary with filter | accordions |
 | 404 | get back | no line reaches this page · line check · live feeders | probe snaps |
+
+### Drawing at true size
+Every diagram with text is laid out so one SVG unit is one CSS pixel (viewBox width = the drawn width),
+so labels are never under 12px. A drawing too wide for a phone goes in `.dwg.scroll` with `--dwg-w`
+and scrolls sideways under a "swipe sideways" hint, rather than shrinking. Narrow layouts shorten
+labels and thin ticks instead of scaling type down.
+
+### Data on the page
+No figure is typed. Results come from `claims.json` (`{{claim:KEY}}`, unknown keys fail the build);
+structure (processes, requirements, hazards, BOM, limits such as nodes per feeder and the sample rate)
+comes from `site.json`, which `scripts/export_data.py` reads from the docs and the C headers.
 
 ## 10. Logo
 
