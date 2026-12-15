@@ -24,6 +24,7 @@
   <nav class="ws-nav" aria-label="Tools">
     <p class="ws-g">Watch it</p>
     <a href="#real" data-go="real"><span class="t">A real run</span><span class="d">Recorded from the running system</span></a>
+    <a class="ext" href="/control-room/"><span class="t">The control room</span><span class="d">The real screens, replaying a recorded session</span></a>
     <a href="#fall" data-go="fall"><span class="t">Drop the wire</span><span class="d">A break, the trip, the landing</span></a>
     <a href="#bench" data-go="bench"><span class="t">The bench</span><span class="d">The hardware rig, simulated</span></a>
     <p class="ws-g">Check your own line</p>
@@ -57,6 +58,11 @@
           <ol class="real-ch" data-real-ch aria-label="Moments in the recording"></ol>
         </div>
         <p class="src">Screen recording of the real control-room screens (the HMI served by crewd) while every MIDAIR process runs, host build, on a simulated feeder (dev scenarios). Made by video/capture/hmi_take.py. The fall clock&rsquo;s <i>slow &times;4</i> replay is a button on that screen. It is a separate run from the terminal recordings below, so its milliseconds differ a little from theirs. Development host, not real time: the milliseconds are functional, not a timing claim.</p>
+
+        <div class="real-open">
+          <div><p class="ws-k">Click through it yourself</p><p>The control room is the real app the relay serves, not a copy. Here it replays a session recorded from the running processes: open any screen while the wire breaks, the feeder locks and two crew ask to close it.</p></div>
+          <a class="btn" href="/control-room/">Open the control room</a>
+        </div>
 
         <div class="real-runs">
           <div class="real-tabs" role="tablist" aria-label="Recorded runs" data-real-tabs></div>

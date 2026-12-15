@@ -1,0 +1,500 @@
+{
+ "platform": "host",
+ "scenario": "dev-ieee13-fault_main-00006",
+ "passed": 29,
+ "total": 29,
+ "checks": [
+  {
+   "check": "boot without lock file: LOCKED, cause boot-unknown",
+   "pass": true,
+   "seen": {
+    "status": {
+     "feeder": 1,
+     "state": 2,
+     "cause": 100,
+     "blind": 0,
+     "breaker_healthy": 0,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 0,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 0,
+     "closes": 0
+    }
+   }
+  },
+  {
+   "check": "boot: hardwired trip line asserted",
+   "pass": true,
+   "seen": {
+    "gpio": 1
+   }
+  },
+  {
+   "check": "close: one crew member twice is still one confirmation",
+   "pass": true,
+   "seen": {
+    "first": {
+     "result": -3,
+     "reason": "tokens",
+     "state": 2
+    },
+    "again": {
+     "result": -3,
+     "reason": "tokens",
+     "state": 2
+    }
+   }
+  },
+  {
+   "check": "close: wrong PIN refused",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -9,
+     "reason": "pin",
+     "state": 2
+    }
+   }
+  },
+  {
+   "check": "close: two crew but no breaker IED heard from yet -> refused, no line check asked",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -10,
+     "reason": "breaker",
+     "state": 2
+    }
+   }
+  },
+  {
+   "check": "close: two crew, breaker IED healthy, no line check yet -> waits for the test",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -4,
+     "reason": "linecheck",
+     "state": 3
+    }
+   }
+  },
+  {
+   "check": "line check PASS closes the feeder",
+   "pass": true,
+   "seen": {
+    "linecheck": {
+     "result": 0,
+     "reason": "accepted",
+     "state": 0
+    },
+    "status": {
+     "feeder": 1,
+     "state": 0,
+     "cause": 0,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 0,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 0,
+     "closes": 1
+    }
+   }
+  },
+  {
+   "check": "closed: hardwired trip line released",
+   "pass": true,
+   "seen": {
+    "gpio": 0
+   }
+  },
+  {
+   "check": "breaker IED: powers up open, stays open while locked, closed by the crew close",
+   "pass": true,
+   "seen": {
+    "moves": [
+     "breaker_close"
+    ]
+   }
+  },
+  {
+   "check": "refuse: trip from a crew connection",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -1,
+     "reason": "role",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "refuse: close from an observer connection",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -1,
+     "reason": "role",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "refuse: line-check result from a crew connection",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -1,
+     "reason": "role",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "refuse: close on a feeder that is already closed",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -2,
+     "reason": "state",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "refuse: probe energise from a crew connection",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -1,
+     "reason": "role",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "refuse: probe energise from linecheck when no close test is pending",
+   "pass": true,
+   "seen": {
+    "reply": {
+     "result": -2,
+     "reason": "state",
+     "state": 0
+    }
+   }
+  },
+  {
+   "check": "fault: feederd trips and lockoutd accepts",
+   "pass": true,
+   "seen": {
+    "feederd": [
+     {
+      "event": "trip",
+      "feeder": 1,
+      "cause": "oc51n",
+      "phases": 7,
+      "sample_event": 5171,
+      "sample_decision": 5171,
+      "path": 16,
+      "margin": 0.0,
+      "lockoutd": 0,
+      "ack_us": 98.0
+     }
+    ],
+    "lockoutd": [
+     {
+      "t": 120185.633894,
+      "ev": "trip",
+      "feeder": 1,
+      "cause": 8,
+      "phases": 7,
+      "sample_decision": 5171,
+      "persist_us": 14
+     }
+    ]
+   }
+  },
+  {
+   "check": "fault: GOOSE TRIP reaches the breaker IED and the breaker opens",
+   "pass": true,
+   "seen": {
+    "trip_rx": [
+     {
+      "ev": "trip_rx",
+      "feeder": 1,
+      "sample": 5051,
+      "t_s": 1.26275,
+      "wall_ns": 1262770980,
+      "stnum": 3
+     }
+    ],
+    "breaker_open": [
+     {
+      "ev": "breaker_open",
+      "feeder": 1,
+      "sample": 5291,
+      "t_s": 1.32275,
+      "wall_ns": 1322760919
+     }
+    ],
+    "fault_t_s": 0.5547
+   }
+  },
+  {
+   "check": "fault: feeder out of service (TRIPPED for overcurrent, LOCKED for a break) with the detector's cause",
+   "pass": true,
+   "seen": {
+    "status": {
+     "feeder": 1,
+     "state": 1,
+     "cause": 8,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 7,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 1,
+     "closes": 1
+    }
+   }
+  },
+  {
+   "check": "fault: hardwired trip line asserted",
+   "pass": true,
+   "seen": {
+    "gpio": 1
+   }
+  },
+  {
+   "check": "feederd killed: feeder BLIND within the wait",
+   "pass": true,
+   "seen": {
+    "status": {
+     "feeder": 1,
+     "state": 1,
+     "cause": 8,
+     "blind": 1,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 7,
+     "fire_season": 0,
+     "blind_ms_total": 2,
+     "trips": 1,
+     "closes": 1
+    }
+   }
+  },
+  {
+   "check": "BLIND: close refused even with two crew",
+   "pass": true,
+   "seen": {
+    "first": {
+     "result": -5,
+     "reason": "blind",
+     "state": 1
+    },
+    "second": {
+     "result": -5,
+     "reason": "blind",
+     "state": 1
+    }
+   }
+  },
+  {
+   "check": "lockoutd killed -9 and restarted: same state, same cause, trip counted once",
+   "pass": true,
+   "seen": {
+    "status": {
+     "feeder": 1,
+     "state": 1,
+     "cause": 8,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 7,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 1,
+     "closes": 1
+    },
+    "boot": [
+     {
+      "t": 120186.90753,
+      "ev": "boot",
+      "feeder": 0,
+      "lock_file": "valid",
+      "generation": 4
+     }
+    ]
+   }
+  },
+  {
+   "check": "restart: hardwired trip line asserted",
+   "pass": true,
+   "seen": {
+    "gpio": 1
+   }
+  },
+  {
+   "check": "both lock-file copies corrupt: LOCKED, cause boot-unknown",
+   "pass": true,
+   "seen": {
+    "status": {
+     "feeder": 1,
+     "state": 2,
+     "cause": 100,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 0,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 0,
+     "closes": 0
+    },
+    "boot": [
+     {
+      "t": 120186.925378,
+      "ev": "boot",
+      "feeder": 0,
+      "lock_file": "none_or_invalid",
+      "generation": 0
+     }
+    ]
+   }
+  },
+  {
+   "check": "fire season: relay dies on a closed feeder -> LOCKED, cause blind",
+   "pass": true,
+   "seen": {
+    "before": {
+     "feeder": 1,
+     "state": 0,
+     "cause": 0,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 0,
+     "fire_season": 1,
+     "blind_ms_total": 0,
+     "trips": 0,
+     "closes": 1
+    },
+    "after": {
+     "feeder": 1,
+     "state": 2,
+     "cause": 101,
+     "blind": 1,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 7,
+     "fire_season": 1,
+     "blind_ms_total": 2,
+     "trips": 1,
+     "closes": 1
+    }
+   }
+  },
+  {
+   "check": "fire season: hardwired trip line asserted",
+   "pass": true,
+   "seen": {
+    "gpio": 1
+   }
+  },
+  {
+   "check": "fire season: breaker IED saw close (crew), then open (relay died)",
+   "pass": true,
+   "seen": {
+    "moves": [
+     "breaker_close",
+     "breaker_open"
+    ]
+   }
+  },
+  {
+   "check": "lockoutd down when the wire breaks: feederd decides the trip and cannot deliver it",
+   "pass": true,
+   "seen": {
+    "before": {
+     "feeder": 1,
+     "state": 0,
+     "cause": 0,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 0,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 0,
+     "closes": 1
+    },
+    "trip": [
+     {
+      "event": "trip",
+      "feeder": 1,
+      "cause": "oc51n",
+      "phases": 7,
+      "sample_event": 5091,
+      "sample_decision": 5091,
+      "path": 16,
+      "margin": 0.0,
+      "lockoutd": -1000,
+      "ack_us": 39.4
+     }
+    ]
+   }
+  },
+  {
+   "check": "lockoutd back: the held trip is resent and accepted, the breaker opens, the feeder out of service",
+   "pass": true,
+   "seen": {
+    "resent": [
+     {
+      "event": "trip_resent",
+      "feeder": 1,
+      "lockoutd": 0,
+      "held_ms": 506.4,
+      "evidence_id": 1
+     }
+    ],
+    "breaker_open": [
+     {
+      "ev": "breaker_open",
+      "feeder": 1,
+      "sample": 7314,
+      "t_s": 1.8285,
+      "wall_ns": 1828555468
+     }
+    ],
+    "status": {
+     "feeder": 1,
+     "state": 1,
+     "cause": 8,
+     "blind": 0,
+     "breaker_healthy": 1,
+     "tokens": 0,
+     "linecheck_pass": 0,
+     "phases": 7,
+     "fire_season": 0,
+     "blind_ms_total": 0,
+     "trips": 1,
+     "closes": 1
+    }
+   }
+  }
+ ],
+ "note": "Functional run of real processes on a Linux development host in a network namespace. No timing claim."
+}

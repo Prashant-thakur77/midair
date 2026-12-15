@@ -1,0 +1,28 @@
+{
+ "vectors": 1000,
+ "model": "9b3c8e6b",
+ "file": "evidence/labeller/vectors.bin",
+ "host_c_vs_numpy_reference": {
+  "logits_bit_identical": 1000,
+  "lost_bit_identical": 1000
+ },
+ "classes_seen": {
+  "break": 201,
+  "load_change": 247,
+  "fuse": 64,
+  "motor_start": 106,
+  "capacitor": 144,
+  "der_trip": 93,
+  "other": 145
+ },
+ "labeller_process_host": {
+  "vectors": 1000,
+  "model": "9b3c8e6b",
+  "logits_bit_identical": 1000,
+  "lost_bit_identical": 1000,
+  "class_same": 1000,
+  "prob_max_abs_diff": 0,
+  "pass": true
+ },
+ "target": "run `labeller --vectors vectors.bin` on the QNX target and save its line next to this file"
+}

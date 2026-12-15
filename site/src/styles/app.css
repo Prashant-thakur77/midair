@@ -169,3 +169,7 @@ body.ws { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr)
 }
 .term-out span:not(.tb) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .term-out:empty::before { content: 'Press Play to replay this run, or Show all.'; color: var(--dusk-quiet); font-family: var(--f-text); }
+.real-open { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: var(--s6); padding: 18px 20px; border: 1px solid var(--ink); background: var(--paper-raised); }
+.real-open > div { flex: 1 1 420px; }
+.real-open p { margin: 0; max-width: 70ch; }
+.real-open .ws-k { margin-bottom: 4px; }

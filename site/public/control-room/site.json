@@ -1,0 +1,26 @@
+{
+ "substation": "MIDAIR demo substation",
+ "feeders": [
+  {
+   "feeder": 1,
+   "name": "Riverside",
+   "model": "ieee13",
+   "physical": false,
+   "height_m": 8.46
+  },
+  {
+   "feeder": 2,
+   "name": "Hill Road",
+   "model": "ieee13",
+   "physical": false,
+   "height_m": 9.0
+  },
+  {
+   "feeder": 3,
+   "name": "Orchard",
+   "model": "ieee13",
+   "physical": false,
+   "height_m": 9.0
+  }
+ ]
+}

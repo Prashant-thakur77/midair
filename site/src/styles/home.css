@@ -181,7 +181,7 @@
 
 /* § 03 it runs: the screen recording beside the recorded terminal runs */
 .runs-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0; margin: var(--s7) 0 var(--s5); border: 1px solid var(--ink); }
-.runs-film { margin: 0; background: var(--dusk); }
+.runs-film { margin: 0; background: var(--dusk); display: flex; align-items: center; }
 .runs-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .runs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; border-left: 1px solid var(--ink); background: var(--dusk); color: var(--dusk-ink); }
 .runs-list li { border-bottom: 1px solid var(--dusk-rule); }

@@ -1,0 +1,214 @@
+{
+ "policy": "qnx/image/secpol/midair.policy",
+ "slm": [
+  "qnx/image/slm-rpi5.xml",
+  "qnx/image/slm-qemu.xml"
+ ],
+ "system_policy": null,
+ "passed": 21,
+ "total": 21,
+ "checks": [
+  {
+   "check": "slm-rpi5.xml: lockoutd is the first component and every MIDAIR component depends on it, directly or through one that does",
+   "pass": true,
+   "seen": {
+    "order": [
+     "lockoutd",
+     "io-sock",
+     "samplerd",
+     "edged",
+     "feederd_F1",
+     "feederd_F2",
+     "feederd_F3",
+     "linecheck",
+     "recorder",
+     "crewd",
+     "labeller"
+    ]
+   }
+  },
+  {
+   "check": "slm-rpi5.xml: every component restarts on death",
+   "pass": true,
+   "seen": {}
+  },
+  {
+   "check": "slm-rpi5.xml: one feederd component per feeder",
+   "pass": true,
+   "seen": {
+    "feeders": 3
+   }
+  },
+  {
+   "check": "slm-rpi5.xml: each MIDAIR process runs with its own type and uid",
+   "pass": true,
+   "seen": {
+    "wrong": []
+   }
+  },
+  {
+   "check": "slm-rpi5.xml: lockoutd pins the feeder, crew and line-check roles to their processes' uids",
+   "pass": true,
+   "seen": {
+    "pins": {
+     "1": "2003",
+     "2": "2007",
+     "3": "2005"
+    }
+   }
+  },
+  {
+   "check": "slm-qemu.xml: lockoutd is the first component and every MIDAIR component depends on it, directly or through one that does",
+   "pass": true,
+   "seen": {
+    "order": [
+     "lockoutd",
+     "samplerd",
+     "edged",
+     "feederd_F1",
+     "feederd_F2",
+     "feederd_F3",
+     "linecheck",
+     "recorder",
+     "crewd",
+     "labeller"
+    ]
+   }
+  },
+  {
+   "check": "slm-qemu.xml: every component restarts on death",
+   "pass": true,
+   "seen": {}
+  },
+  {
+   "check": "slm-qemu.xml: one feederd component per feeder",
+   "pass": true,
+   "seen": {
+    "feeders": 3
+   }
+  },
+  {
+   "check": "slm-qemu.xml: each MIDAIR process runs with its own type and uid",
+   "pass": true,
+   "seen": {
+    "wrong": []
+   }
+  },
+  {
+   "check": "slm-qemu.xml: lockoutd pins the feeder, crew and line-check roles to their processes' uids",
+   "pass": true,
+   "seen": {
+    "pins": {
+     "1": "2003",
+     "2": "2007",
+     "3": "2005"
+    }
+   }
+  },
+  {
+   "check": "each MIDAIR process has its own uid",
+   "pass": true,
+   "seen": {
+    "uids": {
+     "lockoutd": 2001,
+     "samplerd": 2002,
+     "edged": 2004,
+     "feederd": 2003,
+     "linecheck": 2005,
+     "recorder": 2006,
+     "crewd": 2007,
+     "labeller": 2008
+    }
+   }
+  },
+  {
+   "check": "every MIDAIR type used by SLM is declared in the policy",
+   "pass": true,
+   "seen": {}
+  },
+  {
+   "check": "each type's priority ability tops out at its process's SCHED_FIFO priority (rt.h)",
+   "pass": true,
+   "seen": {
+    "mismatch": {}
+   }
+  },
+  {
+   "check": "/dev/breaker/F1..F8 are attached by lockoutd only",
+   "pass": true,
+   "seen": {}
+  },
+  {
+   "check": "/dev/breaker: owner lockoutd; access list exactly feederd, linecheck, crewd",
+   "pass": true,
+   "seen": {
+    "acl": [
+     2003,
+     2005,
+     2007
+    ]
+   }
+  },
+  {
+   "check": "channel to lockoutd: only feederd, linecheck, crewd (and slm to wait for it)",
+   "pass": true,
+   "seen": {
+    "types": [
+     "midair_crew_t",
+     "midair_feeder_t",
+     "midair_linecheck_t",
+     "slm_t"
+    ]
+   }
+  },
+  {
+   "check": "refusal 1: labeller (midair_ml_t) has no channel to lockoutd and is not on /dev/breaker's list",
+   "pass": true,
+   "seen": {
+    "connects": [
+     "devb_t",
+     "slogger_t"
+    ]
+   }
+  },
+  {
+   "check": "refusal 2: crewd (midair_crew_t) is not on /dev/bpf's list and cannot speak as a feederd (the feeder role is pinned to another uid), so it can never send TRIP",
+   "pass": true,
+   "seen": {
+    "bpf_acl": [
+     2001,
+     2002
+    ]
+   }
+  },
+  {
+   "check": "refusal 3: of the MIDAIR users only lockoutd and samplerd are on /dev/bpf's list",
+   "pass": true,
+   "seen": {
+    "bpf_acl": [
+     2001,
+     2002
+    ]
+   }
+  },
+  {
+   "check": "refusal 3: only lockoutd, samplerd and crewd (web sockets) reach io-sock at all",
+   "pass": true,
+   "seen": {
+    "types": [
+     "midair_crew_t",
+     "midair_lockout_t",
+     "midair_sampler_t"
+    ]
+   }
+  },
+  {
+   "check": "refusal 4: no rule gives a root shell (user_root_t) a channel to lockoutd (MIDAIR rules only: no system policy given)",
+   "pass": true,
+   "seen": {
+    "midair_rules_for_user_root_t": []
+   }
+  }
+ ],
+ "note": "Static check of the files. Enforcement on a booted image is scripts/target-test.sh."
+}
