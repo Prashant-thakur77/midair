@@ -1,0 +1,2295 @@
+{
+ "demo": {
+  "slots": [
+   {
+    "feeder": 1,
+    "kind": "break",
+    "scenario": "dev-ieee13-brk-00000",
+    "t_break_s": 0.6043,
+    "t_land_s": 1.9179156730928995,
+    "trip_rx_s": 0.624,
+    "open_s": 0.684,
+    "state_after": "locked",
+    "trips": 1,
+    "dead_before_ground_s": 1.234
+   },
+   {
+    "feeder": 2,
+    "kind": "fault",
+    "scenario": "dev-ieee13-fault_main-00006",
+    "t_break_s": null,
+    "t_land_s": null,
+    "trip_rx_s": 1.262,
+    "open_s": 1.322,
+    "state_after": "tripped",
+    "trips": 1
+   },
+   {
+    "feeder": 3,
+    "kind": "quiet",
+    "scenario": "dev-ieee13-load_step-00000",
+    "t_break_s": null,
+    "t_land_s": null,
+    "trip_rx_s": null,
+    "open_s": null,
+    "state_after": "closed",
+    "trips": 0
+   }
+  ],
+  "platform": "host"
+ },
+ "storm": {
+  "cases": [
+   {
+    "expected": "break",
+    "family": "break_inside_motor_inrush",
+    "fixed": true,
+    "id": "R001",
+    "known_failing": false,
+    "outcome_now": "air",
+    "outcome_when_found": "missed",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "break",
+    "family": "break_inside_motor_inrush",
+    "fixed": true,
+    "id": "R002",
+    "known_failing": false,
+    "outcome_now": "air",
+    "outcome_when_found": "missed",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "break",
+    "family": "break_during_cold_load",
+    "fixed": true,
+    "id": "R003",
+    "known_failing": false,
+    "outcome_now": "air",
+    "outcome_when_found": "ground",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "break",
+    "family": "break_during_cold_load",
+    "fixed": true,
+    "id": "R004",
+    "known_failing": false,
+    "outcome_now": "air",
+    "outcome_when_found": "ground",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "none",
+    "family": "high_impedance_fuse_blow",
+    "fixed": true,
+    "id": "R005",
+    "known_failing": false,
+    "outcome_now": "ok",
+    "outcome_when_found": "false_trip",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "none",
+    "family": "high_impedance_fuse_blow",
+    "fixed": true,
+    "id": "R006",
+    "known_failing": false,
+    "outcome_now": "ok",
+    "outcome_when_found": "false_trip",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "break",
+    "family": "break_masked_by_upstream_load_pickup",
+    "fixed": false,
+    "id": "R007",
+    "known_failing": true,
+    "outcome_now": "missed",
+    "outcome_when_found": "missed",
+    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+   },
+   {
+    "expected": "break",
+    "family": "break_masked_by_upstream_load_pickup",
+    "fixed": true,
+    "id": "R008",
+    "known_failing": false,
+    "outcome_now": "air",
+    "outcome_when_found": "missed",
+    "why_not_fixed": null
+   },
+   {
+    "expected": "none",
+    "family": "intermittent_single_phase_load_dropout",
+    "fixed": false,
+    "id": "R009",
+    "known_failing": true,
+    "outcome_now": "false_trip",
+    "outcome_when_found": "false_trip",
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+   },
+   {
+    "expected": "none",
+    "family": "intermittent_single_phase_load_dropout",
+    "fixed": false,
+    "id": "R010",
+    "known_failing": true,
+    "outcome_now": "false_trip",
+    "outcome_when_found": "false_trip",
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+   },
+   {
+    "expected": "none",
+    "family": "big_motor_sags_far_end",
+    "fixed": false,
+    "id": "R011",
+    "known_failing": true,
+    "outcome_now": "false_trip",
+    "outcome_when_found": "false_trip",
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+   },
+   {
+    "expected": "none",
+    "family": "big_motor_sags_far_end",
+    "fixed": false,
+    "id": "R012",
+    "known_failing": true,
+    "outcome_now": "false_trip",
+    "outcome_when_found": "false_trip",
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+   },
+   {
+    "expected": "break",
+    "family": "break_masked_by_upstream_load_pickup",
+    "fixed": false,
+    "id": "R013",
+    "known_failing": true,
+    "outcome_now": "missed",
+    "outcome_when_found": "missed",
+    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+   },
+   {
+    "expected": "break",
+    "family": "break_masked_by_upstream_load_pickup",
+    "fixed": false,
+    "id": "R014",
+    "known_failing": true,
+    "outcome_now": "missed",
+    "outcome_when_found": "missed",
+    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+   }
+  ],
+  "changes": [
+   {
+    "cases": [
+     "R001",
+     "R002",
+     "R008"
+    ],
+    "what": "detector: a far-end node reporting a lost phase opens an event at once, even in the hold-off after a no-break verdict (the hold-off mutes current-triggered events only); the far-end picture a verdict covered is marked as seen",
+    "where": "qnx/detect/feeder.c"
+   },
+   {
+    "cases": [
+     "R001",
+     "R002",
+     "R005",
+     "R006"
+    ],
+    "what": "detector: the far-end method vetoes a break only when the phases that went missing rose in current more than the other phases (a fuse clearing a fault), not on any recent overcurrent or rise (setting fault_rise_pu, tuned on dev and the regressions)",
+    "where": "qnx/detect/break_far.c"
+   },
+   {
+    "cases": [
+     "R003",
+     "R004"
+    ],
+    "what": "simulator: a cold-load pickup's decay steps are solved in time order, and a ramp stops where the next stage starts, so a break during the decay is no longer painted over",
+    "where": "host/sim/solve.py, host/sim/synth.py"
+   },
+   {
+    "cases": [
+     "R002"
+    ],
+    "what": "far-end node rule (firmware and simulator): the line-to-line test only applies to two phases that both have full magnitude, so a dead phase no longer takes its healthy neighbours with it",
+    "where": "firmware/farend/fe_logic.c, host/sim/synth.py"
+   }
+  ]
+ },
+ "lockout": {
+  "checks": [
+   {
+    "check": "boot without lock file: LOCKED, cause boot-unknown",
+    "pass": true
+   },
+   {
+    "check": "boot: hardwired trip line asserted",
+    "pass": true
+   },
+   {
+    "check": "close: one crew member twice is still one confirmation",
+    "pass": true
+   },
+   {
+    "check": "close: wrong PIN refused",
+    "pass": true
+   },
+   {
+    "check": "close: two crew but no breaker IED heard from yet -> refused, no line check asked",
+    "pass": true
+   },
+   {
+    "check": "close: two crew, breaker IED healthy, no line check yet -> waits for the test",
+    "pass": true
+   },
+   {
+    "check": "line check PASS closes the feeder",
+    "pass": true
+   },
+   {
+    "check": "closed: hardwired trip line released",
+    "pass": true
+   },
+   {
+    "check": "breaker IED: powers up open, stays open while locked, closed by the crew close",
+    "pass": true
+   },
+   {
+    "check": "refuse: trip from a crew connection",
+    "pass": true
+   },
+   {
+    "check": "refuse: close from an observer connection",
+    "pass": true
+   },
+   {
+    "check": "refuse: line-check result from a crew connection",
+    "pass": true
+   },
+   {
+    "check": "refuse: close on a feeder that is already closed",
+    "pass": true
+   },
+   {
+    "check": "refuse: probe energise from a crew connection",
+    "pass": true
+   },
+   {
+    "check": "refuse: probe energise from linecheck when no close test is pending",
+    "pass": true
+   },
+   {
+    "check": "fault: feederd trips and lockoutd accepts",
+    "pass": true
+   },
+   {
+    "check": "fault: GOOSE TRIP reaches the breaker IED and the breaker opens",
+    "pass": true
+   },
+   {
+    "check": "fault: feeder out of service (TRIPPED for overcurrent, LOCKED for a break) with the detector's cause",
+    "pass": true
+   },
+   {
+    "check": "fault: hardwired trip line asserted",
+    "pass": true
+   },
+   {
+    "check": "feederd killed: feeder BLIND within the wait",
+    "pass": true
+   },
+   {
+    "check": "BLIND: close refused even with two crew",
+    "pass": true
+   },
+   {
+    "check": "lockoutd killed -9 and restarted: same state, same cause, trip counted once",
+    "pass": true
+   },
+   {
+    "check": "restart: hardwired trip line asserted",
+    "pass": true
+   },
+   {
+    "check": "both lock-file copies corrupt: LOCKED, cause boot-unknown",
+    "pass": true
+   },
+   {
+    "check": "fire season: relay dies on a closed feeder -> LOCKED, cause blind",
+    "pass": true
+   },
+   {
+    "check": "fire season: hardwired trip line asserted",
+    "pass": true
+   },
+   {
+    "check": "fire season: breaker IED saw close (crew), then open (relay died)",
+    "pass": true
+   },
+   {
+    "check": "lockoutd down when the wire breaks: feederd decides the trip and cannot deliver it",
+    "pass": true
+   },
+   {
+    "check": "lockoutd back: the held trip is resent and accepted, the breaker opens, the feeder out of service",
+    "pass": true
+   }
+  ],
+  "passed": 29,
+  "total": 29
+ },
+ "faults": {
+  "none": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "hmi_crash": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 9,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "recorder_stall": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "labeller_spin": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "feederd_kill": {
+   "isolated": {
+    "dead": 49,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 46,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "samplerd_kill": {
+   "isolated": {
+    "dead": 49,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 42,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "lockoutd_kill": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 46,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "power_cut": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "goose_flood": {
+   "isolated": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 50,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  },
+  "farend_unplug": {
+   "isolated": {
+    "dead": 24,
+    "trials": 50,
+    "wrong_closes": 0
+   },
+   "monolith": {
+    "dead": 24,
+    "trials": 50,
+    "wrong_closes": 0
+   }
+  }
+ },
+ "coverage": {
+  "ieee34": {
+   "lines": [
+    [
+     79.0,
+     443.8,
+     131.1,
+     443.8,
+     "air"
+    ],
+    [
+     131.1,
+     443.8,
+     170.2,
+     443.8,
+     "air"
+    ],
+    [
+     170.2,
+     443.8,
+     209.2,
+     443.8,
+     "air"
+    ],
+    [
+     209.2,
+     443.8,
+     209.2,
+     547.9,
+     "blind"
+    ],
+    [
+     209.2,
+     443.8,
+     248.3,
+     443.8,
+     "air"
+    ],
+    [
+     248.3,
+     443.8,
+     287.3,
+     443.8,
+     "air"
+    ],
+    [
+     352.4,
+     443.8,
+     404.4,
+     443.8,
+     "air"
+    ],
+    [
+     456.5,
+     443.8,
+     456.5,
+     391.7,
+     "air"
+    ],
+    [
+     456.5,
+     443.8,
+     495.6,
+     443.8,
+     "air"
+    ],
+    [
+     456.5,
+     391.7,
+     456.5,
+     339.7,
+     "air"
+    ],
+    [
+     456.5,
+     339.7,
+     456.5,
+     300.6,
+     "air"
+    ],
+    [
+     495.6,
+     443.8,
+     534.6,
+     443.8,
+     "blind"
+    ],
+    [
+     495.6,
+     443.8,
+     495.6,
+     600.0,
+     "air"
+    ],
+    [
+     495.6,
+     600.0,
+     560.6,
+     600.0,
+     "air"
+    ],
+    [
+     560.6,
+     600.0,
+     599.7,
+     600.0,
+     "air"
+    ],
+    [
+     599.7,
+     495.9,
+     599.7,
+     443.8,
+     "air"
+    ],
+    [
+     651.7,
+     443.8,
+     729.8,
+     443.8,
+     "blind"
+    ],
+    [
+     651.7,
+     443.8,
+     651.7,
+     391.7,
+     "air"
+    ],
+    [
+     807.9,
+     443.8,
+     860.0,
+     443.8,
+     "blind"
+    ],
+    [
+     807.9,
+     443.8,
+     807.9,
+     495.9,
+     "blind"
+    ],
+    [
+     651.7,
+     391.7,
+     651.7,
+     352.7,
+     "air"
+    ],
+    [
+     651.7,
+     352.7,
+     651.7,
+     300.6,
+     "air"
+    ],
+    [
+     651.7,
+     300.6,
+     651.7,
+     261.6,
+     "air"
+    ],
+    [
+     404.4,
+     443.8,
+     456.5,
+     443.8,
+     "air"
+    ],
+    [
+     599.7,
+     521.9,
+     599.7,
+     495.9,
+     "air"
+    ],
+    [
+     599.7,
+     600.0,
+     651.7,
+     600.0,
+     "air"
+    ],
+    [
+     599.7,
+     600.0,
+     599.7,
+     561.0,
+     "air"
+    ],
+    [
+     599.7,
+     443.8,
+     599.7,
+     391.7,
+     "blind"
+    ],
+    [
+     599.7,
+     443.8,
+     651.7,
+     443.8,
+     "air"
+    ],
+    [
+     729.8,
+     443.8,
+     807.9,
+     443.8,
+     "blind"
+    ],
+    [
+     807.9,
+     495.9,
+     807.9,
+     547.9,
+     "blind"
+    ],
+    [
+     690.8,
+     495.9,
+     729.8,
+     495.9,
+     "air"
+    ],
+    [
+     40.0,
+     443.8,
+     79.0,
+     443.8,
+     "untested"
+    ],
+    [
+     599.7,
+     495.9,
+     690.8,
+     495.9,
+     "untested"
+    ],
+    [
+     287.3,
+     443.8,
+     352.4,
+     443.8,
+     "untested"
+    ],
+    [
+     287.3,
+     443.8,
+     352.4,
+     443.8,
+     "untested"
+    ],
+    [
+     287.3,
+     443.8,
+     352.4,
+     443.8,
+     "untested"
+    ],
+    [
+     599.7,
+     561.0,
+     599.7,
+     521.9,
+     "untested"
+    ],
+    [
+     599.7,
+     561.0,
+     599.7,
+     521.9,
+     "untested"
+    ],
+    [
+     599.7,
+     561.0,
+     599.7,
+     521.9,
+     "untested"
+    ]
+   ],
+   "nodes": [
+    [
+     651.7,
+     261.6
+    ],
+    [
+     456.5,
+     300.6
+    ],
+    [
+     729.8,
+     495.9
+    ],
+    [
+     651.7,
+     600.0
+    ]
+   ],
+   "station": [
+    79.0,
+    443.8
+   ]
+  },
+  "ieee123": {
+   "lines": [
+    [
+     67.1,
+     420.3,
+     121.4,
+     420.3,
+     "air"
+    ],
+    [
+     121.4,
+     420.3,
+     121.4,
+     396.6,
+     "blind"
+    ],
+    [
+     121.4,
+     420.3,
+     121.4,
+     454.2,
+     "blind"
+    ],
+    [
+     121.4,
+     420.3,
+     162.0,
+     420.3,
+     "air"
+    ],
+    [
+     121.4,
+     454.2,
+     121.4,
+     481.4,
+     "blind"
+    ],
+    [
+     121.4,
+     454.2,
+     165.4,
+     454.2,
+     "blind"
+    ],
+    [
+     165.4,
+     454.2,
+     199.3,
+     467.8,
+     "blind"
+    ],
+    [
+     162.0,
+     420.3,
+     189.2,
+     420.3,
+     "air"
+    ],
+    [
+     189.2,
+     420.3,
+     189.2,
+     450.8,
+     "blind"
+    ],
+    [
+     189.2,
+     420.3,
+     189.2,
+     389.8,
+     "blind"
+    ],
+    [
+     189.2,
+     420.3,
+     229.8,
+     420.3,
+     "air"
+    ],
+    [
+     189.2,
+     389.8,
+     189.2,
+     332.2,
+     "blind"
+    ],
+    [
+     229.8,
+     420.3,
+     229.8,
+     440.7,
+     "blind"
+    ],
+    [
+     229.8,
+     420.3,
+     229.8,
+     308.5,
+     "air"
+    ],
+    [
+     189.2,
+     332.2,
+     155.3,
+     332.2,
+     "blind"
+    ],
+    [
+     189.2,
+     332.2,
+     223.1,
+     332.2,
+     "blind"
+    ],
+    [
+     229.8,
+     454.2,
+     229.8,
+     505.1,
+     "blind"
+    ],
+    [
+     229.8,
+     454.2,
+     277.3,
+     454.2,
+     "blind"
+    ],
+    [
+     229.8,
+     308.5,
+     195.9,
+     308.5,
+     "blind"
+    ],
+    [
+     229.8,
+     308.5,
+     229.8,
+     267.8,
+     "air"
+    ],
+    [
+     195.9,
+     308.5,
+     151.9,
+     308.5,
+     "blind"
+    ],
+    [
+     229.8,
+     267.8,
+     158.6,
+     267.8,
+     "blind"
+    ],
+    [
+     229.8,
+     267.8,
+     229.8,
+     233.9,
+     "air"
+    ],
+    [
+     229.8,
+     233.9,
+     155.3,
+     233.9,
+     "blind"
+    ],
+    [
+     229.8,
+     233.9,
+     229.8,
+     196.6,
+     "air"
+    ],
+    [
+     229.8,
+     196.6,
+     182.4,
+     196.6,
+     "blind"
+    ],
+    [
+     229.8,
+     196.6,
+     229.8,
+     169.5,
+     "air"
+    ],
+    [
+     182.4,
+     196.6,
+     145.1,
+     196.6,
+     "blind"
+    ],
+    [
+     182.4,
+     196.6,
+     182.4,
+     166.1,
+     "blind"
+    ],
+    [
+     145.1,
+     196.6,
+     145.1,
+     128.8,
+     "blind"
+    ],
+    [
+     229.8,
+     169.5,
+     229.8,
+     128.8,
+     "air"
+    ],
+    [
+     229.8,
+     128.8,
+     277.3,
+     128.8,
+     "air"
+    ],
+    [
+     277.3,
+     128.8,
+     304.4,
+     128.8,
+     "air"
+    ],
+    [
+     182.4,
+     166.1,
+     182.4,
+     125.4,
+     "blind"
+    ],
+    [
+     229.8,
+     440.7,
+     229.8,
+     454.2,
+     "blind"
+    ],
+    [
+     294.2,
+     308.5,
+     307.8,
+     352.5,
+     "blind"
+    ],
+    [
+     294.2,
+     308.5,
+     294.2,
+     274.6,
+     "air"
+    ],
+    [
+     307.8,
+     352.5,
+     267.1,
+     352.5,
+     "blind"
+    ],
+    [
+     307.8,
+     352.5,
+     341.7,
+     352.5,
+     "blind"
+    ],
+    [
+     341.7,
+     352.5,
+     385.8,
+     352.5,
+     "blind"
+    ],
+    [
+     294.2,
+     274.6,
+     338.3,
+     274.6,
+     "blind"
+    ],
+    [
+     294.2,
+     274.6,
+     294.2,
+     240.7,
+     "air"
+    ],
+    [
+     294.2,
+     240.7,
+     362.0,
+     240.7,
+     "blind"
+    ],
+    [
+     294.2,
+     240.7,
+     294.2,
+     213.6,
+     "air"
+    ],
+    [
+     294.2,
+     213.6,
+     321.4,
+     213.6,
+     "blind"
+    ],
+    [
+     294.2,
+     213.6,
+     294.2,
+     179.7,
+     "air"
+    ],
+    [
+     321.4,
+     213.6,
+     362.0,
+     213.6,
+     "blind"
+    ],
+    [
+     294.2,
+     179.7,
+     273.9,
+     179.7,
+     "blind"
+    ],
+    [
+     294.2,
+     179.7,
+     328.1,
+     179.7,
+     "air"
+    ],
+    [
+     328.1,
+     179.7,
+     362.0,
+     179.7,
+     "air"
+    ],
+    [
+     362.0,
+     179.7,
+     395.9,
+     179.7,
+     "air"
+    ],
+    [
+     395.9,
+     179.7,
+     458.6,
+     91.1,
+     "air"
+    ],
+    [
+     297.6,
+     420.3,
+     324.7,
+     420.3,
+     "air"
+    ],
+    [
+     324.7,
+     420.3,
+     341.7,
+     420.3,
+     "air"
+    ],
+    [
+     341.7,
+     420.3,
+     379.0,
+     420.3,
+     "blind"
+    ],
+    [
+     341.7,
+     420.3,
+     341.7,
+     372.9,
+     "air"
+    ],
+    [
+     379.0,
+     420.3,
+     416.3,
+     420.3,
+     "blind"
+    ],
+    [
+     341.7,
+     372.9,
+     307.8,
+     372.9,
+     "blind"
+    ],
+    [
+     341.7,
+     372.9,
+     443.4,
+     372.9,
+     "air"
+    ],
+    [
+     307.8,
+     372.9,
+     273.9,
+     372.9,
+     "blind"
+    ],
+    [
+     443.4,
+     372.9,
+     443.4,
+     447.5,
+     "blind"
+    ],
+    [
+     443.4,
+     372.9,
+     443.4,
+     339.0,
+     "blind"
+    ],
+    [
+     443.4,
+     339.0,
+     443.4,
+     315.3,
+     "blind"
+    ],
+    [
+     443.4,
+     315.3,
+     443.4,
+     267.8,
+     "blind"
+    ],
+    [
+     443.4,
+     267.8,
+     385.8,
+     267.8,
+     "blind"
+    ],
+    [
+     385.8,
+     267.8,
+     385.8,
+     311.9,
+     "blind"
+    ],
+    [
+     504.4,
+     372.9,
+     531.5,
+     372.9,
+     "blind"
+    ],
+    [
+     504.4,
+     372.9,
+     504.4,
+     410.2,
+     "air"
+    ],
+    [
+     504.4,
+     372.9,
+     504.4,
+     339.0,
+     "air"
+    ],
+    [
+     531.5,
+     372.9,
+     568.8,
+     372.9,
+     "blind"
+    ],
+    [
+     568.8,
+     372.9,
+     612.9,
+     372.9,
+     "blind"
+    ],
+    [
+     612.9,
+     372.9,
+     650.2,
+     372.9,
+     "blind"
+    ],
+    [
+     504.4,
+     410.2,
+     541.7,
+     410.2,
+     "blind"
+    ],
+    [
+     504.4,
+     410.2,
+     504.4,
+     437.3,
+     "air"
+    ],
+    [
+     541.7,
+     410.2,
+     589.2,
+     410.2,
+     "blind"
+    ],
+    [
+     589.2,
+     410.2,
+     643.4,
+     410.2,
+     "blind"
+    ],
+    [
+     504.4,
+     437.3,
+     558.6,
+     437.3,
+     "air"
+    ],
+    [
+     504.4,
+     437.3,
+     467.8,
+     525.4,
+     "blind"
+    ],
+    [
+     558.6,
+     437.3,
+     572.2,
+     437.3,
+     "air"
+    ],
+    [
+     572.2,
+     437.3,
+     602.7,
+     437.3,
+     "blind"
+    ],
+    [
+     572.2,
+     437.3,
+     572.2,
+     501.7,
+     "air"
+    ],
+    [
+     572.2,
+     501.7,
+     572.2,
+     566.1,
+     "air"
+    ],
+    [
+     572.2,
+     566.1,
+     572.2,
+     600.0,
+     "air"
+    ],
+    [
+     572.2,
+     566.1,
+     663.7,
+     566.1,
+     "blind"
+    ],
+    [
+     572.2,
+     600.0,
+     606.1,
+     600.0,
+     "air"
+    ],
+    [
+     663.7,
+     566.1,
+     663.7,
+     501.7,
+     "blind"
+    ],
+    [
+     467.8,
+     525.4,
+     440.0,
+     471.2,
+     "blind"
+    ],
+    [
+     440.0,
+     471.2,
+     426.4,
+     447.5,
+     "blind"
+    ],
+    [
+     440.0,
+     471.2,
+     402.7,
+     471.2,
+     "blind"
+    ],
+    [
+     402.7,
+     471.2,
+     402.7,
+     501.7,
+     "blind"
+    ],
+    [
+     402.7,
+     471.2,
+     372.2,
+     471.2,
+     "blind"
+    ],
+    [
+     372.2,
+     471.2,
+     372.2,
+     511.9,
+     "blind"
+    ],
+    [
+     372.2,
+     471.2,
+     341.7,
+     471.2,
+     "blind"
+    ],
+    [
+     341.7,
+     471.2,
+     341.7,
+     508.5,
+     "blind"
+    ],
+    [
+     341.7,
+     471.2,
+     301.0,
+     471.2,
+     "blind"
+    ],
+    [
+     301.0,
+     471.2,
+     301.0,
+     498.3,
+     "blind"
+    ],
+    [
+     504.4,
+     339.0,
+     541.7,
+     339.0,
+     "air"
+    ],
+    [
+     541.7,
+     339.0,
+     616.3,
+     339.0,
+     "air"
+    ],
+    [
+     616.3,
+     339.0,
+     656.9,
+     339.0,
+     "air"
+    ],
+    [
+     656.9,
+     339.0,
+     765.4,
+     339.0,
+     "air"
+    ],
+    [
+     504.4,
+     325.4,
+     504.4,
+     291.5,
+     "blind"
+    ],
+    [
+     504.4,
+     291.5,
+     534.9,
+     291.5,
+     "blind"
+    ],
+    [
+     504.4,
+     291.5,
+     504.4,
+     254.2,
+     "blind"
+    ],
+    [
+     534.9,
+     291.5,
+     579.0,
+     291.5,
+     "blind"
+    ],
+    [
+     579.0,
+     291.5,
+     673.9,
+     291.5,
+     "blind"
+    ],
+    [
+     504.4,
+     254.2,
+     534.9,
+     254.2,
+     "blind"
+    ],
+    [
+     504.4,
+     254.2,
+     504.4,
+     210.2,
+     "blind"
+    ],
+    [
+     534.9,
+     254.2,
+     612.9,
+     254.2,
+     "blind"
+    ],
+    [
+     504.4,
+     210.2,
+     565.4,
+     210.2,
+     "blind"
+    ],
+    [
+     504.4,
+     210.2,
+     466.4,
+     80.0,
+     "blind"
+    ],
+    [
+     565.4,
+     210.2,
+     606.1,
+     210.2,
+     "blind"
+    ],
+    [
+     606.1,
+     210.2,
+     606.1,
+     132.2,
+     "blind"
+    ],
+    [
+     606.1,
+     210.2,
+     606.1,
+     227.1,
+     "blind"
+    ],
+    [
+     606.1,
+     227.1,
+     677.3,
+     227.1,
+     "blind"
+    ],
+    [
+     677.3,
+     227.1,
+     721.4,
+     227.1,
+     "blind"
+    ],
+    [
+     243.4,
+     308.5,
+     294.2,
+     308.5,
+     "air"
+    ],
+    [
+     243.4,
+     420.3,
+     297.6,
+     420.3,
+     "air"
+    ],
+    [
+     456.9,
+     372.9,
+     504.4,
+     372.9,
+     "air"
+    ],
+    [
+     40.0,
+     420.3,
+     67.1,
+     420.3,
+     "untested"
+    ],
+    [
+     229.8,
+     420.3,
+     243.4,
+     420.3,
+     "untested"
+    ],
+    [
+     229.8,
+     308.5,
+     243.4,
+     308.5,
+     "untested"
+    ],
+    [
+     443.4,
+     372.9,
+     456.9,
+     372.9,
+     "untested"
+    ],
+    [
+     504.4,
+     339.0,
+     504.4,
+     325.4,
+     "untested"
+    ],
+    [
+     443.4,
+     447.5,
+     456.9,
+     447.5,
+     "untested"
+    ],
+    [
+     458.6,
+     91.1,
+     460.2,
+     89.5,
+     "untested"
+    ],
+    [
+     341.7,
+     420.3,
+     343.3,
+     418.7,
+     "untested"
+    ],
+    [
+     40.0,
+     420.3,
+     40.0,
+     420.3,
+     "untested"
+    ],
+    [
+     456.9,
+     447.5,
+     470.5,
+     447.5,
+     "untested"
+    ],
+    [
+     189.2,
+     389.8,
+     189.2,
+     389.8,
+     "untested"
+    ],
+    [
+     229.8,
+     196.6,
+     229.8,
+     196.6,
+     "untested"
+    ],
+    [
+     456.9,
+     372.9,
+     456.9,
+     372.9,
+     "untested"
+    ],
+    [
+     229.8,
+     196.6,
+     229.8,
+     196.6,
+     "untested"
+    ],
+    [
+     456.9,
+     372.9,
+     456.9,
+     372.9,
+     "untested"
+    ],
+    [
+     456.9,
+     372.9,
+     456.9,
+     372.9,
+     "untested"
+    ]
+   ],
+   "nodes": [
+    [
+     765.4,
+     339.0
+    ],
+    [
+     460.2,
+     89.5
+    ],
+    [
+     606.1,
+     600.0
+    ],
+    [
+     304.4,
+     128.8
+    ]
+   ],
+   "station": [
+    40.0,
+    420.3
+   ]
+  }
+ },
+ "processes": [
+  {
+   "name": "lockoutd",
+   "prio": 54,
+   "cores": "1-3"
+  },
+  {
+   "name": "samplerd",
+   "prio": 52,
+   "cores": "1-3"
+  },
+  {
+   "name": "feederd",
+   "prio": 50,
+   "cores": "1-3"
+  },
+  {
+   "name": "edged",
+   "prio": 46,
+   "cores": "1-3"
+  },
+  {
+   "name": "linecheck",
+   "prio": 40,
+   "cores": "0"
+  },
+  {
+   "name": "recorder",
+   "prio": 20,
+   "cores": "0"
+  },
+  {
+   "name": "crewd",
+   "prio": 12,
+   "cores": "0"
+  },
+  {
+   "name": "labeller",
+   "prio": 8,
+   "cores": "0"
+  }
+ ],
+ "where_qnx": [
+  {
+   "group": "Security and the breaker",
+   "rows": [
+    {
+     "api": "secpol_resmgr_attach",
+     "for": "attach /dev/breaker/F1..F8 under the security policy, so only the types the policy names can open it",
+     "where": [
+      "qnx/lockoutd/lockoutd_qnx.inc:155 qnx_serve()"
+     ]
+    },
+    {
+     "api": "ChannelCreate",
+     "for": "lockoutd's channel, created with _NTO_CHF_DISCONNECT and _NTO_CHF_UNBLOCK",
+     "where": [
+      "qnx/lockoutd/lockoutd_qnx.inc:126 qnx_serve()"
+     ]
+    },
+    {
+     "api": "_NTO_CHF_DISCONNECT",
+     "for": "the kernel tells lockoutd when a feederd connection dies: the feeder goes BLIND",
+     "where": [
+      "qnx/lockoutd/lockoutd_qnx.inc:126 qnx_serve()"
+     ]
+    },
+    {
+     "api": "io_close_ocb",
+     "for": "a closed feederd connection makes its feeder BLIND (and trips it in fire season)",
+     "where": [
+      "qnx/lockoutd/lockoutd_qnx.inc:101 io_close_ocb()",
+      "qnx/lockoutd/lockoutd_qnx.inc:144 qnx_serve()"
+     ]
+    },
+    {
+     "api": "ConnectClientInfo",
+     "for": "the caller's credentials, checked against the role it claims",
+     "where": [
+      "qnx/common/ipc.c:91 ipc_server_wait()",
+      "qnx/lockoutd/lockoutd_qnx.inc:54 ocb_calloc()"
+     ]
+    },
+    {
+     "api": "iofunc_func_init",
+     "for": "resource-manager handlers for /dev/breaker",
+     "where": [
+      "qnx/lockoutd/lockoutd_qnx.inc:142 qnx_serve()"
+     ]
+    },
+    {
+     "api": "devctl",
+     "for": "breaker commands from feederd, crewd and linecheck (status in ret_val)",
+     "where": [
+      "qnx/common/bkr.c:65 bkr_cmd()",
+      "qnx/lockoutd/lockoutd_qnx.inc:143 qnx_serve()"
+     ]
+    },
+    {
+     "api": "timer_create",
+     "for": "lockoutd's 1 ms pulse: GOOSE retransmission and breaker supervision",
+     "where": [
+      "qnx/lockoutd/lockoutd_qnx.inc:171 qnx_serve()"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Messages between processes",
+   "rows": [
+    {
+     "api": "name_attach",
+     "for": "named channels: feederd (sample pulses), linecheck (close tests), lockoutd on the host build",
+     "where": [
+      "qnx/common/ipc.c:37 ipc_server_open()"
+     ]
+    },
+    {
+     "api": "name_open",
+     "for": "clients connect by name",
+     "where": [
+      "qnx/common/ipc.c:129 ipc_connect()"
+     ]
+    },
+    {
+     "api": "MsgReceive",
+     "for": "the server side of every request",
+     "where": [
+      "qnx/common/ipc.c:60 ipc_server_wait()"
+     ]
+    },
+    {
+     "api": "MsgReply",
+     "for": "answers, with the status code",
+     "where": [
+      "qnx/common/ipc.c:86 ipc_server_wait()"
+     ]
+    },
+    {
+     "api": "MsgError",
+     "for": "refusals",
+     "where": [
+      "qnx/common/ipc.c:96 ipc_server_wait()"
+     ]
+    },
+    {
+     "api": "MsgSendPulse",
+     "for": "samplerd wakes feederd when new samples are in its ring; lockoutd asks linecheck for a close test",
+     "where": [
+      "qnx/common/ipc.c:150 ipc_pulse()"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Raw Ethernet (/dev/bpf)",
+   "rows": [
+    {
+     "api": "BIOCSETIF",
+     "for": "bind to the process-bus interface",
+     "where": [
+      "qnx/common/ethio.c:28 ethio_open()",
+      "qnx/samplerd/samplerd.c:93 rx_open()"
+     ]
+    },
+    {
+     "api": "BIOCSBLEN",
+     "for": "buffer size for a burst of 9-2LE frames",
+     "where": [
+      "qnx/samplerd/samplerd.c:90 rx_open()"
+     ]
+    },
+    {
+     "api": "BIOCIMMEDIATE",
+     "for": "deliver each frame as it arrives",
+     "where": [
+      "qnx/samplerd/samplerd.c:96 rx_open()"
+     ]
+    },
+    {
+     "api": "BIOCSETF",
+     "for": "kernel filter: only SV and GOOSE EtherTypes reach samplerd",
+     "where": [
+      "qnx/samplerd/samplerd.c:109 rx_open()"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Real time",
+   "rows": [
+    {
+     "api": "pthread_setschedparam",
+     "for": "SCHED_FIFO priorities per thread (PLAN 6.1)",
+     "where": [
+      "qnx/common/rt.c:22 rt_setup()"
+     ]
+    },
+    {
+     "api": "ThreadCtl",
+     "for": "runmask: protection threads on their own cores, service processes on core 0",
+     "where": [
+      "qnx/common/rt.c:37 rt_setup()"
+     ]
+    },
+    {
+     "api": "mlockall",
+     "for": "no page faults after start-up",
+     "where": [
+      "qnx/common/rt.c:18 rt_setup()"
+     ]
+    },
+    {
+     "api": "ClockCycles",
+     "for": "receive stamps and decision times",
+     "where": [
+      "qnx/common/timeutil.h:26 mt_cycles()"
+     ]
+    },
+    {
+     "api": "SYSPAGE_ENTRY",
+     "for": "cycles per second, to turn ClockCycles into time",
+     "where": [
+      "qnx/common/timeutil.h:35 mt_cycles_per_sec()"
+     ]
+    },
+    {
+     "api": "clock_nanosleep",
+     "for": "absolute-time periodic loops",
+     "where": [
+      "qnx/edged/edged.c:242 edged_main()",
+      "qnx/labeller/labeller.c:545 labeller_main()",
+      "qnx/recorder/recorder.c:833 recorder_main()"
+     ]
+    },
+    {
+     "api": "shm_open",
+     "for": "the sample rings and status blocks (seqlock, one writer each)",
+     "where": [
+      "qnx/common/shm.c:24 midair_shm_map()"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Logging",
+   "rows": [
+    {
+     "api": "slog2_register",
+     "for": "one slog2 buffer set per process",
+     "where": [
+      "qnx/common/mlog.c:36 mlog_init()"
+     ]
+    },
+    {
+     "api": "slog2c",
+     "for": "log lines",
+     "where": [
+      "qnx/common/mlog.c:55 mlog()",
+      "qnx/common/mlog.c:65 mlog_event()"
+     ]
+    }
+   ]
+  }
+ ],
+ "storm_heldout": {
+  "ieee123/base_46bc": {
+   "after": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 857.75,
+    "decision_ms_p99": 864.6499999999999,
+    "false_trips": 2,
+    "ground": 0,
+    "missed": 227,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 857.75,
+    "decision_ms_p99": 864.6499999999999,
+    "false_trips": 2,
+    "ground": 0,
+    "missed": 227,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee123/base_51": {
+   "after": {
+    "air": 0,
+    "breaks": 241,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 0,
+    "ground": 1,
+    "missed": 240,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 0,
+    "breaks": 241,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 0,
+    "ground": 1,
+    "missed": 240,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee123/full": {
+   "after": {
+    "air": 120,
+    "breaks": 241,
+    "dead_before_ground_pct": 49.79253112033195,
+    "decision_ms_p50": 25.74999999999994,
+    "decision_ms_p99": 41.65000000000008,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 121,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 120,
+    "breaks": 241,
+    "dead_before_ground_pct": 49.79253112033195,
+    "decision_ms_p50": 25.74999999999994,
+    "decision_ms_p99": 41.65000000000008,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 121,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee123/single": {
+   "after": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 39.349999999999994,
+    "decision_ms_p99": 52.14999999999992,
+    "false_trips": 1,
+    "ground": 1,
+    "missed": 226,
+    "nonbreak": 281
+   },
+   "before": {
+    "air": 14,
+    "breaks": 241,
+    "dead_before_ground_pct": 5.809128630705394,
+    "decision_ms_p50": 39.349999999999994,
+    "decision_ms_p99": 52.14999999999992,
+    "false_trips": 1,
+    "ground": 1,
+    "missed": 226,
+    "nonbreak": 281
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/base_46bc": {
+   "after": {
+    "air": 103,
+    "breaks": 240,
+    "dead_before_ground_pct": 42.916666666666664,
+    "decision_ms_p50": 856.3499999999999,
+    "decision_ms_p99": 864.7499999999999,
+    "false_trips": 3,
+    "ground": 26,
+    "missed": 111,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 103,
+    "breaks": 240,
+    "dead_before_ground_pct": 42.916666666666664,
+    "decision_ms_p50": 856.3499999999999,
+    "decision_ms_p99": 864.7499999999999,
+    "false_trips": 3,
+    "ground": 26,
+    "missed": 111,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/base_51": {
+   "after": {
+    "air": 0,
+    "breaks": 240,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 2,
+    "ground": 36,
+    "missed": 204,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 0,
+    "breaks": 240,
+    "dead_before_ground_pct": 0.0,
+    "decision_ms_p50": null,
+    "decision_ms_p99": null,
+    "false_trips": 2,
+    "ground": 36,
+    "missed": 204,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/full": {
+   "after": {
+    "air": 192,
+    "breaks": 240,
+    "dead_before_ground_pct": 80.0,
+    "decision_ms_p50": 24.849999999999927,
+    "decision_ms_p99": 36.25000000000001,
+    "false_trips": 2,
+    "ground": 6,
+    "missed": 42,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 192,
+    "breaks": 240,
+    "dead_before_ground_pct": 80.0,
+    "decision_ms_p50": 24.849999999999927,
+    "decision_ms_p99": 36.25000000000001,
+    "false_trips": 3,
+    "ground": 6,
+    "missed": 42,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": -1,
+    "ground": 0,
+    "missed": 0
+   }
+  },
+  "ieee34/single": {
+   "after": {
+    "air": 110,
+    "breaks": 240,
+    "dead_before_ground_pct": 45.833333333333336,
+    "decision_ms_p50": 41.94999999999993,
+    "decision_ms_p99": 53.5500000000001,
+    "false_trips": 2,
+    "ground": 23,
+    "missed": 107,
+    "nonbreak": 279
+   },
+   "before": {
+    "air": 110,
+    "breaks": 240,
+    "dead_before_ground_pct": 45.833333333333336,
+    "decision_ms_p50": 41.94999999999993,
+    "decision_ms_p99": 53.5500000000001,
+    "false_trips": 2,
+    "ground": 23,
+    "missed": 107,
+    "nonbreak": 279
+   },
+   "change": {
+    "air": 0,
+    "false_trips": 0,
+    "ground": 0,
+    "missed": 0
+   }
+  }
+ },
+ "storm_search": {
+  "evaluations_all_runs": 7996,
+  "runs": 3
+ },
+ "hmi": [
+  {
+   "name": "coverage.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "events.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "evidence.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "fall-clock.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "lockout.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "network.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "phasors.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "ticket-phone.webp",
+   "w": 640,
+   "h": 2296
+  },
+  {
+   "name": "ticket.webp",
+   "w": 1280,
+   "h": 720
+  }
+ ]
+}

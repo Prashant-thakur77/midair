@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>MIDAIR · A snapped power line, dead before it lands</title>
+<meta name="description" content="MIDAIR is a feeder protection relay on QNX 8.0 that opens the breaker while a broken conductor is still falling, and keeps it open until the line proves it's whole.">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/home.css">
+</head>
+<body data-page="index">
+<!-- @header -->
+<div class="selftest" aria-hidden="true"><div><ol><li>samplerd <b>ok</b></li><li>feederd F1 <b>ok</b></li><li>edged · far end <b>ok</b></li><li>lockoutd · lock file, two copies <b>ok</b></li><li>hardwired trip line <b>ok</b></li></ol><p class="armed"><i></i>Armed</p><p class="st-note">Simulated start-up</p></div></div>
+<main id="main">
+
+<section class="hero dusk" data-fall data-state="closed" aria-labelledby="hero-h">
+  <div class="sheet hero-in">
+    <div class="hero-top">
+      <span class="label">§ 00 — The fall</span>
+      <span class="label">F1 · span 11–12 · <span class="chip sim">Simulated</span> from the committed host demo run</span>
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-h" class="hero-h" data-rise><span class="mask"><span>Dead before</span></span><span class="mask"><span><em class="hot">it lands.</em></span></span></h1>
+      <div class="hero-side">
+        <p class="lead">A snapped power line hits the ground little more than a second after it parts. MIDAIR opens the breaker while the wire is still in the air, and keeps it open until the line proves it's whole.</p>
+        <div class="hero-acts">
+          <button class="btn" type="button" data-drop><span>Drop the wire</span><span class="k">or click a conductor</span></button>
+          <button class="btn ghost" type="button" data-slow><span>Replay 20× slower</span></button>
+          <button class="btn ghost" type="button" data-close hidden>Try to close F1</button>
+        </div>
+      </div>
+    </div>
+    <div class="stage">
+      <svg data-fall-svg role="img" aria-label="Two poles with three conductors at dusk. Phase C can be broken; its two halves fall to the ground." preserveAspectRatio="xMidYMax meet"></svg>
+    </div>
+    <div class="clock" data-clock>
+      <div class="clock-row">
+        <span class="t mono" data-t>T+0000 ms</span>
+        <span class="verdict" data-verdict aria-hidden="true"></span>
+      </div>
+      <div class="bar">
+        <div class="bar-fill" data-fill></div>
+        <span class="axis-break" aria-hidden="true"><span>100 ms · axis broken here</span></span>
+        <span class="mk" data-key="break" data-at="0"><span class="k">break</span><span class="v">0 ms</span></span>
+        <span class="mk hot" data-key="trip"><span class="k">relay trips</span><span class="v"></span></span>
+        <span class="mk hot" data-key="open"><span class="k">breaker open</span><span class="v"></span></span>
+        <span class="mk end" data-key="ground"><span class="k">wire lands</span><span class="v"></span></span>
+      </div>
+      <div class="ctrl">
+        <label class="mono" for="h">Conductor height <output data-height-out>8.5 m</output></label>
+        <input id="h" type="range" min="3" max="15" step="0.1" data-height aria-describedby="h-note">
+        <span class="mono" id="h-note">Fall time √(2h/g) = <output data-fall-out>1.31 s</output></span>
+        <span class="mono samples" aria-hidden="true">F1 samples since you arrived <span data-samples>0</span> · 4,000 per second</span>
+      </div>
+      <p class="sr" aria-live="polite" data-live></p>
+      <p class="note mono">Host run: the relay, the breaker model and the landing are the committed demo's own timeline (<code>evidence/demo/host.json</code>). Host milliseconds are functional, not a timing claim.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="label">§ 01 — The second</span><span class="label">How it works</span></div>
+  <div class="cols">
+    <h2 id="s1" class="span-2" data-rise><span class="mask"><span>Gravity gives</span></span><span class="mask"><span>you one second.</span></span></h2>
+    <div class="span-2 s1-copy">
+      <p class="lead">When a conductor parts, it is still live as it falls, into dry grass, onto a road, near people. An overcurrent relay sees it only when it lands, or not at all: a broken wire draws little current.</p>
+      <p>MIDAIR watches the feeder at 4,000 samples a second and listens to small nodes at the far end of the line. When a phase goes missing at the far end while the station still feeds it, the wire has parted. That decision takes a median of <strong>{{claim:heldout.ieee34.full.p50_ms}}</strong> on held-out feeders.</p>
+    </div>
+  </div>
+  <ol class="steps cols" role="list">
+    <li><span class="dev">1</span><h3>Sees the break</h3><p>Station samples plus far-end voltage presence, per phase. A missing phase that is still fed means a parted conductor, not a fault or a load step.</p></li>
+    <li><span class="dev">2</span><h3>Opens while it falls</h3><p>A trip goes to the breaker over the station bus. Decision, trip coil and contact travel all fit inside the fall.</p></li>
+    <li><span class="dev">3</span><h3>Refuses to close</h3><p>No reclose, from anyone, until a line check proves every phase reaches the far end and two crew confirm.</p></li>
+    <li><span class="dev">4</span><h3>Holds through a crash</h3><p>The lock is a separate process with two checked copies on disk. It survives a crash, a reboot and a power cut.</p></li>
+  </ol>
+  <a class="link arrow" href="/how-it-works/">Follow one break from the first sample</a>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="label">§ 02 — Held-out feeders</span><span class="label">Never tuned on</span></div>
+  <div class="cols">
+    <h2 id="s2" class="span-3" data-rise><span class="mask"><span>{{claim:heldout.both.full.covered_word}} covered break,</span></span><span class="mask"><span>dead before ground.</span></span></h2>
+  </div>
+  <div class="stats">
+    <div><span class="num ours" data-count>{{claim:heldout.both.full.air}}</span><span class="label">of {{claim:heldout.both.full.covered_breaks}} breaks with a far-end node beyond them</span></div>
+    <div><span class="num">{{claim:heldout.both.base_46bc.air}}</span><span class="label">our broken-conductor baseline (I2/I1)</span></div>
+    <div><span class="num">{{claim:heldout.both.base_51.air}}</span><span class="label">our overcurrent baseline (51/51N)</span></div>
+    <div><span class="num">{{claim:heldout.both.full.false_trips}}</span><span class="label">false trips in {{claim:heldout.both.nonbreak}} non-break events</span></div>
+  </div>
+  <div class="cols s2-foot">
+    <p class="span-2">Two IEEE test feeders the settings never saw: {{claim:heldout.both.breaks}} simulated breaks in all. The {{claim:heldout.both.full.not_air}} that were not dead before ground are in the blind zone: no far-end node beyond the break on that phase. The coverage map shows where a node is needed.</p>
+    <p class="span-2 src">evidence/heldout/RESULTS.md · python -m host.eval.report heldout</p>
+  </div>
+  <a class="link arrow" href="/evidence/">Every result, with its baseline and its misses</a>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="label">§ 03 — Survives</span><span class="label">A crash in the worst second</span></div>
+  <div class="cols">
+    <div class="span-2">
+      <h2 id="s3" data-rise><span class="mask"><span>The screen</span></span><span class="mask"><span>crashed.</span></span><span class="mask"><span>The relay didn't.</span></span></h2>
+      <p class="lead s3-lead">The same null dereference in the control-room server, {{claim:faults.per_fault}} times, at a random moment in the two seconds before the wire parts.</p>
+    </div>
+    <div class="span-2 pairs" data-pairs data-a="{{claim:faults.hmi_crash.isolated.dead}}" data-b="{{claim:faults.hmi_crash.monolith.dead}}">
+      <div class="pair"><div class="pair-h"><span class="label">MIDAIR, separate processes</span><span class="num ours">{{claim:faults.hmi_crash.isolated.dead}}</span></div><div class="dots" data-dots="a" aria-hidden="true"></div></div>
+      <div class="pair"><div class="pair-h"><span class="label">Our monolith build, one process</span><span class="num">{{claim:faults.hmi_crash.monolith.dead}}</span></div><div class="dots" data-dots="b" aria-hidden="true"></div></div>
+      <p class="src">evidence/faults/RESULTS.md · wires dead before ground, per trial</p>
+    </div>
+  </div>
+  <div class="cols s3-lock">
+    <p class="span-2">Power pulled while a feeder was locked: the lock was still there when power came back in <strong>{{claim:faults.power_cut.isolated.lock_held}}</strong> trials. The lockout walk-through passes <strong>{{claim:lockout.checks}}</strong> checks against the real processes.</p>
+    <div class="span-2"><a class="link arrow" href="/survives/">Crash it yourself, then try to close</a></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="label">§ 04 — Storm-maker</span><span class="label">An AI whose job is to fool the relay</span></div>
+  <div class="cols">
+    <h2 id="s4" class="span-2" data-rise><span class="mask"><span>It found</span></span><span class="mask"><span>{{claim:storm.cases_found}} ways in.</span></span></h2>
+    <div class="span-2">
+      <p class="lead">Over {{claim:storm.evaluations}} evaluations it searched for grid events that fool the relay. The detector was fixed for {{claim:storm.fixed}}. {{claim:storm.still_failing}} still fail, and are published with the reason each one is hard.</p>
+      <div class="cases" data-cases aria-label="Fooling cases: fixed and still failing"></div>
+      <p class="src">evidence/storm/REPORT.md · dev feeder only, never on the trip path</p>
+    </div>
+  </div>
+  <a class="link arrow" href="/storm-maker/">Read every case</a>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="label">§ 05 — Under the hood</span><span class="label">QNX 8.0</span></div>
+  <div class="cols">
+    <h2 id="s5" class="span-2" data-rise><span class="mask"><span>Eight processes.</span></span><span class="mask"><span>One gate to</span></span><span class="mask"><span>the breaker.</span></span></h2>
+    <div class="span-2">
+      <p class="lead">Each feeder's relay, the sample receiver, the lock, the recorder, the control-room server and the labeller run as separate processes with fixed priorities, pinned to their cores. Only the lock process can move a breaker.</p>
+      <svg class="ladder" data-ladder data-draw viewBox="0 0 640 300" role="img" aria-label="Process priorities: lockoutd 54, samplerd 52, feederd 50, edged 46 on protection cores; linecheck 40, recorder 20, crewd 12, labeller 8 on core 0."></svg>
+    </div>
+  </div>
+  <a class="link arrow" href="/under-the-hood/">Processes, priorities and where the QNX code is</a>
+</section>
+
+<section class="sec run" aria-labelledby="s6">
+  <div class="sec-head"><span class="label">§ 06 — Run it</span><span class="label">No QNX install needed for the host build</span></div>
+  <div class="cols">
+    <h2 id="s6" class="span-2" data-rise><span class="mask"><span>Two commands.</span></span></h2>
+    <div class="span-2">
+<pre class="cmd"><span class="c"># every process, in a network namespace</span>
+make build
+scripts/demo-host.sh</pre>
+      <p>It closes three feeders the way a crew would, then breaks a conductor on F1, faults F2 and steps the load on F3. In the committed run, F1's wire is dead {{claim:demo.host.dead_before_ground}} before it lands.</p>
+      <a class="link arrow" href="/run-it/">QEMU, the Pi 5 and the table-top rig</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/js/home.ts"></script>
+</body>
+</html>

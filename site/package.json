@@ -1,0 +1,20 @@
+{
+  "name": "midair-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "claims": "python3 ../tools/export_claims.py src/data/claims.json && python3 scripts/export_data.py",
+    "dev": "vite",
+    "build": "npm run claims && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
