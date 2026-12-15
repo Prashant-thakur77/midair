@@ -136,6 +136,7 @@ class Run:
 
     def check(self, name: str, ok: bool, **seen) -> bool:
         self.checks.append({"check": name, "pass": bool(ok), "seen": seen})
+        print(("PASS " if ok else "FAIL ") + name, flush=True)
         return ok
 
 
@@ -362,9 +363,8 @@ def main(argv=None) -> int:
     ap.add_argument("--inner", action="store_true")
     a = ap.parse_args(argv)
     r = inner(a.out) if a.inner else run(a.out)
-    for c in r["checks"]:
-        print(("PASS " if c["pass"] else "FAIL ") + c["check"])
-    print(f"{r['passed']}/{r['total']} checks passed")
+    if not a.inner:   # the inner run printed each check as it was made
+        print(f"{r['passed']}/{r['total']} checks passed")
     return 0 if r["passed"] == r["total"] else 1
 
 

@@ -458,6 +458,20 @@ def http_ok(port: int) -> bool:
 
 # ---------------------------------------------------------------- workers and the report
 
+def trial_line(r: dict) -> str:
+    """One line per finished trial, printed as it happens (the table comes at the end)."""
+    head = f"{WHAT[r['fault']]}, {r['build']} build, trial {r['i'] + 1}: "
+    if "error" in r:
+        return head + "harness error: " + r["error"]
+    if r.get("dead_before_ground"):
+        what = "breaker open before the wire landed"
+    elif r.get("opened"):
+        what = f"breaker opened {r['live_on_ground_s']} s after the wire landed"
+    else:
+        what = f"breaker never opened (live wire on the ground at least {r['live_on_ground_s']} s)"
+    return head + what + f"; longest blind poll {r.get('blind_ms', 0):.0f} ms"
+
+
 def worker(trials: list[dict], out_path: str) -> None:
     subprocess.run("ip link set lo up && ip link add v0 type veth peer name v1 && ip link set v0 up && "
                    "ip link set v1 up", shell=True, check=True)
@@ -476,6 +490,7 @@ def worker(trials: list[dict], out_path: str) -> None:
                 r["error"] = f"{type(e).__name__}: {e}"
             fo.write(json.dumps(r) + "\n")
             fo.flush()
+            print(trial_line(r), flush=True)
             if "error" not in r and not os.environ.get("MIDAIR_FAULTS_KEEP"):
                 drop_trial_files(R.tmp, f"t{k}")
     drop_shm(R.env["MIDAIR_SHM"])
@@ -578,6 +593,8 @@ def report(summary: dict, per_fault: int) -> str:
     for f in FAULTS:
         for b in BUILDS:
             s = summary[f][b]
+            if not s.get("trials"):     # a fault left out of this run (--faults)
+                continue
             if "dead_before_ground" not in s:
                 L.append(f"| {WHAT[f]} | {b} | no valid trials ({s['errors']} errors) | | | | | | | |")
                 continue
