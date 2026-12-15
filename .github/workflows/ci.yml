@@ -19,7 +19,8 @@ jobs:
       - name: Allow unprivileged user namespaces (the fault trials run each worker in its own network)
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Unit tests (Python)
-        run: python -m pytest -q tests/py
+        # the relay processes lock their memory (mlockall MCL_FUTURE); the runner's default limit is too small
+        run: sudo prlimit --pid $$ --memlock=unlimited:unlimited && python -m pytest -q tests/py
       - name: Process logs from the namespace runs (on failure)
         if: failure()
         run: for f in /tmp/midair-*/*.log; do echo "== $f"; tail -n 25 "$f"; done || true
