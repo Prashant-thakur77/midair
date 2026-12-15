@@ -61,6 +61,7 @@ for (const c of site.storm.cases) {
   d.id = c.id;
   d.innerHTML = `
     <header><span class="cid">${c.id}</span><span class="label">${c.family.replace(/_/g, ' ')}</span></header>
+    <p class="origin ${(c as { origin?: string }).origin === 'model' ? 'model' : ''}">${(c as { origin?: string }).origin === 'model' ? 'Family proposed by a language model' : 'Family written by hand'}</p>
     <dl>
       <div><dt>Expected</dt><dd>${c.expected === 'break' ? 'a break' : 'no break'}</dd></div>
       <div><dt>When found</dt><dd>${word[c.outcome_when_found] ?? c.outcome_when_found}</dd></div>

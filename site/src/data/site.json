@@ -48,7 +48,8 @@
     "known_failing": false,
     "outcome_now": "air",
     "outcome_when_found": "missed",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "hand"
    },
    {
     "expected": "break",
@@ -58,7 +59,8 @@
     "known_failing": false,
     "outcome_now": "air",
     "outcome_when_found": "missed",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "hand"
    },
    {
     "expected": "break",
@@ -68,7 +70,8 @@
     "known_failing": false,
     "outcome_now": "air",
     "outcome_when_found": "ground",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "hand"
    },
    {
     "expected": "break",
@@ -78,7 +81,8 @@
     "known_failing": false,
     "outcome_now": "air",
     "outcome_when_found": "ground",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "hand"
    },
    {
     "expected": "none",
@@ -88,7 +92,8 @@
     "known_failing": false,
     "outcome_now": "ok",
     "outcome_when_found": "false_trip",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "hand"
    },
    {
     "expected": "none",
@@ -98,7 +103,8 @@
     "known_failing": false,
     "outcome_now": "ok",
     "outcome_when_found": "false_trip",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "hand"
    },
    {
     "expected": "break",
@@ -108,7 +114,8 @@
     "known_failing": true,
     "outcome_now": "missed",
     "outcome_when_found": "missed",
-    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse.",
+    "origin": "model"
    },
    {
     "expected": "break",
@@ -118,7 +125,8 @@
     "known_failing": false,
     "outcome_now": "air",
     "outcome_when_found": "missed",
-    "why_not_fixed": null
+    "why_not_fixed": null,
+    "origin": "model"
    },
    {
     "expected": "none",
@@ -128,7 +136,8 @@
     "known_failing": true,
     "outcome_now": "false_trip",
     "outcome_when_found": "false_trip",
-    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+    "origin": "model"
    },
    {
     "expected": "none",
@@ -138,7 +147,8 @@
     "known_failing": true,
     "outcome_now": "false_trip",
     "outcome_when_found": "false_trip",
-    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+    "origin": "model"
    },
    {
     "expected": "none",
@@ -148,7 +158,8 @@
     "known_failing": true,
     "outcome_now": "false_trip",
     "outcome_when_found": "false_trip",
-    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+    "origin": "hand"
    },
    {
     "expected": "none",
@@ -158,7 +169,8 @@
     "known_failing": true,
     "outcome_now": "false_trip",
     "outcome_when_found": "false_trip",
-    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is."
+    "why_not_fixed": "The trip is the standard 51 time-overcurrent element, not the break detector: the phase current stays above the 51 pickup from the setting study (1.2 x peak load) for long enough to time out. A higher pickup is the protection engineer's call for the real feeder, so the setting study is left as it is.",
+    "origin": "hand"
    },
    {
     "expected": "break",
@@ -168,7 +180,8 @@
     "known_failing": true,
     "outcome_now": "missed",
     "outcome_when_found": "missed",
-    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse.",
+    "origin": "model"
    },
    {
     "expected": "break",
@@ -178,7 +191,8 @@
     "known_failing": true,
     "outcome_now": "missed",
     "outcome_when_found": "missed",
-    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse."
+    "why_not_fixed": "A single-phase load switching on just before (or with) a break on the same phase raises that phase's current by as much as the fault current of a high-resistance fault that a fuse clears; the far end then loses the phase in both cases. The cleared-fault rule cannot tell them apart by the size of the rise, and its setting (tuned on dev with no false trips allowed) leans toward not tripping for the fuse.",
+    "origin": "model"
    }
   ],
   "changes": [

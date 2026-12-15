@@ -142,6 +142,16 @@ def _storm_failing(root: str) -> str:
     return num(len(load_json(root, "storm/report.json")["still_failing"]))
 
 
+@claim("storm.found_by_llm")
+def _storm_llm(root: str) -> str:
+    return num(load_json(root, "storm/report.json")["found_by"]["llm-proposed families"])
+
+
+@claim("storm.found_by_hand")
+def _storm_hand(root: str) -> str:
+    return num(load_json(root, "storm/report.json")["found_by"]["hand-written families"])
+
+
 @claim("storm.evaluations")
 def _storm_evals(root: str) -> str:
     return num(load_json(root, "storm/report.json")["search"]["evaluations_all_runs"])

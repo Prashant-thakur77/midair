@@ -99,6 +99,12 @@ def md_tables(rel):
     return rows
 
 
+def storm_origin(case_id):
+    """Who proposed the event family that found a case: the regression record keeps the proposal file it came from."""
+    rec = json.load(open(os.path.join(ROOT, "host", "storm", "regressions", f"{case_id}.json")))
+    return "model" if str(rec.get("found_by", "")).startswith("host/storm/proposals/") else "hand"
+
+
 def main():
     demo = load("demo/host.json")
     storm = load("storm/report.json")
@@ -106,7 +112,7 @@ def main():
     faults = load("faults/summary.json")
     out = {
         "demo": {"slots": demo["slots"], "platform": demo["platform"]},
-        "storm": {"cases": storm["cases"], "changes": storm.get("changes", [])},
+        "storm": {"cases": [dict(c, origin=storm_origin(c["id"])) for c in storm["cases"]], "changes": storm.get("changes", [])},
         "lockout": {"checks": [{"check": c["check"], "pass": c["pass"]} for c in lock["checks"]], "passed": lock["passed"], "total": lock["total"]},
         "faults": {k: {side: {"dead": v[side]["dead_before_ground"], "trials": v[side]["trials"], "wrong_closes": v[side]["wrong_closes"]}
                        for side in ("isolated", "monolith") if side in v}

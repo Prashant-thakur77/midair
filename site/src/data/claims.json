@@ -173,5 +173,7 @@
  "storm.cases_found": "14",
  "storm.evaluations": "7,996",
  "storm.fixed": "7",
+ "storm.found_by_hand": "8",
+ "storm.found_by_llm": "6",
  "storm.still_failing": "7"
 }
