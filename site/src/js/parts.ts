@@ -29,15 +29,14 @@ export function fillCases(box: HTMLElement, href = '/storm-maker/') {
     const a = document.createElement('a');
     a.href = `${href}#${c.id}`;
     a.className = c.fixed ? 'fixed' : 'fail';
-    a.innerHTML = `<span>${c.id}</span><span class="st">${c.fixed ? 'fixed' : 'still fails'}</span>`;
-    a.setAttribute('aria-label', `${c.id}: ${c.family.replace(/_/g, ' ')}, ${c.fixed ? 'fixed' : 'still fails'}`);
+    a.innerHTML = `<span>${c.id}</span><span class="vh"> ${c.family.replace(/_/g, ' ')}, </span><span class="st">${c.fixed ? 'fixed' : 'still fails'}</span>`;
     box.appendChild(a);
   }
 }
 
 export function drawLadder(svg: SVGSVGElement) {
   const ps = site.processes;
-  const W = 640, row = 34, top = 18, left = 96, max = 60;
+  const W = Math.round(Math.max(360, Math.min(640, svg.clientWidth || 640))), row = 34, top = 18, left = 96, max = 60;
   svg.setAttribute('viewBox', `0 0 ${W} ${top + ps.length * row + 30}`);
   svg.innerHTML = '';
   ps.forEach((p, i) => {

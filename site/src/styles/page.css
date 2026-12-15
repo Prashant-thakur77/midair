@@ -61,10 +61,10 @@
 .legend i.node { width: 12px; height: 12px; border: 3px solid var(--blueprint); border-radius: 50%; }
 @media (max-width: 860px) { .maps { grid-template-columns: 1fr; } }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); border-top: 1px solid var(--rule-strong); }
-.facts > div { padding: var(--s5) 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: var(--s4); align-items: baseline; }
+.facts > div { padding: var(--s5) 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); gap: var(--s4); align-items: baseline; }
 .facts .num { font-size: clamp(32px, 3.2vw, 52px); }
 .facts p { margin: 0 0 6px; font-size: 16px; }
-@media (max-width: 760px) { .facts { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .facts { grid-template-columns: 1fr; } .facts > div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 
 /* survives: fault picker and the tag */
 .picker { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s5) 0; }
@@ -159,7 +159,7 @@
 .nf { min-height: 70svh; display: grid; align-content: center; gap: var(--s5); }
 .nf svg { width: 100%; max-width: 900px; height: auto; }
 
-.tbl td small { font: 400 14px/1 var(--mono); color: var(--ink-quiet); margin-left: .2em; }
+.tbl td small { font: 400 14px/1 var(--f-mono); color: var(--ink-quiet); margin-left: .2em; }
 .fault-panel { border-top: 1px solid var(--rule-strong); padding-top: var(--s5); align-items: start; }
 .fault-what { font-size: var(--t-lead, 20px); line-height: 1.4; max-width: 34ch; margin: var(--s3) 0 var(--s5); }
 .fault-dl { margin: 0; display: grid; gap: 0; }
@@ -167,7 +167,7 @@
 .fault-dl dt { font-size: 15px; color: var(--ink-quiet); } .fault-dl dd { margin: 0; font-size: 15px; }
 .tp .q { fill: var(--ink-quiet); font-size: 12px; }
 
-@media (max-width: 860px) { .case-list { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .case-list { grid-template-columns: 1fr; } .tbl.chg td:first-child { white-space: normal; word-break: break-all; } }
 .tbl.chg td:first-child { white-space: nowrap; font-size: 13px; } .tbl.chg td a { margin-right: 6px; }
 .gate-out .chk { display: block; margin-top: 6px; font: 400 13px var(--f-mono); color: var(--ink-quiet); }
 .cores { align-content: start; align-self: start; }

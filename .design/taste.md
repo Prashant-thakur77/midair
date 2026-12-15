@@ -35,7 +35,7 @@ mechanism shown working. North American and international readers; English; they
 ## Feel in motion
 Two tempos, nothing in between:
 - **Gravity**: things that fall follow the real curve (y = ½gt², quadratic ease-in, no bounce at the
-  bottom, a hard stop). The hero fall is 1.37 s scaled to the scene.
+  bottom, a hard stop). The hero fall runs in real time, √(2h/g) for the chosen height, starting at the demo run's height.
 - **Trip**: decisions are snaps. 60-120 ms, expo-out, no overshoot. A breaker opens; it does not
   float open.
 Everything else is still. Reveals are line draws (ink on a drawing) at 600-900 ms. No springs, no
