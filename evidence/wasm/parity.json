@@ -1,9 +1,19 @@
 {
- "wasm_sha256": "0d8a02ddb34515142e8c801cfdba932a2cd2727a0daad9fad085989fb41966f1",
- "wasm_bytes": 40418,
+ "wasm_sha256": "45ce5b4ce62ed0497f721229f99b9fadd7b444c0ea37556478f17133b0b5498e",
+ "wasm_bytes": 55186,
  "split": "dev",
  "runs": 24,
  "matched": 24,
+ "labeller": {
+  "vectors": 1000,
+  "model": "9b3c8e6b",
+  "wasm_model": "9b3c8e6b",
+  "logits_bit_identical": 1000,
+  "lost_bit_identical": 1000,
+  "class_same": 1000,
+  "prob_max_abs_diff": 5.960464477539063e-8,
+  "pass": true
+ },
  "results": [
   {
    "record": "dev-ieee13-brk-00000",

@@ -1,5 +1,6 @@
 // Run the detector built to WebAssembly (site/wasm/build.sh) on every record the site exports, in every
-// relay mode, and check that it reaches the host build's decision on the same sample.
+// relay mode, and check that it reaches the host build's decision on the same sample. Then run the
+// labeller's model on the host's labeller vectors and check every output bit for bit.
 // Usage: node site/scripts/check-wasm.mjs   (writes evidence/wasm/parity.json; exits 1 on any mismatch)
 import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -39,9 +40,40 @@ for (const r of man.records) {
     }
   }
 }
+// the labeller's model: the vectors the host build wrote (evidence/labeller/vectors.bin), logits and lost
+// fraction compared bit for bit, as the labeller process checks them on the target
+const vb = fs.readFileSync(path.join(ROOT, 'evidence/labeller/vectors.bin'));
+const vh = new Uint32Array(vb.buffer.slice(vb.byteOffset, vb.byteOffset + 24));
+const NIN = vh[3], NCLS = vh[4], NV = vh[2];
+const modelHex = (vh[5] >>> 0).toString(16).padStart(8, '0');
+const lab = { vectors: NV, model: modelHex, wasm_model: (X.lb_model() >>> 0).toString(16).padStart(8, '0'), logits_bit_identical: 0, lost_bit_identical: 0, class_same: 0, prob_max_abs_diff: 0 };
+{
+  const rec = 4 * (NIN + 2 * NCLS + 1);
+  const xs = new Float32Array(X.memory.buffer, X.lb_x_ptr(), NIN);
+  const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+  const bits = (v) => { f32[0] = v; return u32[0]; };
+  for (let i = 0; i < NV; i++) {
+    const o = 24 + i * rec;
+    const r = new Float32Array(vb.buffer.slice(vb.byteOffset + o, vb.byteOffset + o + rec));
+    xs.set(r.subarray(0, NIN));
+    const cls = X.lb_run_x();
+    let same = true, best = 0;
+    for (let k = 0; k < NCLS; k++) {
+      if (bits(X.lb_logit(k)) !== bits(r[NIN + k])) same = false;
+      if (r[NIN + k] > r[NIN + best]) best = k;
+      lab.prob_max_abs_diff = Math.max(lab.prob_max_abs_diff, Math.abs(X.lb_prob(k) - r[NIN + NCLS + k]));
+    }
+    lab.logits_bit_identical += same;
+    lab.lost_bit_identical += bits(X.lb_lost_raw()) === bits(r[NIN + 2 * NCLS]);
+    lab.class_same += cls === best;
+  }
+}
+lab.pass = lab.model === lab.wasm_model && lab.logits_bit_identical === NV && lab.lost_bit_identical === NV && lab.class_same === NV && lab.prob_max_abs_diff < 1e-6;
+if (!lab.pass) bad++;
+console.log(lab.pass ? 'ok  ' : 'FAIL', `labeller: ${lab.logits_bit_identical} of ${NV} vectors bit-identical, model ${lab.wasm_model}`);
 const wasm = fs.readFileSync(path.join(dir, 'mdetect.wasm'));
 const sha = (await import('node:crypto')).createHash('sha256').update(wasm).digest('hex');
 fs.mkdirSync(path.join(ROOT, 'evidence/wasm'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'evidence/wasm/parity.json'), JSON.stringify({ wasm_sha256: sha, wasm_bytes: wasm.length, split: man.split, runs: runs.length, matched: runs.filter((r) => r.match).length, results: runs }, null, 1) + '\n');
+fs.writeFileSync(path.join(ROOT, 'evidence/wasm/parity.json'), JSON.stringify({ wasm_sha256: sha, wasm_bytes: wasm.length, split: man.split, runs: runs.length, matched: runs.filter((r) => r.match).length, labeller: lab, results: runs }, null, 1) + '\n');
 console.log(`${runs.filter((r) => r.match).length} of ${runs.length} runs match the host build`);
 process.exit(bad ? 1 : 0);

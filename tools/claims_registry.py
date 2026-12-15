@@ -212,6 +212,26 @@ def _eq(root: str) -> str:
     return f"{num(min(d['logits_bit_identical'], d['lost_bit_identical']))} of {num(n)}"
 
 
+@claim("labeller.wasm_equivalence")
+def _lb_wasm(root: str) -> str:
+    d = load_json(root, "wasm/parity.json")["labeller"]
+    return f"{num(min(d['logits_bit_identical'], d['lost_bit_identical']))} of {num(d['vectors'])}"
+
+
+@claim("wasm.runs_matched")
+def _wasm_runs(root: str) -> str:
+    d = load_json(root, "wasm/parity.json")
+    return f"{num(d['matched'])} of {num(d['runs'])}"
+
+
+def _lb_acc(feeder: str):
+    return lambda root: pct(load_json(root, "labeller/heldout.json")["feeders"][feeder]["accuracy"], 0)
+
+
+claim("labeller.heldout.ieee34.accuracy")(_lb_acc("ieee34"))
+claim("labeller.heldout.ieee123.accuracy")(_lb_acc("ieee123"))
+
+
 # ---------------------------------------------------------------- isolation A/B: fault campaign (host)
 FAULTS = ("none", "hmi_crash", "recorder_stall", "labeller_spin", "feederd_kill", "samplerd_kill",
           "lockoutd_kill", "power_cut", "goose_flood", "farend_unplug")

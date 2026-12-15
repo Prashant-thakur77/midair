@@ -156,6 +156,9 @@
  "heldout.ieee34.single.nonbreak": "279",
  "heldout.ieee34.single.p50_ms": "41.9 ms",
  "labeller.equivalence": "1,000 of 1,000",
+ "labeller.heldout.ieee123.accuracy": "26%",
+ "labeller.heldout.ieee34.accuracy": "65%",
+ "labeller.wasm_equivalence": "1,000 of 1,000",
  "lockout.checks": "29/29",
  "lost.1f.lost": "0",
  "lost.1f.sent": "240,000",
@@ -175,5 +178,6 @@
  "storm.fixed": "7",
  "storm.found_by_hand": "8",
  "storm.found_by_llm": "6",
- "storm.still_failing": "7"
+ "storm.still_failing": "7",
+ "wasm.runs_matched": "24 of 24"
 }

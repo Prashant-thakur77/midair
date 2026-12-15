@@ -4,6 +4,7 @@
  * builds from. No heap, no I/O. */
 #include <stdint.h>
 
+#include "mlp.h"
 #include "replay.h"
 #include "settings.h"
 
@@ -74,3 +75,21 @@ EXPORT("r_closed") uint32_t r_closed(void) { return res.n_closed; }
 
 EXPORT("cause_name") const char *cause_name(int c) { return md_cause_name((md_cause)c); }
 EXPORT("path_name") const char *path_name(uint32_t bit) { return md_path_name(bit); }
+
+/* The labeller's model, the same mlp.c the labeller process links: advice only, never on the trip path. */
+static float lbx[LB_IN];
+static lb_out lbo;
+EXPORT("lb_x_ptr") float *lb_x_ptr(void) { return lbx; }
+EXPORT("lb_run_x") int lb_run_x(void) { lb_infer(lbx, &lbo); return lbo.cls; }
+/* On the replay's own features: at the trip, else at the first event's verdict. -1 if it saw no event. */
+EXPORT("lb_run_replay") int lb_run_replay(void) {
+    if (!res.feat_valid) return -1;
+    lb_infer(res.feat, &lbo);
+    return lbo.cls;
+}
+EXPORT("lb_logit") float lb_logit(int i) { return i >= 0 && i < LB_CLASSES ? lbo.logits[i] : 0.0f; }
+EXPORT("lb_prob") float lb_prob(int i) { return i >= 0 && i < LB_CLASSES ? lbo.prob[i] : 0.0f; }
+EXPORT("lb_lost_raw") float lb_lost_raw(void) { return lbo.lost_raw; }
+EXPORT("lb_lost") float lb_lost(void) { return lbo.lost_frac; }
+EXPORT("lb_name") const char *lb_name(int i) { return lb_class_name(i); }
+EXPORT("lb_model") uint32_t lb_model(void) { return lb_model_id(); }
