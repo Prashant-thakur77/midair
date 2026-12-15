@@ -24,7 +24,7 @@ document.querySelectorAll<SVGSVGElement>('[data-cov]').forEach((s) => drawCovera
     const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let n = 0;
     rows.forEach((tr) => { const ok = (only === 'All' || tr.dataset.d === only) && w.every((x) => tr.textContent!.toLowerCase().includes(x)); tr.hidden = !ok; if (ok) n++; });
-    count.textContent = n === rows.length ? `${n} figures` : n ? `${n} of ${rows.length} figures` : 'No figure matches. Try part of a key, like p50 or soak.';
+    count.textContent = n === rows.length ? `${n} figures` : n ? `${n} of ${rows.length} figures` : (only === 'All' ? 'No figure matches. Try part of a key, like p50 or soak.' : `No figure in evidence/${only}/ matches. Choose All to search every folder.`);
   };
   chips.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-d]');

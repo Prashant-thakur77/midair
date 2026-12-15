@@ -125,7 +125,9 @@ let busy = false;
 function log(text: string, ok = true) {
   const p = document.createElement('p');
   p.className = ok ? '' : 'no';
-  p.textContent = (ok ? '✓ ' : '✕ refused · ') + text;
+  // check names are quoted from the evidence; shown with a real arrow, and without saying "refuse" twice
+  const t = text.replace(/ -> /g, ' → ').replace(/^refuse: /, '');
+  p.textContent = (ok ? '✓ ' : '✕ refused · ') + t;
   logBox.prepend(p);
   while (logBox.children.length > 4) logBox.lastElementChild!.remove();
 }
@@ -134,7 +136,7 @@ function setLocked(on: boolean, why = 'break') {
   locked = on;
   cause.textContent = on ? `cause: ${why}` : '';
   lockTxt.textContent = on ? 'LOCKED' : 'IN SERVICE';
-  lockTxt.setAttribute('style', on ? 'fill:var(--enamel)' : 'fill:var(--blueprint)');
+  lockTxt.setAttribute('style', on ? 'fill:var(--enamel)' : 'fill:var(--ink)');
   bkState.textContent = on ? 'OPEN' : 'CLOSED';
   handle.setAttribute('transform', on ? 'rotate(-40 150 222)' : 'rotate(40 150 222)');
   setStatus(on ? 'locked' : 'closed');

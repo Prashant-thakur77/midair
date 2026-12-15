@@ -151,7 +151,22 @@ const plate: Draw = (svg, W) => {
   return h + 1;
 };
 
-const DRAW: Record<string, Draw> = { coverage, trials, cases, gate, bench, scale, plate };
+// The hazard log as a rack of tags, the way hazards are tagged on site: H1, the wire on the ground still live, is the red one.
+const hazards: Draw = (svg, W) => {
+  const hz = site.hazards as Record<string, string>[];
+  const cols = 5, gap = 8, tw = (W - gap * (cols - 1)) / cols, th = 30;
+  hz.forEach((r, i) => {
+    const x = (i % cols) * (tw + gap), y = Math.floor(i / cols) * (th + gap + 8) + 8;
+    const first = i === 0;
+    el('circle', { cx: x + tw / 2, cy: y - 3, r: 3, class: 'rivet' }, svg);
+    el('rect', { x: x + 0.5, y: y + 0.5, width: tw - 1, height: th, rx: 2, class: first ? 'htag hot' : 'htag' }, svg);
+    el('text', { x: x + tw / 2, y: y + 20, 'text-anchor': 'middle', class: first ? 'pt on' : 'pt' }, svg, r['#'] || `H${i + 1}`);
+  });
+  const rows = Math.ceil(hz.length / cols);
+  return rows * (th + gap + 8) + 4;
+};
+
+const DRAW: Record<string, Draw> = { coverage, trials, cases, gate, bench, scale, plate, hazards };
 
 export function mountMotif() {
   const box = document.querySelector<HTMLElement>('[data-motif]');

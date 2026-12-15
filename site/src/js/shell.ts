@@ -189,7 +189,7 @@ export function setStatus(state: 'closed' | 'tripped' | 'open' | 'locked') {
   const t = document.querySelector<HTMLElement>('[data-status-text]');
   if (!s || !t) return;
   s.dataset.state = state;
-  t.textContent = state === 'locked' ? 'locked · tagged' : state;
+  t.innerHTML = state === 'locked' ? 'locked<span class="tg"> · tagged</span>' : state;
   // the lock outlives the page: a feeder left locked stays locked on every page for this visit
   if (state === 'locked' || state === 'closed') try { sessionStorage.setItem('midair-lamp', state); } catch { /* private mode */ }
 }
@@ -209,6 +209,7 @@ export function reveals(scope: ParentNode = document) {
   // ink drawings: strokes draw like a pen across the sheet
   scope.querySelectorAll<SVGSVGElement>('svg[data-draw]').forEach((svg) => {
     const paths = svg.querySelectorAll<SVGGeometryElement>('path, line, polyline, circle, rect');
+    if (!paths.length) return; // drawn later by its own script: shown as drawn
     paths.forEach((p) => {
       const len = (p.getTotalLength?.() || 200) + 2;
       p.style.strokeDasharray = `${len}`;

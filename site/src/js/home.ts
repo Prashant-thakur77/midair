@@ -31,6 +31,7 @@ if (ladder) drawLadder(ladder);
 if (!reduced) {
   document.querySelectorAll<HTMLElement>('[data-dots]').forEach((d) => {
     const items = d.querySelectorAll('i');
+    if (!items.length) return;
     gsap.set(items, { opacity: 0 });
     ScrollTrigger.create({ trigger: d, start: 'top 85%', once: true, onEnter: () => gsap.to(items, { opacity: 1, duration: 0.01, stagger: 0.012 }) });
   });

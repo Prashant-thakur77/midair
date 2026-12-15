@@ -38,7 +38,8 @@ function claimsAndPartials(): Plugin {
 // same data files the pages read, so a download can never disagree with the page.
 function downloads(): Plugin {
   const csv = (rows: Record<string, unknown>[]) => {
-    const cols = Object.keys(rows[0] || {});
+    // a column empty in every row (the source tables' unused group column) is left out
+    const cols = Object.keys(rows[0] || {}).filter((c) => rows.some((r) => String(r[c] ?? '').trim() !== ''));
     const q = (v: unknown) => { const t = String(v ?? '').replace(/`/g, ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
     return [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\n') + '\n';
   };

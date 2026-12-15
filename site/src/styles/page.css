@@ -132,6 +132,7 @@
 .gate-art text.big { font-family: var(--f-display); font-weight: 850; font-stretch: 66%; font-size: 26px; }
 .gate-art .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; } .gate-art .box.strong { stroke-width: 2.4; }
 .gate-art .wire { stroke: var(--ink); stroke-width: 1; fill: none; opacity: .55; } .gate-art .wire.cut { stroke-dasharray: 3 5; }
+.gate-art .wire.lit { opacity: 1; stroke-width: 2; }
 .gate-art .gate-door { fill: var(--ink); }
 .gate-art .pkt { fill: var(--ink); } .gate-art .pkt.ok { fill: var(--blueprint); } .gate-art .pkt.no { fill: var(--enamel); }
 .gate-art .stop path { stroke: var(--enamel); stroke-width: 3; }
@@ -184,7 +185,7 @@
 .nf { padding: var(--s6) 0 var(--s7); }
 .nf svg .ink { stroke: var(--ink); stroke-width: 1.5; fill: none; } .nf svg .red { stroke: var(--enamel); stroke-width: 2.2; } .nf svg .dead { stroke-dasharray: 6 5; }
 .nf svg text { font: 500 13px var(--f-mono); fill: var(--ink-quiet); }
-.nf svg .probe { fill: var(--paper); stroke: var(--ink); } .nf svg .probe.ok { fill: var(--blueprint); stroke: var(--blueprint); } .nf svg .probe.no { fill: var(--enamel); stroke: var(--enamel); }
+.nf svg .probe { fill: var(--paper); stroke: var(--ink); } .nf svg .probe.ok { fill: var(--ink); stroke: var(--ink); } .nf svg .probe.no { fill: var(--enamel); stroke: var(--enamel); }
 .nf-acts { display: flex; flex-wrap: wrap; gap: 10px; align-content: start; }
 .nf-feeders { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1px solid var(--rule-strong); }
 .nf-feeders a { display: flex; gap: 14px; padding: var(--s3) 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 18px; }
@@ -307,7 +308,7 @@
   .rq .rq-r, .rq .rq-test { grid-column: 1 / -1; }
   .rq .rq-tl { display: inline; font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
 }
-.tag-t { display: inline-block; font: 12px/1 var(--f-mono); padding: 3px 6px; border: 1px solid var(--blueprint); color: var(--blueprint); vertical-align: 2px; }
+.tag-t { display: inline-block; font: 12px/1 var(--f-mono); padding: 3px 6px; border: 1px solid var(--ink); color: var(--ink); vertical-align: 2px; }
 .ck-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: var(--s6); }
 .ck-cols h3 { font-size: var(--t-h3); margin: 0 0 var(--s4); }
 .ck-cols h3 .mono { font-size: 15px; color: var(--blueprint); font-weight: 500; margin-left: 6px; }
@@ -425,3 +426,23 @@
 .dl { font-family: var(--f-mono); font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--ink); padding: 10px 0 4px; display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; box-sizing: border-box; }
 .dl::before { content: '↓'; font-weight: 700; }
 .dl:hover { color: var(--blueprint); border-color: var(--blueprint); }
+.calc-sweep .curve.late { stroke: var(--enamel); }
+
+/* the datasheet prints as a compact sheet: no downloads, no motif, small headings, sections may break */
+@media print {
+  .dls, .ph-motif, .sheet::before, .sheet::after { display: none !important; }
+  .ds .ph h1 { font-size: 26pt !important; line-height: 1 !important; margin: 0 0 4mm !important; }
+  .ds .ph { padding: 0 !important; min-height: 0 !important; }
+  .ds .ph .lead { font-size: 11pt !important; }
+  .ds .sec-head { margin-bottom: 2mm !important; }
+  .ds .ds-sec { break-inside: auto !important; padding: 5mm 0 0 !important; margin: 0 !important; }
+  .ds .ds-h { font-size: 13pt !important; margin: 0 0 2mm !important; }
+  .ds .tbl, .ds .ds-dl, .ds dd, .ds dt, .ds p { font-size: 9pt !important; }
+  .ds .tbl td, .ds .tbl th { padding: 1.2mm 2mm !important; }
+  .ds .ds-dl > div { padding: 1mm 0 !important; }
+  .ds .ds-kv { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6mm !important; margin: 3mm 0 !important; }
+  .ds .ds-kv .num { font-size: 18pt !important; line-height: 1.1 !important; }
+  .ds .tbl .n { font-size: 11pt !important; }
+}
+.motif .htag { fill: var(--paper-raised); stroke: var(--ink); } .motif .htag.hot { fill: var(--enamel); stroke: var(--enamel); }
+.motif .cap.on, .motif .pt.on { fill: var(--paper); }

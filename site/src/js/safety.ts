@@ -1,8 +1,10 @@
 // Safety case: hazard log, requirements matrix with filters, static and walk checks. All from site.json.
 import { boot } from './shell';
 import site from '../data/site.json';
+import { mountMotif } from './motif';
 
 boot();
+mountMotif();
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 // markdown-ish: `code` and **bold** only
@@ -79,7 +81,7 @@ window.addEventListener('hashchange', hitRow);
 // ---- checks
 const list = (sel: string, nSel: string, c: { checks: { check: string; pass: boolean }[]; passed: number; total: number }) => {
   document.querySelector(nSel)!.textContent = `${c.passed}/${c.total}`;
-  document.querySelector(sel)!.innerHTML = c.checks.map((k) => `<li class="${k.pass ? 'ok' : 'bad'}"><span class="ck-m" aria-label="${k.pass ? 'pass' : 'fail'}">${k.pass ? 'pass' : 'FAIL'}</span>${md(k.check)}</li>`).join('');
+  document.querySelector(sel)!.innerHTML = c.checks.map((k) => `<li class="${k.pass ? 'ok' : 'bad'}"><span class="ck-m" aria-label="${k.pass ? 'pass' : 'fail'}">${k.pass ? 'pass' : 'FAIL'}</span>${md(k.check.replace(/ -> /g, ' → '))}</li>`).join('');
 };
 list('[data-ck-pol]', '[data-ck-pol-n]', site.policy);
 list('[data-ck-lock]', '[data-ck-lock-n]', site.lockout);

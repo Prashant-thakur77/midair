@@ -168,7 +168,17 @@ em.hot, .hot { font-style: normal; color: var(--enamel); }
 .menu-btn[aria-expanded='true'] .bars::after { transform: translateY(-4.25px) rotate(-45deg); }
 @media (max-width: 1360px) { .tabs { display: none; } }
 .menu-btn { display: flex; }
-@media (max-width: 560px) { .status { display: none; } .hdr .cta { display: none; } .menu-btn { min-width: 0; } }
+@media (max-width: 560px) {
+  .hdr .cta { display: none; } .menu-btn { min-width: 0; }
+  /* the lamp stays on phones, in the cell between the logo and search: F1 and its state, without "tagged" */
+  .status { padding: 0 12px; gap: 8px; margin-left: auto; letter-spacing: .02em; }
+  .status .tg { display: none; }
+  .find-btn { border-left: 1px solid var(--rule); }
+  /* the menu's footnotes are on every page's footer already: on a phone the list gets the room */
+  .menu-foot { display: none; }
+  /* the footer's grid lines would touch its first letters at this width */
+  .ftr .sheet::before { display: none; }
+}
 
 /* ---------- full-screen menu: numbered index, opened like a drawing pulled from a flat file ---------- */
 .menu { position: fixed; inset: 0; z-index: var(--z-menu); background: var(--dusk); color: var(--dusk-ink); display: grid; grid-template-rows: var(--header-h) 1fr auto;
@@ -299,7 +309,7 @@ pre.cmd code { background: none; color: inherit; padding: 0; border: 0; font-siz
 html.st .selftest { display: grid; position: fixed; inset: 0; z-index: 90; background: var(--dusk); color: var(--dusk-ink); place-content: center; font-family: var(--f-mono); font-size: 14px; animation: stGone 0s 2.6s forwards; }
 .selftest ol { list-style: none; margin: 0; padding: 0; min-width: min(360px, 80vw); }
 .selftest li { display: flex; justify-content: space-between; gap: 24px; padding: 5px 0; border-bottom: 1px solid rgba(238,229,224,.14); opacity: 0; }
-.selftest li b { font-weight: 500; color: var(--dusk-blue); }
+.selftest li b { font-weight: 600; color: var(--dusk-ink); }
 .selftest .armed { margin-top: 18px; font-family: var(--f-display); font-weight: 850; font-stretch: 62%; font-size: 56px; line-height: 1; letter-spacing: .01em; opacity: 0; display: flex; align-items: center; gap: 14px; }
 .selftest .armed i { width: 14px; height: 14px; background: var(--dusk-enamel); display: inline-block; }
 @keyframes stGone { to { opacity: 0; visibility: hidden; } }
@@ -425,7 +435,7 @@ kbd { font: 12px var(--f-mono); border: 1px solid currentColor; padding: 0 5px; 
 /* text knocks the column rules out: a block people read sits on the ground colour, so no hairline runs through it */
 :root { --ground: var(--paper); }
 .dusk, .ftr { --ground: var(--dusk); }
-.sheet :where(.lead, .src, .tbl, .cols > p, .sec-head .label, .steps p, .faq p, dd, dt) { background-color: var(--ground); }
+.sheet :where(.lead, .src, .tbl, .cols > p, .sec-head .label, .steps p, .faq p, dd, dt, .calc-in, .calc-out, .plan-bar, .rec-bar, .rq-bar, .hz, .chips) { background-color: var(--ground); }
 
 /* the keys list: a small card in the same hand as search */
 .keys { border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: var(--s5); width: min(440px, calc(100vw - 2 * var(--gutter))); box-shadow: 0 24px 60px rgb(20 26 18 / .3); }
